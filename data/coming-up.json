@@ -1,67 +1,49 @@
 {
- "as_of": "2026-11-16",
- "note": "Built from sourced research on Sept 30 2026, refreshed Oct 3, Oct 5, Oct 8, Oct 10, Oct 17, Oct 19, Oct 26, Nov 2, Nov 9 and Nov 16, and the site's own records. Confirmed means a source states the date; likely means a statute or past pattern sets it.",
+ "as_of": "2026-11-23",
+ "note": "Built from sourced research on Sept 30 2026, refreshed Oct 3, Oct 5, Oct 8, Oct 10, Oct 17, Oct 19, Oct 26, Nov 2, Nov 9, Nov 16 and Nov 23, and the site's own records. Confirmed means a source states the date; likely means a statute or past pattern sets it.",
  "items": [
   {
-   "d": "2026-11-16",
-   "when": "Nov 16, 2 PM",
+   "d": "2026-11-23",
+   "when": "Nov 23, 4:30 PM",
    "desk": "pvd",
-   "title": "Board of Contract and Supply meets",
-   "why": "Agenda posted: the sale of the Rochambeau Avenue fire station (re-bid), City Hall envelope restoration phase 1, a HAAS Alert 'Safety Cloud' digital alerting purchase, this winter's road salt, and Change Order #2 on the port shoreline resilience study.",
+   "title": "Council Rules Committee: vote to amend the City Council's rules",
+   "why": "Agenda posted: one item, discussion and possible vote to amend the Council Rules, six weeks before the new council organizes.",
    "conf": "C",
-   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=15738"
+   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16225"
   },
   {
-   "d": "2026-11-17",
-   "when": "Nov 17",
+   "d": "2026-11-23",
+   "when": "Nov 23, 2 PM",
    "desk": "pvd",
-   "title": "City Plan Commission: Brown's master plan amendment for an economics building at Brook and Charlesfield",
-   "why": "Two houses on Brook Street would be offered for relocation or demolished. Brown has said it will not give a housing count before the hearing. The date is the one Brown is aiming for.",
-   "conf": "L",
-   "src": "https://www.brown.edu/news/2026-09-15/revised-plan-economics-building"
-  },
-  {
-   "d": "2026-11-17",
-   "when": "Nov 17, 5:30 PM",
-   "desk": "pvd",
-   "title": "Ways and Means takes up two tax stabilization agreements",
-   "why": "Agenda posted: TSAs for 730 Douglas Avenue and 239 Oak Street, both heard Oct 21.",
+   "title": "Board of Canvassers meets",
+   "why": "Listed on IQM2.",
    "conf": "C",
-   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16211"
-  },
-  {
-   "d": "2026-11-18",
-   "when": "Nov 18, 5:15 PM",
-   "desk": "pvd",
-   "title": "Water Supply Board meets",
-   "why": "Agenda posted on IQM2.",
-   "conf": "C",
-   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16214"
-  },
-  {
-   "d": "2026-11-19",
-   "when": "Nov 19, 6 PM",
-   "desk": "pvd",
-   "title": "City Council meets",
-   "why": "Agenda not yet posted as of Nov 16.",
-   "conf": "C",
-   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=15701"
+   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16224"
   },
   {
    "d": "2026-11-30",
    "when": "Nov 30, 2 PM",
    "desk": "pvd",
    "title": "Board of Contract and Supply meets",
-   "why": "Agenda not yet posted as of Nov 16.",
+   "why": "Agenda not yet posted as of Nov 23.",
    "conf": "C",
    "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=15739"
+  },
+  {
+   "d": "2026-12-02",
+   "when": "Dec 2, 4 PM",
+   "desk": "pvd",
+   "title": "Sustainability Commission meets",
+   "why": "Listed on IQM2; agenda not read as of Nov 23.",
+   "conf": "C",
+   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16137"
   },
   {
    "d": "2026-12-03",
    "when": "Dec 3",
    "desk": "pvd",
    "title": "City Council meets",
-   "why": "Agenda not yet posted as of Nov 16.",
+   "why": "Agenda not yet posted as of Nov 23.",
    "conf": "C",
    "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=15702"
   },
