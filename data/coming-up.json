@@ -1,33 +1,33 @@
 {
- "as_of": "2026-11-23",
- "note": "Built from sourced research on Sept 30 2026, refreshed Oct 3, Oct 5, Oct 8, Oct 10, Oct 17, Oct 19, Oct 26, Nov 2, Nov 9, Nov 16 and Nov 23, and the site's own records. Confirmed means a source states the date; likely means a statute or past pattern sets it.",
+ "as_of": "2026-11-30",
+ "note": "Built from sourced research on Sept 30 2026, refreshed Oct 3, Oct 5, Oct 8, Oct 10, Oct 17, Oct 19, Oct 26, Nov 2, Nov 9, Nov 16, Nov 23 and Nov 30, and the site's own records. Confirmed means a source states the date; likely means a statute or past pattern sets it.",
  "items": [
-  {
-   "d": "2026-11-23",
-   "when": "Nov 23, 4:30 PM",
-   "desk": "pvd",
-   "title": "Council Rules Committee: vote to amend the City Council's rules",
-   "why": "Agenda posted: one item, discussion and possible vote to amend the Council Rules, six weeks before the new council organizes.",
-   "conf": "C",
-   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16225"
-  },
-  {
-   "d": "2026-11-23",
-   "when": "Nov 23, 2 PM",
-   "desk": "pvd",
-   "title": "Board of Canvassers meets",
-   "why": "Listed on IQM2.",
-   "conf": "C",
-   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16224"
-  },
   {
    "d": "2026-11-30",
    "when": "Nov 30, 2 PM",
    "desk": "pvd",
    "title": "Board of Contract and Supply meets",
-   "why": "Agenda not yet posted as of Nov 23.",
+   "why": "Agenda posted: Project Weber/RENEW downtown outreach option year 2, Tides Family Service recovery-grant extension, CivicPlus public-records software payment, Classical High chiller and electrical work, snow and ice suppliers for 2026-27, Nature Conservancy change order at India Point Park.",
    "conf": "C",
    "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=15739"
+  },
+  {
+   "d": "2026-11-30",
+   "when": "Nov 30, 5:30 PM",
+   "desk": "pvd",
+   "title": "Council Ordinance Committee: student impact fee, local-vendor preference, police-relations act",
+   "why": "Agenda posted: a new 'Student Impact Fee' article in the housing chapter, a local vendor evaluative preference in purchasing, changes to the Providence Community-Police Relations Act and the Juvenile Hearing Board.",
+   "conf": "C",
+   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16228"
+  },
+  {
+   "d": "2026-11-30",
+   "when": "Nov 30, 5:30 PM",
+   "desk": "pvd",
+   "title": "Council City Property Committee: five parcels to the Redevelopment Agency",
+   "why": "Agenda posted: 14 Alaska St, 107 Suffolk St, 43 Daboll St, 38 Rodman St and 421 Hope St to the PRA; leases with Federal Hill House and the DaVinci Center.",
+   "conf": "C",
+   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16227"
   },
   {
    "d": "2026-12-02",
@@ -43,9 +43,18 @@
    "when": "Dec 3",
    "desk": "pvd",
    "title": "City Council meets",
-   "why": "Agenda not yet posted as of Nov 23.",
+   "why": "Agenda not yet posted as of Nov 30.",
    "conf": "C",
    "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=15702"
+  },
+  {
+   "d": "2026-12-09",
+   "when": "Dec 9, 5:30 PM",
+   "desk": "pvd",
+   "title": "Zoning Board of Review meets",
+   "why": "Listed on IQM2; agenda not read as of Nov 30.",
+   "conf": "C",
+   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16202"
   },
   {
    "d": "2026-12-13",
@@ -55,6 +64,15 @@
    "why": "Brown's safety action plan runs through 2026–27.",
    "conf": "C",
    "src": "https://www.brown.edu/news/2026-08-28/brown-safety-security-report-action-plan"
+  },
+  {
+   "d": "2026-12-14",
+   "when": "Dec 14, 2 PM",
+   "desk": "pvd",
+   "title": "Board of Contract and Supply meets",
+   "why": "Listed on IQM2; agenda not posted as of Nov 30.",
+   "conf": "C",
+   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=15740"
   },
   {
    "d": "2026-12-31",
