@@ -88,7 +88,7 @@ details summary{padding:10px 0}
 """
 HEAD = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title><meta name="description" content="{desc}">
+<title>{title}</title><meta name="description" content="{desc}"><meta name="author" content="Liam Freaney">
 <link rel="canonical" href="https://providenceontherecord.org/{path}">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Providence, on the record"><meta property="og:type" content="website">
@@ -341,7 +341,7 @@ items = [("off-the-roll/", "OFF THE ROLL", f'${T["exempt"]/1e9:.1f} billion of P
 for href, kicker, title, deck in items:
     h.append(f'<article><div class="kicker">{kicker}</div><h3><a href="{href}">{title}</a></h3><p>{deck}</p></article>')
 h.append('</div></main>')
-(SITE / "index.html").write_text(page("Providence, on the record",
+(SITE / "index.html").write_text(page("Providence, on the record — Liam Freaney",
     "Reporting and public records on the City of Providence, by Liam Freaney.", "", "".join(h)))
 (SITE / "style.css").write_text(CSS)
 shutil.copy(HERE / "fold.css", SITE / "fold.css")
@@ -469,7 +469,7 @@ ab = ['<main><div class="dateline">ABOUT</div><h1>About this site</h1>',
       '<h2>Corrections</h2><p>Corrections go at the top of the page they correct, dated, saying what was wrong and what is right.</p>',
       '<p>Downtownledger.com and insidetheline.org now redirect here.</p></main>']
 (SITE / "about").mkdir(exist_ok=True)
-(SITE / "about/index.html").write_text(page("About — Providence, on the record",
+(SITE / "about/index.html").write_text(page("About Liam Freaney — Providence, on the record",
     "What Providence, on the record is, how it works, and how it corrects itself.", "../", "".join(ab), "about/"))
 today = datetime.date.today().isoformat()
 urls = sorted("https://providenceontherecord.org/" + str(f.parent.relative_to(SITE)).replace(".", "").strip("/") + ("/" if f.parent != SITE else "")
