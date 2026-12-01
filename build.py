@@ -140,7 +140,7 @@ b.append(f'<main><div class="dateline">{DATELINE}</div>')
 b.append('<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Oct. 1, 2026: An earlier version of this page got six institutions&#8217; payments wrong. It gave Brown&#8217;s fiscal 2025 payment as $7 million, the first-year figure reported in 2023; Brown reports paying $11.1 million. It listed RISD and Johnson &amp; Wales at $625,000 and Providence College at $725,000; the 2023 agreement&#8217;s schedule for fiscal 2025 sets them at $612,000, $612,000 and $739,500. It said no payment from Care New England had been found; Care New England paid $350,000 in 2024. And it gave Providence Place&#8217;s payment as about $500,000 a year; it is about $1 million.</p>')
 b.append(f'<h1>${T["exempt"]/1e9:.1f} Billion of Providence&#8217;s ${T["assessed"]/1e9:.0f} Billion in Property Is Exempt From Full Taxation</h1>')
 b.append(f'<p class="deck">Colleges, hospitals, government, churches, a shopping mall and 80 owners under tax agreements pay the City less than the full rate. The rest of the city&#8217;s taxpayers carry the {money(T["taxes"],1)} levy.</p>')
-b.append('<p class="byline">By Liam Freaney · Off the Roll · from the City&#8217;s 2025 tax roll</p>')
+b.append('<p class="byline">By <a href="https://liamfreaney.com/" rel="author">Liam Freaney</a> · Off the Roll · from the City&#8217;s 2025 tax roll</p>')
 b.append('<div class="big">'
          f'<div><b>{T["exempt"]/T["assessed"]:.0%}</b><span>of assessed value exempt</span></div>'
          f'<div><b>{money(R["fully exempt"]["exempt"],1)}</b><span>fully exempt, {R["fully exempt"]["parcels"]:,} parcels</span></div>'
@@ -361,7 +361,7 @@ NAV = [("off-the-roll", "Off the Roll"), ("housing", "Housing"), ("311", "311"),
 def mast(slug):
     links = "".join(f'<a href="/{h}/"' + (' class="on" aria-current="page"' if h == slug else "") + f'>{t}</a>' for h, t in NAV)
     return ('<div class="potr-mast"><a class="name" href="/">Providence, on the record</a>'
-            '<div class="tagline">Liam Freaney · reporting built on the public record</div>'
+            '<div class="tagline"><a href="https://liamfreaney.com/" rel="author">Liam Freaney</a> · reporting built on the public record</div>'
             f'<nav aria-label="Providence, on the record">{links}<a href="https://providenceontherecord.substack.com">Reporting</a><a href="/about/">About</a></nav></div>')
 BODYCLASS = {"downtown-ledger": "potr-dl", "inside-the-line": "potr-itl", "bike-crashes": "potr-bk"}
 def fold(slug, old, src_dir=None, body_attr=""):
