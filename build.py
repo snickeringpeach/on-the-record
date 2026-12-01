@@ -98,7 +98,7 @@ HEAD = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&family=Roboto+Mono&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}style.css"></head><body>
 <div class="wrap"><header class="mast"><a class="name" href="{root}">Providence, on the record</a>
-<div class="tag">Liam Freaney · reporting built on the public record</div>
+<div class="tag"><a href="https://liamfreaney.com/" rel="author">Liam Freaney</a> · reporting built on the public record</div>
 <nav class="sections"><a href="{root}off-the-roll/">Off the Roll</a><a href="{root}housing/">Housing</a><a href="{root}311/">311</a><a href="{root}downtown-ledger/">Downtown Ledger</a>
 <a href="{root}inside-the-line/">Inside the Line</a><a href="{root}coming-up/">Coming up</a><a href="https://providenceontherecord.substack.com">Reporting</a><a href="{root}about/">About</a></nav></header>
 """
@@ -452,7 +452,7 @@ c.append('</main>')
 
 # ---------------------------------------------------------------- about, sitemap, robots
 ab = ['<main><div class="dateline">ABOUT</div><h1>About this site</h1>',
-      '<p class="deck">Providence, on the record publishes reporting and public records on the City of Providence, by Liam Freaney.</p>',
+      '<p class="deck">Providence, on the record publishes reporting and public records on the City of Providence, by <a href="https://liamfreaney.com/" rel="author">Liam Freaney</a>.</p>',
       '<h2>Sections</h2><ul>',
       '<li><a href="../off-the-roll/">Off the Roll</a>: property that comes off the tax roll, and what its owners pay instead.</li>',
       '<li><a href="../housing/">Housing</a>: how many homes Providence permits and builds, by every count the government keeps.</li>',
