@@ -931,9 +931,9 @@
       "accessed": "2026-10-06"
     },
     "S7h": {
-      "title": "Brown Daily Herald, What's the latest in the I-195 Redevelopment District? (Nov 2023)",
-      "url": "https://www.browndailyherald.com/article/2023/11/whats-the-latest-in-the-i-195-redevelopment-district",
-      "accessed": "2026-09-03"
+      "title": "NBC 10 / Boston Globe / Valley Breeze, Oct 22 2026: Costco planned for Smithfield (former Smithfield Peat lot, Routes 116 and 7), per Helena Foulkes and Town Council President John Tassoni Jr.; compiled in quackery-gazette factcheck/2026-12-costco (B2694, read Nov 27)",
+      "url": "https://turnto10.com/",
+      "accessed": "2026-11-27"
     },
     "S7i": {
       "title": "I-195 Redevelopment District, Development Plan",
@@ -1414,6 +1414,16 @@
       "title": "Building Enclosure, Dyer Wharf to begin construction (May 11, 2025)",
       "url": "https://www.buildingenclosureonline.com/articles/93710-dyer-wharfs-12-story-residential-building-to-begin-construction",
       "accessed": "2026-10-06"
+    },
+    "S12c": {
+      "title": "NBC 10 (Mike Cerullo), $30M Providence train station renovation continues through Thanksgiving travel rush",
+      "url": "https://turnto10.com/news/local/30m-providence-train-station-renovation-continues-through-thanksgiving-travel-rush-november-24-2026",
+      "accessed": "2026-12-03"
+    },
+    "S41b": {
+      "title": "Cushman & Wakefield, Providence MarketBeat - Office, Q3 2026 (landing page)",
+      "url": "https://www.cushmanwakefield.com/en/united-states/insights/us-marketbeats/providence-marketbeats/office",
+      "accessed": "2026-12-03"
     }
   },
   "items": [
@@ -2305,7 +2315,8 @@
         "S41",
         "S20",
         "S31",
-        "S32"
+        "S32",
+        "S41b"
       ],
       "on_list_because": [
         "peer"
@@ -2331,7 +2342,7 @@
       "needs": [],
       "years_out": null,
       "years_out_basis": null,
-      "notes": "The MarketBeat has no CBD line: its only submarket breakdown is a map key, and Providence is one submarket, the whole city (read Sept 28 2026). Downtown-only figures since 2021 are the Globe's two district numbers; no firm publishes a quarterly downtown rate for Providence in the open. Peers are market-wide.",
+      "notes": "The MarketBeat has no CBD line: its only submarket breakdown is a map key, and Providence is one submarket, the whole city (read Sept 28 2026). Downtown-only figures since 2021 are the Globe's two district numbers; no firm publishes a quarterly downtown rate for Providence in the open. Peers are market-wide. Dec 3 2026: C&W's Q3 2026 Providence office page is up but prints no vacancy figure on the landing page, only 'Q3 leasing volume was weak, and net absorption was down'; the Q2 2026 figures stay until the Q3 PDF is read.",
       "kind": "count",
       "_migrated": true
     },
@@ -2410,13 +2421,14 @@
       "status_basis": "research",
       "verified_by_liam": false,
       "flips_on_boundary": null,
-      "where": "State of Good Repair and Capacity Project: construction began fall 2024 on a roughly two-year schedule; every official source gives 2026 for completion, and RIDOT said on March 3, 2026 that the work would be complete this year. No completion announcement found as of October 6, 2026; RIDOT's project page still gives 2026. About $30M: $12.5M FRA grant, $9.75M Amtrak, $7.75M RIDOT. Amtrak owns the station.",
+      "where": "State of Good Repair and Capacity Project: construction began fall 2024 on a roughly two-year schedule; every official source gives 2026 for completion, and RIDOT said on March 3, 2026 that the work would be complete this year. No completion announcement found as of October 6, 2026; RIDOT's project page still gives 2026. About $30M: $12.5M FRA grant, $9.75M Amtrak, $7.75M RIDOT. Amtrak owns the station. Update Dec 3 2026: NBC 10 reported Nov 24 2026 that construction 'was originally expected to wrap up in 2026', that the restrooms are the only public-area work under way, 'expected to be finished in early 2027', and that Amtrak 'did not provide a completion date for the full renovation.'",
       "place": null,
       "sources": [
         "S12",
         "S12b",
         "R8",
-        "R9"
+        "R9",
+        "S12c"
       ],
       "on_list_because": [
         "city-proposed"
@@ -2435,15 +2447,16 @@
       },
       "needs": [
         {
-          "text": "Completion of the current construction phase, stated as 2026 with no date",
+          "text": "Completion of the current phase: 2026 lapsed; restrooms early 2027; no full completion date (Amtrak, Nov 24 2026)",
           "sources": [
             "S12",
-            "R9"
+            "R9",
+            "S12c"
           ]
         }
       ],
-      "years_out": 0,
-      "years_out_basis": "Stated for 2026 by RIDOT in March 2026; not yet verified.",
+      "years_out": 1,
+      "years_out_basis": "An estimate [C]: the 2026 date has lapsed; the one dated item left (restrooms) is early 2027 per NBC 10, Nov 24 2026; no completion date from Amtrak.",
       "notes": null,
       "kind": "project",
       "stage": "proposed",
@@ -2506,11 +2519,12 @@
       "status_basis": "research",
       "verified_by_liam": false,
       "flips_on_boundary": null,
-      "where": "New owner Joe Paolino Jr. is publicly courting Costco; he has also said Costco does not normally do malls and he does not want to give false hope. Nothing further on the record as of October 6, 2026. Rhode Island is one of three states without a Costco; the nearest is Sharon, MA.",
+      "where": "New owner Joe Paolino Jr. is publicly courting Costco; he has also said Costco does not normally do malls and he does not want to give false hope. Nothing further on the record as of October 6, 2026. Rhode Island is one of three states without a Costco; the nearest is Sharon, MA. Update Dec 3 2026: on Oct 22 2026 Helena Foulkes (Costco board member, Democratic nominee for governor) announced a Costco for Smithfield, on the former Smithfield Peat lot at Routes 116 and 7, which Town Council President John Tassoni Jr. confirmed, targeting 2028. Costco itself had not confirmed it as of Nov 27, and Smithfield's planning director said no application or contact had reached the town (Oct 23). No Costco at Providence Place is on the record.",
       "place": null,
       "sources": [
         "S7f",
-        "S7g"
+        "S7g",
+        "S7h"
       ],
       "on_list_because": [
         "city-proposed"
@@ -2543,7 +2557,7 @@
       ],
       "years_out": null,
       "years_out_basis": null,
-      "notes": "Aspirational. No formal talks confirmed.",
+      "notes": "Aspirational. No formal talks confirmed. Since Oct 22 the only Costco on the record in Rhode Island is the Smithfield plan. [C] Status left 'proposed' until Liam says whether the row comes off.",
       "kind": "project",
       "stage": "proposed",
       "_migrated": true
