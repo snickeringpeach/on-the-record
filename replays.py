@@ -11,7 +11,7 @@ correction at the top of rices-whale (the page says no public density surface ex
 author and canonical tags in each head. Nothing else.
 Added later the same day, on his word ("v1 without table", then "yes" to the notes):
   right-whale  ../whale-mesh atlas/v1/frozen (tag atlas-v1, frozen Nov 22 2026; the PACM acoustic layer is off in v1, per v1/TERMS.md)
-               viewer.html, data.json, cf.json, field.png are byte copies. index.html is ../whale-mesh/atlas/v1/public-2026-12-07/index.html
+               data.json, cf.json, field.png are byte copies; viewer.html is served as viewer/index.html with its two fetch paths pointed up a level (the site serves viewer.html at viewer/, which broke them). index.html is ../whale-mesh/atlas/v1/public-2026-12-07/index.html
                (the eleven holders' rows and one sentence naming a holder cut from the terms table; author and canonical tags) with the
                seven Tier A lines of v1/CHANGES-PROPOSED-2026-11-22.md in the strip under the title. The Nov 18 build with PACM is not here.
 This module writes the index at /replays/."""
