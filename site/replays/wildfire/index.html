@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Wildfire map test</title><meta name="author" content="Liam Freaney"><link rel="canonical" href="https://providenceontherecord.org/replays/wildfire/">
+<style>
+/* atlas-kit base theme (B1923), lifted from bear-atlas/out/index.html as published Nov 17. */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0a1620;color:#e6edf3;font:13px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#app{display:flex;flex-direction:column;height:100dvh}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:8px 12px 6px;gap:8px}
+#title{font-weight:600;font-size:14px;white-space:nowrap}
+#date{font-variant-numeric:tabular-nums;font-size:15px;font-weight:600;color:#fff}
+#mapwrap{position:relative;flex:1 1 auto;min-height:34%}
+#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#legend{position:absolute;left:8px;bottom:6px;font-size:10.5px;color:#c9d6e0;background:rgba(10,22,32,.72);padding:4px 6px;border-radius:6px;pointer-events:none;line-height:1.5}
+#legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 3px 0 6px;vertical-align:-1px}
+#legend i:first-child{margin-left:0}
+#fit,#lay{position:absolute;right:8px;top:8px;background:rgba(10,22,32,.75);border:1px solid #2c3e4d;color:#dbe7f0;border-radius:6px;padding:5px 8px;font-size:11px}
+#panel{flex:0 0 auto;max-height:47%;overflow:auto;padding:8px 12px 4px;border-top:1px solid #1d2c38;background:#0d1b26}
+#panel h3{margin:0 0 2px;font-size:14px}
+#panel .sub{color:#9fb3c2;font-size:11.5px}
+#panel .big{font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;margin:3px 0 1px}
+#panel .note{color:#9fb3c2;font-size:11px;margin-top:4px}
+#panel canvas{width:100%;display:block;margin-top:6px}
+.cap{color:#8fa4b3;font-size:10.5px;margin-top:2px}
+#ctl{flex:0 0 auto;padding:6px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #1d2c38;background:#0a1620}
+#row{display:flex;gap:5px;align-items:center;flex-wrap:nowrap}
+button{font:inherit;color:#e6edf3;background:#172a38;border:1px solid #2c3e4d;border-radius:7px;padding:7px 8px;min-width:34px}
+button:active{background:#22394b}
+#play{min-width:44px;font-weight:700;background:#1f4a66}
+#follow.on{background:#5b3a12;border-color:#a8691c}
+#spd,#follow{font-size:11.5px;white-space:nowrap}
+#lay{right:auto;left:8px}
+#ym,#dm,#dp,#yp{min-width:32px;padding:7px 6px}
+#row .sp{flex:1}
+#scrub{width:100%;margin:8px 0 0;accent-color:#7fb7d9}
+.sheet{position:absolute;inset:0;background:rgba(5,12,18,.78);display:none;align-items:flex-end;z-index:5}
+.sheet.show{display:flex}
+.sheet>div{background:#0f202c;border-top:1px solid #2c3e4d;border-radius:14px 14px 0 0;width:100%;max-height:82%;overflow:auto;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+.sheet h2{font-size:15px;margin:0 0 8px}
+.sheet label{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #1a2b38}
+.sheet p{margin:6px 0;color:#c9d6e0}
+.sheet a{color:#8fc7ea}
+.sheet .x{float:right}
+.draft{color:#f4a261;font-size:11px}
+
+/* B1920a additions to the kit's dark theme. Layout idea: header, scene tabs, map, layer chips, panel, clock - one screen, phone first. */
+:root{--bg:#0a1620;--panel:#0d1b26;--line:#1d2c38;--ink:#e6edf3;--ink2:#9fb3c2;--accent:#1f4a66;color-scheme:dark}
+#tabs{display:flex;gap:6px;padding:0 10px 7px}
+#tabs button{flex:1;padding:7px 4px;font-size:12px;background:#10202c}
+#tabs button.on{background:var(--accent);border-color:#3d7ea6;font-weight:600}
+#chips{flex:0 0 auto;display:flex;gap:6px;overflow-x:auto;padding:7px 10px;border-top:1px solid var(--line);background:var(--bg);scrollbar-width:none}
+#chips::-webkit-scrollbar{display:none}
+#chips button{flex:0 0 auto;font-size:12px;padding:6px 11px;border-radius:15px;white-space:nowrap}
+#chips button.on,#panel .row button.on{background:var(--ink);color:#0a1620;border-color:var(--ink);font-weight:600}
+#panel{flex:0 0 30%;max-height:none}
+#mapwrap{min-height:36%}
+#panel .big{font-size:19px}
+#panel .row{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0 2px}
+#panel .row button{padding:5px 10px;font-size:11.5px;min-width:0}
+#panel .kv{display:grid;grid-template-columns:1fr auto;gap:3px 12px;margin:6px 0 8px;font-size:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+#panel .kv b{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+#ctl.off #row,#ctl.off #scrub{opacity:.28;pointer-events:none}
+.pill{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:9px;margin:5px 4px 0 0;border:1px solid}
+.pill.c{color:#7fe0b0;border-color:#2f7d5c}.pill.n{color:#f4c06a;border-color:#8a6a2a}.pill.r{color:#9fc4e6;border-color:#3d6f96}
+.q{color:#dbe7f0;font-style:italic;border-left:2px solid #3d7ea6;padding-left:9px;margin:16px 0 5px}
+.sheet .a{color:#c9d6e0;margin:4px 0}
+.sheet ul{margin:6px 0;padding-left:18px;color:#c9d6e0}
+.sheet li{margin:4px 0}
+.sheet .see{font-size:11.5px;padding:4px 9px;margin-top:6px}
+.sheet .src{font-size:11.5px;color:#9fb3c2;margin:4px 0}
+.sheet h2+.src{margin-top:-2px}
+#legend{position:static;flex:0 0 auto;max-width:none;background:var(--bg);border-radius:0;padding:5px 10px 0;line-height:1.7}
+#legend span{white-space:nowrap;margin-right:8px}
+#legend i{margin-left:0}
+</style><script defer src="/_vercel/insights/script.js"></script></head>
+<body><div id="app">
+<header><div id="title">Wildfire map test <span class="draft">draft</span></div><div id="date">loading…</div></header>
+<div id="tabs"><button id="t_ca" class="on">California</button><button id="t_pb">Spark test</button><button id="t_find">Findings</button></div>
+<div id="mapwrap"><canvas id="map"></canvas><button id="fit">Whole state</button><button id="lay">Layers</button></div>
+<div id="legend"></div>
+<div id="chips"></div>
+<div id="panel"></div>
+<div id="ctl"><div id="row">
+<button id="ym" aria-label="To the start">«</button><button id="dm" aria-label="Back one step">‹</button><button id="play">▶</button><button id="dp" aria-label="Forward one step">›</button><button id="yp" aria-label="To the end">»</button>
+<span class="sp"></span><button id="spd"></button></div>
+<input id="scrub" type="range" min="0" max="1" step="1" value="0"></div>
+<div class="sheet" id="laysheet"><div><button class="x" id="close">Done</button><h2>Layers</h2><div id="laylist"></div>
+<p style="margin-top:12px"><button id="aboutbtn">Sources and method</button></p></div></div>
+<div class="sheet" id="about"><div><button class="x" id="close2">Done</button><h2>Sources and method</h2><div id="abouttxt"></div></div></div>
+<div class="sheet" id="findsheet"><div><button class="x" id="close3">Done</button><h2>What the wildfire blocks found</h2><div id="findtxt"></div></div></div>
+<div class="sheet" id="intro"><div><h2>Wildfire map test</h2>
+<p>One place to look at what the wildfire blocks of Nov 18 found. Draft.</p>
+<p><b>California.</b> The federal burn-probability map, what has burned since it was made, and what the high-rated land holds. Press play on the first layer to run the fire years.</p>
+<p><b>Spark test.</b> One 60 × 70 km box, a spark every 1.35 km, and the Camp fire as the check.</p>
+<p><b>Findings.</b> Your questions from Nov 18, each with its answer and whether a second chat has re-run the numbers.</p>
+<p><button id="start">Open the map</button> <button id="start2">Findings first</button></p></div></div>
+</div>
+<script>
+/* atlas-kit (B1923, Nov 18 2026): the parts every atlas page shares - the clock, the map camera
+   (pan, pinch, wheel, fit, eased follow), the controls row, the layer / about / intro sheets, and the
+   canvas helpers. A page supplies hooks; the kit owns the loop. Lifted from bear-atlas/out/index.html
+   (published Nov 17) so that page ports onto it without a visible change. Classic script, one global: Atlas. */
+"use strict";
+const Atlas=(function(){
+const $=id=>document.getElementById(id);
+const MS=864e5,MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const A={$,MS,MON,day:0,playing:false,spdI:0,SPD:[],on:{},view:{cx:0,cy:0,s:1},dirty:true,last:0,auto:true,H:{}};
+A.lerp=(a,b,t)=>a+(b-a)*t;
+// ---------- clock
+A.dateOf=d=>new Date(A.D0+Math.floor(d)*MS);
+A.yearOf=d=>A.dateOf(d).getUTCFullYear();
+A.ystart=y=>(Date.UTC(y,0,1)-A.D0)/MS;
+A.fmt=d=>{const t=A.dateOf(d);return t.getUTCDate()+' '+MON[t.getUTCMonth()]+' '+t.getUTCFullYear()};
+A.fmtS=d=>{const t=A.dateOf(d);return t.getUTCDate()+' '+MON[t.getUTCMonth()]};
+A.setDay=d=>{A.day=Math.max(0,Math.min(A.nd-1,d));$('scrub').value=Math.floor(A.day);A.dirty=true};
+A.setSpd=i=>{A.spdI=i;$('spd').textContent=A.SPD[i][1]};
+A.pause=()=>{A.playing=false;$('play').textContent='▶'};
+function tick(t){
+  const dt=Math.min(.1,(t-A.last)/1000);A.last=t;
+  if(A.playing){A.setDay(A.day+A.SPD[A.spdI][0]*dt);if(A.day>=A.nd-1)A.pause()}
+  camera();
+  if(A.dirty){A.dirty=false;$('date').textContent=(A.H.dateLabel||A.fmt)(A.day);A.H.draw();A.H.panel()}
+  requestAnimationFrame(tick);
+}
+// ---------- map
+const cv=$('map'),cx=cv.getContext('2d');A.cv=cv;A.cx=cx;A.hit=document.createElement('canvas').getContext('2d');
+const view=A.view;
+A.resize=()=>{const r=cv.getBoundingClientRect(),dpr=Math.min(2.5,window.devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);cv._w=r.width;cv._h=r.height;cv._dpr=dpr;A.dirty=true};
+A.fitBox=(x0,y0,x1,y1,pad)=>{const w=cv._w,h=cv._h;view.s=Math.min(w/(x1-x0),h/(y1-y0))*(pad||.94);view.cx=(x0+x1)/2;view.cy=(y0+y1)/2;A.dirty=true};
+A.toScr=(x,y)=>[(x-view.cx)*view.s+cv._w/2,(y-view.cy)*view.s+cv._h/2];
+A.toGrid=(x,y)=>[(x-cv._w/2)/view.s+view.cx,(y-cv._h/2)/view.s+view.cy];
+// grid -> screen transform for drawing in grid units; screen transform for labels
+A.gridXf=()=>{const d=cv._dpr,s=view.s;cx.setTransform(d*s,0,0,d*s,d*(cv._w/2-view.cx*s),d*(cv._h/2-view.cy*s))};
+A.screenXf=()=>{const d=cv._dpr;cx.setTransform(d,0,0,d,0,0)};
+A.zoomAt=(x,y,k)=>{const g=A.toGrid(x,y),min=A.H.minScale();view.s=Math.max(min,Math.min(A.maxScale||40,view.s*k));view.cx=g[0]-(x-cv._w/2)/view.s;view.cy=g[1]-(y-cv._h/2)/view.s;A.dirty=true};
+// eased camera toward the page's target box (grid units, margins included); stops when the user moves the map
+function camera(){
+  if(!A.auto||ptr.size||!A.H.target)return;const b=A.H.target();if(!b)return;const [x0,y0,x1,y1]=b;
+  const ts=Math.min(cv._w/(x1-x0),cv._h/(y1-y0))*.8,tx=(x0+x1)/2,ty=(y0+y1)/2;
+  if(Math.abs(ts-view.s)/view.s>.004||Math.abs(tx-view.cx)>.05||Math.abs(ty-view.cy)>.05){view.s+=(ts-view.s)*.07;view.cx+=(tx-view.cx)*.07;view.cy+=(ty-view.cy)*.07;A.dirty=true}
+}
+const ptr=new Map();A.ptr=ptr;let moved=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.offsetX,e.offsetY]);moved=0});
+cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const o=ptr.get(e.pointerId),n=[e.offsetX,e.offsetY];
+  if(ptr.size===1){view.cx-=(n[0]-o[0])/view.s;view.cy-=(n[1]-o[1])/view.s;moved+=Math.abs(n[0]-o[0])+Math.abs(n[1]-o[1])}
+  else if(ptr.size===2){const other=[...ptr.entries()].find(a=>a[0]!==e.pointerId)[1],d0=Math.hypot(o[0]-other[0],o[1]-other[1]),d1=Math.hypot(n[0]-other[0],n[1]-other[1]);if(d0>0)A.zoomAt((n[0]+other[0])/2,(n[1]+other[1])/2,d1/d0);moved=99}
+  ptr.set(e.pointerId,n);if(moved>7)A.auto=false;A.dirty=true});
+const up=e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(moved<7&&e.type==='pointerup'&&A.H.tap)A.H.tap(e.offsetX,e.offsetY)};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();A.auto=false;A.zoomAt(e.offsetX,e.offsetY,Math.exp(-e.deltaY*.0015))},{passive:false});
+// ---------- canvas helpers
+A.text=(s,x,y,o)=>{cx.font=(o&&o.b?'600 ':'')+((o&&o.sz)||11)+'px -apple-system,Segoe UI,sans-serif';cx.textAlign=(o&&o.al)||'center';cx.lineWidth=3;cx.strokeStyle='rgba(8,18,26,.85)';cx.strokeText(s,x,y);cx.fillStyle=(o&&o.c)||'#e6edf3';cx.fillText(s,x,y)};
+A.setup=(c,hgt)=>{const dpr=Math.min(2.5,window.devicePixelRatio||1),w=c.clientWidth||300;c.style.height=hgt+'px';c.width=Math.round(w*dpr);c.height=Math.round(hgt*dpr);const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);return[g,w,hgt]};
+A.paths=rs=>{const p=new Path2D();for(const r of rs){p.moveTo(r[0],r[1]);for(let i=2;i<r.length;i+=2)p.lineTo(r[i],r[i+1]);p.closePath()}return p};
+const imgs=new Map();
+// lazily fetched image by key; returns null until loaded, redraws when it arrives
+A.img=(key,url)=>{let v=imgs.get(key);if(v!==undefined)return v===0?null:v;imgs.set(key,0);
+  fetch(url).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>createImageBitmap(b)).then(bm=>{imgs.set(key,bm);A.dirty=true}).catch(()=>{});return null};
+// ---------- layers and sheets
+A.layers=list=>{list.forEach(l=>A.on[l[0]]=!!l[2]);
+  $('laylist').innerHTML=list.map(l=>'<label><input type="checkbox" data-k="'+l[0]+'"'+(A.on[l[0]]?' checked':'')+'>'+l[1]+'</label>').join('');
+  $('laylist').onchange=e=>{A.on[e.target.dataset.k]=e.target.checked;A.dirty=true}};
+// ---------- start: o = {d0 (ms UTC), nd, speeds [[days per s, label]], spd, startDay, hooks}
+// hooks: draw(), panel(), fit(), onResize(), minScale(), target() -> box or null, tap(x,y), dateLabel(d)
+A.start=o=>{
+  A.D0=o.d0;A.nd=o.nd;A.SPD=o.speeds;Object.assign(A.H,o.hooks);
+  $('scrub').max=A.nd-1;
+  A.resize();A.H.fit();A.setSpd(o.spd);A.setDay(o.startDay);
+  window.addEventListener('resize',()=>{A.resize();if(A.H.onResize)A.H.onResize()});
+  $('play').onclick=()=>{if(A.day>=A.nd-2)A.setDay(0);A.playing=!A.playing;$('play').textContent=A.playing?'❚❚':'▶'};
+  const step=n=>{A.pause();A.setDay(Math.floor(A.day)+n)};
+  $('dm').onclick=()=>step(-1);$('dp').onclick=()=>step(1);$('ym').onclick=()=>step(-365);$('yp').onclick=()=>step(365);
+  $('spd').onclick=()=>A.setSpd((A.spdI+1)%A.SPD.length);
+  $('scrub').oninput=e=>{A.setDay(+e.target.value)};
+  $('fit').onclick=()=>A.H.fit(true);
+  $('lay').onclick=()=>$('laysheet').classList.add('show');$('close').onclick=()=>$('laysheet').classList.remove('show');
+  $('aboutbtn').onclick=()=>{$('laysheet').classList.remove('show');$('about').classList.add('show')};$('close2').onclick=()=>$('about').classList.remove('show');
+  $('start').onclick=()=>$('intro').classList.remove('show');$('intro').classList.add('show');
+  requestAnimationFrame(t=>{A.last=t;tick(t)});
+};
+return A;
+})();
+
+/* B1920a (Nov 18 2026): the wildfire page, on atlas-kit. Two scenes on one canvas - California (540 m cells) and the
+   Paradise spark-test box (90 m cells) - a findings sheet, and one clock that runs fire years in the first and hours
+   in the second. Words and numbers come from data.json (src/build_bundle.py). The only arithmetic here is counting
+   what is drawn: cells burned so far in the replay, and the share of sparks that escape at the chosen delay. */
+"use strict";
+const A=Atlas,$=A.$,cx=A.cx,cv=A.cv;
+let B,scene='ca',sel=null,pday='e',delay=1,cstart=1;      // delay 0/1/2 = 10/30/90 min; cstart 1 = fast start, 0 = ignition cell
+const chip={ca:'rating',pb:'camp'},D={},OFF={},PATH={py:{}},BYY={},FIRETOP={},ST={};
+const CLOCKED={rating:1,camp:1};
+const BLOCKS={rating:['B1916'],scars:['B1916a','B1916b'],value:['B1920'],eco:['B1920'],holds:['B1920'],camp:['B1918','B1918a','B1918b'],area:['B1918'],esc:['B1919','B1919a'],homes:['B1919a']};
+const SC={
+ ca:{nd:12,d0:10,sp:[[.5,'2 s a year'],[1.3,'faster']],fit:'Whole state',
+     chips:[['rating','Map vs fires'],['scars','Scars aged'],['holds','Holds something'],['value','Homes & grid'],['eco','Forest & habitat']],
+     layers:[['fires','Fires of 1,000 acres and up',1],['names','Names of each year\'s largest fires',1],['counties','County lines',1],['cities','Towns',1],['grid','Hospitals, plants and lines',1]]},
+ pb:{nd:145,d0:69,sp:[[6,'1 h a second'],[18,'3 h a second'],[2,'20 min a second']],fit:'Whole box',
+     chips:[['camp','Camp check'],['area','If it starts here'],['esc','Does it escape?'],['homes','Homes in the path']],
+     layers:[['scars','Fire perimeters, 2017–18',1],['places','Places',1],['stations','Fire stations',0]]}};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const ac=a=>a>=1e6?(a/1e6).toFixed(2)+' M ac':Math.round(a/1e3).toLocaleString()+'k ac';
+const num=n=>Math.round(n).toLocaleString();
+const img=k=>A.img(k,'img/'+k+'.png');
+const dims=()=>scene==='ca'?B.ca:B.pb;
+const yearNow=()=>B.ca.y0+Math.floor(A.day);
+const off=q=>q[0]<-40||q[1]<-20||q[0]>cv._w+40||q[1]>cv._h+20;
+
+// a data image, decoded once into byte planes
+function planes(key,W,H){
+  if(D[key])return D[key];const im=img(key);if(!im)return null;
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);
+  const d=g.getImageData(0,0,W,H).data,n=W*H,r=new Uint8Array(n),gg=new Uint8Array(n),b=new Uint8Array(n);
+  for(let i=0,p=0;i<n;i++,p+=4){r[i]=d[p];gg[i]=d[p+1];b[i]=d[p+2]}
+  return D[key]={r,g:gg,b,n};
+}
+function layer(name,W,H){if(!OFF[name]){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');OFF[name]={c,x,im:x.createImageData(W,H),k:null,n:0}}return OFF[name]}
+// California: land burned from 2015 through the clock's year. Yellow where the 2024 edition still rates it in the state's top tenth.
+function fireCanvas(yi){
+  const P=planes('ca_data',B.ca.W,B.ca.H);if(!P)return null;const L=layer('fire',B.ca.W,B.ca.H);if(L.k===yi)return L.c;
+  const d=L.im.data,r=P.r,g=P.g,s=hex(B.pal.stale),a=hex(B.pal.ash);
+  for(let i=0,p=0;i<P.n;i++,p+=4){const y=r[i];if(y>=6&&y<=yi){const c=(g[i]&2)?s:a;d[p]=c[0];d[p+1]=c[1];d[p+2]=c[2];d[p+3]=255}else d[p+3]=0}
+  L.x.putImageData(L.im,0,0);L.k=yi;return L.c;
+}
+// Paradise: cells the modelled fire has reached by step t (10-minute steps); the last half hour drawn lighter
+function arrCanvas(t){
+  const P=planes('pb_arrival',B.pb.W,B.pb.H);if(!P)return null;const L=layer('arr',B.pb.W,B.pb.H),key=t+'|'+cstart;if(L.k===key)return L.c;
+  const src=cstart?P.g:P.r,d=L.im.data,c1=hex(B.pal.warm[1]),c2=hex(B.pal.warm[4]);let n=0;
+  for(let i=0,p=0;i<P.n;i++,p+=4){const v=src[i];if(v&&v-1<=t){n++;const c=(t-(v-1)<3)?c2:c1;d[p]=c[0];d[p+1]=c[1];d[p+2]=c[2];d[p+3]=232}else d[p+3]=0}
+  L.x.putImageData(L.im,0,0);L.k=key;L.n=n;return L.c;
+}
+function sparkColor(i,k){
+  const S=B.pb.sparks,w=B.pal.warm;
+  if(k==='area'){const v=pday==='e'?S.ke[i]:S.kt[i];return v<5?w[0]:v<25?w[1]:v<100?w[2]:v<250?w[3]:w[4]}
+  if(k==='esc'){const b=pday==='e'?S.ee[i]:S.et[i];return (b>>delay)&1?w[2]:B.pal.none}
+  const h=S.homes[i];return h<1?B.pal.none:h<=100?w[0]:h<=1000?w[1]:h<=10000?w[2]:w[4];
+}
+
+function draw(){
+  A.screenXf();cx.fillStyle=B.pal.bg;cx.fillRect(0,0,cv._w,cv._h);
+  if(scene==='ca')drawCA();else drawPB();
+}
+function drawCA(){
+  const C=B.ca,s=A.view.s,k=chip.ca,Y=yearNow(),fires=k==='rating'&&A.on.fires;
+  A.gridXf();cx.imageSmoothingEnabled=s<1.5;planes('ca_data',C.W,C.H);
+  const im=img('ca_'+k);if(im)cx.drawImage(im,0,0,C.W,C.H);
+  if(fires){const f=fireCanvas(Y-2009);if(f)cx.drawImage(f,0,0)}
+  if(k==='value'&&A.on.grid){const l=img('ca_lines');if(l)cx.drawImage(l,0,0,C.W,C.H)}
+  cx.lineJoin='round';
+  if(A.on.counties){cx.lineWidth=.8/s;cx.strokeStyle='rgba(230,237,243,.17)';cx.stroke(PATH.cty)}
+  if(fires&&PATH.py[Y]){cx.lineWidth=1.2/s;cx.strokeStyle='#ffffff';cx.stroke(PATH.py[Y])}
+  if(sel&&sel.t==='cty'){cx.lineWidth=2/s;cx.strokeStyle='#e6edf3';cx.stroke(sel.p)}
+  A.screenXf();
+  if(k==='value'&&A.on.grid){
+    const z=Math.max(1,Math.min(3.2,s*2.2));cx.fillStyle=B.pal.ink;
+    for(const p of C.plants){const q=A.toScr(p[0],p[1]);if(off(q))continue;const e=p[2]>=1000?z*1.5:z;cx.fillRect(q[0]-e,q[1]-e,2*e,2*e)}
+    cx.strokeStyle='#ffffff';cx.lineWidth=Math.max(1,z*.5);cx.beginPath();
+    for(const p of C.hospitals){const q=A.toScr(p[0],p[1]);if(off(q))continue;cx.moveTo(q[0]-z*1.4,q[1]);cx.lineTo(q[0]+z*1.4,q[1]);cx.moveTo(q[0],q[1]-z*1.4);cx.lineTo(q[0],q[1]+z*1.4)}
+    cx.stroke();
+  }
+  const fl=fires&&A.on.names?(FIRETOP[Y]||[]).map(f=>[f,A.toScr(f.cx,f.cy)]):[];
+  if(A.on.cities)for(const c of C.cities){const q=A.toScr(c[1],c[2]);if(off(q))continue;cx.fillStyle='#e6edf3';cx.beginPath();cx.arc(q[0],q[1],1.8,0,6.3);cx.fill();
+    if(!fl.some(f=>Math.abs(f[1][0]-q[0])<62&&Math.abs(f[1][1]-q[1])<16))A.text(c[0],q[0],q[1]-5,{sz:10,c:'#c9d6e0'})}
+  const put=[];for(const f of fl){const q=f[1];if(off(q)||put.some(p=>Math.abs(p[0]-q[0])<84&&Math.abs(p[1]-q[1])<15))continue;put.push(q);A.text(f[0].n+' · '+ac(f[0].a),q[0],q[1]+4,{sz:10.5,b:1})}
+}
+function drawPB(){
+  const P=B.pb,s=A.view.s,k=chip.pb,t=Math.floor(A.day),S=P.sparks;
+  A.gridXf();cx.imageSmoothingEnabled=s<2;
+  const im=img('pb_base');if(im)cx.drawImage(im,0,0,P.W,P.H);
+  if(k==='camp'){const a=arrCanvas(t);if(a)cx.drawImage(a,0,0)}
+  else{const st=S.step,h=st/2;cx.globalAlpha=.86;for(let i=0;i<S.col.length;i++){cx.fillStyle=sparkColor(i,k);cx.fillRect(S.col[i]-h+.5,S.row[i]-h+.5,st-1,st-1)}cx.globalAlpha=1}
+  if(A.on.scars){cx.lineWidth=1.1/s;cx.strokeStyle='rgba(255,255,255,.6)';cx.setLineDash([5/s,3/s]);cx.stroke(PATH.scars);cx.setLineDash([])}
+  if(sel&&sel.t==='spark'){const h=S.step/2;cx.lineWidth=2/s;cx.strokeStyle='#ffffff';cx.strokeRect(S.col[sel.i]-h,S.row[sel.i]-h,S.step,S.step)}
+  const ig=P.places.find(p=>p[0].startsWith('Ignition'));
+  if(k==='camp'&&t>=69&&ig){cx.lineWidth=2/s;cx.strokeStyle=B.pal.stale;cx.beginPath();cx.arc(ig[1],ig[2],P.head_obs_km/.09,110*Math.PI/180,160*Math.PI/180);cx.stroke()}
+  A.screenXf();
+  if(A.on.stations){cx.fillStyle='#9fc4e6';for(const p of P.stations){const q=A.toScr(p[0],p[1]);if(off(q))continue;cx.beginPath();cx.moveTo(q[0],q[1]-4);cx.lineTo(q[0]+3.6,q[1]+3);cx.lineTo(q[0]-3.6,q[1]+3);cx.closePath();cx.fill()}}
+  if(k==='camp'){
+    for(const o of P.obs){if(t<o.h*6)continue;const q=A.toScr(o.x,o.y);cx.strokeStyle=B.pal.stale;cx.lineWidth=2;cx.beginPath();cx.arc(q[0],q[1],5,0,6.3);cx.stroke()}
+    const o=P.obs[0];if(t>=o.h*6){const q=A.toScr(o.x,o.y);A.text(o.label,q[0],q[1]+17,{sz:10,c:B.pal.stale})}
+    if(t>=69&&ig){const a=135*Math.PI/180,q=A.toScr(ig[1]+Math.cos(a)*P.head_obs_km/.09,ig[2]+Math.sin(a)*P.head_obs_km/.09);A.text('real fire\'s head at 6 pm',q[0],q[1]+14,{sz:10,c:B.pal.stale})}
+    const q=A.toScr(P.start[0],P.start[1]);cx.fillStyle='#ffffff';cx.beginPath();cx.arc(q[0],q[1],3,0,6.3);cx.fill();
+  }
+  if(A.on.places)for(const p of P.places){const q=A.toScr(p[1],p[2]);if(off(q))continue;A.text(p[0],q[0],q[1]-7,{sz:10.5,b:1})}
+}
+
+// ---------- panel
+const pills=ids=>ids.map(id=>{const b=ST[id]||{s:'not'};return '<span class="pill '+(b.s==='checked'?'c':b.s==='running'?'r':'n')+'">'+id+(b.s==='checked'?' · re-run by a second chat':b.s==='running'?' · running now':' · not re-run yet')+'</span>'}).join('');
+const tog=(id,v,label,cur)=>'<button data-t="'+id+'" data-v="'+v+'"'+(String(cur)===String(v)?' class="on"':'')+'>'+label+'</button>';
+function toggles(k){
+  if(k==='camp')return '<div class="row">'+tog('cstart',1,'Fast start, 300 m away',cstart)+tog('cstart',0,'Ignition cell',cstart)+'</div>';
+  const day=tog('pday','e','Camp-fire wind day',pday)+tog('pday','t','Typical afternoon',pday);
+  if(k==='area')return '<div class="row">'+day+'</div>';
+  if(k==='esc')return '<div class="row">'+day+'</div><div class="row">'+tog('delay',0,'Reported in 10 min',delay)+tog('delay',1,'30 min',delay)+tog('delay',2,'90 min',delay)+'</div>';
+  return '';
+}
+function selHTML(){
+  if(!sel)return '';
+  if(sel.t==='cty'){const c=sel.c,s=c.stats;if(!s)return '<h3>'+c.name+' County</h3>';
+    return '<h3>'+c.name+' County</h3><div class="kv"><span>Rated high (national top 10%)</span><b>'+Math.round(100*s.high_share)+'% · '+num(s.high_km2)+' km²</b>'+
+      '<span>…and holds buildings</span><b>'+num(s.high_and_structures_km2)+' km²</b><span>…and a hospital, plant or line</span><b>'+num(s.high_and_critical_km2)+' km²</b>'+
+      '<span>…and later-development forest</span><b>'+num(s.high_and_late_forest_km2)+' km²</b><span>Building value on high-rated land</span><b>$'+s.value_in_high_bn.toFixed(1)+' bn</b>'+
+      '<span>Within about 1 km of it</span><b>$'+s.value_within_1km_bn.toFixed(1)+' bn</b></div>'}
+  const S=B.pb.sparks,i=sel.i,yn=b=>b?'escapes':'held',e=S.ee[i];
+  return '<h3>This spark</h3><div class="kv"><span>Area after 12 h, wind day</span><b>'+S.ke[i]+' km²</b><span>Area after 12 h, typical afternoon</span><b>'+S.kt[i]+' km²</b>'+
+    '<span>Drive from the nearest station</span><b>'+(S.road[i]<0?'no road':S.road[i]+' min')+'</b><span>Wind day, reported in 10 / 30 / 90 min</span><b>'+yn(e&1)+' / '+yn(e&2)+' / '+yn(e&4)+'</b>'+
+    '<span>Buildings in the 12 h footprint</span><b>'+num(S.homes[i])+'</b><span>Recorded starts in this cell</span><b>'+(S.starts[i]?S.starts[i].toFixed(2)+' a year':'none')+'</b></div>';
+}
+function dynHTML(k){
+  if(k==='rating'){const Y=yearNow(),C=B.ca,a=C.year_acres[Y];
+    if(Y<=2020)return '<div class="big">'+Y+': '+ac(a)+' burned</div><div class="sub">This edition was built after these fires. Grey scars have been regraded; yellow ones are still rated in the top tenth.</div>';
+    const c=C.cum[Y];return '<div class="big">'+(c[1]/1e6).toFixed(2)+' of '+(c[0]/1e6).toFixed(2)+' million acres</div><div class="sub">burned from 2021 through '+(Y===2026?'2026 so far':Y)+' and still rated in California\'s top tenth: '+Math.round(100*c[1]/c[0])+'%. Counted on this page\'s grid.</div>'}
+  if(k==='camp'){const t=Math.floor(A.day),L=OFF.arr;return '<div class="big">'+(L?(L.n*B.pb.cell_km2).toFixed(L.n*B.pb.cell_km2<10?1:0):'0')+' km² burned</div><div class="sub">'+Math.floor(t/6)+' h '+String(t%6*10).padStart(2,'0')+' min after ignition, '+(cstart?'from the fast start':'from the ignition cell')+'.</div>'}
+  if(k==='esc'){const S=B.pb.sparks,b=pday==='e'?S.ee:S.et;let n=0;for(let i=0;i<b.length;i++)n+=(b[i]>>delay)&1;return '<div class="big">'+(100*n/b.length).toFixed(1)+'% of sparks escape</div>'}
+  return '';
+}
+function panel(){
+  const k=chip[scene],P=$('panel'),key=[scene,k,sel?sel.id:'',pday,delay,cstart].join('|');
+  if(P._k!==key){P._k=key;P.innerHTML=selHTML()+B.panel[k].replace("<div id='dyn'></div>",toggles(k)+"<div id='dyn'></div>")+'<div>'+pills(BLOCKS[k])+'</div>';P.scrollTop=0}
+  const d=$('dyn');if(d){const h=dynHTML(k);if(d._h!==h){d._h=h;d.innerHTML=h}}
+}
+$('panel').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;const v=b.dataset.v;
+  if(b.dataset.t==='pday')pday=v;else if(b.dataset.t==='delay')delay=+v;else cstart=+v;A.dirty=true});
+
+// ---------- sheets
+function findings(){
+  let h='<p class="src">Re-run means a chat that did not write the block ran its script again and got the same file, byte for byte. That checks the arithmetic and the inputs. It does not check the method.</p>';
+  B.findings.forEach((f,i)=>{h+='<div class="q">“'+f.q+'”</div><div class="a">'+f.a+'</div><div>'+pills(f.blocks.map(b=>b.id))+'</div>'+(f.see?'<button class="see" data-see="'+f.see+'">Show it on the map</button>':'')});
+  h+='<h2 style="margin-top:22px">What is not in it</h2><ul>'+B.missing.map(m=>'<li>'+m+'</li>').join('')+'</ul>';
+  h+='<p class="src">'+B.meta.note+' Built '+B.meta.built+' from wildfire-maptest at '+B.meta.wf_head+'.</p>';
+  $('findtxt').innerHTML=h;
+}
+function about(){
+  $('abouttxt').innerHTML='<p>Every number on this page is read from an output file the wildfire blocks committed. The page does no analysis of its own.</p>'+
+   '<p><b>Drawn, not measured.</b> California is drawn at 540 m by showing every second 270 m cell. County lines and fire perimeters are simplified. A fire perimeter is its outer edge, so unburned islands inside it count as burned.</p>'+
+   '<p><b>Modelled.</b> Everything in the Paradise scene is a model run: no embers, no building-to-building spread, weather held constant, and no suppression after first arrival. Built-up land does not burn in it.</p>'+
+   '<p><b>Two meanings of “high.”</b> California\'s top tenth is the tenth of the state\'s land the map rates most likely to burn. The national top 10% is a lower bar that '+B.pins.tr_high.v[0]+'% of California clears.</p>'+
+   B.sources.map(s=>'<p class="src"><b>'+s[0]+'.</b> '+s[1]+'</p>').join('')+'<p class="src">'+B.meta.note+'</p>';
+}
+const sheet=(id,on)=>$(id).classList.toggle('show',on);
+
+// ---------- scenes, chips, clock
+function legend(){$('legend').innerHTML=B.legend[chip[scene]].map(l=>'<span><i style="background:'+l[0]+'"></i>'+l[1]+'</span>').join(' ')}
+function chipsUI(){$('chips').innerHTML=SC[scene].chips.map(c=>'<button data-c="'+c[0]+'"'+(c[0]===chip[scene]?' class="on"':'')+'>'+c[1]+'</button>').join('')}
+function setChip(k){chip[scene]=k;sel=null;A.pause();$('ctl').classList.toggle('off',!CLOCKED[k]);chipsUI();legend();$('panel')._k=null;A.dirty=true}
+let atFit=true;
+function fit(){atFit=true;const d=dims();A.fitBox(0,0,d.W,d.H,.97)}
+function setScene(s,k){
+  scene=s;const c=SC[s];A.pause();A.nd=c.nd;$('scrub').max=c.nd-1;A.SPD=c.sp;A.setSpd(0);A.setDay(c.d0);A.layers(c.layers);$('fit').textContent=c.fit;
+  $('t_ca').classList.toggle('on',s==='ca');$('t_pb').classList.toggle('on',s==='pb');setChip(k||chip[s]);fit();
+  try{if(location.hash!=='#'+(s==='ca'?'california':'paradise'))location.hash=s==='ca'?'california':'paradise'}catch(e){}
+}
+function dateLabel(d){
+  if(!CLOCKED[chip[scene]])return scene==='ca'?'2024 edition':'after 12 hours';
+  if(scene==='ca'){const Y=B.ca.y0+Math.floor(d);return Y===2026?'2026 to date':'Fires through '+Y}
+  const m=Math.floor(d)*10,t=385+m;return (t>=1440?'Nov 9, ':'Nov 8, ')+String(Math.floor(t/60)%24).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+}
+function tap(x,y){
+  const g=A.toGrid(x,y),c=Math.floor(g[0]),r=Math.floor(g[1]);
+  if(scene==='ca'){const C=B.ca,P=planes('ca_data',C.W,C.H);let id=0;if(P&&c>=0&&r>=0&&c<C.W&&r<C.H)id=P.b[r*C.W+c];
+    sel=id&&C.counties[id-1]?{t:'cty',id:'c'+id,c:C.counties[id-1],p:A.paths(C.counties[id-1].rings)}:null}
+  else if(chip.pb!=='camp'){const S=B.pb.sparks;let best=-1,bd=S.step*S.step;for(let i=0;i<S.col.length;i++){const d=(S.col[i]-g[0])**2+(S.row[i]-g[1])**2;if(d<bd){bd=d;best=i}}
+    sel=best>=0?{t:'spark',id:'s'+best,i:best}:null}
+  A.dirty=true;
+}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b)setChip(b.dataset.c)});
+$('t_ca').onclick=()=>setScene('ca');$('t_pb').onclick=()=>setScene('pb');
+$('t_find').onclick=()=>sheet('findsheet',true);$('close3').onclick=()=>sheet('findsheet',false);
+$('findtxt').addEventListener('click',e=>{const b=e.target.closest('button[data-see]');if(!b)return;const [s,k]=b.dataset.see.split(':');sheet('findsheet',false);setScene(s,k)});
+
+(async function(){
+  B=await (await fetch('data.json')).json();
+  PATH.cty=A.paths(B.ca.counties.flatMap(c=>c.rings));
+  for(const p of B.ca.perims)(BYY[p.y]=BYY[p.y]||[]).push(p);
+  for(const y in BYY){PATH.py[y]=A.paths(BYY[y].flatMap(p=>p.r));
+    FIRETOP[y]=BYY[y].slice(0,3).map(p=>{const r=p.r[0];let sx=0,sy=0;for(let i=0;i<r.length;i+=2){sx+=r[i];sy+=r[i+1]}return {n:p.n,a:p.a,cx:sx/(r.length/2),cy:sy/(r.length/2)}})}
+  PATH.scars=A.paths(B.pb.scars.flatMap(s=>s.r));
+  for(const f of B.findings)for(const b of f.blocks)ST[b.id]=b;
+  findings();about();A.layers(SC.ca.layers);
+  A.start({d0:0,nd:SC.ca.nd,speeds:SC.ca.sp,spd:0,startDay:SC.ca.d0,hooks:{draw,panel,fit,tap,dateLabel,minScale:()=>{const d=dims();return Math.min(cv._w/d.W,cv._h/d.H)*.6}}});
+  // the map's box changes when the panel or legend does; the kit only re-measures on a window resize
+  cv.addEventListener('pointerdown',()=>{atFit=false});cv.addEventListener('wheel',()=>{atFit=false},{passive:true});
+  new ResizeObserver(()=>{A.resize();if(atFit)fit()}).observe($('mapwrap'));
+  $('ym').onclick=()=>{A.pause();A.setDay(0)};$('yp').onclick=()=>{A.pause();A.setDay(A.nd-1)};
+  $('start2').onclick=()=>{sheet('intro',false);sheet('findsheet',true)};
+  const h=location.hash;setScene(h==='#paradise'?'pb':'ca');if(h==='#findings')sheet('findsheet',true);
+  window.addEventListener('hashchange',()=>{const s=location.hash==='#paradise'?'pb':location.hash==='#california'?'ca':null;if(s&&s!==scene)setScene(s)});
+})();
+
+</script></body></html>
