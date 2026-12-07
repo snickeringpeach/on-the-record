@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>The risk field - replay (v1)</title>
+<style>
+  :root{--bg:#0b1420;--panel:rgba(13,22,34,.92);--line:#24344a;--ink:#e6edf5;--dim:#8fa2b8;--accent:#7fd4c1;--warn:#f0b35a;--red:#ff6b6b}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+  #map{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+  #top{position:fixed;left:0;right:0;top:0;padding:10px 12px 8px;background:linear-gradient(var(--panel),rgba(13,22,34,0));pointer-events:none}
+  #date{font-size:26px;font-weight:650;letter-spacing:.2px;font-variant-numeric:tabular-nums}
+  #stats{color:var(--dim);font-size:12.5px;margin-top:2px;font-variant-numeric:tabular-nums}
+  #stats b{color:var(--ink);font-weight:600}
+  #bottom{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:6px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+  #tl{width:100%;height:54px;display:block;touch-action:none;border-radius:4px}
+  #row{display:flex;align-items:center;gap:5px;margin-top:6px}
+  #row button{padding:8px 4px;font-size:14px;flex:1 1 auto;min-width:0}
+  #row .sp{display:none}
+  #row #dm,#row #dp{flex:0 0 34px}
+  button{font:inherit;color:var(--ink);background:#172536;border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px;white-space:nowrap}
+  #row{gap:6px}
+  button:active{background:#20344b}
+  #play{min-width:64px;font-weight:650;background:#1c3a3a;border-color:#2c5a56}
+  #spd{flex:0 0 auto}
+  #row .sp{flex:1}
+  #sheet{position:fixed;left:0;right:0;bottom:0;max-height:72vh;overflow:auto;background:#0e1826;border-top:1px solid var(--line);border-radius:14px 14px 0 0;padding:12px 14px calc(18px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .2s;z-index:5}
+  #sheet.open{transform:none}
+  #sheet h3{margin:12px 0 6px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--dim);font-weight:600}
+  .lay{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid #162233}
+  .lay input{width:20px;height:20px;margin-top:1px;accent-color:var(--accent)}
+  .lay .t{flex:1}.lay .t small{display:block;color:var(--dim);font-size:12px}
+  .sw{width:12px;height:12px;border-radius:50%;margin-top:4px;flex:0 0 12px}
+  .gap{color:var(--dim);font-size:12.5px;margin:0;padding-left:18px}.gap li{margin:4px 0}
+  .note{font-size:12px;color:var(--warn);border:1px solid #5a4520;background:#231b0c;border-radius:8px;padding:8px 10px;margin-top:10px}
+  #tip{position:fixed;left:12px;right:12px;top:92px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;display:none;font-variant-numeric:tabular-nums}
+  #tip b{font-weight:600}
+  #load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);z-index:9;color:var(--dim)}
+  #msg{position:fixed;right:12px;top:14px;font-size:11.5px;color:var(--warn);text-align:right;max-width:46%;pointer-events:none}
+  #route{position:fixed;left:0;right:0;top:0;bottom:0;background:var(--bg);z-index:4;display:none;flex-direction:column}
+  #route.open{display:flex}
+  #rhead{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line)}
+  #rhead select{font:inherit;color:var(--ink);background:#172536;border:1px solid var(--line);border-radius:8px;padding:8px;min-height:40px}
+  #rleg{flex:1;font-size:11.5px;color:var(--dim);line-height:1.25}
+  #rc{flex:1;width:100%;touch-action:none;display:block;min-height:0}
+  #near{position:fixed;left:8px;right:8px;top:84px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.45;display:none;font-variant-numeric:tabular-nums}
+  #near b{font-weight:600;color:var(--ink)}#near .r{display:flex;gap:8px}#near .k{color:var(--dim);flex:0 0 78px}#near .v{flex:1}
+  #near .bar{display:inline-block;height:7px;border-radius:3px;background:#e15050;vertical-align:middle;margin-right:6px}
+  #near .warn{color:var(--warn)}#near .ok{color:var(--accent)}#near .bad{color:#ff8f8f}
+  #dstrip{position:fixed;left:0;right:0;height:124px;width:100%;display:none;pointer-events:none}
+  #fol.on{background:#3a2c14;border-color:#7a5a20}
+  #intro{position:fixed;inset:0;background:rgba(7,12,20,.86);z-index:8;display:flex;align-items:center;justify-content:center;padding:18px}
+  #intro .card{max-width:440px;width:100%;background:#0e1826;border:1px solid var(--line);border-radius:16px;padding:22px 20px}
+  #intro h1{margin:4px 0 12px;font-size:30px;letter-spacing:.2px}
+  #intro p{margin:0 0 12px;color:#c6d2e0;font-size:15px;line-height:1.5}
+  #intro .eyebrow{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--warn)}
+  #intro .big{display:block;width:100%;margin-top:10px;padding:13px 14px;font-size:15.5px;font-weight:600;text-align:left}
+  #intro #i1{background:#1c3a3a;border-color:#2c5a56}
+  label.rng{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:13px}label.rng input{flex:1}
+  #cfsel{max-width:44vw}
+</style>
+</head>
+<body>
+<canvas id="map"></canvas>
+<div id="top"><div id="date">—</div><div id="stats"></div></div>
+<div id="msg"></div>
+<div id="tip"></div>
+<div id="near"></div>
+<canvas id="dstrip"></canvas>
+<div id="bottom">
+  <canvas id="tl"></canvas>
+  <div id="row">
+    <button id="play">Play</button>
+    <button id="spd">1 mo/s</button>
+    <button id="dm" aria-label="Back one day">‹</button>
+    <button id="dp" aria-label="Forward one day">›</button>
+    <span class="sp"></span>
+    <button id="rbtn">Route</button>
+    <button id="fol">Follow</button>
+    <button id="lay">Layers</button>
+  </div>
+</div>
+<div id="sheet">
+  <div style="display:flex;align-items:center;gap:8px"><b style="flex:1;font-size:16px">Layers</b><button id="fit">Fit map</button><button id="close">Done</button></div>
+  <div id="layers"></div>
+  <label class="rng">Sighting trail <input id="trail" type="range" min="1" max="60" step="1" value="14"><span id="trailv">14 days</span></label>
+  <h3>The strike risk field</h3>
+  <div id="riskbox" style="font-size:12.5px;color:var(--dim)"></div>
+  <canvas id="riskc" style="width:100%;height:120px;display:block;margin-top:8px"></canvas>
+  <h3>Do ships slow down?</h3>
+  <div id="spdbox" style="font-size:12.5px;color:var(--dim)"></div>
+  <h3>How much was heard</h3>
+  <div id="gapbox" style="font-size:12.5px;color:var(--dim)"></div>
+  <canvas id="gapc" style="width:100%;height:120px;display:block;margin-top:8px"></canvas>
+  <h3>What this replay cannot show yet</h3>
+  <ul class="gap">
+    <li><b>What v1 does not draw.</b> Acoustic detections, single sightings, carcass and injury locations, and slow-zone and gear-area outlines. Their holders' terms do not grant redistribution, or say nothing; the page this replay sits in lists each. Sightings are pooled into cells; deaths and injuries are monthly counts on the timeline.</li>
+    <li><b>Survey effort.</b> Where planes and boats looked and saw nothing is not public. Requested from NOAA and the Consortium.</li>
+    <li><b>Sightings after Jan 2018</b> are NOAA Northeast aerial surveys only (via OBIS). Nothing from Canada or the Southeast calving grounds.</li>
+    <li><b>The mating-winter female</b> is a sketch, not a track. Her November–January stop in the central Gulf of Maine follows the one published candidate mating ground (Cole et al. 2013, from 2002–08 aerial surveys); Roseway Basin and the waters south of Nantucket are other candidates, and nobody has observed conception. The rest of her year borrows the resident's pattern.</li>
+<li><b>The water-column strip</b> under the follow view is a cut along the route, 350 km either side of her. Seafloor is real (ETOPO). The red band is the top 10 m, the draft of most large ships, shaded by how heavy traffic is there. Her dive bar uses tag studies: nursing mothers on the calving ground spend up to 80% of their time in the top 3.5 m (Dombroski et al.); in spring off New England whales spent 72% of their time in the top 10 m (Baumgartner et al.); summer feeding dives go to 80–175 m (Baumgartner &amp; Mate 2003). On migration nobody has measured it, and the bar is dashed. Dashed orange lines mark fishing rope, brighter and thicker where the model puts more vertical lines per 1,000 km² for that month (2017 counts by area, spread by distance from shore and weighted to where whales are; closures applied - coarse, a model, not a count); a green cap marks a closure in force. The follow panel's 'Rope near her' is the same measure for her bin that day. No rope or traffic is drawn for Canada.</li>
+<li><b>Reserves</b> in the follow view is a sketch of the shape, not a measurement: a calving female fasts while nursing on the calving ground, swims north on what is left, and refills slowly while still nursing (Fortune et al. 2013; Christiansen et al. 2020). Carrying fishing gear costs energy on the scale of a pregnancy or a migration (van der Hoop et al. 2017); that is not drawn yet.</li>
+<li><b>Slow zones</b> are missing before April 2018. From April 2018 to November 2022 the list was rebuilt from archived web pages sampled every few days, so short zones can be missed; none were found for June to November 2022. <b>Ship traffic before 2015</b> is missing, and it is one picture per year.</li>
+    <li><b>Deaths</b> are carcasses in NOAA's 2017-on mortality event layer, plus confirmed human-caused deaths from NOAA's injury reports before that.</li>
+    <li><b>Injuries</b> cover 2012–2022 only and are placed from written descriptions ("33 nm E of Jekyll Island"). About 50 of 141 say only a bay or gulf, so they sit at its centre. The date is when the injury was first seen, not when it happened.</li>
+    <li><b>Canada</b> has fishing closures and detections for 2026 only, and the detections come without effort: we see where a whale was heard, not which recorders were on. No Canadian speed zones yet.</li>
+    <li><b>Calanus tows</b> are survey nets, a few cruises a year, U.S. shelf only, ending Nov 2023.</li>
+    <li><b>Calanus energy (model)</b> is Fisheries and Oceans Canada's monthly model (Plourde et al. 2024), Cape Hatteras to Labrador, ending Dec 2024, shown here at about 18 km. It gives the energy in the richest 10 m layer, how deep that layer is, and an energy index for a pregnant female (1 = she takes in what she spends). The index is under 1 almost everywhere, including grounds where whales plainly feed: a monthly average smooths out the dense patches they find. Read it as where and how deep food is richer, not as whether she is starving. How DFO intends the index to be read is a question still to ask them.</li>
+    <li><b>Modelled density</b> is Duke's 2010–2019 monthly average, not that day's whales.</li>
+    <li><b>The mother's path</b> follows where mother-calf pairs were seen in 2002–2017. Almost none were seen between Georgia and Cape Cod, so that leg is a straight guess, and those years predate the shift to the Gulf of St. Lawrence. The trip south is a guess too: she has no calf yet, so she isn't flagged.</li>
+    <li><b>The resident's path</b> follows the weekly middle of public sightings north of Cape Hatteras, 2010–2026. It tracks where surveys look as much as where whales are: Cape Cod Bay is flown constantly, so he sits there from mid-January to April.</li>
+  </ul>
+  <h3>Sources</h3>
+  <p class="gap" style="padding:0">NOAA RWSAS sightings; OBIS / OBIS-SEAMAP (NEFSC aerial surveys, CC BY-NC); NOAA NEFSC PACM; NOAA right whale UME feature service; NOAA seasonal management areas; NOAA slow-zone bulletins (archived); NEFSC serious injury and mortality determinations (2012–2022 editions); DFO notices and WhaleInsight (2026); NOAA OISST v2.1; ETOPO; MarineCadastre AIS transit counts; NOAA EcoMon (NCEI 0187513); Fisheries and Oceans Canada, <i>Calanus</i> spp. monthly biomass and North Atlantic right whale potential habitat (contains information licensed under the Open Government Licence – Canada); Roberts et al., Duke MGEL density model v12.2 (CC BY 4.0).</p>
+</div>
+<div id="route">
+  <div id="rhead"><select id="ryear"></select><span id="rleg">Florida at the bottom, Canada at the top. Tap to jump there.</span><button id="rclose">Map</button></div>
+  <canvas id="rc"></canvas>
+</div>
+<div id="intro" style="display:none">
+  <div class="card">
+    <div class="eyebrow">v1 · frozen Nov 22 2026</div>
+    <h1>The risk field</h1>
+    <p>Fewer than 400 North Atlantic right whales are left. This is a replay of what was seen, heard and done along their route from 2010 to 2026, and of what wasn't.</p>
+    <p>Drape a fabric over the ocean. Where whales meet ships and rope, it rises into hills. The work is to flatten them: better science, better detection, better rules.</p>
+    <button class="big" id="i1">Follow a mother and calf</button>
+    <button class="big" id="i2">See the whole route in one picture</button>
+    <button class="big" id="i3">Open the map</button>
+  </div>
+</div>
+<div id="load">Loading 17 years of data…</div>
+<script>
+(async function(){
+const $=id=>document.getElementById(id);
+let D;
+try{ D=await (await fetch('data.json')).json(); }catch(e){ $('load').textContent='Could not load data.json'; return; }
+/*B1907*/let CF=null,CFS='base';const CFL={"base": "As observed (2023)", "S1": "Full compliance in today\u2019s zones", "S2": "The withdrawn 2022 proposal", "S3": "Mid-Atlantic gap closed", "S4": "Slowdown on detection", "CEIL": "Ceiling: every ship 10 kn"};fetch('cf.json').then(r=>r.json()).then(j=>{CF=j;const s=document.createElement('select');s.id='cfsel';s.title='Lethal field: what if one rule changed (Jan–Apr 2023; lethality term only - a floor)';s.style.cssText='position:fixed;top:10px;right:10px;z-index:30;font:12px system-ui;background:#0b1420;color:#fff;border:1px solid #456;border-radius:4px;padding:3px';for(const k in CFL){const o=document.createElement('option');o.value=k;/*B1907a*/o.textContent=k==='base'?CFL[k]:CFL[k]+' −'+j.season[k]+'%'+(j.season_enc?' (−'+j.season_enc[k]+'% with avoidance)':'');s.appendChild(o)}s.onchange=()=>{CFS=s.value;dirty=true};document.body.appendChild(s)}).catch(()=>{});
+
+const [W,E,S,N]=D.box, KX=Math.cos(38*Math.PI/180), WW=(E-W)*KX, WH=(N-S);
+const D0=Date.UTC(2010,0,1), NDAYS=Math.round((Date.parse(D.dend)-D0)/864e5);
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const dateOf=d=>new Date(D0+d*864e5);
+const px=lon=>(lon-W)*KX, py=lat=>(N-lat);
+
+// ---------- images ----------
+const cache={};
+function img(key,b64){ if(!b64) return null; let o=cache[key]; if(!o){o=cache[key]=new Image(); o.onload=()=>{o.ok=true; dirty=true}; o.src='data:image/png;base64,'+b64;} return o.ok?o:null; }
+const base=new Image(); base.onload=()=>{dirty=true}; base.src='data:image/png;base64,'+D.base;
+// depth grid
+const dz=(()=>{const b=atob(D.depth.v),a=new Int16Array(b.length/2);for(let i=0;i<a.length;i++)a[i]=(b.charCodeAt(2*i)|(b.charCodeAt(2*i+1)<<8))<<16>>16;return a})();
+function depthAt(lat,lon){const x=Math.round((lon-W)/(E-W)*(D.depth.w-1)),y=Math.round((N-lat)/(N-S)*(D.depth.h-1));if(x<0||y<0||x>=D.depth.w||y>=D.depth.h)return null;return dz[y*D.depth.w+x]}
+
+// ---------- prey: DFO Calanus model, values packed in PNG channels (see src/build_prey.py) ----------
+const PRC={};
+function preyKey(yr,mo){return yr+'-'+String(mo+1).padStart(2,'0')}
+function preyGrid(yr,mo){const P=D.prey;if(!P)return null;const k=preyKey(yr,mo),b=P.imgs[k];if(!b)return null;let o=PRC[k];if(o)return o.ok?o:null;o=PRC[k]={ok:false};
+  const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=P.w;c.height=P.h;const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingEnabled=false;g.drawImage(im,0,0);
+    const id=g.getImageData(0,0,P.w,P.h),q=id.data;o.v=new Uint8Array(q);
+    for(let i=0;i<q.length;i+=4){if(!q[i+3])continue;const e=Math.round(q[i]/8)/31,en=4*(Math.round(q[i+2]/4)/63)**2;
+      if(en>=1){q[i]=255;q[i+1]=232;q[i+2]=90;q[i+3]=255}else{const u=Math.max(0,(e-.25)/.5),t=Math.min(1,u);q[i]=Math.round(70+185*t);q[i+1]=Math.round(40+110*t*t);q[i+2]=Math.round(150+60*(1-t));q[i+3]=Math.round(235*Math.min(1,.08+t))}}
+    g.putImageData(id,0,0);o.c=c;o.ok=true;dirty=true};im.src='data:image/png;base64,'+b;return null}
+function preyAt(la,lo,yr,mo){const o=preyGrid(yr,mo);if(!o)return null;const P=D.prey,c=Math.floor((lo-W+P.off)/P.res),r=Math.floor((N-la+P.off)/P.res);if(c<0||r<0||c>=P.w||r>=P.h)return null;
+  const i=4*(r*P.w+c);if(!o.v[i+3])return null;return {ed:Math.pow(10,Math.round(o.v[i]/8)/31*4.2-1)-.1,z:Math.round(o.v[i+1]/2)*10,en:4*(Math.round(o.v[i+2]/4)/63)**2,e:Math.round(o.v[i]/8)/31}}
+function preyState(yr,mo){const P=D.prey;if(!P)return 'none';return P.imgs[preyKey(yr,mo)]?(preyGrid(yr,mo)?'ok':'loading'):'out'}
+const edTxt=v=>v.ed>=10?Math.round(v.ed):v.ed.toFixed(1);
+
+// ---------- layers ----------
+const L=[
+ {k:'sight',n:'Sightings (pooled)',d:'Reported sightings pooled by week into quarter-degree cells; a bigger dot is more whales reported. No single sighting is drawn.',c:'#ffffff',on:true},
+ {k:'zones',n:'Speed zones and closures',d:'US seasonal speed zones (solid) and Canadian fishing closures (blue, 2026 only).',c:'#f0b35a',on:true},
+ {k:'midgap',n:'Gaps between speed zones',d:'Mid-Atlantic, Nov–Apr: shallow water (under 60 m) along the migration route from Cape Lookout to Long Island that no speed zone covers (red). '+(D.midgap?`Only ${D.midgap.area_in}% of that strip is inside a zone. From January to April 2023, ships 65 ft and longer ran over 10 knots on ${Math.round(D.midgap.fast_out)}% of their miles outside the zones, ${Math.round(D.midgap.fast_in)}% inside; ${Math.round(D.midgap.miles_out_share)}% of their miles in the strip were outside.`:''),c:'#ff5a5a',on:true},
+ {k:'lines',n:'Aerial survey lines',d:'Where NOAA Northeast survey planes are designed to fly. Not when they flew.',c:'#b8c4d4',on:false},
+ {k:'ais',n:'Ship traffic',d:'Vessel transits for that year (2015 on).',c:'#e66e50',on:false},
+ {k:'calfin',n:'Calanus tows',d:'Survey net tows from the last 45 days; bigger = more Calanus finmarchicus.',c:'#c79bff',on:false},
+ {k:'prey',n:'Calanus energy (model)',d:'DFO model, monthly, 2010–2024: energy in the richest 10 m layer of water. Brighter = richer. Yellow = a pregnant female would break even there.',c:'#c79bff',on:false},
+ {k:'sst',n:'Sea-surface temperature',d:'Monthly mean.',c:'#28aaa0',on:false},
+ {k:'den',n:'Modelled whale density',d:'Duke model, monthly average for 2010–2019.',c:'#a0dc78',on:false},
+ {k:'risk',n:'Strike risk field',d:'Modelled whales × ship traffic, for the month on screen. The hills. A relative index for US waters, not a probability.',c:'#e15050',on:false},
+ {k:'lethal',n:'Lethal strike field (Jan–Apr 2023)',d:'Modelled whales × ship distance × the chance a strike kills at that ship\'s speed and size (NOAA, Garrison et al. 2025). Built from raw ship positions, every third day, January to April 2023; shown for those months of any year. '+(D.lethal?`${D.lethal.season.lethal_inzone}% of it fell inside a speed zone in force. Ships 65–350 ft carried ${Math.round(D.lethal.season.by_size[2])}%, ships over 350 ft ${Math.round(D.lethal.season.by_size[3])}%; ${Math.round(D.lethal.season.over10_share)}% came from miles run over 10 knots. Boats without AIS (most under 65 ft) and Canada are missing.`:''),c:'#ff7a50',on:false},
+ {k:'gapun',n:'Gap map: expected whales out of earshot',d:'All years summed. Bright = many modelled whales, rarely or never within the listening radius of a working recorder. US waters only.',c:'#eb6e46',on:false},
+ {k:'gapcov',n:'Gap map: where anyone listened',d:'All years summed. Brighter = a recorder was in range on more days.',c:'#46beaa',on:false},
+];
+const on={}; L.forEach(l=>on[l.k]=l.on);
+$('layers').innerHTML=L.map(l=>`<label class="lay"><input type="checkbox" data-k="${l.k}" ${l.on?'checked':''}><span class="sw" style="background:${l.c}"></span><span class="t">${l.n}<small>${l.d}</small></span></label>`).join('');
+$('layers').addEventListener('change',e=>{on[e.target.dataset.k]=e.target.checked;dirty=true});
+let RAD=30,TRAIL=14;
+$('trail').oninput=e=>{TRAIL=+e.target.value;$('trailv').textContent=TRAIL+' days';dirty=true};
+function gapChart(){const g=D.gap;if(!g)return;const c=$('gapc'),w=c.clientWidth,h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);
+  const n=g.years.length,bw=w/n,mx=Math.max(...g.share,50);x.font='10px sans-serif';x.textAlign='center';
+  g.years.forEach((y,i)=>{const bh=g.share[i]/mx*(h-30);x.fillStyle=y>=2024?'rgba(127,212,193,.45)':'#7fd4c1';x.fillRect(i*bw+2,h-16-bh,bw-4,bh);x.fillStyle='#e6edf5';x.fillText(Math.round(g.share[i]),i*bw+bw/2,h-19-bh);x.fillStyle='#8fa2b8';x.fillText("'"+String(y).slice(2),i*bw+bw/2,h-3)});
+  $('gapbox').innerHTML=`Share of expected right whale presence in US waters that was within <b style="color:var(--ink)">${g.radius} km</b> of a working recorder, by year (%). Over all years: <b style="color:var(--ink)">${Math.round(g.all_share)}%</b>. With a 10 km radius it is ${Math.round(g.sens['10'])}%; with 50 km, ${Math.round(g.sens['50'])}%. "Expected presence" is Duke's 2010–2019 density model, so this ignores how the whales have shifted since, and it leaves out Canada. 2024–26 (pale) will rise as recorders are recovered and analysed.`}
+function riskChart(){const g=D.risk;if(!g)return;const c=$('riskc'),w=c.clientWidth,h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);
+  const bw=w/12,mx=Math.max(...g.bymonth);x.font='10px sans-serif';x.textAlign='center';
+  g.bymonth.forEach((v,i)=>{const bh=v/mx*(h-30),ih=bh*g.bymonth_inzone[i]/100;x.fillStyle='#e15050';x.fillRect(i*bw+2,h-16-bh,bw-4,bh);x.fillStyle='#f0b35a';x.fillRect(i*bw+2,h-16-ih,bw-4,ih);x.fillStyle='#e6edf5';x.fillText(Math.round(v),i*bw+bw/2,h-19-bh);x.fillStyle='#8fa2b8';x.fillText(MON[i],i*bw+bw/2,h-3)});
+  const iz=g.inzone.reduce((a,b)=>a+b,0)/g.inzone.length;
+  $('riskbox').innerHTML=`Modelled whales × ship traffic, US waters. Bars: share of the year's strike exposure in each month (%). Amber: the part inside a seasonal speed zone that is in force. Over 2015–2025 about <b style="color:var(--ink)">${Math.round(iz)}%</b> of exposure fell inside an active zone. The field is steep: the top 1% of cells carry <b style="color:var(--ink)">${Math.round(g.top1)}%</b> of it, the top 5% carry ${Math.round(g.top5)}%. Limits: traffic is a yearly count of all vessels with no speed or size; density is a 2010–2019 average; entanglement is not in it yet.`}
+function speedTable(){const ks=Object.keys(D.speed).sort(),a=D.speed[ks[0]],b=D.speed[ks[ks.length-1]],zs=Object.keys(b).sort((p,q)=>b[q][1]-b[p][1]);
+  $('spdbox').innerHTML='Share of ship miles over 10 knots inside each seasonal speed zone while it was in force, vessels 65 ft and longer (NOAA).<table style="width:100%;border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums"><tr style="color:var(--dim)"><td>Zone</td><td style="text-align:right">'+ks[0]+'</td><td style="text-align:right">'+ks[ks.length-1]+'</td></tr>'+zs.map(z=>`<tr style="border-top:1px solid #162233"><td style="padding:4px 0;color:var(--ink)">${z}</td><td style="text-align:right">${a[z]?Math.round(a[z][1])+'%':''}</td><td style="text-align:right;color:${b[z][1]>25?'#ff8f8f':b[z][1]>12?'var(--warn)':'var(--accent)'}"><b>${Math.round(b[z][1])}%</b></td></tr>`).join('')+'</table>'}
+$('lay').onclick=()=>{$('sheet').classList.add('open');gapChart();riskChart();speedTable()}; $('close').onclick=()=>$('sheet').classList.remove('open');
+
+// ---------- view ----------
+const cv=$('map'),cx=cv.getContext('2d'); let vw=0,vh=0,dpr=1,sc=1,ox=0,oy=0,dirty=true;
+const cov=document.createElement('canvas'),ccx=cov.getContext('2d');
+function fit(){const top=60,bot=$('bottom').offsetHeight+6;sc=Math.min(vw/WW,(vh-top-bot)/WH);ox=(vw-WW*sc)/2;oy=top+((vh-top-bot)-WH*sc)/2;dirty=true}
+function resize(){dpr=Math.min(window.devicePixelRatio||1,2);vw=innerWidth;vh=innerHeight;cv.width=vw*dpr;cv.height=vh*dpr;cov.width=cv.width;cov.height=cv.height;sizeTL();fit()}
+const X=lon=>ox+px(lon)*sc, Y=lat=>oy+py(lat)*sc;
+const lonAt=x=>W+(x-ox)/sc/KX, latAt=y=>N-(y-oy)/sc;
+$('fit').onclick=fit;
+
+// pointer pan / pinch / tap
+const pts=new Map(); let tap=null,pd=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);tap=pts.size===1?{x:e.clientX,y:e.clientY,t:performance.now()}:null;if(pts.size===2){const p=[...pts.values()];pd=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1])}});
+cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const o=pts.get(e.pointerId);
+  if(pts.size===1){ox+=e.clientX-o[0];oy+=e.clientY-o[1]}
+  pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===2){const p=[...pts.values()],nd=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]),mx=(p[0][0]+p[1][0])/2,my=(p[0][1]+p[1][1])/2;if(pd>0)zoom(nd/pd,mx,my);pd=nd}
+  if(tap&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>8)tap=null;dirty=true});
+function up(e){pts.delete(e.pointerId);pd=0;if(tap&&performance.now()-tap.t<400){readout(tap.x,tap.y)}tap=null}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);tap=null});
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*0.0015),e.clientX,e.clientY)},{passive:false});
+function zoom(f,mx,my){const mn=Math.min(vw/WW,vh/WH)*0.6,ns=Math.max(mn,Math.min(sc*f,mn*60));f=ns/sc;ox=mx-(mx-ox)*f;oy=my-(my-oy)*f;sc=ns;dirty=true}
+
+// ---------- time ----------
+let day=0,playing=false,spdI=2; const SPD=[[1,'1 day/s'],[7,'1 wk/s'],[30,'1 mo/s'],[90,'3 mo/s'],[365,'1 yr/s']]; // days per second
+function stepDay(n){if(playing)$('play').click();day=Math.max(0,Math.min(NDAYS,Math.round(day)+n));dirty=true}
+$('dm').onclick=()=>stepDay(-1);$('dp').onclick=()=>stepDay(1);
+$('spd').textContent=SPD[spdI][1];
+$('spd').onclick=()=>{spdI=(spdI+1)%SPD.length;$('spd').textContent=SPD[spdI][1]};
+$('play').onclick=()=>{playing=!playing;if(playing&&day>=NDAYS)day=0;$('play').textContent=playing?'Pause':'Play'};
+function lb(arr,d){let a=0,b=arr.length;while(a<b){const m=(a+b)>>1;if(arr[m][0]<d)a=m+1;else b=m}return a}
+
+// ---------- monthly summary for the timeline ----------
+const NM=(2026-2010)*12+11, mIdx=d=>{const t=dateOf(d);return (t.getUTCFullYear()-2010)*12+t.getUTCMonth()};
+const mS=new Float32Array(NM),mR=new Float32Array(NM),mH=new Float32Array(NM),mD=new Float32Array(NM);
+const mI=new Float32Array(NM);D.sight.forEach(s=>{mS[mIdx(s[0])]++}); D.deaths.forEach(s=>{mD[mIdx(s[0])]++}); D.harm.forEach(s=>{if(s[3]===0)mI[mIdx(s[0])]++;else if(s[0]<2659)mD[mIdx(s[0])]++});
+D.pam.forEach(p=>{const str=p[3];let seenM=-1,heardM=-1;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);if(c===45)continue;const m=mIdx(p[2]+i);if(m!==seenM){mR[m]++;seenM=m}if(c===121&&m!==heardM){mH[m]++;heardM=m}}});
+const tl=$('tl'),tx=tl.getContext('2d');
+function sizeTL(){tl.width=tl.clientWidth*dpr;tl.height=tl.clientHeight*dpr}
+function drawTL(){const w=tl.width,h=tl.height;tx.clearRect(0,0,w,h);tx.fillStyle='#0a121d';tx.fillRect(0,0,w,h);
+  const bw=w/NM,mxS=Math.max(...mS),mxR=Math.max(...mR);
+  for(let y=2010;y<=2026;y++){const x=(y-2010)*12*bw;tx.fillStyle='#1a2a3d';tx.fillRect(x,0,1,h);if(y%2===0){tx.fillStyle='#6f8298';tx.font=(9.5*dpr)+'px sans-serif';tx.fillText(y,x+3*dpr,10*dpr)}}
+  for(let m=0;m<NM;m++){const x=m*bw; tx.fillStyle='rgba(255,255,255,.55)';const hs=Math.sqrt(mS[m]/mxS)*(h*0.55);tx.fillRect(x,h-hs,Math.max(1,bw-0.5),hs);}
+  tx.strokeStyle='#5fe08f';tx.lineWidth=1.5*dpr;tx.beginPath();for(let m=0;m<NM;m++){const y=h-2-(mR[m]/mxR)*(h*0.8);m?tx.lineTo((m+.5)*bw,y):tx.moveTo((m+.5)*bw,y)}tx.stroke();
+  tx.fillStyle='#ff6b6b';for(let m=0;m<NM;m++)if(mD[m]){for(let k=0;k<mD[m];k++)tx.fillRect(m*bw,12*dpr+k*4*dpr,Math.max(2*dpr,bw),3*dpr)}
+  tx.fillStyle='rgba(255,157,77,.9)';for(let m=0;m<NM;m++)if(mI[m])tx.fillRect(m*bw,h-3*dpr,Math.max(2*dpr,bw),3*dpr);
+  const xx=day/NDAYS*w;tx.fillStyle='#fff';tx.fillRect(xx-1*dpr,0,2*dpr,h);
+}
+function seek(e){const r=tl.getBoundingClientRect();day=Math.max(0,Math.min(NDAYS,Math.round((e.clientX-r.left)/r.width*NDAYS)));dirty=true}
+let tdown=false;tl.addEventListener('pointerdown',e=>{tdown=true;tl.setPointerCapture(e.pointerId);seek(e)});tl.addEventListener('pointermove',e=>{if(tdown)seek(e)});tl.addEventListener('pointerup',()=>tdown=false);tl.addEventListener('pointercancel',()=>tdown=false);
+
+// ---------- active recorders for a day ----------
+let act=[];
+function recorders(d){const a=[];for(const p of D.pam){const i=d-p[2];if(i<0||i>=p[3].length)continue;const c=p[3][i];if(c==='-')continue;a.push([p[0],p[1],c])}
+  for(let i=lb(D.pamm,d);i<D.pamm.length&&D.pamm[i][0]===d;i++){const m=D.pamm[i];a.push([m[1],m[2],m[3],m[4]?2:1])}return a}
+
+// ---------- draw ----------
+function gearOn(g,d,t){return d>=g.a&&d<=g.b&&smaOn(g,t)}
+function inRing(r,la,lo){let ins=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const xi=r[i][0],yi=r[i][1],xj=r[j][0],yj=r[j][1];if((yi>la)!==(yj>la)&&lo<(xj-xi)*(la-yi)/(yj-yi)+xi)ins=!ins}return ins}
+function smaOn(z,t){const md=(t.getUTCMonth()+1)*100+t.getUTCDate(),s=z.s[0]*100+z.s[1],e=z.e[0]*100+z.e[1];return s<=e?(md>=s&&md<=e):(md>=s||md<=e)}
+function raster(im,alpha){if(!im)return;cx.globalAlpha=alpha;cx.drawImage(im,ox,oy,WW*sc,WH*sc);cx.globalAlpha=1}
+function draw(){
+  const d=Math.floor(day),t=dateOf(d),yr=t.getUTCFullYear(),mo=t.getUTCMonth();
+  let mpos=null;if(follow){mpos=posAt(motherS(mig(d)[1]));lookAt(mpos[0],mpos[1],650);dirty=false}
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle='#0b1420';cx.fillRect(0,0,vw,vh);
+  cx.imageSmoothingEnabled=true;if(base.complete)cx.drawImage(base,ox,oy,WW*sc,WH*sc);
+  let msg=[];
+  if(on.sst)raster(img('sst'+yr+mo,D.sst[yr+'-'+String(mo+1).padStart(2,'0')]),.7);
+  if(on.prey&&D.prey){const o=preyGrid(yr,mo),P=D.prey;if(o){cx.globalAlpha=.9;cx.drawImage(o.c,ox-P.off*KX*sc,oy-P.off*sc,P.w*P.res*KX*sc,P.h*P.res*sc);cx.globalAlpha=1}else if(preyState(yr,mo)==='out')msg.push('Calanus model ends Dec 2024')}
+  if(on.den)raster(img('den'+mo,D.den[mo+1]),.85);
+  if(on.risk&&D.risk)raster(img('risk'+mo,D.risk.imgs[mo+1]),.95);
+  if(on.lethal&&D.lethal){/*B1907*/const _ci=(CFS!=='base'&&CF&&CF.imgs[CFS])?CF.imgs[CFS][mo+1]:D.lethal.imgs[mo+1];if(_ci)raster(img('leth'+CFS+mo,_ci),.95);else msg.push('Lethal field: Jan–Apr only so far')}
+  if(on.gapun)raster(img('gapun',D.gap.unheard),.92);
+  if(on.gapcov)raster(img('gapcov',D.gap.cov),.9);
+  if(on.ais){if(D.ais[yr])raster(img('ais'+yr,D.ais[yr]),.9);else msg.push('No public ship-traffic grid for '+yr)}
+  act=recorders(d);
+  if(on.cov){ccx.setTransform(dpr,0,0,dpr,0,0);ccx.globalCompositeOperation='source-over';ccx.clearRect(0,0,vw,vh);ccx.fillStyle='rgba(3,6,12,.62)';ccx.fillRect(ox,oy,WW*sc,WH*sc);ccx.globalCompositeOperation='destination-out';
+    const ry=RAD/111*sc;for(const a of act){if(a[3]===2)continue;const rx=ry*KX/Math.cos(a[0]*Math.PI/180);ccx.beginPath();ccx.ellipse(X(a[1]),Y(a[0]),rx,ry,0,0,7);ccx.fill()}
+    ccx.globalCompositeOperation='source-over';ccx.strokeStyle='rgba(127,212,193,.55)';ccx.lineWidth=1;for(const a of act){if(a[3]===2)continue;const rx=ry*KX/Math.cos(a[0]*Math.PI/180);ccx.beginPath();ccx.ellipse(X(a[1]),Y(a[0]),Math.max(rx,2.5),Math.max(ry,2.5),0,0,7);ccx.stroke()}
+    cx.setTransform(1,0,0,1,0,0);cx.drawImage(cov,0,0);cx.setTransform(dpr,0,0,dpr,0,0)}
+  if(on.midgap&&D.midgap&&[10,11,0,1,2,3].includes(t.getUTCMonth())){const g=D.midgap.res;cx.fillStyle='rgba(255,70,70,.30)';
+    cx.beginPath();for(const c of D.midgap.cells){const x0=X(c[1]),y0=Y(c[0]+g),x1=X(c[1]+g),y1=Y(c[0]);cx.rect(x0-.3,y0-.3,x1-x0+.6,y1-y0+.6)}cx.fill('nonzero');
+    if(!follow){cx.font='600 11px sans-serif';cx.fillStyle='rgba(255,150,150,.95)';cx.textAlign='left';cx.fillText('no speed zone',X(-74.2),Y(37.4))}}
+  if(on.zones){cx.lineWidth=1.2;
+    for(const z of D.sma){if(!smaOn(z,t))continue;cx.fillStyle='rgba(240,179,90,.13)';cx.strokeStyle='rgba(240,179,90,.9)';for(const r of z.rings){cx.beginPath();r.forEach((p,i)=>i?cx.lineTo(X(p[0]),Y(p[1])):cx.moveTo(X(p[0]),Y(p[1])));cx.closePath();cx.fill();cx.stroke()}}
+    if(on.gear){cx.setLineDash([2,3]);cx.lineWidth=1.1;cx.strokeStyle='rgba(150,220,120,.9)';cx.fillStyle='rgba(150,220,120,.08)';for(const g of D.gear){if(!gearOn(g,d,t))continue;for(const r of g.rings){if(r.length<4)continue;cx.beginPath();r.forEach((p,i)=>i?cx.lineTo(X(p[0]),Y(p[1])):cx.moveTo(X(p[0]),Y(p[1])));cx.closePath();cx.fill();cx.stroke()}}cx.setLineDash([]);cx.lineWidth=1.2}
+    cx.setLineDash([4,3]);cx.strokeStyle='rgba(255,214,140,.95)';for(const z of D.slow){if(d<z[0]||d>z[1])continue;const x1=X(Math.min(z[4],z[5])),x2=X(Math.max(z[4],z[5]));cx.strokeRect(x1,Y(z[2]),x2-x1,Y(z[3])-Y(z[2]))}cx.setLineDash([]);
+    cx.fillStyle='rgba(110,190,255,.22)';cx.strokeStyle='rgba(110,190,255,.8)';cx.lineWidth=.8;for(const c of D.caclose){if(d<c[0]||d>c[1])continue;for(const r of c[2]){const x1=X(r[0]),y1=Y(r[3]);cx.fillRect(x1,y1,X(r[2])-x1,Y(r[1])-y1);cx.strokeRect(x1,y1,X(r[2])-x1,Y(r[1])-y1)}}
+    if(!D.slow.length){}else if(d<(D.slow_from||4703))msg.push('Slow zones not on record before '+(D.slow_from&&D.slow_from<4703?MON[dateOf(D.slow_from).getUTCMonth()]+' '+dateOf(D.slow_from).getUTCFullYear():'Nov 2022'));else if(d>4534&&d<4703)msg.push('No slow zones found on record, Jun–Nov 2022')}
+  if(on.lines){cx.strokeStyle='rgba(184,196,212,.5)';cx.lineWidth=.8;for(const p of D.lines){cx.beginPath();p.forEach((q,i)=>i?cx.lineTo(X(q[0]),Y(q[1])):cx.moveTo(X(q[0]),Y(q[1])));cx.stroke()}}
+  if(on.calfin){const a=lb(D.calfin,d-45),b=lb(D.calfin,d+1);for(let i=a;i<b;i++){const c=D.calfin[i],r=1+Math.log10(1+c[3])*0.45,al=1-(d-c[0])/45;cx.fillStyle='rgba(199,155,255,'+(0.15+0.6*al)+')';cx.fillRect(X(c[2])-r,Y(c[1])-r,2*r,2*r)}
+    if(d>5066)msg.push('Calanus tows end Nov 2023')}
+  let heard=0;
+  if(on.pam){for(const a of act){const x=X(a[1]),y=Y(a[0]);cx.beginPath();cx.arc(x,y,a[3]?3.2:3.6,0,7);
+      if(a[2]==='y'){heard++;cx.fillStyle='#5fe08f';cx.fill();cx.strokeStyle='rgba(95,224,143,.35)';cx.lineWidth=5;cx.stroke()}
+      else if(a[2]==='m'){cx.fillStyle='#e8d25a';cx.fill()}
+      else{cx.beginPath();cx.arc(x,y,1.3,0,7);cx.fillStyle='rgba(120,145,175,.55)';cx.fill()}}}
+  else for(const a of act)if(a[2]==='y')heard++;
+  let ns=0;
+  if(on.sight){const a=lb(D.sight,d-TRAIL+1),b=lb(D.sight,d+1);ns=b-a;for(let i=a;i<b;i++){const s=D.sight[i],al=1-(d-s[0])/TRAIL,r=1.6+Math.sqrt(s[3])*0.9;cx.beginPath();cx.arc(X(s[2]),Y(s[1]),r,0,7);cx.fillStyle='rgba(255,255,255,'+(0.12+0.8*al*al)+')';cx.fill()}}
+  else ns=lb(D.sight,d+1)-lb(D.sight,d-TRAIL+1);
+  let nh=0;
+  for(const k of D.harm){if(k[0]>d)break;if(k[3]===0)nh++;if(!(k[3]===0?on.harm:(on.deaths&&k[0]<2659)))continue;const x=X(k[2]),y=Y(k[1]),age=d-k[0],fresh=age<120,al=fresh?1:.38,r=fresh?5.5:3.4;
+    if(k[3]===1){cx.strokeStyle='rgba(255,107,107,'+(fresh?1:.5)+')';cx.lineWidth=fresh?2.4:1.4;cx.beginPath();cx.moveTo(x-r,y-r);cx.lineTo(x+r,y+r);cx.moveTo(x+r,y-r);cx.lineTo(x-r,y+r);cx.stroke();continue}
+    const col=k[4]==='V'?'255,120,200':k[4]==='E'?'255,157,77':'170,180,190';cx.beginPath();
+    if(k[4]==='V'){cx.moveTo(x,y-r);cx.lineTo(x+r,y+r*.8);cx.lineTo(x-r,y+r*.8)}else{cx.moveTo(x,y-r);cx.lineTo(x+r,y);cx.lineTo(x,y+r);cx.lineTo(x-r,y)}cx.closePath();
+    if(k[5]>=0.5){cx.fillStyle='rgba('+col+','+al+')';cx.fill()}else{cx.strokeStyle='rgba('+col+','+al+')';cx.lineWidth=1.3;cx.stroke()}}
+  let nd=0;
+  if(on.deaths){for(const k of D.deaths){if(k[0]>d)break;nd++;const x=X(k[2]),y=Y(k[1]),age=d-k[0],fresh=age<90;const r=fresh?7:4;cx.strokeStyle=fresh?'#ff6b6b':'rgba(255,107,107,.5)';cx.lineWidth=fresh?2.4:1.4;cx.beginPath();cx.moveTo(x-r,y-r);cx.lineTo(x+r,y+r);cx.moveTo(x+r,y-r);cx.lineTo(x-r,y+r);cx.stroke();
+      if(age<30){cx.beginPath();cx.arc(x,y,10+age*0.8,0,7);cx.strokeStyle='rgba(255,107,107,'+(1-age/30)+')';cx.lineWidth=1.5;cx.stroke()}}}
+  else nd=lb(D.deaths,d+1);
+  if(mpos){nearPanel(d,mpos);depthStrip(d);const x=X(mpos[1]),y=Y(mpos[0]);cx.beginPath();cx.arc(x,y,9,0,7);cx.strokeStyle='#fff';cx.lineWidth=2.2;cx.stroke();cx.beginPath();cx.arc(x,y,3,0,7);cx.fillStyle='#fff';cx.fill();cx.font='600 12px sans-serif';cx.fillStyle='#fff';cx.textAlign='left';cx.fillText(TRV[trav].name,x+14,y+4)}
+  $('date').textContent=t.getUTCDate()+' '+MON[mo]+' '+yr;
+  $('stats').innerHTML=`<b>${ns}</b> sighting cells in ${TRAIL} d`+(nh?` · <b>${nh}</b> injuries since 2012`:'')+(d>=2659?` · <b>${nd}</b> deaths since 2017`:'');
+  if(on.harm&&d>4747)msg.push('Injury reports end Dec 2022');
+  $('msg').innerHTML=msg.join('<br>');
+  drawTL();if($('route').classList.contains('open'))drawRoute();
+}
+
+// tap readout
+function hav(a,b,c,e){const r=Math.PI/180,x=(e-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.hypot(x,y)*6371}
+function readout(x,y){const la=latAt(y),lo=lonAt(x);if(la<S||la>N||lo<W||lo>E){$('tip').style.display='none';return}
+  const z=depthAt(la,lo);let best=1e9;for(const a of act)if(a[3]!==2)best=Math.min(best,hav(la,lo,a[0],a[1]));
+  $('tip').innerHTML=`<b>${Math.abs(la).toFixed(2)}°N ${Math.abs(lo).toFixed(2)}°W</b> · `+(z==null?'':(z<0?`${(-z).toLocaleString()} m deep`:'land'))+` · nearest active recorder: <b>${best>1e8?'none':Math.round(best)+' km'}</b>`+(()=>{if(!on.prey)return '';const t=dateOf(Math.floor(day)),v=preyAt(la,lo,t.getUTCFullYear(),t.getUTCMonth());return v?` · Calanus (model, this month): richest layer <b>${v.z} m</b> down, ${edTxt(v)} kJ per 10 m³, energy index <b>${v.en.toFixed(2)}</b> (1 = a pregnant female breaks even)`:''})();
+  $('tip').style.display='block';clearTimeout(readout.t);readout.t=setTimeout(()=>$('tip').style.display='none',6000)}
+
+// ---------- route: the coast flattened to a line ----------
+const RT=D.route,RTOT=RT.cum[RT.cum.length-1];
+function sOf(la,lo){let best=1e9,sv=-1;for(let i=0;i<RT.wp.length-1;i++){const a=RT.wp[i],b=RT.wp[i+1],k=111*Math.cos((a[0]+b[0])/2*Math.PI/180),x1=a[1]*k,y1=a[0]*111,x2=b[1]*k,y2=b[0]*111,px_=lo*k,py_=la*111,L2=(x2-x1)**2+(y2-y1)**2;let t=((px_-x1)*(x2-x1)+(py_-y1)*(y2-y1))/L2;t=Math.max(0,Math.min(1,t));const dd=Math.hypot(px_-(x1+t*(x2-x1)),py_-(y1+t*(y2-y1)));if(dd<best){best=dd;sv=RT.cum[i]+t*Math.sqrt(L2)}}return best<=RT.half?sv:-1}
+function posAt(sv){sv=Math.max(0,Math.min(RTOT,sv));let i=0;while(i<RT.cum.length-2&&RT.cum[i+1]<sv)i++;const t=(sv-RT.cum[i])/(RT.cum[i+1]-RT.cum[i]),a=RT.wp[i],b=RT.wp[i+1];return [a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])]}
+function wpS(f){const i=Math.min(RT.cum.length-2,Math.floor(f));return RT.cum[i]+(f-i)*(RT.cum[i+1]-RT.cum[i])}
+// migration year: Nov 1 -> Oct 31, labelled by the year it ends in
+function mig(dn){const t=dateOf(dn),y=t.getUTCFullYear(),my=t.getUTCMonth()>=10?y+1:y;return [my,Math.round((t.getTime()-Date.UTC(my-1,10,1))/864e5)]}
+const migDay=(my,x)=>Math.round((Date.UTC(my-1,10,1)-D0)/864e5)+x;
+const MKM=[[0,2200],[14,1500],[28,600],[35,318],[42,265],[133,258],[161,2045],[210,2045],[245,2110],[273,2205],[290,2342],[335,2342],[364,2200]];
+const TRV={mother:{name:'mother + calf',sch:MKM,km:true,f:1,btn:'Mother',src:'route from 2002–17 sightings'},premother:{name:'female, mating winter',km:true,f:1,btn:'Mating',src:'route is a sketch',sch:[[0,2235],[10,2265],[45,2290],[90,2260],[108,2045],[170,2045],[185,2070],[235,2100],[255,3490],[320,3490],[345,2300],[364,2200]]},resident:{name:'northern resident',km:true,btn:'Resident',src:'route from 2010–26 sightings',sch:[[0,2200],[28,2150],[38,1935],[75,1960],[84,2035],[182,2045],[196,2100],[212,2100],[226,3490],[330,3490],[364,2200]]}};let trav='mother';
+function motherS(x,who){const T_=TRV[who||trav],M=T_.sch,wpS_=T_.km?(v=>v):wpS;x=((x%365)+365)%365;for(let i=0;i<M.length-1;i++)if(x<=M[i+1][0]){const t=(x-M[i][0])/(M[i+1][0]-M[i][0]);return wpS_(M[i][1]+t*(M[i+1][1]-M[i][1]))}return wpS_(M[M.length-1][1])}
+const sS=D.sight.map(q=>sOf(q[1],q[2])),sP=D.pam.map(q=>sOf(q[0],q[1])),sH=D.harm.map(q=>sOf(q[1],q[2])),sD=D.deaths.map(q=>sOf(q[1],q[2]));
+const smaS=D.sma.map(z=>{let a=1e9,b=-1;z.rings.forEach(r=>r.forEach(p=>{const v=sOf(p[1],p[0]);if(v>=0){a=Math.min(a,v);b=Math.max(b,v)}}));return [a,b]});
+const rc=$('rc'),rx=rc.getContext('2d');let ryear=0,rgeo=null;
+$('ryear').innerHTML='<option value="0">All years</option>'+Array.from({length:16},(_,i)=>`<option value="${2011+i}">${2010+i}–${String(2011+i).slice(2)}</option>`).join('');
+$('ryear').onchange=e=>{ryear=+e.target.value;if(ryear){const m=mig(Math.floor(day));day=Math.max(0,Math.min(NDAYS,migDay(ryear,m[1])))}dirty=true;drawRoute()};
+function drawRoute(){if(!$('route').classList.contains('open'))return;const w=rc.clientWidth,h=rc.clientHeight;if(rc.width!==Math.round(w*dpr)||rc.height!==Math.round(h*dpr)){rc.width=Math.round(w*dpr);rc.height=Math.round(h*dpr)}
+  const x=rx;x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle='#0b1420';x.fillRect(0,0,w,h);
+  const ML=104,MT=22,MB=8,MR=6,pw=w-ML-MR,ph=h-MT-MB,XX=dn=>ML+dn/365*pw,YY=sv=>MT+ph-(sv/RTOT)*ph;rgeo={ML,MT,pw,ph};
+  const MST=[0,30,61,92,120,151,181,212,242,273,304,334,365],MN=['Nov','Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct'],MI=[10,11,0,1,2,3,4,5,6,7,8,9];
+  // modelled presence (teal) and strike risk (red)
+  const bh=ph/RT.nb+0.6;for(let k=0;k<12;k++){const x0=XX(MST[k]),x1=XX(MST[k+1]);for(let b=0;b<RT.nb;b++){const dv=RT.den[MI[k]][b],rv=RT.risk[MI[k]][b],y=YY((b+1)*RT.bin);if(dv>0.004){x.fillStyle='rgba(70,190,170,'+Math.min(.75,Math.sqrt(dv)*.8)+')';x.fillRect(x0,y,x1-x0+.5,bh)}if(rv>0.002){x.fillStyle='rgba(235,80,80,'+Math.min(.95,Math.pow(rv,.4))+')';x.fillRect(x0,y,x1-x0+.5,bh)}}}
+  // no model north of the border
+  x.fillStyle='rgba(255,255,255,.035)';x.fillRect(ML,MT,pw,YY(RT.model_end)-MT);x.fillStyle='#5c6f85';x.font='10px sans-serif';x.textAlign='right';x.fillText('no density model north of here',ML+pw-4,YY(RT.model_end)-5);
+  // grid, labels
+  x.textAlign='center';x.fillStyle='#8fa2b8';for(let k=0;k<12;k++){x.fillText(MN[k],XX((MST[k]+MST[k+1])/2),14);x.fillStyle='#1c2c40';x.fillRect(XX(MST[k]),MT,1,ph);x.fillStyle='#8fa2b8'}
+  x.textAlign='right';x.font='10.5px sans-serif';for(const k in RT.labels){const y=YY(RT.cum[+k]);x.fillStyle='#1c2c40';x.fillRect(ML,y,pw,1);x.fillStyle='#b9c6d6';x.fillText(RT.labels[k].replace('Gulf of St. Lawrence','Gulf St. Lawrence'),ML-6,y+3.5)}
+  // speed zones
+  const md=(m,dn)=>Math.round((Date.UTC(m>=11?2000:2001,m-1,dn)-Date.UTC(2000,10,1))/864e5);
+  x.strokeStyle='rgba(240,179,90,.95)';x.fillStyle='rgba(240,179,90,.10)';x.lineWidth=1.2;D.sma.forEach((z,i)=>{const [a,b]=smaS[i];if(b<0)return;let s0=md(z.s[0],z.s[1]),e0=md(z.e[0],z.e[1]);const seg=s0<=e0?[[s0,e0]]:[[s0,365],[0,e0]];for(const q of seg){const xa=XX(q[0]),ya=YY(b),ww=XX(q[1])-xa,hh=Math.max(3,YY(a)-ya);x.fillRect(xa,ya,ww,hh);x.strokeRect(xa,ya,ww,hh)}});
+  const yrs=ryear?[ryear]:null,inY=dn=>{const m=mig(dn);return (!yrs||m[0]===ryear)?m[1]:-1};
+  if(ryear){x.setLineDash([3,2]);x.strokeStyle='rgba(255,214,140,.9)';for(const z of D.slow){const xa=inY(z[0]);if(xa<0)continue;const a=sOf(z[3],(z[4]+z[5])/2),b=sOf(z[2],(z[4]+z[5])/2);if(a<0||b<0)continue;x.strokeRect(XX(xa),YY(Math.max(a,b)),XX(Math.min(365,xa+z[1]-z[0]))-XX(xa),Math.max(3,Math.abs(YY(a)-YY(b))))}x.setLineDash([]);
+    x.fillStyle='rgba(110,190,255,.35)';for(const c of D.caclose){const xa=inY(c[0]);if(xa<0)continue;for(const r of c[2]){const sv=sOf((r[1]+r[3])/2,(r[0]+r[2])/2);if(sv>=0)x.fillRect(XX(xa),YY(sv)-2,Math.max(2,XX(Math.min(365,xa+c[1]-c[0]))-XX(xa)),4)}}}
+  // listening and detections
+  D.pam.forEach((p,i)=>{const sv=sP[i];if(sv<0)return;const y=YY(sv),st=p[3];for(let k=0;k<st.length;k++){const c=st.charCodeAt(k);if(c===45)continue;const m=mig(p[2]+k);if(ryear&&m[0]!==ryear)continue;if(c===121){x.fillStyle=ryear?'rgba(95,224,143,.9)':'rgba(95,224,143,.10)';x.fillRect(XX(m[1])-1,y-1,2.2,2.2)}else if(ryear){x.fillStyle='rgba(120,150,185,.28)';x.fillRect(XX(m[1]),y,pw/365+.3,1)}}});
+  // sightings
+  x.fillStyle=ryear?'rgba(255,255,255,.55)':'rgba(255,255,255,.07)';D.sight.forEach((q,i)=>{if(sS[i]<0)return;const m=mig(q[0]);if(ryear&&m[0]!==ryear)return;x.fillRect(XX(m[1])-1,YY(sS[i])-1,2,2)});
+  // injuries and deaths: all years faint, chosen year bright
+  const mark=(q,sv,dead)=>{if(sv<0)return;const m=mig(q[0]),hot=!ryear||m[0]===ryear,px_=XX(m[1]),py_=YY(sv),r=hot?4.5:3,al=hot?1:.3;if(dead){x.strokeStyle='rgba(255,107,107,'+al+')';x.lineWidth=hot?2:1.2;x.beginPath();x.moveTo(px_-r,py_-r);x.lineTo(px_+r,py_+r);x.moveTo(px_+r,py_-r);x.lineTo(px_-r,py_+r);x.stroke();return}
+    const col=q[4]==='V'?'255,120,200':'255,157,77';x.beginPath();if(q[4]==='V'){x.moveTo(px_,py_-r);x.lineTo(px_+r,py_+r*.8);x.lineTo(px_-r,py_+r*.8)}else{x.moveTo(px_,py_-r);x.lineTo(px_+r,py_);x.lineTo(px_,py_+r);x.lineTo(px_-r,py_)}x.closePath();if(q[5]>=.5){x.fillStyle='rgba('+col+','+al+')';x.fill()}else{x.strokeStyle='rgba('+col+','+al+')';x.lineWidth=1.1;x.stroke()}};
+  // where mother-calf pairs were actually seen (2002-2017)
+  x.fillStyle='rgba(255,170,220,.35)';for(const q of D.mc.pts)x.fillRect(XX(q[0])-1,YY(q[1])-1,2,2);
+  x.strokeStyle='rgba(150,220,120,.9)';x.setLineDash([2,3]);x.lineWidth=1.1;D.gear.forEach(g=>{if(g.b<99999)return;let a=1e9,b=-1;g.rings.forEach(r=>r.forEach(p=>{const v=sOf(p[1],p[0]);if(v>=0){a=Math.min(a,v);b=Math.max(b,v)}}));if(b<0)return;const s0=md(g.s[0],g.s[1]),e0=md(g.e[0],g.e[1]);for(const q of (s0<=e0?[[s0,e0]]:[[s0,365],[0,e0]]))x.strokeRect(XX(q[0])+2,YY(b)+2,XX(q[1])-XX(q[0])-4,Math.max(3,YY(a)-YY(b))-4)});x.setLineDash([]);
+  // the mother's schedule
+  for(const who of Object.keys(TRV).sort((a,b)=>(a===trav)-(b===trav))){x.setLineDash([5,4]);x.strokeStyle=who===trav?'rgba(255,255,255,.9)':'rgba(255,255,255,.35)';x.lineWidth=1.6;x.beginPath();for(let dn=0;dn<=364;dn+=2){const y=YY(motherS(dn,who));dn?x.lineTo(XX(dn),y):x.moveTo(XX(dn),y)}x.stroke();x.setLineDash([]);x.fillStyle=who===trav?'#fff':'rgba(255,255,255,.5)';x.textAlign='left';x.font='10.5px sans-serif';const lx=who==='mother'?70:265;x.fillText(TRV[who].name+(who==='mother'?' (from 2002–17 sightings)':' (from 2010–26 sightings)'),XX(lx)-(who==='mother'?0:60),YY(motherS(lx,who))-7)}
+  // now
+  const m=mig(Math.floor(day));x.fillStyle='rgba(255,255,255,.8)';x.fillRect(XX(m[1]),MT,1.2,ph);x.beginPath();x.arc(XX(m[1]),YY(motherS(m[1])),5,0,7);x.fillStyle='#fff';x.fill();x.strokeStyle='#0b1420';x.lineWidth=2;x.stroke()}
+function lookAt(la,lo,spanKm){sc=Math.min(vw,vh)/(spanKm/111);ox=vw/2-px(lo)*sc;oy=(vh-$('bottom').offsetHeight+(follow?190:50))/2-py(la)*sc;dirty=true}
+rc.addEventListener('pointerdown',e=>{if(!rgeo)return;const r=rc.getBoundingClientRect(),xx=e.clientX-r.left-rgeo.ML,yy=e.clientY-r.top-rgeo.MT;if(xx<0||yy<0||xx>rgeo.pw||yy>rgeo.ph)return;const dn=Math.round(xx/rgeo.pw*365),sv=(1-yy/rgeo.ph)*RTOT,my=ryear||mig(Math.floor(day))[0];day=Math.max(0,Math.min(NDAYS,migDay(my,dn)));if(follow)setFollow(null);const p=posAt(sv);$('route').classList.remove('open');lookAt(p[0],p[1],700)});
+$('rbtn').onclick=()=>{$('route').classList.add('open');drawRoute()};$('rclose').onclick=()=>{$('route').classList.remove('open');dirty=true};
+let follow=false;
+function setFollow(who){follow=!!who;if(who)trav=who;$('fol').classList.toggle('on',follow);$('fol').textContent=!follow?'Follow':TRV[who].btn;$('near').style.display=follow?'block':'none';$('dstrip').style.display=follow?'block':'none';$('dstrip').style.bottom=$('bottom').offsetHeight+'px';if(follow){if(spdI!==0)spdI=1;$('spd').textContent=SPD[spdI][1];if(!playing)$('play').click()}else fit();dirty=true}
+$('fol').onclick=()=>setFollow(!follow?'mother':trav==='mother'?'premother':trav==='premother'?'resident':null);
+// exposure along a traveller's year (ship traffic only, US data): cumulative share, and share inside a seasonal speed zone in force
+function inSMA(la,lo,t){for(const z of D.sma){if(!smaOn(z,t))continue;for(const r of z.rings){let ins=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const xi=r[i][0],yi=r[i][1],xj=r[j][0],yj=r[j][1];if((yi>la)!==(yj>la)&&lo<(xj-xi)*(la-yi)/(yj-yi)+xi)ins=!ins}if(ins)return z.name}}return null}
+const EXP={};for(const who in TRV){const c=new Float32Array(366),z=new Float32Array(366);let a=0,b=0;for(let dn=0;dn<365;dn++){const sv=motherS(dn,who),v=RT.ais[Math.min(RT.nb-1,Math.floor(sv/RT.bin))]||0,p=posAt(sv),t=new Date(Date.UTC(2000,10,1)+dn*864e5);a+=v;if(inSMA(p[0],p[1],t))b+=v;c[dn+1]=a;z[dn+1]=b}EXP[who]={c,z,tot:a,inz:b}}
+window._EXP=EXP;
+// schematic energy reserves for a calving female, 0..1, by days from Nov 1. Shape only: fasting+lactation on the calving ground,
+// lowest on arrival north, slow refill while still nursing, year ends below where it began (Fortune 2013; Christiansen 2020; van der Hoop 2017).
+const RES=[[0,.92],[38,.86],[133,.36],[165,.24],[215,.27],[300,.45],[364,.55]];
+function resAt(x){x=((x%365)+365)%365;for(let i=0;i<RES.length-1;i++)if(x<=RES[i+1][0]){const t=(x-RES[i][0])/(RES[i+1][0]-RES[i][0]);return RES[i][1]+t*(RES[i+1][1]-RES[i][1])}return RES[RES.length-1][1]}
+function nearPanel(d,pos){const la=pos[0],lo=pos[1],t=dateOf(d),m=mig(d),sv=motherS(m[1]),bin=Math.min(RT.nb-1,Math.floor(sv/RT.bin)),R=[];
+  const row=(k,v)=>R.push(`<div class="r"><span class="k">${k}</span><span class="v">${v}</span></div>`);
+  const z=depthAt(la,lo);
+  const north=sv>RT.model_end,a=RT.ais[bin]||0;
+  row('Ships',north?'<span class="warn">no traffic data in Canada</span>':`<span class="bar" style="width:${Math.max(3,Math.round(a*70))}px"></span>${a>.5?'heavy':a>.2?'busy':a>.06?'moderate':'light'}`);
+  let prot=inSMA(la,lo,t),pk=null;if(prot){const y=t.getUTCFullYear(),sy=t.getUTCMonth()>=7?y:y-1,sp=(D.speed[sy+'-'+(sy+1)]||{})[prot];pk=`<span class="ok">inside a mandatory speed zone</span> (${prot})`+(sp&&sp[1]!=null?` · <b>${Math.round(sp[1])}%</b> of ship miles there were over 10 knots that season`:'')}
+  if(!pk)for(const q of D.slow)if(d>=q[0]&&d<=q[1]&&la<=q[2]&&la>=q[3]&&lo>=Math.min(q[4],q[5])&&lo<=Math.max(q[4],q[5])){pk='<span class="ok">inside a voluntary slow zone</span>';break}
+  if(!pk)for(const c of D.caclose)if(d>=c[0]&&d<=c[1])for(const r of c[2])if(lo>=r[0]&&lo<=r[2]&&la>=r[1]&&la<=r[3])pk='<span class="ok">inside a fishing closure</span>';
+  let gapNote='';if(!pk&&D.midgap&&[10,11,0,1,2,3].includes(t.getUTCMonth())){const g=D.midgap.res,ky=Math.floor(la/g+1e-6)*g,kx=Math.floor(lo/g+1e-6)*g;if(D.midgap.cells.some(c=>Math.abs(c[0]-ky)<.01&&Math.abs(c[1]-kx)<.01))gapNote=` — in the gap between zones, where ships 65 ft+ ran over 10 knots on <b>${Math.round(D.midgap.fast_out)}%</b> of their miles (Jan–Apr 2023) vs ${Math.round(D.midgap.fast_in)}% inside`}
+  row('Ship rules',pk||'<span class="bad">none in force here</span>'+gapNote);
+  let gk=null;for(const g of D.gear)if(gearOn(g,d,t)&&g.rings.some(r=>inRing(r,la,lo))){gk=`<span class="ok">closed to ${g.what}</span> (${g.name})`;break}
+  row('Gear rules',sv>RT.model_end&&!gk?(pk&&pk.includes('fishing closure')?'see above':'<span class="warn">Canadian rules not loaded before 2026</span>'):(gk||'<span class="bad">no closure in force here</span>'));
+  /*B1905a*/if(D.rope&&D.rope.daily[trav]){const rv=D.rope.daily[trav][m[1]];
+    row('Rope near '+(TRV[trav].f?'her':'him'),rv==null?'<span class="warn">no count in Canadian waters</span>':`<span class="bar" style="width:${Math.max(3,Math.round(70*Math.log1p(rv)/Math.log1p(D.rope.vmax)))}px"></span>about <b>${rv>=100?Math.round(rv/10)*10:Math.round(rv)}</b> vertical lines per 1,000 km² <span style="color:var(--dim)">(model, coarse: 2017 counts, closures applied)</span>`)}
+  let best=1e9;for(const q of act)if(q[3]!==2)best=Math.min(best,hav(la,lo,q[0],q[1]));
+  let ns=0;for(let i=lb(D.sight,d-13),e=lb(D.sight,d+1);i<e;i++)if(hav(la,lo,D.sight[i][1],D.sight[i][2])<=100)ns++;
+  row('Other whales',ns?`${ns} sighting cell${ns===1?'':'s'} in 2 weeks (within 100 km)`:'none reported within 100 km');
+  let e=0,v=0,x=0;const near_=(q,dn)=>{const dd=Math.abs(mig(dn)[1]-m[1]);return Math.min(dd,365-dd)<=30&&hav(la,lo,q[1],q[2])<=150};
+  {const st=preyState(t.getUTCFullYear(),t.getUTCMonth()),v=st==='ok'?preyAt(la,lo,t.getUTCFullYear(),t.getUTCMonth()):null;
+   if(st!=='none')row('Food',st==='out'?'<span class="warn">Calanus model ends Dec 2024</span>':st==='loading'?'…':!v?'<span class="warn">outside the Calanus model</span> (it starts at Cape Hatteras)':`richest <i>Calanus</i> layer <b>${v.z} m</b> down · energy index <b class="${v.en>=1?'ok':''}">${v.en.toFixed(2)}</b> of break-even for a pregnant female <span style="color:var(--dim)">(monthly model)</span>`)}
+  const E=EXP[trav],done=E.tot?Math.round(100*E.c[m[1]+1]/E.tot):0;
+  if(trav==='mother'){const x0=m[1],lv=resAt(x0),W=92,H=26,pts=[];for(let i=0;i<=364;i+=7)pts.push((i/364*W).toFixed(1)+','+(H-2-resAt(i)*(H-4)).toFixed(1));
+    const ph=x0<38?'late pregnancy, heading south — full':x0<133?'<span class="warn">fasting and nursing</span> — living on blubber':x0<165?'<span class="bad">swimming north on what is left</span>, still nursing':x0<300?'feeding again, still nursing — refilling slowly':'calf weaning — still below where she started';
+    row('Reserves',`<svg width="${W}" height="${H}" style="vertical-align:middle;margin-right:6px"><polyline points="${pts.join(' ')}" fill="none" stroke="#8fa2b8" stroke-width="1.2"/><circle cx="${(x0/364*W).toFixed(1)}" cy="${(H-2-lv*(H-4)).toFixed(1)}" r="3" fill="#fff"/></svg>${ph} <span style="color:var(--dim)">(sketch)</span>`)}
+  if(trav==='premother'){const x0=m[1];row('This year',x0<=95?'<span class="ok">on the likely mating ground</span> — central Gulf of Maine, Nov–Jan (Cole et al. 2013)':x0<250?'feeding — whether she calves next winter depends on how fat she gets':x0<330?'summer feeding; if pregnant, she heads south in about '+Math.max(1,Math.round((364-x0)/30))+' months':'pregnant if the year went well — the mother\'s trip south starts here')}
+  row(TRV[trav].f?'Her year':'His year',`${done}% of the year's US ship exposure behind ${TRV[trav].f?'her':'him'} · ${Math.round(100*E.inz/E.tot)}% of it falls inside a speed zone in force`+(D.lethal&&TRV[trav].f?` · coast-wide, Jan–Apr 2023: ${Math.round(D.lethal.season.lethal_inzone)}% of <i>lethal</i> exposure fell inside a zone`:'')+(/*B1907*/CF&&CFS!=='base'&&CF.travellers[trav]?` · <b>what if</b> (${CFL[CFS]}): ${CF.travellers[trav][CFS]}% of ${TRV[trav].f?'her':'his'} Jan–Apr lethal exposure removed, ${CF.season[CFS]}% coast-wide${CF.season_enc?` (with the whale getting out of the way: ${CF.travellers_enc[trav][CFS]}% / ${CF.season_enc[CFS]}%)`:''}`/*B1907a*/:''));
+  $('near').innerHTML=`<div style="margin-bottom:3px"><b>${TRV[trav].name}</b> · ${z!=null&&z<0?(-z).toLocaleString()+' m of water':''} <span style="color:var(--dim)">· ${TRV[trav].src}</span>${playing&&paceK<.9?` <span class="warn">· on the move, clock slowed to ${(SPD[spdI][0]*paceK).toFixed(1)} days/s</span>`:''}</div>`+R.join('')}
+const dsc=$('dstrip'),dsx=dsc.getContext('2d');
+// what is known about how deep she goes, by place, season and whether she is nursing (sources in Data notes)
+function diveInfo(x,sv){const T_=TRV[trav],nurse=trav==='mother'&&x>=38&&x<300;
+  if(sv<700&&x>20&&x<150)return nurse?{d:7,band:3.5,txt:'80% of her time in the top 3.5 m',ok:1}:{d:12,band:12,txt:'dives to about 12 m here',ok:1};
+  if(x>=150&&x<215&&sv>1800)return {d:10,band:10,txt:'spring: 72% of time in the top 10 m',ok:1};
+  if(x>=215&&x<335&&sv>1800)return {d:175,band:0,lo:80,txt:'feeding dives, 80–175 m down',ok:1};
+  return {d:nurse?10:30,band:0,txt:'dive depth not measured on this leg',ok:0}}
+function depthStrip(d){const w=dsc.clientWidth,h=dsc.clientHeight;if(dsc.width!==Math.round(w*dpr)){dsc.width=Math.round(w*dpr);dsc.height=Math.round(h*dpr)}const x=dsx;x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);
+  const mm=mig(d),t=dateOf(d),sv=motherS(mm[1]),SP=350,ZM=300,top=14,bot=13,ph=h-top-bot,HULL=10,XX=q=>(q-(sv-SP))/(2*SP)*w,YY=z=>top+Math.sqrt(Math.min(1,z/ZM))*ph;
+  const flo=q=>{if(q<0||q>RTOT)return 0;const p=posAt(q),z=depthAt(p[0],p[1]);return z==null||z>0?0:-z};
+  x.fillStyle='rgba(13,22,34,.94)';x.fillRect(0,0,w,h);x.fillStyle='#16324a';x.fillRect(0,top,w,ph);
+  // ship hulls: top 10 m, stronger where traffic is heavier; hatched where there is no traffic data
+  for(let i=0;i<w;i+=4){const q=sv-SP+(i+2)/w*2*SP;if(q<0||q>RTOT)continue;if(q>RT.model_end){x.fillStyle='rgba(160,170,185,.16)';if((i/4)%2)x.fillRect(i,top,4,YY(HULL)-top);continue}
+    const a=RT.ais[Math.min(RT.nb-1,Math.floor(q/RT.bin))]||0;x.fillStyle=`rgba(235,80,80,${(.08+.62*Math.min(1,a*1.6)).toFixed(2)})`;x.fillRect(i,top,4,YY(HULL)-top)}
+  // rope: dashed where trap/pot or gillnet lines are allowed (amount unknown), green cap where a closure is in force
+  x.lineWidth=1;for(let q=Math.ceil((sv-SP)/20)*20;q<sv+SP;q+=20){if(q<0||q>RT.model_end)continue;const f=flo(q);if(f<=0||f>ZM)continue;const p=posAt(q);let cl=false;for(const g of D.gear)if(gearOn(g,d,t)&&g.rings.some(r=>inRing(r,p[0],p[1]))){cl=true;break}
+    if(cl){x.fillStyle='rgba(150,220,120,.9)';x.fillRect(XX(q)-10*w/(2*SP),top-2,20*w/(2*SP),2)}
+    else{/*B1905a*/const RP=D.rope,rb=RP?Math.min(RP.nb-1,Math.floor(q/RP.bin)):0,rv=RP&&!RP.nocount[rb]?RP.dens[t.getUTCMonth()][rb]:null,ra=rv==null?.38:(.1+.85*Math.log1p(rv)/Math.log1p(RP.vmax));
+      x.setLineDash(rv==null?[1,6]:[2,4]);x.lineWidth=rv==null?1:1+1.5*ra;x.strokeStyle=rv==null?'rgba(160,170,185,.35)':`rgba(255,200,120,${ra.toFixed(2)})`;x.beginPath();x.moveTo(XX(q),top+1);x.lineTo(XX(q),YY(f));x.stroke();x.setLineDash([]);x.lineWidth=1}}
+  // prey: depth of the richest Calanus layer in DFO's monthly model, brighter where richer
+  if(D.prey&&preyState(t.getUTCFullYear(),t.getUTCMonth())==='ok')for(let q=Math.ceil((sv-SP)/12)*12;q<sv+SP;q+=12){if(q<0||q>RTOT)continue;const p=posAt(q),v=preyAt(p[0],p[1],t.getUTCFullYear(),t.getUTCMonth());if(!v)continue;const f=flo(q),zz=Math.min(v.z,f||v.z,ZM);
+    x.fillStyle=v.en>=1?'rgba(255,232,90,.95)':`rgba(199,155,255,${(.2+.75*Math.min(1,Math.max(0,(v.e-.25)/.5))).toFixed(2)})`;x.fillRect(XX(q)-2.5,YY(zz)-1.5,5,3)}
+  // seafloor
+  x.beginPath();x.moveTo(0,h);for(let i=0;i<=w;i+=3)x.lineTo(i,YY(flo(sv-SP+i/w*2*SP)));x.lineTo(w,h);x.closePath();x.fillStyle='#0a121d';x.fill();
+  x.fillStyle='rgba(13,22,34,.94)';x.fillRect(0,h-bot,w,bot);
+  x.font='10px sans-serif';x.fillStyle='#8fa2b8';x.textAlign='center';for(const k in RT.labels){const q=RT.cum[+k];if(Math.abs(q-sv)<SP-30)x.fillText(RT.labels[k],XX(q),10)}
+  x.textAlign='left';x.fillText('← south',4,h-3);x.textAlign='right';x.fillText('north →',w-4,h-3);x.textAlign='center';x.fillStyle='rgba(255,200,120,.8)';x.fillText(D.rope?'┆ rope, brighter = more lines (model)':'┆ rope allowed',w/2-(D.rope?95:70),h-3);x.fillStyle='rgba(199,155,255,.95)';x.fillText('▬ richest Calanus layer (model)',w/2+38,h-3);
+  x.fillStyle='rgba(255,170,170,.95)';x.textAlign='left';x.fillText(sv>RT.model_end?'large-ship hulls, top 10 m · no traffic data':'large-ship hulls, top 10 m',4,top+YY(HULL)-top+11);
+  // her
+  const f=flo(sv),di=diveInfo(mm[1],sv),D_=Math.min(di.d,f||di.d),cxm=w/2;
+  x.fillStyle='rgba(255,255,255,.16)';x.fillRect(cxm-7,top,14,YY(D_)-top);if(!di.ok){x.setLineDash([3,3])}x.strokeStyle='rgba(255,255,255,.7)';x.strokeRect(cxm-7,top+.5,14,YY(D_)-top);x.setLineDash([]);
+  if(di.band){x.fillStyle='rgba(255,255,255,.45)';x.fillRect(cxm-7,top,14,Math.max(2,YY(Math.min(di.band,D_))-top))}
+  if(di.lo&&f>di.lo){x.fillStyle='rgba(255,255,255,.4)';x.fillRect(cxm-7,YY(di.lo),14,YY(D_)-YY(di.lo))}
+  x.beginPath();x.arc(cxm,top+3,4.5,0,7);x.fillStyle='#fff';x.fill();
+  x.fillStyle='#e6edf5';x.textAlign='left';const ty=Math.min(h-bot-16,Math.max(top+YY(HULL)-top+24,YY(D_)+2));
+  x.fillText(di.txt,cxm+12,ty);x.fillStyle='#8fa2b8';x.fillText(f?(f>ZM?'seafloor '+f.toLocaleString()+' m (off the scale)':'seafloor '+f+' m'):'',cxm+12,ty+12)}
+
+const closeIntro=()=>{$('intro').style.display='none'};
+$('i1').onclick=()=>{closeIntro();day=migDay(2017,25);setFollow('mother')};
+$('i2').onclick=()=>{closeIntro();$('rbtn').click()};
+$('i3').onclick=closeIntro;
+$('date').style.pointerEvents='auto';$('date').onclick=()=>{$('intro').style.display='flex'};
+// follow pace: when the traveller is on the move, slow the clock so the on-screen trip stays watchable
+let paceK=1;const KMS=45; // max route-km per real second while following
+function travKmDay(d){const x=mig(Math.floor(d))[1];let v=0;for(let k=0;k<3;k++)v=Math.max(v,Math.abs(motherS(x+k+1)-motherS(x+k)));return v}
+function paceTarget(d){const base=SPD[spdI][0],v=travKmDay(d);return v*base<=KMS?1:Math.max(.08,KMS/(v*base))}
+window._pace=()=>paceK;
+// loop
+let last=performance.now();
+function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(playing){const tg=follow?paceTarget(day):1;paceK+=(tg-paceK)*Math.min(1,dt*(tg<paceK?6:1.5));day+=SPD[spdI][0]*paceK*dt;if(day>=NDAYS){day=NDAYS;playing=false;$('play').textContent='Play'}dirty=true}
+  if(dirty){dirty=false;draw()}
+  requestAnimationFrame(frame)}
+addEventListener('resize',resize);resize();
+$('load').remove();requestAnimationFrame(frame);
+/*B1907*/
+})();
+</script>
+</body>
+</html>

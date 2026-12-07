@@ -9,9 +9,15 @@ version that was published as a private artifact on Nov 17-18 2026, taken from i
 Changed for the public copy: "not for circulation" and "private" taken off the draft labels (polar-bear, wildfire); a dated
 correction at the top of rices-whale (the page says no public density surface exists; SEFSC's GoMMAPPS model v2.2 is one);
 author and canonical tags in each head. Nothing else.
-NOT here: the right whale replay. Its acoustic layer is NOAA PACM, not cleared for redistribution (../whale-mesh/atlas/v1/TERMS.md).
+Added later the same day, on his word ("v1 without table", then "yes" to the notes):
+  right-whale  ../whale-mesh atlas/v1/frozen (tag atlas-v1, frozen Nov 22 2026; the PACM acoustic layer is off in v1, per v1/TERMS.md)
+               viewer.html, data.json, cf.json, field.png are byte copies. index.html is ../whale-mesh/atlas/v1/public-2026-12-07/index.html
+               (the eleven holders' rows and one sentence naming a holder cut from the terms table; author and canonical tags) with the
+               seven Tier A lines of v1/CHANGES-PROPOSED-2026-11-22.md in the strip under the title. The Nov 18 build with PACM is not here.
 This module writes the index at /replays/."""
 PAGES = [
+    ("right-whale", "Right whale replay, 2010\u20132026",
+     "A replay of the public record along the right whale\u2019s route, 2010 to 2026, and a map made from it: where modelled whales meet ships and rope."),
     ("polar-bear", "Polar bear replay, 1979\u20132026",
      "Daily satellite sea ice over the 20 polar bear subpopulations, played forward from 1979."),
     ("manatees", "Florida manatees: every death on record, 1974\u20132023",
@@ -25,7 +31,7 @@ PAGES = [
 
 def render(page, e, SITE, DATELINE):
     b = ['<main><div class="dateline">PROVIDENCE \u00b7 DEC. 7, 2026</div>', '<h1>Replays</h1>',
-         '<p class="deck">Four public records played forward on a map. Each page names its sources. All four are drafts, built from public data in November 2026.</p>',
+         '<p class="deck">Five public records played forward on a map. Each page names its sources. All were built from public data in November 2026; four are still drafts.</p>',
          '<p class="byline">By <a href="https://liamfreaney.com/" rel="author">Liam Freaney</a></p>', '<ul>']
     for slug, title, line in PAGES:
         assert (SITE / "replays" / slug / "index.html").exists(), f"replays: static/replays/{slug}/index.html is missing"
@@ -33,6 +39,6 @@ def render(page, e, SITE, DATELINE):
     b.append('</ul></main>')
     out = SITE / "replays"; out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(page("Replays \u2014 Providence, on the record",
-        "Public records played forward on a map: polar bear sea ice, Florida manatee deaths, ships over the Rice\u2019s whale habitat, California wildfire.",
+        "Public records played forward on a map: the right whale’s route, polar bear sea ice, Florida manatee deaths, ships over the Rice\u2019s whale habitat, California wildfire.",
         "../", "".join(b), "replays/"))
     return {"n": len(PAGES)}
