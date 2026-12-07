@@ -290,6 +290,9 @@ import compared
 PZ = compared.render(page, e, SITE, DATELINE)
 import wards_page
 WZ = wards_page.render(page, e, SITE, DATELINE)
+# Replays: four public-data replays under /replays/ (static bundles in static/replays; replays.py writes the index).
+import replays
+RPZ = replays.render(page, e, SITE, DATELINE)
 # Flood: HELD (B694). Built only when flood.RELEASE is True (Liam's 'ship it'), or locally with
 # FLOOD_PREVIEW=1 python3 build.py; ./deploy wipes site/ and rebuilds without it, so a preview never ships.
 import flood, os
