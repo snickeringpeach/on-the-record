@@ -1,0 +1,243 @@
+{
+ "counted_on": "2026-12-08",
+ "scope": "Fiscal 2026 (July 1, 2025 - June 30, 2026). Reports: the PVD311 export's cases opened in FY2026 by its UTC timestamps, drafts out. Adopted: the FY2026 Approved Ordinance Book. Vendor payments: the City's ledger, fiscal year as the ledger records it.",
+ "sources": {
+  "export": "PVD311 case export, City of Providence, APRA request 26-2498 (All Cases - APRA26-2498.xlsx), released Nov. 14, 2026",
+  "book": "https://www.providenceri.gov/wp-content/uploads/2025/07/FY26-Approved-Ordinance-Book.pdf",
+  "ledger": "https://data.providenceri.gov/d/u4ks-kiwa (vendor payments; pulled Oct. 7, 2026; last payment Sept. 29, 2026)",
+  "match": "pvd311/budget_units.py (B1786), checked cold Dec. 8, 2026 (pvd311/checks/COLD-CHECK-B1786.md)"
+ },
+ "fy26_reports": 23171,
+ "fy26_no_department": 5121,
+ "fy26_pvd311": 1002,
+ "teams": [
+  {
+   "team": "DPW Environmental",
+   "export_names": [
+    "DPW Environmental"
+   ],
+   "units": [
+    {
+     "unit": "101-506",
+     "book": "506 - Environmental Control"
+    }
+   ],
+   "adopted": 18401159,
+   "personnel": 1437295,
+   "vendor_payments": 16134185,
+   "reports": 5746,
+   "resolved": 5578,
+   "resolved_share": 0.971
+  },
+  {
+   "team": "DPW Highway",
+   "export_names": [
+    "DPW Highway"
+   ],
+   "units": [
+    {
+     "unit": "101-508",
+     "book": "508 - Highway"
+    }
+   ],
+   "adopted": 6131666,
+   "personnel": 5290166,
+   "vendor_payments": 697831,
+   "reports": 4909,
+   "resolved": 4594,
+   "resolved_share": 0.936
+  },
+  {
+   "team": "Providence Police Department",
+   "export_names": [
+    "Providence Police Department",
+    "Providence PD Traffic Bureau Division"
+   ],
+   "units": [
+    {
+     "unit": "101-302",
+     "book": "302 - Police"
+    }
+   ],
+   "adopted": 118168807,
+   "personnel": 108702541,
+   "vendor_payments": 8135513,
+   "reports": 1760,
+   "resolved": 1726,
+   "resolved_share": 0.981
+  },
+  {
+   "team": "DPW Traffic",
+   "export_names": [
+    "DPW Traffic"
+   ],
+   "units": [
+    {
+     "unit": "101-305",
+     "book": "305 - Traffic Engineering"
+    }
+   ],
+   "adopted": 1793137,
+   "personnel": 1454037,
+   "vendor_payments": 344609,
+   "reports": 912,
+   "resolved": 623,
+   "resolved_share": 0.683
+  },
+  {
+   "team": "Department of Inspections and Standards",
+   "export_names": [
+    "Department of Inspections and Standards (DIS)"
+   ],
+   "units": [
+    {
+     "unit": "101-401",
+     "book": "401 - Building Administration"
+    },
+    {
+     "unit": "101-402",
+     "book": "402 - Structures & Zoning"
+    }
+   ],
+   "adopted": 4440402,
+   "personnel": 3825511,
+   "vendor_payments": 569099,
+   "reports": 865,
+   "resolved": 849,
+   "resolved_share": 0.982
+  },
+  {
+   "team": "Forestry Department",
+   "export_names": [
+    "Forestry Department"
+   ],
+   "units": [
+    {
+     "unit": "101-703",
+     "book": "703 - Forestry Services"
+    }
+   ],
+   "adopted": 1897307,
+   "personnel": 1746701,
+   "vendor_payments": 143233,
+   "reports": 833,
+   "resolved": 441,
+   "resolved_share": 0.529
+  },
+  {
+   "team": "Department of Public Property",
+   "export_names": [
+    "Department of Public Property",
+    "Facilities - Public Property"
+   ],
+   "units": [
+    {
+     "unit": "101-1801",
+     "book": "1801 - Public Property"
+    }
+   ],
+   "adopted": 8689888,
+   "personnel": 3378613,
+   "vendor_payments": 4704427,
+   "reports": 418,
+   "resolved": 301,
+   "resolved_share": 0.72
+  }
+ ],
+ "snow": {
+  "unit": "101-510",
+  "book": "510 - Storm Response",
+  "ledger_name": "Snow Removal (101-510)",
+  "adopted": 2203500,
+  "salaries": 500000,
+  "vendor_by_fy": {
+   "2022": 1645989,
+   "2023": 1316556,
+   "2024": 1651607,
+   "2025": 1812888,
+   "2026": 6369992
+  },
+  "by_month": [
+   {
+    "month": "2025-09",
+    "highway_snow_reports": 0,
+    "highway_pothole_reports": 45,
+    "highway_reports": 91,
+    "paid_snow_line": 12635,
+    "paid_highway_line": 72528
+   },
+   {
+    "month": "2025-10",
+    "highway_snow_reports": 0,
+    "highway_pothole_reports": 46,
+    "highway_reports": 77,
+    "paid_snow_line": 14026,
+    "paid_highway_line": 127023
+   },
+   {
+    "month": "2025-11",
+    "highway_snow_reports": 0,
+    "highway_pothole_reports": 26,
+    "highway_reports": 54,
+    "paid_snow_line": 28839,
+    "paid_highway_line": 68262
+   },
+   {
+    "month": "2025-12",
+    "highway_snow_reports": 34,
+    "highway_pothole_reports": 41,
+    "highway_reports": 109,
+    "paid_snow_line": 115793,
+    "paid_highway_line": 78681
+   },
+   {
+    "month": "2026-01",
+    "highway_snow_reports": 1016,
+    "highway_pothole_reports": 49,
+    "highway_reports": 1106,
+    "paid_snow_line": 384235,
+    "paid_highway_line": 7163
+   },
+   {
+    "month": "2026-02",
+    "highway_snow_reports": 1864,
+    "highway_pothole_reports": 152,
+    "highway_reports": 2048,
+    "paid_snow_line": 1363859,
+    "paid_highway_line": 44198
+   },
+   {
+    "month": "2026-03",
+    "highway_snow_reports": 111,
+    "highway_pothole_reports": 468,
+    "highway_reports": 625,
+    "paid_snow_line": 3763642,
+    "paid_highway_line": 32814
+   },
+   {
+    "month": "2026-04",
+    "highway_snow_reports": 0,
+    "highway_pothole_reports": 160,
+    "highway_reports": 227,
+    "paid_snow_line": 339485,
+    "paid_highway_line": 43416
+   },
+   {
+    "month": "2026-05",
+    "highway_snow_reports": 0,
+    "highway_pothole_reports": 83,
+    "highway_reports": 170,
+    "paid_snow_line": 294973,
+    "paid_highway_line": 72541
+   },
+   {
+    "month": "2026-06",
+    "highway_snow_reports": 0,
+    "highway_pothole_reports": 67,
+    "highway_reports": 135,
+    "paid_snow_line": 41291,
+    "paid_highway_line": 101714
+   }
+  ]
+ }
+}
