@@ -73,7 +73,7 @@ def render(page, e, SITE, DATELINE):
     b.append(f'<tr><td><b>Total</b></td><td class="n"><b>{N(tot)}</b></td><td class="n"></td></tr></table></div>')
     b.append('<p class="cite">Section numbers are the ordinance&#8217;s, Chapter 13, Article IV, final text. The 8 Law range is a model: its low end undercounts (the Assessor&#8217;s database lists a median of one unit per 8 Law parcel) and its high end overcounts (some tax-credit projects carry no 8 Law record).</p>')
 
-    b.append('<h2>By building size</h2>')
+    b.append('<h2 id=by-size>By building size</h2>')
     b.append('<p>The exemptions fall almost entirely on small buildings. Apartment buildings of five units or more are covered unless they are new or federally subsidized.</p>')
     b.append('<div class="tablewrap"><table><tr><th>Units in the building</th><th class="n">Covered</th><th class="n">Exempt</th><th class="n">Covered share</th></tr>')
     for k in ["1", "2", "3", "4", "5 to 10", "11 to 49", "50 or more"]:
@@ -97,6 +97,8 @@ def render(page, e, SITE, DATELINE):
     b.append('</table></div>')
     b.append('<p class="cite">ZIP codes as the 2025 roll records each property&#8217;s location. 8 Law buildings are not in this table or the one by building size.</p>')
 
+    import rent_night                     # held additions (Dec 8 night build); off until RELEASE, see rent_night.py
+    if rent_night.on(): b.append(rent_night.cfo_section(SITE / "rent-stabilization"))
     b.append('<h2>How it was counted</h2>')
     b.append('<ul>'
              '<li>The 2025 property tax roll, from the City&#8217;s open-data portal (dataset 6ub4-iebe, downloaded Sept. 10, 2026), joined to the Assessor&#8217;s parcel database export (provided Sept. 10, 2026) on plat, lot and unit. 96 percent of residential parcels match; the rest, mostly condominiums, are left out of both counts.</li>'
@@ -105,6 +107,7 @@ def render(page, e, SITE, DATELINE):
              '<li>New construction is exempt for 10 years from its certificate of occupancy, reaching back 5 years from the effective date. Assuming the ordinance takes effect in 2027, buildings the Assessor dates 2022 or later are exempt; that year field is the database&#8217;s weakest.</li>'
              '<li>Federally subsidized, project-based buildings are matched by address to HUD&#8217;s Multifamily Assistance and Section 8 database (7 of 54 Providence properties matched).</li>'
              '<li>Not modeled: the 20-year exemption for new projects built with prevailing wages and apprentices, and state subsidy programs.</li></ul>')
+    if rent_night.on(): b.append(rent_night.mixed_use_note())
     b.append('<p class="cite">Code and data: <a href="data/coverage-by-parcel.csv">coverage by parcel (CSV)</a>; the scripts that produce it, <a href="data/coverage.py">coverage.py</a>, <a href="data/coverage_v2.py">coverage_v2.py</a> and <a href="data/coverage_8law.py">coverage_8law.py</a>; the ward lookup, <a href="data/wards.py">wards.py</a> with <a href="data/ward_runs.txt">ward_runs.txt</a>. The CFO&#8217;s figure and the consultant&#8217;s 60 percent: Boston Globe, Feb. 20, 2026. HUD Multifamily Assistance and Section 8 database; HUD Low-Income Housing Tax Credit database, placed in service through 2024.</p>')
     b.append('</main>')
 

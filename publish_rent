@@ -1,0 +1,50 @@
+#!/bin/bash
+# ./publish_rent ["msg"]                  publish the rent stabilization pages only: /rent-stabilization/, /rent-stabilization/rings/,
+#                                         and the home, About and sitemap entries that point to them.
+# ./publish_rent --release-night ["msg"]  first release the Dec 8 night additions: ../rent-coverage/night/rent_night_held.py (private repo)
+#                                         becomes rent_night.py with RELEASE = True, committed alone. Until then the held text is never pushed.
+# Path-limited on purpose: ./deploy commits all of site/, and build.py's fold also copies a sibling's git-ignored local pages
+# (inside-the-line's index-branch.html and replay/upper-bay-sensors/ as of Dec 8 2026; see SLATE.md). Push and live check as ./deploy.
+set -euo pipefail
+cd "$(dirname "$0")"
+ID=(-c user.name=snickeringpeach -c user.email=snickeringpeach@gmail.com)
+if [ "${1:-}" = "--release-night" ]; then
+  shift
+  HELD="$HOME/Projects/rent-coverage/night/rent_night_held.py"
+  [ -f "$HELD" ] || { echo "$HELD is not there - nothing to release"; exit 1; }
+  sed 's/^RELEASE = False/RELEASE = True/' "$HELD" > rent_night.py
+  git diff --quiet -- rent_night.py || git "${ID[@]}" commit -q -m "rent_night: release the Dec 8 night additions" -- rent_night.py
+fi
+MSG="${1:-Build: rent stabilization pages}"
+
+dirty=$(git status --porcelain | grep -v '^?? drafts/' | grep -v ' site/' || true)
+if [ -n "$dirty" ]; then echo "uncommitted source changes - commit or stash first:"; echo "$dirty"; exit 1; fi
+git fetch -q origin
+if [ "$(git rev-list --count HEAD..origin/main)" != "0" ]; then
+  git "${ID[@]}" rebase -q origin/main || { git rebase --abort; echo "rebase conflict - sync by hand (./deploy's step 1)"; exit 1; }
+fi
+
+git checkout -q -- site 2>/dev/null || true; git clean -qfd site 2>/dev/null || true
+python3 build.py | tail -1
+git checkout -q -- site/inside-the-line; git clean -qfd site/inside-the-line     # never ship a sibling's ignored local pages
+python3 - <<'EOF'
+import pathlib, datetime
+SITE = pathlib.Path("site"); today = datetime.date.today().isoformat()
+urls = sorted("https://providenceontherecord.org/" + str(f.parent.relative_to(SITE)).replace(".", "").strip("/") + ("/" if f.parent != SITE else "")
+              for f in SITE.rglob("index.html"))
+(SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+EOF
+
+git add site/rent-stabilization site/index.html site/about/index.html site/sitemap.xml
+if git diff --cached --quiet; then echo "rent pages unchanged"; else git "${ID[@]}" commit -qm "$MSG"; fi
+if [ -z "$(git log --oneline origin/main..HEAD)" ]; then echo "nothing to push"; exit 0; fi
+git log --oneline origin/main..HEAD
+if command -v gh >/dev/null; then gh auth switch -u snickeringpeach >/dev/null 2>&1 || true; fi
+rc=0; GIT_TERMINAL_PROMPT=0 git push -q origin HEAD:main || rc=$?
+if command -v gh >/dev/null; then gh auth switch -u lfreaney >/dev/null 2>&1 || true; fi
+if [ $rc -ne 0 ]; then echo "push failed (rc=$rc)"; exit $rc; fi
+sleep 30
+for p in rent-stabilization/ rent-stabilization/rings/; do
+  printf '%s ' "$(curl -s -o /dev/null -w '%{http_code}' -m 20 "https://providenceontherecord.org/$p?v=$(date +%s)")"; echo "$p"
+done

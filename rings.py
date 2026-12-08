@@ -42,7 +42,27 @@ body.potr-rr{--bg:var(--potr-paper);--ink:var(--potr-ink);--mute:var(--potr-mute
 .potr-rr .tag.model{background:#e1ebf1;color:var(--potr-harbor)}
 .potr-rr h2 .tag,.potr-rr h3 .tag{vertical-align:5px;margin-left:4px}
 .potr-rr .method{font:14px/1.6 var(--potr-sans);color:var(--potr-muted)}
+.potr-rr .correction{font:15px/1.55 var(--potr-sans);max-width:76ch;margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--potr-record)}.potr-rr .correction p,.potr-rr .correction ul{margin:0}.potr-rr .correction ul{padding-left:1.2em}.potr-rr .correction li{margin:5px 0 0}
 </style>"""
+
+# Corrections go at the top, dated (site rule). The source page (rent-coverage/rings/site/index.html) carries the corrected text.
+CORRECTION = ('<div class=correction><p><b>Corrections, Dec. 8, 2026.</b> This page first said:</p><ul>'
+              '<li>about 26% of Montgomery County&#8217;s stabilized units were registered 15 months after its portal opened. The '
+              'county&#8217;s 17,032 registered units include exempt units, which must also register '
+              '(<a href="https://montgomerycountymd.gov/dhca/rental-housing-portal/rental-housing-portal.html">county portal</a>), '
+              'so 26% is the most it could be.</li>'
+              '<li>the flat 4% would have let a sitting tenant&#8217;s rent rise about as fast as the median did, setting what it '
+              'allows by 2026 (+54%) against the median through 2024 (+52%). Year for year, through 2024, the flat 4% allows +42%; '
+              'the median rose +52%.</li>'
+              '<li>Ring 1&#8217;s registry would cost $2.7 to $9.6 million a year, pricing the low end at Mountain View&#8217;s '
+              '2022&#8211;23 fee, $96 a unit, beside Oakland&#8217;s and Berkeley&#8217;s 2025&#8211;26 fees. At Mountain '
+              'View&#8217;s 2025&#8211;26 fee, $130 (<a href="https://www.mountainview.gov/our-city/departments/housing/rent-stabilization/resources-and-information/frequently-asked-questions-faqs">city FAQ</a>), it is $3.6 to $9.6 million.</li>'
+              '<li>every 1% drop in covered parcels&#8217; assessed value would shift about $1.1 million onto other taxpayers at a '
+              'fixed levy. That is what comes off covered parcels&#8217; bills; they pay their share of the higher rate that makes '
+              'it up, so if every rate rises alike, about $750,000 lands on everyone else.</li>'
+              '<li>Berkeley&#8217;s 1995 standard let net operating income keep 0.65 of inflation. It kept all of it (CPI less '
+              'shelter); 0.65 was an alternative <a href="https://berkeleyca.gov/sites/default/files/2022-01/Historical_1995%20Berkeley%20Rent%20Increase%20Standards%20Report.pdf">a report to its Rent Board</a> weighed that year.</li>'
+              '</ul></div>')
 
 BYLINE = ('<p class=byline>By Liam Freaney · from the 2025 property tax roll, the Assessor&#8217;s parcel database, the Census Bureau, '
           'the Bureau of Labor Statistics, Zillow and the ordinance&#8217;s text · a companion to <a href="../">the coverage count</a></p>')
@@ -61,7 +81,7 @@ EDITS = [
     ("<title>Rent Stabilization Rings</title>", HEADX),
     # header: dateline, byline, where the ordinance stands
     ("<h1>Rent stabilization in rings</h1>", f"<div class=dateline>PROVIDENCE · {DATE}</div>\n<h1>Rent stabilization in rings</h1>"),
-    ("everyone on the tax roll.</p>\n</header>", f"everyone on the tax roll.</p>\n{BYLINE}\n{STANDING}\n</header>"),
+    ("everyone on the tax roll.</p>\n</header>", f"everyone on the tax roll.</p>\n{BYLINE}\n{CORRECTION}\n{STANDING}\n</header>"),
     # modeled figures
     ("<p><span class=c>A sketch of the time Ring 1 takes.", f"<p>{M} <span class=c>A sketch of the time Ring 1 takes."),
     ("about 48% of covered units are on rents nobody can check.", f"about 48% of covered units are on rents nobody can check. {M}"),
@@ -72,7 +92,7 @@ EDITS = [
     ('plus a one-time registry build.",', f'plus a one-time registry build. {MJ}",'),
     # Ring 1's cost was priced on the 26,165 covered as written, before the p90 line brought in 1,706 more (Nov 4);
     # the dials' Reset to Ring 1 prices 27,871. Same per-unit fees, Ring 1's own count:
-    ("<span class=big>$2.5–9.0M</span>a year, at", "<span class=big>$2.7–9.6M</span>a year for its 27,871 units, at"),
+    ("<span class=big>$3.4–9.0M</span>a year, at", "<span class=big>$3.6–9.6M</span>a year for its 27,871 units, at"),
     ('Where they are: the ward map below.",', f'Where they are: the ward map below. {MJ}",'),
     ('St. Paul ran five staff for $635,527 in 2022.",', f'St. Paul budgeted $635,527 for five staff in 2022. {MJ}",'),
     ('"+C("That\'s an upper bound if enforcement is weak.")}', f'"+C("That\'s an upper bound if enforcement is weak.")+" {MJ}"}}'),
@@ -112,6 +132,17 @@ def render(SITE, mast, fonts):
         n = t.count(old)
         assert n == 1, f"rings.py: expected one match, found {n}: {old[:70]!r}"
         t = t.replace(old, new)
+    import rent_night                     # held additions (Dec 8 night build); off until RELEASE, see rent_night.py
+    if rent_night.on():
+        for old, new in rent_night.rings_edits():
+            assert t.count(old) == 1, f"rent_night: expected one match: {old[:70]!r}"
+            t = t.replace(old, new)
+        anchor = "<section>\n<h2>From the other end: values and taxes</h2>"
+        assert t.count(anchor) == 1, "rent_night: values-and-taxes anchor moved"
+        t = t.replace(anchor, rent_night.code_section() + anchor)
+        anchor2 = "<section>\n<h2>Who is out before any ring is drawn</h2>"
+        assert t.count(anchor2) == 1, "rent_night: who-is-out anchor moved"
+        t = t.replace(anchor2, rent_night.registry_section() + anchor2)
     assert t.count("<body>") == 1 and t.count("</head>") == 1
     t = t.replace("</head>", fonts + STYLE + "</head>", 1)
     t = t.replace("<body>", '<body class="potr-rr">' + mast("rent-stabilization"), 1)
@@ -122,4 +153,6 @@ def render(SITE, mast, fonts):
     (dst / "index.html").write_text(t)
     for p in CODE + DATA:
         shutil.copy(p, dst / "data" / p.name)
+    if rent_night.on():
+        rent_night.rings_files(dst)
     print(f"rings: /rent-stabilization/rings/ ({len(t):,} bytes, {len(EDITS)} edits, {len(CODE) + len(DATA)} code and data files)")
