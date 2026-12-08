@@ -119,11 +119,11 @@ def render(page, e, SITE, DATELINE, preview=False):
              '<li>26-2498: PVD311 case data, including requests started and never submitted (filed Sept. 26, 2026). '
              + C('Released Nov. 14, and counted on <a href="vote/">the vote page</a>.') + '</li>'
              '<li><a href="https://providenceri.nextrequest.com/requests/26-2499">26-2499</a>: PVD311 procurement and contracts (filed Sept. 26, 2026). '
-             + C('Not released. The City estimated a $30 fee on Oct. 22; I asked it to waive the fee on Nov. 20.') + '</li>'
+             + C('Not released. The City estimated a $30 fee on Oct. 22; I asked it to waive the fee on Nov. 20 and again on Dec. 8.') + '</li>'
              '<li><a href="https://providenceri.nextrequest.com/requests/26-2576">26-2576</a>: the PVD311 site&#8217;s web analytics, including forms started and submitted (filed Oct. 1, 2026). '
-             + C('Released Nov. 6; not yet counted here.') + '</li>'
+             + C('Released Nov. 6: page views and active users for each page of the site, by month from April 2025, and no count of forms started or submitted. For the rest, the City wrote that it') + ' &#8220;has no responsive records.&#8221;</li>'
              '<li><a href="https://providenceri.nextrequest.com/requests/26-2577">26-2577</a>: 3-1-1 call-center counts, including calls abandoned (filed Oct. 1, 2026). '
-             + C('Not released. The City estimated a $30 fee on Oct. 16; I asked it to waive the fee on Nov. 20.') + '</li></ul>')
+             + C('Not released. The City estimated a $30 fee on Oct. 16; I asked it to waive the fee on Nov. 20 and again on Dec. 8.') + '</li></ul>')
     b.append('<h2>Data</h2><p><a href="data/case-types.json">case-types.json</a> · <a href="data/origins-ytd.json">origins-ytd.json</a> · '
              '<a href="data/boston-tracts.json">boston-tracts.json</a>. Method and code: published with the reporting.</p></main>')
 

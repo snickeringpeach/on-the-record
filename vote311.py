@@ -251,8 +251,9 @@ def render(page, e, SITE, DATELINE, preview=False):
     asks = [("Publish every case, not the last seven days of them.",
              f'The City&#8217;s site showed {N(pl["cases"])} cases on {day(pl["read"])}, opened in the seven days before. The export behind this page has {N(n)}, for twenty months.'),
             ("Count the reports that are started and never finished, and the calls that drop.",
-             C('I asked for both on Oct. 1, 2026. The City released its 311 site&#8217;s web analytics on Nov. 6 (APRA request 26-2576); this page has not counted them yet. '
-               'The call-center counts (26-2577) are not released: the City estimated a $30 fee on Oct. 16, and I asked it to waive the fee on Nov. 20.')),
+             C('I asked for both on Oct. 1, 2026. For the web, the City released one file on Nov. 6 (APRA request 26-2576): page views and active users for each page of its 311 site, by month from April 2025. '
+               'It has no count of reports started or sent. For the rest of the request, the City wrote that it') + ' &#8220;has no responsive records.&#8221; '
+             + C('The call-center counts (26-2577) are not released: the City estimated a $30 fee on Oct. 16, and I asked it to waive the fee on Nov. 20 and again on Dec. 8.')),
             ("Record a reason whenever a request is cancelled.",
              f'{N(cmr["no_reason"])} of the {N(cmr["cases"])} cases closed as Cancelled or Merged carry no closure reason in the export.'),
             ("Take a sentence and a photo in place of a category.",
