@@ -4,7 +4,10 @@ Section name and slug: "311", /311/ (Liam, Oct 1). Aggregates only: no case-leve
 addresses are republished, though the City shows them on its own site."""
 import json, pathlib, collections, statistics as st
 
-P = pathlib.Path(__file__).parent.parent / "pvd311" / "data"
+# Works from the repo root and from drafts/311-front (the held copy): the repo root is the folder holding build.py.
+ROOT = next(q for q in pathlib.Path(__file__).resolve().parents if (q / "build.py").exists())
+P = ROOT.parent / "pvd311" / "data"
+AP = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."]
 LITTER = ["Trash on Streets and Public Property", "Trash on Private Property or Sidewalk", "Illegal Dumping",
           "Overflowing Dumpster", "Maintenance Issue in a City Park", "Street Sweeping Issue or Concern"]
 ELSEWHERE = ("call ", "directly", "(401)", "401-", "(855)", "should be reported")
@@ -12,7 +15,11 @@ ELSEWHERE = ("call ", "directly", "(401)", "401-", "(855)", "should be reported"
 def latest(globpat):
     fs = sorted(P.glob(globpat)); return fs[-1] if fs else None
 
-def render(page, e, SITE, DATELINE):
+def apday(iso):
+    y, m, d = (int(x) for x in iso[:10].split("-")); return f"{AP[m - 1]} {d}, {y}"
+
+def render(page, e, SITE, DATELINE, preview=False):
+    C = (lambda s: f'<span class="cmark">{s}</span>') if preview else (lambda s: s)   # Claude's wording, marked on the preview
     N = lambda x: f"{x:,}"
     types = json.load(open(latest("case-types-*.json")))
     snapf = latest("public/*.json"); snap = json.load(open(snapf))
@@ -30,18 +37,24 @@ def render(page, e, SITE, DATELINE):
     import datetime
     doy = datetime.date.fromisoformat(asof).timetuple().tm_yday - 1
 
-    b = [f'<main><div class="dateline">{DATELINE}</div>',
+    b = [f'<main><div class="dateline">PROVIDENCE · UPDATED {apday(asof).upper()}</div>',
          '<h1>Providence&#8217;s 311, on the Record</h1>',
          '<p class="deck">What the City&#8217;s service-request system publishes, what its form asks of a resident, and who files. Counted from the City&#8217;s own site.</p>',
          '<p class="byline">By Liam Freaney · from 311.providenceri.gov, Boston&#8217;s open 311 data and the Census Bureau</p>',
          '<p><a href="vote/">Providence&#8217;s 311 vote, counted</a>: the 32,559 reports in the City&#8217;s case export, by type, ward and month, and what became of each.</p>',
-         '<p><a href="desk/">Write to Providence&#8217;s 311 in a sentence</a>: say what&#8217;s wrong; the page shows which City team handles reports like it and what became of them, and writes the email to PVD311.</p>',
-         '<p><a href="teams/">Who answers 311, and what the City budgets for them</a>: the seven departments that took the most reports in fiscal 2026, beside their budgets and payments to vendors.</p>',
          '<div class="big">'
          f'<div><b>{N(otot)}</b><span>cases this year in the City&#8217;s six largest channels</span></div>'
          f'<div><b>{N(od.get("Web", 0))}</b><span>logged as &#8220;Web&#8221;; the site&#8217;s New Request button leads to a sign-in</span></div>'
          f'<div><b>{N(od.get("Guest Support", 0))}</b><span>logged as &#8220;Guest Support,&#8221; the form without an account</span></div>'
          f'<div><b>{len(types)}</b><span>case types, in one alphabetical list</span></div></div>']
+
+    if (ROOT / "desk311.py").exists() or preview:   # the desk page (/311/desk/) is held until Liam's yes; the link follows it
+        b.insert(b.index(next(x for x in b if x.startswith('<p><a href="vote/">'))) + 1,
+                 '<p>' + C('<a href="desk/">Write to Providence&#8217;s 311 in a sentence</a>: say what&#8217;s wrong; the page shows which City team handles reports like it and what became of them, and writes the email to PVD311.') + '</p>')
+
+    if (ROOT / "teams311.py").exists() or preview:   # /311/teams/ is held until Liam's yes; the link follows it
+        b.insert(b.index(next(x for x in b if x.startswith('<p><a href="vote/">'))) + 1,
+                 '<p>' + C('<a href="teams/">Who answers 311, and what the City budgets for them</a>: the seven departments that took the most reports in fiscal 2026, beside their budgets and payments to vendors.') + '</p>')
 
     b.append('<h2>The front door</h2>')
     b.append('<p>The &#8220;New Request&#8221; button on PVD311&#8217;s home page leads to a sign-in screen. A resident without an account can report through &#8220;Guest Support,&#8221; which is in the site&#8217;s menu but not among the buttons on its home page. The guest form takes no photo attachments.</p>')
@@ -62,7 +75,7 @@ def render(page, e, SITE, DATELINE):
 
     b.append('<h2>The last seven days</h2>')
     b.append(f'<p>PVD311 shows a rolling seven-day list of cases on its &#8220;Public Requests&#8221; page. On {e(asof)} it showed {N(len(snap))} cases, created {e(dates[0][:10])} to {e(dates[-1][:10])}. '
-             f'That is about {len(snap)/7:.0f} a day, against the year&#8217;s pace of about {otot/doy:.0f} a day, so the public list appears to be a subset. Which cases it shows is a question for the City.</p>')
+             f'That is about {len(snap)/7:.0f} a day, against the year&#8217;s pace of about {otot/doy:.0f} a day, so the public list appears to be a subset. ' + C('The City&#8217;s PVD311 user guide, released to me under APRA request 26-2497, says why: the list shows the past seven days&#8217; cases whose filers left &#8220;Keep this request private&#8221; unmarked.') + '</p>')
     b.append('<div class="tablewrap"><table><tr><th>Status</th><th class="n">Cases</th></tr>')
     for s_, c in status.most_common():
         b.append(f'<tr><td>{e(s_ or "")}</td><td class="n">{N(c)}</td></tr>')
@@ -82,12 +95,35 @@ def render(page, e, SITE, DATELINE):
                  f'<td class="n">{1000*sum(r["cases"] for r in g)/pop:.0f}</td><td class="n">{1000*sum(r["litter"] for r in g)/pop:.1f}</td>'
                  f'<td class="n">{st.median(r["phone_share"] for r in g):.0%}</td></tr>')
     b.append('</table></div><p class="cite">Source: Analyze Boston, 311 Service Requests (new system); 2020 census tracts (TIGERweb); American Community Survey 5-year estimates, 2020&#8211;2024. Litter = Litter &amp; Debris, Illegal Dumping or Disposal, Overflowing Trash, Park Litter &amp; Debris. Rates count residents only, so tracts with many visitors and commuters run high.</p>')
-    b.append('<p>A count of reports per resident measures reporting, not need. Providence&#8217;s version of this table will be built from the daily snapshots and the City&#8217;s full case data, requested under the Access to Public Records Act.</p>')
+    b.append('<p>A count of reports per resident measures reporting, not need. '
+             + C('Providence&#8217;s version, from the City&#8217;s own case export, is on the vote page, under <a href="vote/#how">How it came in</a>.') + '</p>')
+
+    # Statuses as of Dec. 8, 2026, from the City's NextRequest notices (26-2499, 26-2576 and 26-2577 are public on its portal;
+    # 26-2497 and 26-2498 are not). The quotation is the City's message on 26-2497, Nov. 13.
+    # Boston labels every case on time or overdue against a target date (its open data, refreshed nightly into ../pvd311/data/boston).
+    import csv, gzip
+    bn = bt = bo = 0; b0 = b1 = None
+    for r in csv.DictReader(gzip.open(P / "boston" / "new-system.csv.gz", "rt")):
+        bn += 1; bt += bool(r["target"].strip()); bo += r["on_time"].strip() == "ONTIME"
+        o = r["opened"][:10]; b0 = o if b0 is None or o < b0 else b0; b1 = o if b1 is None or o > b1 else b1
+    b.append('<p>' + C(f'Boston&#8217;s data also gives {"every" if bt == bn else "nearly every" if bt / bn > .99 else f"{bt / bn:.0%} of"} case a target date and labels it on time or overdue. '
+             f'Of the {N(bn)} cases opened from {apday(b0)}, to {apday(b1)}, it labels {bo / bn:.0%} on time. Providence&#8217;s export has no on-time label. '
+             # Follow-Up On: 6,809 of the 32,719 cases opened Mar 10, 2025 - Nov 12, 2026 (20.8%), from the 26-2498 xlsx, Dec 8, 2026; gaps from opening vary widely
+             'It has no target date either: the nearest thing, a &#8220;Follow-Up On&#8221; date, is filled for one report in five, and the City&#8217;s user guide doesn&#8217;t say what it marks.') + '</p>')
+    b.append('<p class="cite">Source: Analyze Boston, 311 Service Requests (new system), fields target_close_date and on_time; the PVD311 case export (APRA request 26-2498), its Follow-Up On column; the PVD311 user guide (APRA request 26-2497).</p>')
 
     b.append('<h2>Records requested</h2><ul class="open">'
-             '<li>26-2497: PVD311 configuration and design records (filed Sept. 26, 2026).</li>'
-             '<li>26-2498: PVD311 case data, including requests started and never submitted (filed Sept. 26, 2026).</li>'
-             '<li>26-2499: PVD311 procurement and contracts (filed Sept. 26, 2026).</li></ul>')
+             '<li>26-2497: PVD311 configuration and design records (filed Sept. 26, 2026). '
+             + C('Released Nov. 13: the list of active case types, a case export and the PVD311 user guide. With them, the City wrote that its Mayor&#8217;s Center for City Services')
+             + ' &#8220;does not currently maintain formal service-level agreements (SLAs), established resolution-time targets, or a standardized KPI reporting framework for PVD311.&#8221;</li>'
+             '<li>26-2498: PVD311 case data, including requests started and never submitted (filed Sept. 26, 2026). '
+             + C('Released Nov. 14, and counted on <a href="vote/">the vote page</a>.') + '</li>'
+             '<li><a href="https://providenceri.nextrequest.com/requests/26-2499">26-2499</a>: PVD311 procurement and contracts (filed Sept. 26, 2026). '
+             + C('Not released. The City estimated a $30 fee on Oct. 22; I asked it to waive the fee on Nov. 20.') + '</li>'
+             '<li><a href="https://providenceri.nextrequest.com/requests/26-2576">26-2576</a>: the PVD311 site&#8217;s web analytics, including forms started and submitted (filed Oct. 1, 2026). '
+             + C('Released Nov. 6; not yet counted here.') + '</li>'
+             '<li><a href="https://providenceri.nextrequest.com/requests/26-2577">26-2577</a>: 3-1-1 call-center counts, including calls abandoned (filed Oct. 1, 2026). '
+             + C('Not released. The City estimated a $30 fee on Oct. 16; I asked it to waive the fee on Nov. 20.') + '</li></ul>')
     b.append('<h2>Data</h2><p><a href="data/case-types.json">case-types.json</a> · <a href="data/origins-ytd.json">origins-ytd.json</a> · '
              '<a href="data/boston-tracts.json">boston-tracts.json</a>. Method and code: published with the reporting.</p></main>')
 
