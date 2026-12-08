@@ -1,6 +1,8 @@
 # Slate: what runs, what's coming, what we have
 As of Oct 1 2026. Everything under **Pieces** is Claude's suggestion **[C]**: the angles, the order and the dates. The numbers are from the files named next to them.
 
+**Before any ./deploy (found Dec 8, 2:30am):** fold() copies a sibling's git-ignored files, and this repo doesn't ignore them. inside-the-line ignores its local, not-deployed branch pages (site/index-branch.html, site/replay/upper-bay-sensors/, Dec 8 2:08am and 2:11am), so a plain ./deploy would publish them. Until that chat releases or removes them, publish with a path-limited commit (git add only your own site/ paths, then push as snickeringpeach), as the rent-stabilization rings release did.
+
 ## 1. Release schedule (from civic-writing/substack-posts/pushed.json)
 | When | Piece | Where |
 |---|---|---|
@@ -21,6 +23,7 @@ Nothing is scheduled on either publication.
 | **Zoo** | lease; $7.17M in payments; 12 yrs of USDA inspections | Vicki's answers; APHIS files; PO 574069 backup | Oct 9; open; ~Oct 27 |
 | **WaterFire** | sweeping cost per lighting; PM2.5 through Sept 30 | river sediment, 475 Valley St (26-2293) | Oct 21 |
 | **Heat / code enforcement** | n/a | 26-2304 complaints; Judiciary landlord-tenant filings | Oct 21; early to mid Oct. Promised to Beltran first. |
+| **Rent stabilization in rings** (/rent-stabilization/rings/, live Dec 8; rings.py folds ../rent-coverage/rings/site and stops the build if the source page changes under its edits) | Rings, ward dark map, cap backtest 2015–2027, dials; code and data beside the page | The Assessor's income-and-expense data for the cap weights (APRA 26-3082; placeholder weights until then); the January text, which may differ from the vetoed one Ring 3 describes | Assessor; Council in January |
 | **Bulletin re-pulls due in Oct** | n/a | barrier Oct 2 · landlord-tenant Oct 8 · dismissed counts Oct 9 · rent coverage, exempt share, JWU Oct 15 · PM2.5 Oct 18 · crash and bike Oct 21 · enrollment Oct 23 · electricity and gas Oct 31 | Scripts exist for all but the records-fed rows |
 
 **New on the record today, not yet on the site:** under the Mar 4 2025 accord, CharterCARE's first quarterly back-tax payment to Providence, **$218,937, is due today (Oct 1 2026)**. It is the first of 17 and covers about $3.7M of the **$10.29M** owed for 2024–25 (GoLocal; WPRI). The 2025 roll still bills 825 Chalkstone $2,418,027 under the 2014 CharterCARE TSA (Ord. 2014-25 No. 315). That treaty's preamble says it exists because a for-profit hospital costs the City its state PILOT. The hospitals are now nonprofit, so the bill goes to zero unless a PILOT replaces it, and the accord called for negotiating one within 45 days of closing. Whether that happened is not on the record. → Add to Coming up and to Off the Roll's "Not yet on the record."

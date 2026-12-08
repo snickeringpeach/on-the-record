@@ -324,7 +324,9 @@ items = [("off-the-roll/", "OFF THE ROLL", f'${T["exempt"]/1e9:.1f} billion of P
           "Colleges, hospitals, government, a mall and 80 owners under tax agreements, set against what they pay the City."),
          ("housing/", "HOUSING · NEW", f'Providence permitted {HZ["doh"]:,} new homes in 2025, or {HZ["census"]:,}, depending on which government count you read',
           f'The State wants {HZ["goal"]:,} over five years. Its count of permits and the Census Bureau&#8217;s disagree by more than two to one.'),
-         ("rent-stabilization/", "RENT STABILIZATION · NEW", f'The rent stabilization ordinance would reach roughly {RZ["low"]} to {RZ["high"]} percent of Providence&#8217;s rental homes',
+         ("rent-stabilization/rings/", "RENT STABILIZATION · NEW", "Three versions of Providence&#8217;s rent cap, and who each one leaves in the dark",
+          "A full rent registry, a list of units, or the ordinance as written: who is covered, what each costs to run, who pays, and a backtest of the flat 4 percent since 2015."),
+         ("rent-stabilization/", "RENT STABILIZATION", f'The rent stabilization ordinance would reach roughly {RZ["low"]} to {RZ["high"]} percent of Providence&#8217;s rental homes',
           "Not the fewer than 44 percent the City&#8217;s finance chief told the Council. A parcel-by-parcel count from the City&#8217;s own records."),
          ("cliffs/", "2028 · NEW", "In 2028 the mall&#8217;s tax agreement ends, every assessment resets, and two institutional payments change",
           "The events that change who pays for Providence, by stage and date, each with its record."),
@@ -392,6 +394,9 @@ def fold(slug, old, src_dir=None, body_attr=""):
 fold("downtown-ledger", "https://downtownledger.com")
 fold("inside-the-line", "https://insidetheline.org")
 fold("bike-crashes", None, src_dir="ri-bike-crashes", body_attr='data-town="Providence"')
+# Rent stabilization in rings: ../rent-coverage/rings/site under the masthead at /rent-stabilization/rings/ (rings.py)
+import rings
+rings.render(SITE, mast, FONTS)
 
 
 # ---------------------------------------------------------------- coming up
@@ -466,6 +471,7 @@ ab = ['<main><div class="dateline">ABOUT</div><h1>About this site</h1>',
       '<li><a href="../off-the-roll/">Off the Roll</a>: property that comes off the tax roll, and what its owners pay instead.</li>',
       '<li><a href="../housing/">Housing</a>: how many homes Providence permits and builds, by every count the government keeps.</li>',
       '<li><a href="../rent-stabilization/">Rent stabilization</a>: how many of Providence&#8217;s rental homes the ordinance covers, counted parcel by parcel.</li>',
+      '<li><a href="../rent-stabilization/rings/">Rent stabilization in rings</a>: three versions of the ordinance, who each leaves in the dark, what each costs to run, and a backtest of the cap.</li>',
       '<li><a href="../cliffs/">2028</a>: the dated events that change who pays for Providence, starting with 2028.</li>',
       '<li><a href="../el-nino/">El Niño</a>: El Niño 2026–27 and its effects in Rhode Island, for people and for plants, animals and marine life.</li>',
       '<li><a href="../sewer/">Who pays for the sewer</a>: the Narragansett Bay Commission bill, what it pays for, and who can&#8217;t pay it.</li>',
