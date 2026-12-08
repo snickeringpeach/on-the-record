@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang=en data-theme="light"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Rent stabilization in rings — Providence, on the record</title>
+<meta name="author" content="Liam Freaney">
+<link rel="canonical" href="https://providenceontherecord.org/rent-stabilization/rings/">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="Providence, on the record"><meta property="og:type" content="article"><meta property="og:title" content="Rent stabilization in rings"><meta property="og:description" content="Three versions of Providence rent stabilization, from a full registry to the ordinance as written: who is in, who is out, who is in the dark, what each costs to run, and who pays."><meta property="og:url" content="https://providenceontherecord.org/rent-stabilization/rings/"><meta name="twitter:card" content="summary">
+<meta name=description content="Three versions of Providence rent stabilization, from a full registry to the ordinance as written: who is in, who is out, who is in the dark, what each costs to run, and who pays.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#13283A;--mute:#4A5A66;--rule:#C6CFCB;--bg:#F4F6F3;--paper:#fff;--r1:#1F4E6B;--r2:#4F7F96;--r3:#9DB8C4;--r4:#D8E3E6;--dark:#B3362C;--draft:#FFF3C4;
+--serif:"Source Serif 4",Georgia,serif;--sans:"Public Sans",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#E6ECEF;--mute:#A8B6BE;--rule:#33434D;--bg:#0F1A22;--paper:#16242E;--r1:#1C4560;--r2:#2B5C77;--r3:#3F7590;--r4:#5A8DA6;--draft:#3A3418}:root:not([data-theme="light"]) svg.rings text.dk{fill:#fff}}
+:root[data-theme="dark"]{--ink:#E6ECEF;--mute:#A8B6BE;--rule:#33434D;--bg:#0F1A22;--paper:#16242E;--r1:#1C4560;--r2:#2B5C77;--r3:#3F7590;--r4:#5A8DA6;--draft:#3A3418}:root[data-theme="dark"] svg.rings text.dk{fill:#fff}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 var(--serif)}
+main{max-width:1180px;margin:0 auto;padding:0 40px 64px}
+.draft{background:var(--draft);font:13px/1.5 var(--sans);padding:8px 40px;text-align:center}
+header{padding:48px 0 28px;border-bottom:1px solid var(--rule)}
+h1{font-size:64px;line-height:1;margin:0 0 14px;letter-spacing:-.01em}
+.dek{font-size:22px;line-height:1.4;max-width:42ch;margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;padding:40px 0;border-bottom:1px solid var(--rule)}
+svg.rings{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+svg.rings circle{cursor:pointer;stroke:var(--bg);stroke-width:3;transition:opacity .15s}
+svg.rings circle:focus{outline:none;stroke:var(--ink)}
+svg.rings text{font:600 15px var(--sans);fill:#fff;pointer-events:none}
+svg.rings text.dk{fill:var(--ink)}
+.picker{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;justify-content:center;font:14px var(--sans)}
+.picker button{font:inherit;padding:7px 12px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+.picker button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.panel h2{font-size:34px;line-height:1.1;margin:0 0 6px}
+.panel .what{margin:0 0 18px}
+.cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin:0 0 18px}
+.cell{border-top:2px solid var(--ink);padding-top:8px}
+.cell b{display:block;font:700 13px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin-bottom:4px}
+.cell span{font:16px/1.45 var(--sans)}
+.cell.dark{border-top-color:var(--dark)} .cell.dark b{color:var(--dark)}
+.cell span.big{font:700 28px/1.1 var(--sans);display:block;margin-bottom:2px}
+.c{}
+section{padding:40px 0;border-bottom:1px solid var(--rule)}
+section h2{font-size:32px;margin:0 0 10px}
+.wards{display:grid;grid-template-columns:4.5em minmax(0,1fr) 3.5em;gap:6px 12px;align-items:center;font:14px var(--sans);max-width:640px;font-variant-numeric:tabular-nums}
+.bar{height:14px;background:var(--r4);position:relative}.bar i{position:absolute;inset:0 auto 0 0;background:var(--dark)}
+.note{font:13px/1.5 var(--sans);color:var(--mute)}
+.tl{padding-left:1.2em;max-width:72ch}.tl li{margin:0 0 12px}.tl b{font-family:var(--sans)}
+footer{padding:32px 0;font:14px/1.6 var(--sans);color:var(--mute);max-width:90ch} footer a{color:inherit}
+@media (max-width:900px){main{padding:0 16px 48px}.draft{padding:8px 16px}h1{font-size:42px}.dek{font-size:19px}
+.grid{grid-template-columns:minmax(0,1fr);gap:24px}.cells{grid-template-columns:minmax(0,1fr)}body{font-size:17px}}
+
+/* backtest */
+.bt{--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s7:#6250d6;--ctx:#8A9AA3;--grid:#DCE2DF;--tip:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bt{--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s7:#9085e9;--ctx:#6F7F89;--grid:#2A3A44;--tip:#1D2D38}}
+:root[data-theme="dark"] .bt{--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s7:#9085e9;--ctx:#6F7F89;--grid:#2A3A44;--tip:#1D2D38}
+.bt a{color:inherit}
+.bt h3{font:700 22px/1.2 var(--serif);margin:28px 0 6px}
+.bt .sub{font:14px/1.5 var(--sans);color:var(--mute);margin:0 0 10px}
+.chart{position:relative;margin:8px 0 4px}
+.chart svg{display:block;width:100%;height:auto;font:12px var(--sans);fill:var(--mute);overflow:visible}
+.chart svg:focus{outline:2px solid var(--ink);outline-offset:4px}
+.chart .grid line{stroke:var(--grid);stroke-width:1}
+.chart .axis text{fill:var(--mute)}
+.chart .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .ctx{stroke:var(--ctx)}
+.chart .xh{stroke:var(--mute);stroke-width:1;opacity:0}
+.chart .end{font:600 12px var(--sans);fill:var(--ink)}
+.chart .dot{stroke:var(--paper);stroke-width:2}
+.chart .proj{fill:var(--paper);stroke-width:2}
+.chart .wk{stroke-width:1.5}
+.tip{position:absolute;pointer-events:none;background:var(--tip);border:1px solid var(--rule);box-shadow:0 2px 8px rgba(0,0,0,.12);padding:8px 10px;font:13px/1.4 var(--sans);color:var(--ink);min-width:150px;opacity:0;transition:opacity .1s;z-index:2}
+.tip b{display:block;font-weight:700;margin-bottom:3px}
+.tip div{display:flex;align-items:center;gap:7px}.tip i{display:inline-block;width:14px;height:0;border-top:2px solid;flex:none}
+.tip span{font-variant-numeric:tabular-nums;font-weight:700;min-width:4.2em}.tip small{color:var(--mute);font-size:12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font:13px var(--sans);color:var(--ink);margin:6px 0 2px}
+.legend i{display:inline-block;width:18px;border-top:2px solid;vertical-align:middle;margin-right:6px}
+.legend .pt i{width:8px;height:8px;border:2px solid;border-radius:50%;margin-bottom:2px}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.panels h4{font:700 15px var(--sans);margin:14px 0 0}
+.cells.three{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+.tbtn{font:14px var(--sans);padding:7px 12px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;margin:10px 0 0}
+.bt table{border-collapse:collapse;font:13px/1.35 var(--sans);font-variant-numeric:tabular-nums;margin:12px 0 0;width:100%;max-width:900px}
+.bt th,.bt td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--rule)}.bt th:first-child,.bt td:first-child{text-align:left}
+.bt th{font-weight:700;color:var(--mute);font-size:12px;vertical-align:bottom}
+.bt td.hi{font-weight:700}
+.bt .twrap{overflow-x:auto}
+@media (max-width:760px){.panels{grid-template-columns:1fr}.cells.three{grid-template-columns:minmax(0,1fr)}}
+
+/* dark map */
+.dk{--q1:#7fb0ec;--q2:#5598e7;--q3:#2a78d6;--q4:#1c5cab;--q5:#104281;--o1:#f29a70;--o2:#eb6834;--o3:#c9521f;--o4:#9c3e16;--o5:#6e2b0e;--tip:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dk{--q1:#256abf;--q2:#3987e5;--q3:#6da7ec;--q4:#9ec5f4;--q5:#cde2fb;--o1:#a8431c;--o2:#cf5a2a;--o3:#ef7a48;--o4:#f6a07a;--o5:#f9c7ae;--tip:#1D2D38}}
+:root[data-theme="dark"] .dk{--q1:#256abf;--q2:#3987e5;--q3:#6da7ec;--q4:#9ec5f4;--q5:#cde2fb;--o1:#a8431c;--o2:#cf5a2a;--o3:#ef7a48;--o4:#f6a07a;--o5:#f9c7ae;--tip:#1D2D38}
+.dk a{color:inherit}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:12px 0 4px}
+.map{position:relative}
+.map h4{font:700 15px var(--sans);margin:0 0 6px}
+.map svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}
+.map path{stroke:var(--bg);stroke-width:1.5;cursor:pointer;transition:opacity .15s}
+.map path:hover,.map path:focus{opacity:.8;outline:none;stroke:var(--ink)}
+.map text{font:700 13px var(--sans);fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
+.map .lg{display:flex;flex-wrap:wrap;gap:4px 10px;font:12px var(--sans);color:var(--mute);margin:8px 0 0;justify-content:center}
+.map .lg i{display:inline-block;width:14px;height:10px;vertical-align:middle;margin-right:4px}
+.dktip{position:absolute;pointer-events:none;background:var(--tip);border:1px solid var(--rule);box-shadow:0 2px 8px rgba(0,0,0,.12);padding:8px 10px;font:13px/1.45 var(--sans);color:var(--ink);min-width:190px;opacity:0;transition:opacity .1s;z-index:2}
+.dktip b{display:block;margin-bottom:3px}
+.dktip div{display:flex;justify-content:space-between;gap:12px}.dktip span{font-variant-numeric:tabular-nums;font-weight:700}
+.wt{display:grid;grid-template-columns:4.2em minmax(0,1fr) 4.5em 4em 4em;gap:6px 12px;align-items:center;font:14px var(--sans);max-width:720px;font-variant-numeric:tabular-nums;margin-top:14px}
+.wt .h{font:700 11px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.wt .bar{height:14px;background:var(--r4);position:relative}.wt .bar i{position:absolute;inset:0 auto 0 0;background:var(--q3)}
+@media (max-width:760px){.maps{grid-template-columns:1fr}.wt{grid-template-columns:4.4em minmax(0,1fr) 3.6em 3.4em 3.4em;gap:6px 8px;font-size:13px}}
+
+/* dials */
+.dl .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 22px;margin:14px 0 6px;font:13px var(--sans)}
+.dl .ctl label{display:block}
+.dl .ctl label b{display:flex;justify-content:space-between;font:700 12px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin-bottom:4px}
+.dl .ctl label b span{text-transform:none;letter-spacing:0;color:var(--ink);font-variant-numeric:tabular-nums}
+.dl .ctl small{display:block;color:var(--mute);line-height:1.35;margin-top:3px}
+.dl input[type=range]{width:100%;accent-color:var(--s1);margin:0}
+.dl .rst{font:13px var(--sans);padding:6px 10px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;margin:4px 0 0}
+.dl .cells.four{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px}
+.dl .cell span.big{font-size:26px}
+@media (max-width:900px){.dl .cells.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.dl .cells.four{grid-template-columns:minmax(0,1fr)}}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&family=Roboto+Mono&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/fold.css"><style>
+body.potr-rr{--bg:var(--potr-paper);--ink:var(--potr-ink);--mute:var(--potr-muted);--rule:var(--potr-rule)}
+.potr-rr .dateline{font:700 12px/16px var(--potr-sans);letter-spacing:.06em;color:var(--potr-record);margin:0 0 10px}
+.potr-rr .byline{font:500 14px/20px var(--potr-sans);color:var(--potr-muted);margin:16px 0 0}
+.potr-rr .standing{font:15px/1.55 var(--potr-sans);max-width:76ch;margin:18px 0 0;padding:12px 14px;background:#fff;border-left:3px solid var(--potr-record)}
+.potr-rr .tag{display:inline-block;font:700 11px/16px var(--potr-sans);letter-spacing:.06em;padding:2px 6px;border-radius:2px;vertical-align:2px;white-space:nowrap}
+.potr-rr .tag.model{background:#e1ebf1;color:var(--potr-harbor)}
+.potr-rr h2 .tag,.potr-rr h3 .tag{vertical-align:5px;margin-left:4px}
+.potr-rr .method{font:14px/1.6 var(--potr-sans);color:var(--potr-muted)}
+</style><script defer src="/_vercel/insights/script.js"></script></head><body class="potr-rr"><div class="potr-mast"><a class="name" href="/">Providence, on the record</a><div class="tagline"><a href="https://liamfreaney.com/" rel="author">Liam Freaney</a> · reporting built on the public record</div><nav aria-label="Providence, on the record"><a href="/off-the-roll/">Off the Roll</a><a href="/housing/">Housing</a><a href="/311/">311</a><a href="/downtown-ledger/">Downtown Ledger</a><a href="/inside-the-line/">Inside the Line</a><a href="/coming-up/">Coming up</a><a href="https://providenceontherecord.substack.com">Reporting</a><a href="/about/">About</a></nav></div>
+<main>
+<header>
+<div class=dateline>PROVIDENCE · DEC. 8, 2026</div>
+<h1>Rent stabilization in rings</h1>
+<p class=dek>Three versions of Providence's rent stabilization, from a full registry to the ordinance as written. Each ring inward costs less to run. What each ring really decides is who pays the rest: tenants, landlords, the general fund, or everyone on the tax roll.</p>
+<p class=byline>By Liam Freaney · from the 2025 property tax roll, the Assessor&#8217;s parcel database, the Census Bureau, the Bureau of Labor Statistics, Zillow and the ordinance&#8217;s text · a companion to <a href="../">the coverage count</a></p>
+<p class=standing><b>Where it stands.</b> The City Council passed the ordinance on April 16, 2026. Mayor Brett Smiley vetoed it the next day, and on May 15 the Council fell one vote short of overriding him. David Morales, elected mayor in November and taking office in January, has said he will sign rent stabilization within his first 100 days and have it in place by fall 2027 or early 2028; council leaders are expected to bring it back in January. Ring 3 below is the vetoed text as written. The January text may differ. (<a href="https://council.providenceri.gov/housinghub/rentalmarketregulation/">City Council</a>; <a href="https://www.oceanstatemedia.org/housing/rent-control-falls-one-vote-short-of-passing-in-providence">Ocean State Media</a>; <a href="https://www.bostonglobe.com/2026/11/03/metro/ri-general-election-results-providence-mayor-david-morales/">Boston Globe, Nov. 3</a>)</p>
+</header>
+
+<div class=grid>
+<div>
+<svg class=rings viewBox="0 0 520 520" role="group" aria-label="Three rings, outer to inner">
+<circle cx=260 cy=260 r=250 fill="var(--r1)" data-k=1 tabindex=0 role=button aria-label="Ring 1, the real deal"></circle>
+<circle cx=260 cy=260 r=180 fill="var(--r2)" data-k=2 tabindex=0 role=button aria-label="Ring 2, a unit registry without rents"></circle>
+<circle cx=260 cy=260 r=105 fill="var(--r3)" data-k=3 tabindex=0 role=button aria-label="Ring 3, the ordinance as written"></circle>
+<text x=260 y=45 text-anchor=middle>1 · The real deal</text>
+<text x=260 y=118 text-anchor=middle>2 · Units, no rents</text>
+<text x=260 y=265 text-anchor=middle class=dk>3 · As written</text>
+</svg>
+<div class=picker role=group aria-label="Choose a ring"><button data-k=1>Ring 1</button><button data-k=2>Ring 2</button><button data-k=3>Ring 3</button></div>
+</div>
+<div class=panel id=panel aria-live=polite></div>
+</div>
+
+<section>
+<h2>Building the real deal</h2>
+<p><span class="tag model">MODEL</span> <span class=c>A sketch of the time Ring 1 takes. Each step is an estimate, anchored where possible on Montgomery County, which passed its law in July 2023, took effect in July 2024, and launched its registry portal in September 2024.</span></p>
+<ol class=tl>
+<li><b>Months 0–2 · The January text.</b> Add to the text as written: the registry, a per-unit fee into the existing fund (13-86), the analytic cap formula, the capital-improvement schedule, and just cause, after a legal read on preemption. File the Assessor records request for income-and-expense data the same week, since it has the longest lead time.</li>
+<li><b>Months 0–6 · Staff and rules.</b> The text as written seats the board by Jan 1, 2027 (13-82); a January passage resets that. Hire the Executive Director and core staff. Write the rules: base-rent evidence, petitions, the capital schedule.</li>
+<li><b>Months 3–12 · Build the registry.</b> <span class=c>The parcel-level coverage count already lists 26,165 covered units on 11,424 parcels, so the registry starts with its list instead of having to find the units.</span> Language access is built in from the start.</li>
+<li><b>Months 9–14 · Go live, and the first computed cap.</b> Until the income-and-expense data is in, the cap runs on an interim CPI-based rule. Then the first fitted adjustment.</li>
+<li><b>Months 14–36 · The compliance chase.</b> Montgomery County was at about 26% of stabilized units registered roughly 15 months after its portal opened. <span class=c>The picture fills in over years, not months.</span></li>
+</ol>
+<p class=note>Meanwhile, the people in the dark accumulate: about 5,100 households a year move into covered units. Every year the registry isn't live adds a year of rents that will never be on record.</p>
+</section>
+
+<section>
+<h2>Who is out before any ring is drawn</h2>
+<p>37,703 rental units. The ordinance as written covers 26,165 (69.4%) and exempts 11,538. Most of the exempt units are owner-occupied 2- to 4-family houses (9,825), followed by second properties (1,255), HUD project-based units (263) and units built in 2022 or later (195). Counting deed-restricted affordable housing, the covered share is about 60–65%.</p>
+<p>Ring 1 draws the owner-occupier line by holdings instead of unit count: above the 90th percentile, about $1M on the 2025 roll, 718 owners and 1,706 units lose the exemption, so about 27,900 units are in.</p>
+<p>Being out is a matter of geography. Share of each ward's rental units that are exempt:</p>
+<div class=wards id=wards></div>
+<p class=note>2025 tax roll joined to the Assessor's CAMA export; ordinance text as written. Wards are 2022 boundaries. Code: <a href="data/rings.py">rings.py</a>, <a href="data/exemption_distribution.py">exemption_distribution.py</a>; every parcel: <a href="../data/coverage-by-parcel.csv">coverage-by-parcel.csv</a>.</p>
+</section>
+
+<section class=dk>
+<h2>In the dark, by ward</h2>
+<p>Without a rent registry (Rings 2 and 3), every move into a covered unit starts a tenancy with no record of the lawful rent behind it. Citywide that is about <b>5,100 households a year</b>, one in five covered units; after three years, about 48% of covered units are on rents nobody can check. <span class="tag model">MODEL</span> <span class=c>The dark has two geographies. On the East Side it is churn: a quarter to a third of covered units turn over every year. On the South Side it is language: a quarter to a third of households have limited English, and the ordinance as written gives notice only in languages spoken by 10% or more of residents.</span></p>
+<div class=maps><div id=dk-churn></div><div id=dk-lang></div></div>
+<p class=note>Hover or tab to a ward for its numbers. Churn: ACS 2024 1-year, 29.4% of Providence renter households moved in during 2023 or later, a window of about 1.5 years, so about 19.6% a year; the geography is each covered parcel's 2020 tract share of renters who moved in 2020 or later (ACS 2020–24 5-year, B25038), scaled to that citywide rate. Language: share of all households speaking English less than very well with no adult who does (C16002), by tract, weighted by covered units. Wards are 2022 boundaries; parcels placed by the 2025 roll's coordinates. Code and data: <a href="data/dark.py">dark.py</a>, <a href="data/dark.json">dark.json</a>.</p>
+<div class=wt id=dk-table></div>
+</section>
+<section>
+<h2>From the other end: values and taxes</h2>
+<p>Parcels with covered units carry $6.75B in assessed value and $107.8M in taxes, which is 30.6% of Providence's $352.7M levy, or about $4,120 per covered unit. Regulation tends to lower the value of what it regulates. In St. Paul, the 2021 ordinance cut property values about 6–7%, roughly $1.6B, and lower-income owners lost the most. In Cambridge, ending rent control in 1995 raised previously controlled properties' values 18–25%.</p>
+<p>At a fixed levy, every 1% drop in covered parcels' assessed value shifts about $1.1M onto homeowners, commercial property and exempt-unit owners. Part of a shift onto covered parcels comes back to tenants through the tax pass-through (13-73).</p>
+<p class=note><span class="tag model">MODEL</span> Sensitivity, not an estimate. Sources: 2025 tax roll (<a href="data/tax_side.py">tax_side.py</a>); <a href="https://www.nber.org/papers/w30083">Ahern &amp; Giacoletti (NBER w30083)</a>; <a href="https://www.nber.org/digest/oct12/end-rent-control-cambridge">Autor, Palmer &amp; Pathak (NBER Digest)</a>.</p>
+</section>
+
+<section class=bt>
+<h2>The analytic cap</h2>
+<p><span class=c>Ring 1 replaces the flat 4% with a yearly adjustment computed from Providence's own costs:</span> the change in operating costs, in property tax per unit, and in inflation, each weighted by its share of a typical Providence rental's gross rent, with a floor and a ceiling. Elsewhere: Mountain View uses 100% of CPI, between 2% and 5%. Montgomery County uses CPI plus 3%, capped at 6% (5.7% for FY26). St. Paul uses a flat 3%. Providence's ordinance uses a flat 4%.</p>
+
+<h3>Backtest: what each rule would have allowed, 2015–2027 <span class="tag model">MODEL</span></h3>
+<p class=sub>Each year's cap is set from the data a board would have had in hand that January: the change in CPI-U Northeast and in the median tax bill on a non-owner-occupied 2- to 5-family parcel over the two prior years. Placeholder weights until the Assessor's income-and-expense data arrives: tax 24% of gross rent, other operating costs 30%, net operating income 46%, with costs indexed to CPI. 2027 is projected from CPI through September 2026 and the 2026 roll.</p>
+<div class=legend><span><i style="border-color:var(--s1)"></i>Analytic cap (k=1)</span><span><i style="border-color:var(--s2)"></i>Flat 4%, as written</span><span><i style="border-color:var(--ctx)"></i>CPI-U Northeast</span></div>
+<div id=bt-years></div>
+<p class=note>Hover or use the arrow keys for each year's inputs. * 2027 projected. The 2014 roll was never published, so the tax change behind 2015 and 2016 is interpolated.</p>
+
+<div class="cells three">
+<div class=cell><b>Years the flat 4% exceeds costs</b><span class=big>10 of 13</span><span>2015–2027. In those years the formula lands between −0.2% and 3.7%.</span></div>
+<div class="cell dark"><b>Years it falls short</b><span class=big>2020 · 2023 · 2026</span><span>The formula says 4.9%, 9.3% and 6.2%: the 2019, 2022 and 2025 rolls, each a revaluation, with 2022's inflation on top of the second. The 13-73 pass-through recovers part: 5.3%, 5.4%, 5.3%.</span></div>
+<div class=cell><b>The 2027 cap</b><span class=big>3.3%</span><span>What the formula would set for the first year under a January passage. The flat rule says 4%. At k=0.65: 2.6%.</span></div>
+</div>
+<p><span class=c>A flat number is loose in the years it doesn't matter and tight in the years it does. The analytic cap inverts that: it gives less in ordinary years and more after a revaluation or an inflation spike, which is also when a flat cap is most likely to be challenged through fair-return petitions (13-74).</span></p>
+
+<h3>Compounded over the decade</h3>
+<p class=sub>2015 = 100. Left: the ceiling each rule would have put on any unit's rent by 2026, since the base rent carries over to the next tenant under vacancy control (13-72). Right: what Providence rents did over the same years.</p>
+<div class=legend><span><i style="border-color:var(--s1)"></i>Analytic cap</span><span><i style="border-color:var(--s2)"></i>Flat 4%</span><span><i style="border-color:var(--ctx)"></i>CPI-U Northeast</span><span class=pt><i style="border-color:var(--s7)"></i>Rents paid (ACS median gross rent)</span><span><i style="border-color:var(--s3)"></i>Asking rents (Zillow ZORI)</span></div>
+<div class=panels>
+<div><h4>What the rules allow</h4><div id=bt-rules></div></div>
+<div><h4>What rents did</h4><div id=bt-actual></div></div>
+</div>
+<p>By 2026 the flat 4% compounds to <b>+54%</b> (+61% with the 13-73 pass-through in revaluation years); the analytic cap to <b>+44%</b> at k=1 and +38% at k=0.65; CPI-U Northeast to +33%. Over the same decade the median rent Providence tenants pay rose +52% through 2024 (ACS, ±8%), asking rents rose +93% (Zillow, through September 2026), and the median tax bill on a non-owner-occupied 2- to 5-family parcel rose +87%, from $4,114 to $7,682.</p>
+<p><span class=c>Read together: the cap as written would have let a sitting tenant's rent rise about as fast as the median actually did, so for most tenants it changes little in ordinary years. Where it bites is at turnover: asking rents ran about 40 points ahead of the flat 4% and 50 ahead of the analytic cap. That gap is the squeeze on landlords, and the pressure on the registry: every re-let is a rent that has to be proved against the last one.</span></p>
+<p class=note>Weights move the decade total by a few points, not the shape: with the tax share anywhere from 15% to 35% of gross rent, the k=1 cap lands between +40% and +50% by 2026. The 2025 CPI average uses eleven months, since BLS never published October 2025. The tax series is a median bill per parcel, so it assumes the unit mix of 2- to 5-family parcels is stable, which the parcel counts support.</p>
+<button class=tbtn id=bt-toggle aria-expanded=false aria-controls=bt-table>Show the table</button>
+<div class=twrap id=bt-table hidden></div>
+<p class=note>† tax change interpolated. Sources: <a href="https://data.bls.gov/timeseries/CUUR0100SA0">BLS CPI-U Northeast, all items (CUUR0100SA0)</a>; Providence property tax rolls 2013 and 2015–2026 via <a href="https://data.providenceri.gov">data.providenceri.gov</a>, median TOTAL_TAXES on class 2 parcels with a non-owner-occupied levy code (2021–2023 rolls carry one residential code, so non-owner-occupied means no exemption on the parcel); ACS 1-year B25064 for Providence city, 2015–2024, from the Census summary files; <a href="https://www.zillow.com/research/data/">Zillow Observed Rent Index</a>, Providence city, smoothed, annual averages. Code and data: <a href="data/fetch_backtest.py">fetch_backtest.py</a>, <a href="data/fetch_acs_hist.py">fetch_acs_hist.py</a>, <a href="data/backtest.py">backtest.py</a>, <a href="data/backtest.json">backtest.json</a>, <a href="data/tax_series.json">tax_series.json</a>.</p>
+</section>
+
+<section class="bt dl">
+<h2>The dials <span class="tag model">MODEL</span></h2>
+<p><span class=c>The rings are one view. The dials are the other: seven numbers the text has to pick, each one moving who is in, what a landlord may charge, and what the city pays to know. Move them and the page recomputes against the same 2015–2027 record.</span></p>
+<div class=ctl>
+<label><b>Inflation kept by net income, k <span id=v-k></span></b><input type=range id=dl-k min=0 max=1 step=0.05 value=1><small>1.00 keeps net operating income whole in real terms; Berkeley's 1995 standard used 0.65.</small></label>
+<label><b>Floor <span id=v-floor></span></b><input type=range id=dl-floor min=0 max=3 step=0.5 value=1><small>The least any year allows. Mountain View: 2%.</small></label>
+<label><b>Ceiling <span id=v-ceil></span></b><input type=range id=dl-ceil min=4 max=10 step=0.5 value=6><small>The most any year allows. Montgomery County: 6%; the text's fair-return cap: 10%.</small></label>
+<label><b>Tax share of gross rent <span id=v-stax></span></b><input type=range id=dl-stax min=10 max=40 step=1 value=24><small>Placeholder 24% from $4,120 per covered unit. The Assessor's income-and-expense data sets it.</small></label>
+<label><b>13-73 pass-through share <span id=v-pshare></span></b><input type=range id=dl-pshare min=0 max=100 step=10 value=50><small>Share of a tax increase a landlord may pass on under the flat rule. Text: 50%.</small></label>
+<label><b>Pass-through threshold <span id=v-pthr></span></b><input type=range id=dl-pthr min=0 max=10 step=1 value=5><small>Tax increase below which nothing passes through. Text: 5%.</small></label>
+<label><b>Owner-occupier line <span id=v-pct></span></b><input type=range id=dl-pct min=50 max=99 step=1 value=90><small>Percentile of combined assessed holdings above which an owner-occupier's rentals come in. Ring 1: p90.</small></label>
+</div>
+<button class=rst id=dl-reset type=button>Reset to Ring 1</button>
+<div class="cells four">
+<div class=cell><b>2027 cap</b><span class=big id=o-27></span><span id=o-27b></span></div>
+<div class=cell><b>Years above 4%</b><span class=big id=o-over></span><span>Of the 13 rent years 2015–2027, the years the dialed cap would allow more than the flat 4%.</span></div>
+<div class=cell><b>Compounded 2015→2026</b><span class=big id=o-cum></span><span id=o-cumb></span></div>
+<div class=cell><b>Units in</b><span class=big id=o-units></span><span id=o-unitsb></span></div>
+<div class=cell><b>Registry cost a year</b><span class=big id=o-cost></span><span>At Mountain View's $96 to Berkeley's $344 per unit.</span></div>
+<div class="cell dark"><b>In the dark a year without it</b><span class=big id=o-dark></span><span>Households moving into those units at 19.6% a year, with no rent on record.</span></div>
+</div>
+<div class=legend><span><i style="border-color:var(--s1)"></i>Analytic cap, dialed</span><span><i style="border-color:var(--s2)"></i>Flat 4% with dialed pass-through</span><span><i style="border-color:var(--ctx)"></i>CPI-U Northeast</span></div>
+<div id=dl-chart></div>
+<p class=note>Same inputs as the backtest above: CPI-U Northeast and the median tax bill on a non-owner-occupied 2- to 5-family parcel, two prior years; 2027 projected. Other operating costs stay at 30% of gross rent, indexed to CPI. The owner-occupier line is read off the 2025 roll's distribution of combined holdings among the 7,186 owner-occupiers who rent out 10,996 exempt units.</p>
+</section>
+
+<footer>
+<p><b>Sources.</b>
+Providence Rent Stabilization Ordinance, Chapter 13, Article IV, the Council&#8217;s final text (April 2026), as written: <a href="https://council.providenceri.gov/housinghub/rentalmarketregulation/">passed April 16, vetoed April 17, override failed May 15</a>. The override vote: <a href="https://www.oceanstatemedia.org/housing/rent-control-falls-one-vote-short-of-passing-in-providence">Ocean State Media</a>. The mayor-elect&#8217;s timeline: <a href="https://www.bostonglobe.com/2026/11/03/metro/ri-general-election-results-providence-mayor-david-morales/">Boston Globe, Nov. 3, 2026</a>. The coverage count: <a href="../">Rent stabilization</a>.
+2025 Property Tax Roll and Assessor CAMA export.
+ACS 2024 1-year (B25038, B25064, C16002), Providence city.
+<a href="https://rentboard.berkeleyca.gov/sites/default/files/documents/03-20-2025_RSB_ITEM%207B_FY%202025-2026%20Registration%20Fee%20Discussion%20presentation_REVISED.pdf">Berkeley Rent Board FY26 fee</a>.
+<a href="https://www.oaklandca.gov/Community/Housing-Programs-Support/Rent-Adjustment-Program-RAP/For-Property-Owners/Pay-Rent-Adjustment-Program-Fee-Business-Taxes">Oakland RAP fee</a>.
+<a href="https://mountainview.gov/our-city/departments/housing/rent-stabilization/outreach-and-information/faqs">Mountain View CSFRA</a>.
+<a href="https://www.startribune.com/st-paul-budgets-635k-for-rent-control-staff/600156687">St. Paul staffing (Star Tribune)</a>.
+<a href="https://www.montgomerycountymd.gov/DHCA/Resources/Files/Rent_Stabilization_Report_Feb2026.pdf">Montgomery County ORS report, Feb 2026</a>.
+<a href="https://www.wpri.com/health/rhode-island-officially-launches-rental-registry-database/amp">RIDOH rental registry</a>.
+<a href="https://pbn.com/providence-considering-citys-first-ever-rental-registry/">Providence 2023 registry proposal</a>.
+<a href="https://webserver.rilegislature.gov/Statutes/title34/34-18/34-18-37.HTM">R.I. Gen. Laws § 34-18-37</a>.</p>
+<p class=method>Every figure on this site comes from a public record, named where it is used. Where a number is a model rather than a record, it is labeled <span class="tag model">MODEL</span>. Corrections go at the top of the page they correct, dated. Code and data for this page: <a href="data/rings.py">rings.py</a>, <a href="data/tax_side.py">tax_side.py</a>, <a href="data/dark.py">dark.py</a>, <a href="data/fetch_backtest.py">fetch_backtest.py</a>, <a href="data/fetch_acs_hist.py">fetch_acs_hist.py</a>, <a href="data/backtest.py">backtest.py</a>, <a href="data/exemption_distribution.py">exemption_distribution.py</a>, <a href="data/backtest.json">backtest.json</a>, <a href="data/tax_series.json">tax_series.json</a>, <a href="data/dark.json">dark.json</a>, <a href="data/exemption_curve.json">exemption_curve.json</a>, <a href="data/acs_censusreporter.json">acs_censusreporter.json</a>.</p>
+</footer>
+</main>
+<script>
+const C=s=>`<span class=c>${s}</span>`;
+const R={
+1:{t:"Ring 1 · The real deal",what:"A registry of every covered unit's rent, filed at each lease or renewal. A cap computed every year from Providence's own costs. Owner-occupier exemptions set by combined assessed holdings, not unit count: the line is the 90th percentile, about $1M on the 2025 roll. Capital improvements on a schedule written into the text. Overcharges flagged from the registry itself, with complaints on top. Notice in every language spoken by at least 1% of renters. Just cause for ending a tenancy, subject to a legal read on whether state law allows it.",
+ inn:"<span class=big>27,871</span>covered units, each one visible: the 26,165 covered as written, plus 1,706 units whose owner-occupiers hold more than about $1M.",lose:"Nothing structural. The risk is units that never register: Montgomery County had about 26% registered 15 months after launch.",
+ dark:"In principle, no one. In practice, landlords who don't file until someone chases them.",
+ cost:"<span class=big>$2.7–9.6M</span>a year for its 27,871 units, at Mountain View's $96, Oakland's $137 or Berkeley's $344 per unit, plus a one-time registry build. <span class='tag model'>MODEL</span>",
+ pays:"<span class=big>Landlords</span>A per-unit fee into the fund the ordinance already creates (13-86), with no pass-through, as in Mountain View. "+C("The cost-tracking cap treats the fee as an operating cost, so it reaches rents through the formula over time rather than as a line on the lease. Fee-funded, the general fund pays about nothing to run it; the registry build is the one-time cost it would carry."),
+ land:"The cap moves with Providence's costs and taxes, so the squeeze is limited to "+C("the share of net operating income the formula holds back")+". Capital improvements recover on a schedule in the text: recoverable share, years, annual cap, sunset. A per-unit fee and filing at every lease. Backtested 2015–2027, the formula clears 4% only in the three revaluation years (4.9%, 9.3%, 6.2%) and sits under it the other ten.",tax:C("The value hit is smaller because the cap tracks costs, but enforcement is full.")},
+2:{t:"Ring 2 · Units, no rents",what:C("A list of units (owner, address, unit count) with no rent history. It could ride on the state's existing lead registry. Flat 4% cap. Enforcement by complaint."),
+ inn:"<span class=big>26,165</span>covered units on a list, but no rents attached",lose:"Vacancy control in practice: a new tenant can't learn the prior lawful rent. Automatic overcharge detection. Any measurement of whether the law works.",
+ dark:"<span class=big>~5,100 a year</span>Every household that moves into a covered unit, about 20% a year, piling up to "+C("on the order of 12,500 within three years")+". Where they are: the ward map below. <span class='tag model'>MODEL</span>",
+ cost:C("Well under Ring 1: a contact list, not a ledger."),
+ pays:"Landlords, if a per-property fee is set: Providence's 2023 registry proposal charged $30–$500 a year after a free first year. Otherwise the general fund.",
+ land:"A flat 4%, whatever costs do. The tax pass-through covers 50% of any increase above 5% (13-73). Insurance, fuel and capital work go through a fair-return petition. The combined ceiling is 10% a year. Backtested 2015–2027, the 4% ran above cost growth in 10 of 13 years and short of it in 2020, 2023 and 2026.",tax:C("Stricter on paper than a cost-tracking cap, so a larger value effect, unless no one enforces it.")},
+3:{t:"Ring 3 · As written",what:"The council's text: passed in April, vetoed, and expected back in January. Flat 4% cap. Vacancy control written into the text. A five-member board ($52K a year in stipends). An Executive Director and staff. Complaint-driven enforcement. No unit or rent registry. Notices only in languages spoken by 10% or more of residents.",
+ inn:"<span class=big>26,165</span>covered on paper. The city can't say which units they are: the CFO's estimate is under 44% covered; <a href='../'>this site's count</a> is 60–65%.",lose:"The unit list itself, any outreach list, and any way to estimate compliance.",
+ dark:"Ring 2's newcomers, plus tenants who don't know the law exists, plus <strong>2,895</strong> limited-English households who speak neither English nor Spanish, plus anyone who won't file against their landlord.",
+ cost:"<span class=big>~$0.6–1M</span>"+C("a year, on St. Paul's scale")+": St. Paul budgeted $635,527 for five staff in 2022. <span class='tag model'>MODEL</span>",
+ pays:"<span class=big>The general fund</span>The ordinance creates a fund (13-86) but writes no fee into it, so the board's stipends and the Executive Director's staff come out of the city budget until the Council sets one. "+C("That's every taxpayer, including the owners of exempt units."),
+ land:"Ring 2's squeeze, plus a petition queue run by staff the text doesn't size, with capital-improvement rules left to a board that doesn't have to exist until 2027. "+C("And a catch: no increase can be granted while a code violation is open (13-74(f)), even the increase that would pay to fix it."),tax:"30.6% of the levy sits on covered parcels. At St. Paul's 6–7% value effect, about $6.5–7.5M a year shifts onto other taxpayers. "+C("That's an upper bound if enforcement is weak.")+" <span class='tag model'>MODEL</span>"}
+};
+const EV={
+1:"Just cause in the text: a tenancy ends only for listed reasons (nonpayment, breach, owner move-in, substantial rehab, removal from the market). With the registry showing the prior lawful rent, neither path to a reset is open. "+C("Untested: landlord-tenant law is state law (34-18), whether Providence can add just cause under home rule has not been decided, and the Council's text leaves it out (13-77)."),
+2:"No just cause: a landlord can end a month-to-month tenancy on 30 days' notice (§ 34-18-37), and the next tenant has no record of the prior rent. "+C("Non-renewal plus an unverifiable prior rent works as a rent reset."),
+3:"The ordinance says outright that it \"does not create a general requirement of just cause for eviction.\" Non-renewal within six months of a tenant asserting rights is presumed retaliatory (13-77). Outside that window, a landlord can end a month-to-month tenancy on 30 days' notice (R.I. Gen. Laws § 34-18-37). "+C("Paired with no registry, that's a de facto reset.")+" Statewide just-cause bills (H5503/S0212, 2025) were held for further study."};
+const KN={
+1:"<span class=big>Rents</span>Every covered unit's rent every year: the real median rent, vacancy resets, compliance, all by ward. "+C("Providence's median rent is surveyed, never counted: ACS estimates it from a sample, with a margin. This ring is the count."),
+2:"Which units exist and who owns them. Nothing about rents.",
+3:"Only what reaches the board: complaints, petitions, and the Executive Director's annual report. "+C("The city sees disputes, not rents.")};
+const TM={
+1:"<span class=big>~1 year to launch, ~3 to see everything</span>"+C("About a year to pass the text, hire staff, write the rules and stand up the registry. Then two years or more chasing compliance.")+" Montgomery County passed its law in July 2023 and launched its registry portal in September 2024, and about 26% of stabilized units were registered by the end of 2025. See the timeline below. <span class='tag model'>MODEL</span>",
+2:"<span class=big>~6–12 months</span>"+C("A contact list, not a ledger. A data-sharing agreement with RIDOH's existing landlord registry could shortcut most of it.")+" <span class='tag model'>MODEL</span>",
+3:"<span class=big>Hangs on the January vote</span>The text as written seats the board by Jan 1, 2027 (13-82); a January passage would reset that date. "+C("Complaints can start when the board is seated. Petitions wait on regulations, which take months more.")+" St. Paul took effect about six months after its November 2021 vote and was rewritten a year later."};
+for(const k in R){R[k].evict=EV[k];R[k].know=KN[k];R[k].time=TM[k];}
+const P=document.getElementById('panel');
+function show(k){const r=R[k];
+ P.innerHTML=`<h2>${r.t}</h2><p class=what>${r.what}</p><div class=cells>
+ <div class=cell><b>Who's in</b><span>${r.inn}</span></div><div class="cell dark"><b>In the dark</b><span>${r.dark}</span></div>
+ <div class=cell><b>What you lose</b><span>${r.lose}</span></div><div class=cell><b>What the city gets to know</b><span>${r.know}</span></div>
+ <div class=cell><b>Cost to run</b><span>${r.cost}</span></div><div class=cell><b>Who pays it</b><span>${r.pays}</span></div>
+ <div class=cell><b>Landlords' squeeze</b><span>${r.land}</span></div><div class=cell><b>Values and taxes</b><span>${r.tax}</span></div>
+ <div class="cell dark"><b>Non-renewal</b><span>${r.evict}</span></div><div class=cell><b>How long to build</b><span>${r.time}</span></div></div>`;
+ document.querySelectorAll('svg.rings circle').forEach(c=>c.style.opacity=(+c.dataset.k===+k||+c.dataset.k>+k)?1:.35);
+ document.querySelectorAll('.picker button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));}
+document.querySelectorAll('[data-k]').forEach(el=>{el.addEventListener('click',()=>show(el.dataset.k));
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(el.dataset.k)}})});
+show(1);
+const W=[[1,2901,447],[2,1466,320],[3,1943,820],[4,1770,861],[5,1307,516],[6,1627,863],[7,1240,853],[8,1396,1066],[9,1357,1027],[10,1294,824],[11,1098,565],[12,2544,965],[13,2830,917],[14,1798,507],[15,1594,987]];
+document.getElementById('wards').innerHTML=W.map(([w,c,e])=>{const s=e/(c+e);return `<span>Ward ${w}</span><div class=bar><i style="width:${(s*100).toFixed(1)}%"></i></div><span>${Math.round(s*100)}%</span>`}).join('');
+</script>
+<script>
+(function(){
+const D={"years":[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027],"cpi":[0.01375,-0.0011,0.01057,0.0184,0.02158,0.01604,0.01305,0.03902,0.0697,0.03451,0.03382,0.03151,0.04224],"tax":[-0.00526,-0.00526,0.12169,0.00208,0.00622,0.1548,0.00639,0.0,0.16744,0.03831,0.0091,0.15764,0.0032],"w":{"s_tax":0.2403,"s_op":0.3,"s_noi":0.4597},"pass":{"thr":0.05,"share":0.5},"clip":[0.01,0.06],"acs":{"2015":[943.0,27.0],"2016":[915.0,27.0],"2017":[938.0,36.0],"2018":[977.0,57.0],"2019":[1059.0,48.0],"2021":[1218.0,66.0],"2022":[1382.0,89.0],"2023":[1501.0,91.0],"2024":[1429.0,117.0]},"zori":{"2015":1120.9,"2016":1192.2,"2017":1273.5,"2018":1332.4,"2019":1393.0,"2020":1468.7,"2021":1596.5,"2022":1774.5,"2023":1901.8,"2024":2003.2,"2025":2081.3,"2026":2163.0},"taxmed":{"2013":4158,"2014":4136,"2015":4114,"2016":4615,"2017":4625,"2018":4653,"2019":5374,"2020":5408,"2021":5408,"2022":6314,"2023":6556,"2024":6615,"2025":7658,"2026":7682},"cpi_latest":"2026-09"};
+const W=D.w, Y=D.years;
+const f1=Y.map((y,i)=>W.s_op*D.cpi[i]+W.s_tax*D.tax[i]+W.s_noi*D.cpi[i]);
+const f65=Y.map((y,i)=>W.s_op*D.cpi[i]+W.s_tax*D.tax[i]+W.s_noi*0.65*D.cpi[i]);
+const pt=Y.map((y,i)=>D.tax[i]>D.pass.thr?D.pass.share*W.s_tax*(D.tax[i]-D.pass.thr):0);
+const clip=v=>Math.min(Math.max(v,D.clip[0]),D.clip[1]);
+const pct=v=>(v*100).toFixed(1)+'%';
+const S={cap:{n:'Analytic cap',c:'var(--s1)'},flat:{n:'Flat 4%, as written',c:'var(--s2)'},cpi:{n:'CPI-U Northeast',c:'var(--ctx)',ctx:true},
+         acs:{n:'Rents paid (ACS median gross rent, with margin of error)',c:'var(--s7)'},zori:{n:'Asking rents (Zillow ZORI)',c:'var(--s3)'}};
+function cum(vals,from){const out={};let v=100;out[from]=100;Y.forEach((y,i)=>{if(y>from&&y<=2026){v*=1+vals[i];out[y]=v;}});return out;}
+const C={cap:cum(f1,2015),flat:cum(Y.map(()=>0.04),2015),cpi:cum(D.cpi,2015)};
+const acsIdx={},acsMoe={};Object.keys(D.acs).forEach(y=>{acsIdx[y]=100*D.acs[y][0]/D.acs[2015][0];acsMoe[y]=100*D.acs[y][1]/D.acs[2015][0];});
+const zoriIdx={};Object.keys(D.zori).forEach(y=>{zoriIdx[y]=100*D.zori[y]/D.zori[2015];});
+
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function txt(e,s){e.textContent=s;return e;}
+
+/* spec: {xs, series:[{key,name,color,ctx,vals:{x:y}, moe:{x:v}, proj:{x:true}}], y:[lo,hi], ticks:[], fmt, endLabels} */
+function draw(host,spec){
+  host.innerHTML='';
+  const wrap=document.createElement('div');wrap.className='chart';host.appendChild(wrap);
+  const tip=document.createElement('div');tip.className='tip';wrap.appendChild(tip);
+  const svg=el('svg',{tabindex:0,role:'img','aria-label':spec.label});wrap.appendChild(svg);
+  const title=el('title',{},svg);txt(title,spec.label);
+  let cur=-1;
+  function render(){
+    while(svg.lastChild)svg.removeChild(svg.lastChild);
+    txt(el('title',{},svg),spec.label);
+    const Wd=wrap.clientWidth||600, narrow=Wd<560;
+    const H=spec.h||300, ml=44, mr=(spec.endLabels&&!narrow)?128:14, mt=14, mb=30;
+    svg.setAttribute('viewBox',`0 0 ${Wd} ${H}`);svg.setAttribute('width',Wd);svg.setAttribute('height',H);
+    const xs=spec.xs, x0=xs[0], x1=xs[xs.length-1];
+    const X=x=>ml+(x-x0)/(x1-x0)*(Wd-ml-mr), Yy=v=>mt+(spec.y[1]-v)/(spec.y[1]-spec.y[0])*(H-mt-mb);
+    const g=el('g',{class:'grid'},svg);
+    spec.ticks.forEach(t=>{el('line',{x1:ml,x2:Wd-mr,y1:Yy(t),y2:Yy(t)},g);});
+    const ax=el('g',{class:'axis'},svg);
+    spec.ticks.forEach(t=>{txt(el('text',{x:ml-6,y:Yy(t)+4,'text-anchor':'end'},ax),spec.fmt(t));});
+    const step=narrow?2:1;xs.forEach((x,i)=>{if((xs.length-1-i)%step)return;const lab=(spec.xlab&&spec.xlab[x])||String(x);txt(el('text',{x:X(x),y:H-8,'text-anchor':'middle'},ax),lab);});
+    if(spec.zero!==undefined){el('line',{x1:ml,x2:Wd-mr,y1:Yy(spec.zero),y2:Yy(spec.zero),stroke:'var(--mute)','stroke-width':1},svg);}
+    const xh=el('line',{class:'xh',y1:mt,y2:H-mb},svg);
+    const dots=[];
+    spec.series.forEach(s=>{
+      const pts=xs.filter(x=>s.vals[x]!==undefined);
+      let d='';pts.forEach((x,i)=>{d+=(i?'L':'M')+X(x).toFixed(1)+' '+Yy(s.vals[x]).toFixed(1);});
+      el('path',{class:'ln'+(s.ctx?' ctx':''),d,stroke:s.color},svg);
+      if(s.moe){pts.forEach(x=>{const m=s.moe[x];if(!m)return;const gx=X(x);
+        el('line',{class:'wk',x1:gx,x2:gx,y1:Yy(s.vals[x]-m),y2:Yy(s.vals[x]+m),stroke:s.color},svg);
+        el('circle',{class:'dot',cx:gx,cy:Yy(s.vals[x]),r:4,fill:s.color},svg);});}
+      if(s.proj){Object.keys(s.proj).forEach(x=>{if(s.vals[x]!==undefined)el('circle',{class:'proj',cx:X(+x),cy:Yy(s.vals[x]),r:4.5,stroke:s.color},svg);});}
+      if(spec.endLabels&&!narrow){const lx=pts[pts.length-1];s._ly=Yy(s.vals[lx]);s._lx=X(lx);}
+      const c=el('circle',{class:'dot',r:4.5,fill:s.color,opacity:0},svg);dots.push([s,c]);
+    });
+    if(spec.endLabels&&!narrow){ // nudge end labels apart
+      const ls=spec.series.filter(s=>s._ly!==undefined).sort((a,b)=>a._ly-b._ly);
+      for(let i=1;i<ls.length;i++){if(ls[i]._ly-ls[i-1]._ly<15)ls[i]._ly=ls[i-1]._ly+15;}
+      ls.forEach(s=>{if(Math.abs(s._ly-Yy(s.vals[xs.filter(x=>s.vals[x]!==undefined).pop()]))>7){el('line',{x1:s._lx+3,x2:s._lx+10,y1:Yy(s.vals[xs.filter(x=>s.vals[x]!==undefined).pop()]),y2:s._ly,stroke:'var(--mute)','stroke-width':1},svg);}
+        txt(el('text',{class:'end',x:s._lx+13,y:s._ly+4},svg),s.short||s.name);});
+    }
+    function show(i){cur=i;const x=xs[i];xh.setAttribute('x1',X(x));xh.setAttribute('x2',X(x));xh.style.opacity=1;
+      tip.innerHTML='';const b=document.createElement('b');b.textContent=(spec.xlab&&spec.xlab[x])||String(x);tip.appendChild(b);
+      spec.series.forEach(s=>{const v=s.vals[x];const row=document.createElement('div');const key=document.createElement('i');key.style.borderColor=s.color.startsWith('var')?getComputedStyle(host).getPropertyValue(s.color.slice(4,-1)).trim():s.color;row.appendChild(key);
+        const val=document.createElement('span');val.textContent=v===undefined?'—':(spec.tf||spec.fmt)(v)+(s.moe&&s.moe[x]?' ±'+s.moe[x].toFixed(0):'');row.appendChild(val);
+        const nm=document.createElement('small');nm.textContent=s.name;row.appendChild(nm);tip.appendChild(row);});
+      if(spec.extra){const ex=spec.extra(x);if(ex){const sm=document.createElement('small');sm.textContent=ex;sm.style.display='block';sm.style.marginTop='4px';tip.appendChild(sm);}}
+      dots.forEach(([s,c])=>{const v=s.vals[x];if(v===undefined){c.setAttribute('opacity',0);return;}c.setAttribute('cx',X(x));c.setAttribute('cy',Yy(v));c.setAttribute('opacity',1);});
+      tip.style.opacity=1;const tw=tip.offsetWidth;let left=X(x)+14;if(left+tw>Wd-4)left=X(x)-tw-14;tip.style.left=left+'px';tip.style.top=(mt+6)+'px';}
+    function hide(){xh.style.opacity=0;tip.style.opacity=0;dots.forEach(([s,c])=>c.setAttribute('opacity',0));}
+    svg.onpointermove=e=>{const r=svg.getBoundingClientRect();const px=(e.clientX-r.left)*(Wd/r.width);let bi=0,bd=1e9;xs.forEach((x,i)=>{const d=Math.abs(X(x)-px);if(d<bd){bd=d;bi=i;}});show(bi);};
+    svg.onpointerleave=hide;
+    svg.onkeydown=e=>{if(e.key==='ArrowRight'){show(Math.min(xs.length-1,cur<0?0:cur+1));e.preventDefault();}else if(e.key==='ArrowLeft'){show(Math.max(0,cur<0?xs.length-1:cur-1));e.preventDefault();}else if(e.key==='Escape'){hide();cur=-1;}};
+    svg.onblur=hide;
+  }
+  render();new ResizeObserver(()=>render()).observe(wrap);
+}
+
+/* chart 1: year by year */
+const v=(arr)=>{const o={};Y.forEach((y,i)=>o[y]=arr[i]);return o;};
+const xlab={2027:'2027*'};
+draw(document.getElementById('bt-years'),{label:'Allowed rent increase by year, 2015 to 2027, under the flat 4%, the analytic cap and CPI-U Northeast',
+  xs:Y,y:[-0.01,0.10],ticks:[0,0.02,0.04,0.06,0.08,0.10],fmt:v=>(v*100).toFixed(0)+'%',tf:v=>(v*100).toFixed(1)+'%',zero:0,h:300,endLabels:true,xlab,
+  series:[{key:'cap',name:S.cap.n,short:'Analytic cap',color:S.cap.c,vals:v(f1),proj:{2027:true}},
+          {key:'flat',name:S.flat.n,short:'Flat 4%',color:S.flat.c,vals:v(Y.map(()=>0.04))},
+          {key:'cpi',name:S.cpi.n,short:'CPI',color:S.cpi.c,ctx:true,vals:v(D.cpi),proj:{2027:true}}],
+  extra:x=>{const i=Y.indexOf(x);return 'Tax on a typical 2–5 family: '+pct(D.tax[i])+' · with 13-73 pass-through the flat rule allows '+pct(0.04+pt[i])+(x===2027?' · projected':'');}});
+
+/* chart 2: cumulative, 2015 = 100 */
+const xs2=[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026];
+const ySpec={xs:xs2,y:[90,200],ticks:[100,120,140,160,180,200],fmt:v=>v.toFixed(0),h:280,endLabels:true};
+draw(document.getElementById('bt-rules'),Object.assign({},ySpec,{label:'Cumulative allowed rent, 2015 equals 100, under the three rules',
+  series:[{key:'cap',name:S.cap.n,short:'Analytic cap',color:S.cap.c,vals:C.cap},{key:'flat',name:S.flat.n,short:'Flat 4%',color:S.flat.c,vals:C.flat},{key:'cpi',name:S.cpi.n,short:'CPI',color:S.cpi.c,ctx:true,vals:C.cpi}]}));
+draw(document.getElementById('bt-actual'),Object.assign({},ySpec,{label:'Providence rents, 2015 equals 100: ACS median gross rent and Zillow asking rents, with the flat 4% for reference',
+  series:[{key:'zori',name:S.zori.n,short:'Asking rents',color:S.zori.c,vals:zoriIdx},{key:'acs',name:S.acs.n,short:'Rents paid',color:S.acs.c,vals:acsIdx,moe:acsMoe},{key:'flat',name:S.flat.n,short:'Flat 4%',color:S.flat.c,ctx:true,vals:C.flat}]}));
+
+/* table */
+const tb=document.getElementById('bt-table'),btn=document.getElementById('bt-toggle');
+btn.onclick=()=>{const open=tb.hidden;tb.hidden=!open;btn.textContent=open?'Hide the table':'Show the table';btn.setAttribute('aria-expanded',open);};
+const t=document.createElement('table');const th=t.createTHead().insertRow();
+['Rent year','CPI change','Tax change, 2–5 family','Flat 4%','4% + 13-73 pass-through','CPI 100%','CPI 65%','Analytic cap, k=1','Analytic cap, k=0.65','k=1, floor 1% ceiling 6%'].forEach(h=>{const c=document.createElement('th');c.textContent=h;th.appendChild(c);});
+const tbdy=t.createTBody();
+Y.forEach((y,i)=>{const r=tbdy.insertRow();const cells=[String(y)+(y===2027?'*':'')+(y<=2016?'†':''),pct(D.cpi[i]),pct(D.tax[i]),'4.0%',pct(0.04+pt[i]),pct(D.cpi[i]),pct(0.65*D.cpi[i]),pct(f1[i]),pct(f65[i]),pct(clip(f1[i]))];
+  cells.forEach((c,j)=>{const td=r.insertCell();td.textContent=c;if(j===7&&f1[i]>0.04)td.className='hi';});});
+const fr=tbdy.insertRow();['2015→2026, compounded','','',pct(C.flat[2026]/100-1),pct(Y.reduce((a,y,i)=>y>2015&&y<=2026?a*(1.04+pt[i]):a,1)-1),pct(C.cpi[2026]/100-1),pct(Y.reduce((a,y,i)=>y>2015&&y<=2026?a*(1+0.65*D.cpi[i]):a,1)-1),pct(C.cap[2026]/100-1),pct(Y.reduce((a,y,i)=>y>2015&&y<=2026?a*(1+f65[i]):a,1)-1),pct(Y.reduce((a,y,i)=>y>2015&&y<=2026?a*(1+clip(f1[i])):a,1)-1)].forEach(c=>{const td=fr.insertCell();td.textContent=c;td.style.fontWeight='700';});
+tb.appendChild(t);
+window.__bt={D,draw,pct,f1,pt};
+})();
+</script>
+<script>
+(function(){
+const D={"anchor":{"share_moved_2023_or_later":0.29398530762167124,"window_years":1.5,"annual_rate":0.19599020508111417,"raw_5yr_city_mean":0.3918597407440575,"scale":0.5001539701653731,"renter_households_1yr":43560.0,"moved_2023_or_later_1yr":12806.0},"wards":{"1":{"covered":2901,"exempt":447,"rate":0.25154365268479323,"movers_per_year":729.7281364385851,"dark_3yr":0.580724556140777,"dark_5yr":0.7651273872498605,"lep_share":0.04970140144346731,"unlocated_units":0},"2":{"covered":1466,"exempt":320,"rate":0.3338695715671586,"movers_per_year":489.4527919174545,"dark_3yr":0.7044181130667799,"dark_5yr":0.8688415238911259,"lep_share":0.022401023345994097,"unlocated_units":0},"3":{"covered":1943,"exempt":820,"rate":0.25949660972829336,"movers_per_year":504.20191270207397,"dark_3yr":0.5939484677821606,"dark_5yr":0.7773435625244635,"lep_share":0.025078403714388287,"unlocated_units":5},"4":{"covered":1770,"exempt":861,"rate":0.12499647940728366,"movers_per_year":221.24376855089207,"dark_3yr":0.33007003860606887,"dark_5yr":0.48708074583601846,"lep_share":0.1490620240909173,"unlocated_units":0},"5":{"covered":1307,"exempt":516,"rate":0.14549288160549162,"movers_per_year":190.15919625837753,"dark_3yr":0.37605392832540996,"dark_5yr":0.5444055503134886,"lep_share":0.06370564057954546,"unlocated_units":0},"6":{"covered":1627,"exempt":863,"rate":0.1605123974577156,"movers_per_year":261.1536706637033,"dark_3yr":0.40837998144411314,"dark_5yr":0.5830620424934293,"lep_share":0.09821164734262762,"unlocated_units":1},"7":{"covered":1240,"exempt":853,"rate":0.16642073656255105,"movers_per_year":206.3617133375633,"dark_3yr":0.42078379069380767,"dark_5yr":0.5975290751121116,"lep_share":0.23222571951035068,"unlocated_units":0},"8":{"covered":1396,"exempt":1066,"rate":0.16681627970470528,"movers_per_year":232.87552646776857,"dark_3yr":0.42160793416873943,"dark_5yr":0.5984830552162164,"lep_share":0.29007392902971146,"unlocated_units":2},"9":{"covered":1357,"exempt":1027,"rate":0.1200717405972087,"movers_per_year":162.9373519904122,"dark_3yr":0.3186946541684814,"dark_5yr":0.47248316064579765,"lep_share":0.3229416782973696,"unlocated_units":0},"10":{"covered":1294,"exempt":824,"rate":0.208864162142735,"movers_per_year":270.2702258126991,"dark_3yr":0.5048313117119647,"dark_5yr":0.6900759412884411,"lep_share":0.25043385072300484,"unlocated_units":0},"11":{"covered":1098,"exempt":565,"rate":0.14259329927671732,"movers_per_year":156.56744260583562,"dark_3yr":0.3696806788567021,"dark_5yr":0.5366231144783503,"lep_share":0.23934556323636608,"unlocated_units":11},"12":{"covered":2544,"exempt":965,"rate":0.2070227871382889,"movers_per_year":526.6659704798069,"dark_3yr":0.5013657307720849,"dark_5yr":0.686452359013982,"lep_share":0.10964029175766528,"unlocated_units":0},"13":{"covered":2830,"exempt":917,"rate":0.21353655046554998,"movers_per_year":604.3084378175064,"dark_3yr":0.513552885630562,"dark_5yr":0.6991204165706268,"lep_share":0.11581741229592094,"unlocated_units":5},"14":{"covered":1798,"exempt":507,"rate":0.15187191805492398,"movers_per_year":273.0657086627533,"dark_3yr":0.3899234535465219,"dark_5yr":0.561158980045769,"lep_share":0.08241855313503889,"unlocated_units":3},"15":{"covered":1594,"exempt":987,"rate":0.18737991186246888,"movers_per_year":298.6835795087754,"dark_3yr":0.4633851809180626,"dark_5yr":0.6456456488562641,"lep_share":0.1756082245924172,"unlocated_units":0}},"city":{"covered":26165,"movers_per_year":5127.675433214207},"svg":{"width":520,"height":622.8,"paths":{"1":"M348.2 272.7L333.7 249.5L326.0 231.0L319.4 232.5L323.4 242.1L321.3 243.7L312.7 242.5L291.3 251.2L278.2 249.3L271.9 273.5L271.4 279.6L273.7 288.6L280.9 298.2L302.0 317.1L314.9 325.4L333.8 331.8L346.6 332.3L359.4 328.4L367.1 322.5L387.4 361.6L402.0 355.5L400.6 349.3L409.6 327.8L413.0 325.2L433.0 319.2L435.7 319.8L443.0 316.5L445.4 307.2L449.4 298.5L452.5 295.3L453.7 289.9L457.0 286.9L468.3 267.1L472.4 262.7L493.1 226.6L480.7 225.8L481.4 219.5L486.0 208.8L407.5 228.5L378.9 234.0L379.5 239.7L373.2 240.6L375.2 264.0L362.2 265.2L362.3 271.5L348.2 272.7Z","2":"M333.7 249.5L348.2 272.7L362.3 271.5L362.2 265.2L375.2 264.0L373.2 240.6L379.5 239.7L378.9 234.0L407.5 228.5L486.0 208.8L481.4 219.5L480.7 225.8L493.1 226.6L513.0 204.3L516.7 153.0L520.0 128.8L519.5 78.6L508.2 32.7L505.6 30.5L484.9 30.3L471.5 32.7L422.2 34.0L420.4 39.1L426.6 53.4L412.6 59.7L411.6 62.2L422.5 66.2L424.0 69.4L410.8 104.4L421.4 106.3L413.8 130.9L415.8 159.0L405.9 159.2L404.8 155.8L401.9 154.3L387.3 155.7L386.2 180.5L347.8 182.6L325.1 186.2L325.2 200.8L333.5 231.3L326.3 232.1L333.7 249.5Z","3":"M316.3 211.9L319.4 232.5L333.5 231.3L325.2 200.8L325.1 186.2L347.8 182.6L386.2 180.5L387.3 155.7L401.9 154.3L404.8 155.8L405.9 159.2L415.8 159.0L413.8 130.9L421.4 106.3L410.8 104.4L424.0 69.4L422.5 66.2L411.6 62.2L412.6 59.7L426.6 53.4L420.4 39.1L422.2 34.0L347.2 35.9L325.5 66.3L320.7 77.0L318.0 89.7L317.7 152.7L313.4 161.6L298.1 175.6L308.5 198.1L312.2 211.4L316.3 211.9Z","4":"M291.5 188.7L296.8 177.2L313.4 161.6L317.2 154.5L318.2 145.5L317.8 93.2L319.6 80.5L326.5 64.6L347.2 35.9L327.9 36.4L322.3 28.3L318.9 20.2L195.1 0.0L152.9 36.7L179.2 59.6L187.6 57.8L187.8 48.4L211.5 51.7L237.8 60.9L242.5 73.1L249.1 83.8L247.6 84.9L245.5 83.6L243.9 85.8L242.7 84.8L238.9 90.6L236.3 88.4L227.1 99.5L227.7 101.0L222.0 105.9L226.0 110.7L231.4 126.3L233.3 139.8L237.7 136.3L249.8 150.4L252.6 147.9L262.5 157.3L261.7 158.0L266.1 160.6L260.2 171.6L274.0 179.4L275.1 177.1L287.0 176.2L287.0 183.3L290.2 185.2L289.0 187.5L291.5 188.7Z","5":"M81.5 206.9L127.3 201.5L148.2 205.2L167.2 205.5L176.0 203.6L195.7 194.3L202.9 194.5L200.7 185.8L194.4 181.5L201.1 181.0L205.6 176.4L200.0 172.9L202.4 169.0L201.5 168.4L203.2 159.0L208.9 142.8L180.2 138.8L171.4 135.0L165.9 130.5L165.6 147.6L132.4 128.5L132.2 115.4L125.6 85.0L115.6 86.7L117.8 79.6L147.8 74.4L141.8 68.8L133.7 54.2L19.3 157.2L0.0 173.0L3.8 178.7L4.1 182.6L0.0 192.1L4.1 197.3L10.5 201.4L22.0 195.2L33.4 194.3L39.9 194.9L53.0 203.7L59.0 199.5L69.6 199.9L77.2 205.8L81.5 206.9Z","6":"M127.3 201.5L80.4 206.8L69.6 199.9L62.5 199.5L58.0 199.6L53.0 203.7L39.9 194.9L35.9 194.4L24.1 194.6L10.5 201.4L18.2 204.4L25.3 211.2L33.1 211.1L39.4 213.4L40.0 219.9L43.8 229.0L48.1 236.1L51.9 239.2L52.7 242.7L51.7 248.6L54.6 255.6L52.1 258.6L53.1 260.7L65.2 269.2L70.2 277.2L87.2 287.5L93.9 280.1L83.1 277.5L96.1 255.8L110.3 267.3L124.9 269.6L148.0 267.7L149.1 257.8L150.8 258.0L150.9 255.6L148.0 230.8L162.9 229.1L162.3 225.0L170.6 224.1L167.8 205.4L148.2 205.2L127.3 201.5Z","7":"M3.6 262.3L22.1 322.0L24.8 337.8L30.7 355.7L19.5 356.7L24.3 368.7L29.4 376.2L23.9 380.0L22.6 386.9L23.7 386.6L23.4 388.1L17.6 388.3L17.1 396.6L24.5 395.8L28.0 399.4L40.3 389.1L42.2 392.7L39.3 393.5L40.1 395.9L49.1 394.5L52.7 395.9L115.4 386.2L110.4 379.6L102.4 379.3L98.2 362.4L88.5 338.5L112.5 335.4L110.4 321.1L116.0 320.3L116.6 325.1L130.4 323.3L135.3 325.8L136.5 324.3L124.0 311.2L108.0 288.7L101.7 283.4L93.9 280.1L88.1 287.4L83.8 285.9L70.2 277.2L65.2 269.2L53.1 260.7L52.1 258.6L3.6 262.3Z","8":"M198.5 525.8L269.4 526.7L252.4 588.8L275.2 595.2L274.6 597.9L282.5 602.0L289.5 581.3L290.2 574.1L286.0 564.2L280.7 560.1L274.6 558.1L278.4 543.4L277.7 534.7L242.0 450.5L239.0 464.6L225.6 437.1L220.6 431.4L211.5 426.3L212.1 424.9L224.0 431.3L231.1 430.3L232.6 418.3L232.3 405.9L231.2 371.6L229.0 362.7L224.4 364.3L222.2 356.9L217.6 356.2L214.3 347.7L190.8 348.5L193.7 360.0L164.2 370.3L163.4 387.2L165.6 403.0L168.8 406.7L172.4 417.2L171.9 449.7L176.5 472.2L181.2 479.0L182.6 495.0L185.1 504.1L184.9 508.9L198.5 525.8Z","9":"M314.0 622.8L323.9 613.2L330.4 582.8L333.5 583.6L344.9 575.5L345.8 573.4L349.5 574.4L356.4 563.1L360.2 549.0L354.0 532.6L353.9 529.0L344.7 528.9L342.2 527.3L339.9 522.5L335.5 523.3L323.5 520.1L315.4 523.6L311.0 528.1L305.7 526.1L305.1 522.1L307.4 516.4L307.8 511.0L306.3 508.6L303.6 508.9L310.6 504.6L333.8 479.7L282.6 423.7L279.0 414.5L271.0 380.0L231.4 380.1L232.6 418.3L231.1 430.3L224.0 431.3L212.1 424.9L211.5 426.3L220.6 431.4L225.6 437.1L239.0 464.6L242.0 450.5L277.7 534.7L278.4 543.4L274.6 558.1L280.7 560.1L286.0 564.2L290.2 574.1L289.5 581.3L282.5 602.0L298.8 617.5L314.0 622.8Z","10":"M479.8 463.2L452.8 415.9L409.7 381.1L402.0 355.5L387.4 361.6L386.2 358.9L366.9 369.7L350.5 375.6L350.5 384.8L355.8 405.2L299.8 421.9L294.3 404.6L289.8 406.0L290.6 408.5L278.4 412.2L280.5 419.5L283.9 425.5L333.8 479.7L310.6 504.6L303.6 508.9L307.5 509.8L307.4 516.4L305.0 523.8L305.7 526.1L308.8 528.1L311.7 527.6L315.4 523.6L322.8 520.1L335.5 523.3L339.9 522.5L342.6 527.8L345.5 529.1L430.9 525.6L516.1 544.8L489.4 466.1L479.8 463.2Z","11":"M294.3 404.6L299.8 421.9L355.8 405.2L350.5 384.8L350.5 375.6L366.9 369.7L386.2 358.9L367.1 322.5L359.4 328.4L349.9 331.9L337.7 332.3L323.9 329.3L306.9 320.7L280.9 298.2L261.9 309.0L228.6 312.7L236.2 333.3L214.8 347.9L217.6 356.2L222.2 356.9L224.4 364.3L229.0 362.7L231.0 369.0L231.4 380.1L271.0 380.0L278.4 412.2L290.6 408.5L289.8 406.0L294.3 404.6Z","12":"M177.2 259.8L176.7 255.4L181.8 253.7L187.5 247.2L206.0 236.4L244.1 226.1L266.3 230.6L281.8 236.1L278.2 249.3L284.5 250.8L292.9 251.0L312.7 242.5L321.3 243.7L323.4 242.1L318.8 230.0L316.3 211.9L312.2 211.4L308.5 198.1L298.1 175.6L291.5 188.7L289.0 187.5L290.2 185.2L287.0 183.3L287.0 176.2L275.1 177.1L274.0 179.4L260.2 171.6L266.1 160.6L261.7 158.0L262.5 157.3L252.6 147.9L249.8 150.4L237.7 136.3L233.3 139.8L234.5 145.6L223.3 144.3L213.8 175.8L202.4 169.0L200.1 173.2L205.6 176.4L201.1 181.0L194.4 181.5L200.7 185.8L202.9 194.5L195.7 194.3L176.0 203.6L167.8 205.4L170.6 224.1L162.3 225.0L162.9 229.1L148.0 230.8L150.8 258.0L177.2 259.8Z","13":"M171.4 315.8L164.2 370.3L193.7 360.0L190.8 348.5L214.8 347.9L236.2 333.3L228.6 312.7L261.9 309.0L280.9 298.2L273.7 288.6L271.4 277.2L281.8 236.1L266.3 230.6L244.1 226.1L208.2 235.3L187.5 247.2L181.8 253.7L176.7 255.4L177.2 259.8L201.4 261.9L190.0 273.9L174.5 306.3L171.4 315.8Z","14":"M213.8 175.8L223.3 144.3L234.5 145.6L231.4 126.3L226.0 110.7L222.0 105.9L227.7 101.0L227.1 99.5L236.3 88.4L238.9 90.6L242.7 84.8L243.9 85.8L245.5 83.6L247.6 84.9L249.1 83.8L242.5 73.1L237.8 60.9L211.5 51.7L187.8 48.4L187.6 57.8L179.2 59.6L152.9 36.7L133.7 54.2L141.8 68.8L147.8 74.4L117.8 79.6L115.6 86.7L125.6 85.0L132.2 115.4L132.4 128.5L165.6 147.6L165.9 130.5L171.4 135.0L180.2 138.8L208.9 142.8L204.1 155.7L201.5 168.4L213.8 175.8Z","15":"M116.6 325.1L116.0 320.3L110.4 321.1L112.5 335.4L88.5 338.5L98.2 362.4L102.4 379.3L110.4 379.6L115.4 386.2L156.9 380.4L159.5 393.2L165.6 403.0L163.5 388.9L163.5 379.1L165.5 352.4L171.4 315.8L176.5 301.3L188.7 276.0L193.5 269.1L201.4 261.9L149.1 257.8L148.0 267.7L124.9 269.6L110.3 267.3L96.1 255.8L83.1 277.5L97.3 281.1L105.6 286.3L124.0 311.2L136.5 324.3L135.3 325.8L130.4 323.3L116.6 325.1Z"},"labels":{"1":[365.7,283.3],"2":[466.4,141.9],"3":[366.2,141.8],"4":[273.8,96.4],"5":[93.1,132.7],"6":[100.8,240.9],"7":[67.7,330.6],"8":[215.8,475.6],"9":[290.9,492.2],"10":[385.2,444.4],"11":[303.1,360.8],"12":[249.6,196.3],"13":[225.1,302.2],"14":[177.3,108.3],"15":[140.4,330.6]}}};
+const W=D.wards, S=D.svg, NS='http://www.w3.org/2000/svg';
+const B1=[0.15,0.18,0.21,0.26], B2=[0.05,0.10,0.18,0.25];
+const L1=['12–15%','15–18%','18–21%','21–26%','26–34%'], L2=['under 5%','5–10%','10–18%','18–25%','25–33%'];
+const cls=(v,b)=>b.filter(x=>v>=x).length+1;
+const pct=v=>(v*100).toFixed(0)+'%', num=v=>Math.round(v).toLocaleString('en-US');
+function map(id,key,breaks,labels,pre,title){
+  const host=document.getElementById(id);const wrap=document.createElement('div');wrap.className='map';host.appendChild(wrap);
+  const h=document.createElement('h4');h.textContent=title;wrap.appendChild(h);
+  const tip=document.createElement('div');tip.className='dktip';wrap.appendChild(tip);
+  const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${S.width} ${S.height}`);svg.setAttribute('role','img');svg.setAttribute('aria-label',title+' by ward');wrap.appendChild(svg);
+  const t=document.createElementNS(NS,'title');t.textContent=title+', by 2022 council ward';svg.appendChild(t);
+  function show(w,ev){const d=W[w];tip.innerHTML='';const b=document.createElement('b');b.textContent='Ward '+w;tip.appendChild(b);
+    [['Covered units',num(d.covered)],['Move-ins a year',num(d.movers_per_year)],['Re-let each year',pct(d.rate)],['Dark after 3 years',pct(d.dark_3yr)],['Limited English',pct(d.lep_share)]].forEach(([k,v])=>{const r=document.createElement('div');const a=document.createElement('small');a.textContent=k;const s=document.createElement('span');s.textContent=v;r.appendChild(a);r.appendChild(s);tip.appendChild(r);});
+    tip.style.opacity=1;const r=wrap.getBoundingClientRect();let x=(ev?ev.clientX-r.left:r.width/2)+12,y=(ev?ev.clientY-r.top:40)+12;if(x+tip.offsetWidth>r.width)x=Math.max(0,x-tip.offsetWidth-24);tip.style.left=x+'px';tip.style.top=y+'px';}
+  const hide=()=>tip.style.opacity=0;
+  Object.keys(S.paths).forEach(w=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',S.paths[w]);p.setAttribute('fill',`var(--${pre}${cls(W[w][key],breaks)})`);p.setAttribute('tabindex','0');p.setAttribute('role','img');p.setAttribute('aria-label',`Ward ${w}: ${pct(W[w][key])}`);
+    p.onpointermove=e=>show(w,e);p.onpointerleave=hide;p.onfocus=()=>show(w);p.onblur=hide;svg.appendChild(p);});
+  Object.keys(S.labels).forEach(w=>{const [x,y]=S.labels[w];const tx=document.createElementNS(NS,'text');tx.setAttribute('x',x);tx.setAttribute('y',y+5);tx.setAttribute('text-anchor','middle');tx.textContent=w;svg.appendChild(tx);});
+  const lg=document.createElement('div');lg.className='lg';labels.forEach((l,i)=>{const s=document.createElement('span');const i2=document.createElement('i');i2.style.background=`var(--${pre}${i+1})`;s.appendChild(i2);s.appendChild(document.createTextNode(l));lg.appendChild(s);});wrap.appendChild(lg);
+}
+map('dk-churn','rate',B1,L1,'q','Churn: share of covered units re-let each year');
+map('dk-lang','lep_share',B2,L2,'o','Language: households with limited English');
+const wt=document.getElementById('dk-table');const max=Math.max(...Object.values(W).map(d=>d.movers_per_year));
+const head=['Ward','Move-ins a year','','Re-let','Limited English'];head.forEach(h=>{const s=document.createElement('span');s.className='h';s.textContent=h;wt.appendChild(s);});
+Object.keys(W).sort((a,b)=>W[b].movers_per_year-W[a].movers_per_year).forEach(w=>{const d=W[w];
+  const a=document.createElement('span');a.textContent='Ward '+w;const bar=document.createElement('div');bar.className='bar';const i=document.createElement('i');i.style.width=(d.movers_per_year/max*100).toFixed(1)+'%';bar.appendChild(i);
+  const n=document.createElement('span');n.textContent=num(d.movers_per_year);const r=document.createElement('span');r.textContent=pct(d.rate);const l=document.createElement('span');l.textContent=pct(d.lep_share);
+  [a,bar,n,r,l].forEach(x=>wt.appendChild(x));});
+})();
+</script>
+<script>
+(function(){
+const BT=window.__bt; if(!BT) return;
+const D=BT.D, draw=BT.draw, Y=D.years, CURVE={"owners":7186,"exempt_units_held":10996,"curve":[{"p":50,"threshold":541600.0,"owners":3589,"units":6495},{"p":51,"threshold":545700.0,"owners":3519,"units":6384},{"p":52,"threshold":549800.0,"owners":3449,"units":6275},{"p":53,"threshold":554900.0,"owners":3373,"units":6156},{"p":54,"threshold":559300.0,"owners":3304,"units":6046},{"p":55,"threshold":564100.0,"owners":3232,"units":5929},{"p":56,"threshold":568300.0,"owners":3161,"units":5816},{"p":57,"threshold":572600.0,"owners":3086,"units":5692},{"p":58,"threshold":577500.0,"owners":3017,"units":5577},{"p":59,"threshold":583100.0,"owners":2946,"units":5467},{"p":60,"threshold":588400.0,"owners":2874,"units":5356},{"p":61,"threshold":594300.0,"owners":2802,"units":5233},{"p":62,"threshold":599500.0,"owners":2730,"units":5106},{"p":63,"threshold":606100.0,"owners":2657,"units":4995},{"p":64,"threshold":612500.0,"owners":2584,"units":4876},{"p":65,"threshold":619500.0,"owners":2515,"units":4755},{"p":66,"threshold":626400.0,"owners":2443,"units":4640},{"p":67,"threshold":634300.0,"owners":2371,"units":4521},{"p":68,"threshold":640300.0,"owners":2299,"units":4406},{"p":69,"threshold":649800.0,"owners":2227,"units":4284},{"p":70,"threshold":658700.0,"owners":2155,"units":4166},{"p":71,"threshold":667700.0,"owners":2083,"units":4045},{"p":72,"threshold":676000.0,"owners":2012,"units":3932},{"p":73,"threshold":687300.0,"owners":1940,"units":3814},{"p":74,"threshold":701500.0,"owners":1868,"units":3696},{"p":75,"threshold":718400.0,"owners":1796,"units":3578},{"p":76,"threshold":731700.0,"owners":1724,"units":3475},{"p":77,"threshold":745400.0,"owners":1652,"units":3373},{"p":78,"threshold":763600.0,"owners":1580,"units":3266},{"p":79,"threshold":779700.0,"owners":1509,"units":3162},{"p":80,"threshold":793800.0,"owners":1437,"units":3059},{"p":81,"threshold":812100.0,"owners":1365,"units":2946},{"p":82,"threshold":829800.0,"owners":1293,"units":2826},{"p":83,"threshold":847300.0,"owners":1221,"units":2710},{"p":84,"threshold":865300.0,"owners":1149,"units":2578},{"p":85,"threshold":883000.0,"owners":1077,"units":2447},{"p":86,"threshold":903000.0,"owners":1005,"units":2299},{"p":87,"threshold":924100.0,"owners":934,"units":2159},{"p":88,"threshold":946600.0,"owners":862,"units":2018},{"p":89,"threshold":974700.0,"owners":790,"units":1857},{"p":90,"threshold":1003300.0,"owners":718,"units":1706},{"p":91,"threshold":1033200.0,"owners":645,"units":1535},{"p":92,"threshold":1068900.0,"owners":574,"units":1371},{"p":93,"threshold":1114100.0,"owners":503,"units":1212},{"p":94,"threshold":1169100.0,"owners":431,"units":1033},{"p":95,"threshold":1225600.0,"owners":359,"units":860},{"p":96,"threshold":1313100.0,"owners":287,"units":690},{"p":97,"threshold":1434900.0,"owners":215,"units":524},{"p":98,"threshold":1667900.0,"owners":143,"units":347},{"p":99,"threshold":1962200.0,"owners":71,"units":179}]};
+const COVERED=26165, TURN=0.196, FEES=[96,344], OPS=0.30;
+const DEF={k:1,floor:1,ceil:6,stax:24,pshare:50,pthr:5,pct:90};
+const q=id=>document.getElementById(id);
+const pct1=v=>(v*100).toFixed(1)+'%', pct0=v=>(v*100).toFixed(0)+'%', num=v=>Math.round(v).toLocaleString('en-US');
+function read(){return {k:+q('dl-k').value,floor:+q('dl-floor').value/100,ceil:+q('dl-ceil').value/100,stax:+q('dl-stax').value/100,pshare:+q('dl-pshare').value/100,pthr:+q('dl-pthr').value/100,pct:+q('dl-pct').value};}
+function compute(s){
+  const snoi=1-s.stax-OPS;
+  const cap=Y.map((y,i)=>Math.min(Math.max(OPS*D.cpi[i]+s.stax*D.tax[i]+snoi*s.k*D.cpi[i],s.floor),s.ceil));
+  const flat=Y.map((y,i)=>0.04+(D.tax[i]>s.pthr?s.pshare*s.stax*(D.tax[i]-s.pthr):0));
+  const cum=a=>Y.reduce((v,y,i)=>y>2015&&y<=2026?v*(1+a[i]):v,1)-1;
+  const row=CURVE.curve.find(c=>c.p===s.pct)||CURVE.curve[CURVE.curve.length-1];
+  const units=COVERED+row.units;
+  return {cap,flat,cumCap:cum(cap),cumFlat:cum(flat),over:cap.filter(v=>v>0.04).length,cap27:cap[Y.indexOf(2027)],flat27:flat[Y.indexOf(2027)],row,units,cost:[units*FEES[0],units*FEES[1]],dark:units*TURN};
+}
+function show(){
+  const s=read(), r=compute(s);
+  q('v-k').textContent=s.k.toFixed(2); q('v-floor').textContent=pct1(s.floor); q('v-ceil').textContent=pct1(s.ceil); q('v-stax').textContent=pct0(s.stax);
+  q('v-pshare').textContent=pct0(s.pshare); q('v-pthr').textContent=pct0(s.pthr); q('v-pct').textContent='p'+s.pct+' · $'+num(r.row.threshold/1000)+'K';
+  q('o-27').textContent=pct1(r.cap27); q('o-27b').textContent='The flat rule with your pass-through: '+pct1(r.flat27)+'.';
+  q('o-over').textContent=r.over+' of 13'; q('o-cum').textContent='+'+pct0(r.cumCap); q('o-cumb').textContent='Flat 4% with your pass-through: +'+pct0(r.cumFlat)+'. CPI: +33%. Rents paid: +52%.';
+  q('o-units').textContent=num(r.units); q('o-unitsb').textContent=num(r.row.owners)+' owner-occupiers above $'+num(r.row.threshold)+' lose the exemption; '+num(r.row.units)+' units join the 26,165.';
+  q('o-cost').textContent='$'+(r.cost[0]/1e6).toFixed(1)+'–'+(r.cost[1]/1e6).toFixed(1)+'M'; q('o-dark').textContent='~'+num(Math.round(r.dark/100)*100);
+  const v=a=>{const o={};Y.forEach((y,i)=>o[y]=a[i]);return o;};
+  draw(q('dl-chart'),{label:'Allowed increase by year under the dialed cap, the flat 4% with the dialed pass-through, and CPI-U Northeast',
+    xs:Y,y:[-0.01,0.10],ticks:[0,0.02,0.04,0.06,0.08,0.10],fmt:x=>(x*100).toFixed(0)+'%',tf:x=>(x*100).toFixed(1)+'%',zero:0,h:280,endLabels:true,xlab:{2027:'2027*'},
+    series:[{key:'cap',name:'Analytic cap, dialed',short:'Dialed cap',color:'var(--s1)',vals:v(r.cap),proj:{2027:true}},
+            {key:'flat',name:'Flat 4% with dialed pass-through',short:'Flat 4% + pass',color:'var(--s2)',vals:v(r.flat)},
+            {key:'cpi',name:'CPI-U Northeast',short:'CPI',color:'var(--ctx)',ctx:true,vals:v(D.cpi),proj:{2027:true}}]});
+}
+document.querySelectorAll('.dl input[type=range]').forEach(el=>el.addEventListener('input',show));
+q('dl-reset').onclick=()=>{q('dl-k').value=DEF.k;q('dl-floor').value=DEF.floor;q('dl-ceil').value=DEF.ceil;q('dl-stax').value=DEF.stax;q('dl-pshare').value=DEF.pshare;q('dl-pthr').value=DEF.pthr;q('dl-pct').value=DEF.pct;show();};
+show();
+})();
+</script>
+</body></html>
