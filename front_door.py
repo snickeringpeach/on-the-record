@@ -34,6 +34,7 @@ def render(page, e, SITE, DATELINE):
          '<h1>Providence&#8217;s 311, on the Record</h1>',
          '<p class="deck">What the City&#8217;s service-request system publishes, what its form asks of a resident, and who files. Counted from the City&#8217;s own site.</p>',
          '<p class="byline">By Liam Freaney · from 311.providenceri.gov, Boston&#8217;s open 311 data and the Census Bureau</p>',
+         '<p><a href="vote/">Providence&#8217;s 311 vote, counted</a>: the 32,559 reports in the City&#8217;s case export, by type, ward and month, and what became of each.</p>',
          '<div class="big">'
          f'<div><b>{N(otot)}</b><span>cases this year in the City&#8217;s six largest channels</span></div>'
          f'<div><b>{N(od.get("Web", 0))}</b><span>logged as &#8220;Web&#8221;; the site&#8217;s New Request button leads to a sign-in</span></div>'
