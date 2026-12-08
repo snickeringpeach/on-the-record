@@ -1,0 +1,282 @@
+#!/usr/bin/env python3
+"""Write to Providence's 311 in a sentence: the page for /311/desk/ (Dec 8 2026, Claude for Liam, on "continue building 311").
+
+The app on top of the count (/311/vote/), per his Dec 3 plan (snapshot first, app on top). A resident writes the problem
+in a sentence; the page shows which of the City's case types it matches (a word match against the City's own names and
+descriptions: matcher.js, tested in ../../../pvd311/desk/RESULTS.md), which department handled reports of that type and
+what became of them (the City's export, APRA 26-2498), takes an optional offer, and writes the email to PVD311 for the
+resident to send. Nothing typed leaves the page except in that email. Aggregates only.
+
+HELD. Lives in drafts/ (untracked; ./deploy ignores it).
+  python3 drafts/311-desk/desk311.py preview  -> out/ (as the site would serve it) and out/311-desk-preview.html (one file)
+Refresh the data from ../../../pvd311/desk (count_desk.py, matcher.js) before a release. Release only on Liam's yes.
+"""
+import json, pathlib, shutil, sys, html
+
+HERE = pathlib.Path(__file__).resolve().parent
+RELEASED = (HERE / "build.py").exists()
+ROOT = HERE if RELEASED else HERE.parent.parent
+DATA = (HERE / "data" / "311-desk.json") if RELEASED else (HERE / "311-desk.json")
+MATCHER = (HERE / "data" / "311-desk-matcher.js") if RELEASED else (HERE / "matcher.js")
+RELEASE = True 
+TO = "pvd311@providenceri.gov"
+E2 = "https://ecori.org/most-people-think-a-311-is-a-number-where-you-complain/"
+HOME = "https://www.providenceri.gov/"
+
+STYLE = """<style>
+.dk .dk-alt{font:400 15px/22px var(--sans);margin:12px 0 0}
+.dk-emerg{font:600 14px/20px var(--sans);color:var(--record);margin:0 0 20px}
+.dk label.f{display:block;font:600 15px/22px var(--sans);margin:18px 0 6px}
+.dk .hint{font:400 13px/19px var(--sans);color:var(--muted);margin:6px 0 0}
+.dk textarea,.dk input[type=text],.dk input[type=tel],.dk select{width:100%;font:400 17px/25px var(--serif);padding:10px 12px;border:1px solid var(--rule);border-radius:2px;background:var(--raised);color:var(--ink)}
+.dk textarea{min-height:110px;resize:vertical}
+.dk .row{display:flex;gap:8px;align-items:stretch}.dk .row input{flex:1}
+.dk-btn{font:600 15px/20px var(--sans);padding:10px 14px;border:1px solid var(--ink);border-radius:2px;background:var(--ink);color:var(--paper);cursor:pointer;white-space:nowrap}
+.dk-btn.alt{background:var(--raised);color:var(--harbor);border-color:var(--rule)}
+.dk-btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+.dk-cards{margin:8px 0 0}
+.dk-card{display:block;border:1px solid var(--rule);background:var(--raised);padding:12px 14px;margin:0 0 10px;cursor:pointer}
+.dk-card.on{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--ink)}
+.dk-card input{margin:0 8px 0 0;vertical-align:-1px}
+.dk-card b{font:600 16px/22px var(--sans)}
+.dk-card .who,.dk-card .what{font:400 13px/19px var(--sans);color:var(--ink);margin:6px 0 0}
+.dk-card .city{font:400 13px/19px var(--serif);color:var(--muted);margin:6px 0 0}
+.dk-bar{display:flex;height:8px;margin:6px 0 0;max-width:320px}.dk-bar i{display:block;height:8px}
+.dk-bar .r{background:var(--ink)}.dk-bar .c{background:var(--record)}.dk-bar .o{background:#a9a59c}
+.dk-mail{background:var(--raised);border:1px solid var(--rule);padding:12px 14px;font:400 14px/21px var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0}
+.dk-note{font:500 13px/19px var(--sans);color:var(--record);margin:8px 0 0}
+.dk details summary{font:600 14px/20px var(--sans)}
+.cmark{background:#fff1b8}
+</style>"""
+
+SCRIPT = r"""<script>
+(function(){
+ "use strict";
+ var TO="__TO__", D=null, IDX=null, chosen=null, lastTop=[], picked=false;
+ var $=function(id){return document.getElementById(id)};
+ var txt=$("dk-what"), where=$("dk-where"), offer=$("dk-offer"), nm=$("dk-name"), ph=$("dk-phone");
+ var cards=$("dk-cards"), all=$("dk-all"), mail=$("dk-mail"), note=$("dk-wherenote"), longnote=$("dk-long");
+ function f(n){return Number(n).toLocaleString("en-US")}
+ function pc(a,b){return b?Math.round(100*a/b)+"%":"0%"}
+ function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+ function byName(n){for(var i=0;i<D.types.length;i++)if(D.types[i].name===n)return D.types[i];return null}
+ function bar(t){var b=el("span","dk-bar"),n=t.cases||1;[["r",t.resolved],["c",t.cm],["o",t.open]].forEach(function(p){var i=el("i",p[0]);i.style.width=(100*p[1]/n)+"%";b.appendChild(i)});return b}
+ function card(t,label){
+  var c=el("label","dk-card"+(chosen===t.name?" on":"")),r=el("input");r.type="radio";r.name="dk-type";r.value=t.name;r.checked=chosen===t.name;
+  r.addEventListener("change",function(){chosen=t.name;picked=true;mark();mailbox()});
+  c.appendChild(r);c.appendChild(el("b",null,label||t.name));
+  if(t.cases){
+   var who;
+   if(!t.depts.length)who="No department on the record for these reports.";
+   else if(t.depts[0][1]>=t.cases/2)who="Usually handled by "+t.depts[0][0]+" ("+f(t.depts[0][1])+" of "+f(t.cases)+" reports)"+(t.depts[1]?"; also "+t.depts[1][0]+" ("+f(t.depts[1][1])+")":"")+".";
+   else who="Handled by "+t.depts.slice(0,2).map(function(d){return d[0]+" ("+f(d[1])+")"}).join(" and ")+(t.no_dept?"; no department on the record for "+f(t.no_dept)+" of the "+f(t.cases):"")+".";
+   c.appendChild(el("div","who",who));
+   c.appendChild(el("div","what","Since March 2025: "+f(t.cases)+" reports. "+pc(t.resolved,t.cases)+" marked Resolved, "+pc(t.cm,t.cases)+" cancelled or merged, "+pc(t.open,t.cases)+" not closed."));
+   c.appendChild(bar(t));
+  } else c.appendChild(el("div","what","No reports of this type in the City's record since March 2025."));
+  if(t.description)c.appendChild(el("div","city","The City's description: “"+t.description+"”"));
+  return c;
+ }
+ function suggest(){
+  var q=txt.value.trim(), top=[];
+  if(q.split(/\s+/).length>=2){top=DeskMatcher.rank(IDX,q).filter(function(x){return x.score>0}).slice(0,3)}
+  var names=top.map(function(x){return x.name});
+  if(names.join("|")!==lastTop.join("|")){
+   lastTop=names;
+   if(!picked||(names.indexOf(chosen)<0&&chosen!==D.catch_all.name&&!all.value)){picked=false;chosen=top.length&&top[0].score>=2?top[0].name:(q?D.catch_all.name:null)}
+  }
+  cards.innerHTML="";
+  if(!q&&!all.value){picked=false;chosen=null;cards.appendChild(el("p","hint","Write a sentence above and the City's closest case types appear here."));return}
+  if(all.value&&names.indexOf(all.value)<0){var pt=byName(all.value);if(pt)cards.appendChild(card(pt))}
+  top.forEach(function(x){var t=byName(x.name);if(t)cards.appendChild(card(t))});
+  var ca=byName(D.catch_all.name)||{name:D.catch_all.name,description:"",cases:0,depts:[]};
+  var cc=card(ca,"None of these: send it as “I do not know how to classify my issue”");
+  var k=D.catch_all;
+  cc.appendChild(el("div","what","Of the "+f(k.with_place.cases)+" reports of this kind with a place on the map, "+pc(k.with_place.resolved,k.with_place.cases)+" were marked Resolved; of the "+f(k.no_point.cases)+" without one, "+pc(k.no_point.cm,k.no_point.cases)+" were cancelled or merged."));
+  cards.appendChild(cc);
+ }
+ function body(){
+  var t=chosen||"", lines=[];
+  lines.push(txt.value.trim()||"[what's wrong]");lines.push("");
+  lines.push("Where: "+(where.value.trim()||"[address or nearest corner]"));
+  if(t)lines.push("Case type: "+(t===D.catch_all.name?"I do not know how to classify my issue":t));
+  if(offer.value.trim()){lines.push("");lines.push("I can fix this myself: "+offer.value.trim())}
+  lines.push("");lines.push("Please reply with a case number.");
+  if(nm.value.trim()||ph.value.trim()){lines.push("");if(nm.value.trim())lines.push(nm.value.trim());if(ph.value.trim())lines.push(ph.value.trim())}
+  return lines.join("\r\n");
+ }
+ function subject(){
+  var t=chosen&&chosen!==D.catch_all.name?chosen:"Report", w=where.value.trim();
+  if(w.length>60)w=w.slice(0,57)+"...";
+  return "311: "+t+(w?" — "+w:"");
+ }
+ function href(){return "mailto:"+TO+"?subject="+encodeURIComponent(subject())+"&body="+encodeURIComponent(body())}
+ function mark(){Array.prototype.forEach.call(cards.querySelectorAll(".dk-card"),function(c){var r=c.querySelector("input");r.checked=(r.value===chosen);c.classList.toggle("on",r.checked)})}
+ function draw(){suggest();mark();mailbox()}
+ function mailbox(){
+  mail.textContent="To: "+TO+"\nSubject: "+subject()+"\n\n"+body().replace(/\r\n/g,"\n");
+  $("dk-send").setAttribute("href",href());
+  var ft=chosen?byName(chosen):null, fa=$("dk-formalt");
+  if(ft&&ft.guid){fa.style.display="";$("dk-formtype").textContent="\u201c"+(ft.name===D.catch_all.name?"I do not know how to classify my issue":ft.name)+"\u201d";$("dk-formlink").setAttribute("href","https://311.providenceri.gov/guest-support/request/?case_typeid="+ft.guid+"&case_typename="+encodeURIComponent(ft.name))}
+  else fa.style.display="none";
+  note.style.display=(txt.value.trim()&&!where.value.trim())?"":"none";
+  longnote.style.display=href().length>1900?"":"none";
+ }
+ function start(data){
+  D=data;IDX=DeskMatcher.build(D.types.map(function(t){return{name:t.name,description:t.description,cases:t.cases}}));
+  D.types.slice().sort(function(a,b){return a.name<b.name?-1:1}).forEach(function(t){var o=el("option",null,t.name);o.value=t.name;all.appendChild(o)});
+  all.addEventListener("change",function(){if(all.value){chosen=all.value;picked=true}else{picked=false}lastTop=[];draw()});
+  var timer=null;txt.addEventListener("input",function(){clearTimeout(timer);timer=setTimeout(draw,120)});
+  [where,offer,nm,ph].forEach(function(x){x.addEventListener("input",mailbox)});
+  $("dk-copy").addEventListener("click",function(){
+   var s="To: "+TO+"\nSubject: "+subject()+"\n\n"+body().replace(/\r\n/g,"\n"), b=$("dk-copy");
+   function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy the text"},1600)}
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(ok,function(){});
+   else{var t=el("textarea");t.value=s;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(t)}
+  });
+  $("dk-loc").addEventListener("click",function(){
+   var b=$("dk-loc");if(!navigator.geolocation){b.textContent="Not available";return}
+   b.textContent="Finding you...";
+   navigator.geolocation.getCurrentPosition(function(p){
+    var la=p.coords.latitude.toFixed(5),lo=p.coords.longitude.toFixed(5);
+    where.value="Near "+la+", "+lo+" (map: https://www.openstreetmap.org/?mlat="+la+"&mlon="+lo+"#map=19/"+la+"/"+lo+")";
+    b.textContent="Use where I am";
+    $("dk-out").style.display=(la<41.77||la>41.87||lo<-71.48||lo>-71.37)?"":"none";
+    mailbox();
+   },function(){b.textContent="Use where I am";$("dk-locfail").style.display=""},{enableHighAccuracy:true,timeout:15000});
+  });
+  $("dk-form").style.display="";draw();
+ }
+ if(window.DESK_DATA)start(window.DESK_DATA);
+ else fetch("data/desk.json").then(function(r){return r.json()}).then(start);
+})();
+</script>"""
+
+
+def render(page, e, SITE, DATELINE, preview=False):
+    if not (RELEASE or preview):
+        raise SystemExit("desk311: HELD. RELEASE is False until Liam says ship it.")
+    d = json.load(open(DATA, encoding="utf-8"))
+    N = lambda x: f"{x:,}"
+    P = lambda a, b: f"{a / b:.0%}"
+    C = (lambda s: f'<span class="cmark">{s}</span>') if preview else (lambda s: s)
+    ch = d["channel"]; wp = d["web_place"]
+    em, phn, web = ch["Email"], ch["Phone"], ch["Web"]
+    b = [STYLE, '<main class="dk"><div class="dateline">PROVIDENCE · DEC. 8, 2026</div>',
+         f'<h1>{C("Write to Providence&#8217;s 311 in a Sentence")}</h1>',
+         '<p class="deck">Say what&#8217;s wrong the way you&#8217;d tell a neighbor. This page shows which City team handles reports like yours and what became of them, '
+         'lets you offer to fix it, and writes the email to PVD311 for you to send, or opens the City&#8217;s own form with the case type already chosen.</p>',
+         '<p class="byline">By Liam Freaney · built on the City of Providence&#8217;s PVD311 case export (APRA request 26-2498) and the case types on its PVD311 form</p>',
+         '<p class="dk-emerg">For an emergency, call 911.</p>',
+         '<noscript><p>This page needs JavaScript. You can still write to PVD311 at '
+         f'<a href="mailto:{TO}">{TO}</a> or call 3-1-1.</p></noscript>',
+         '<div id="dk-form" style="display:none">',
+         '<label class="f" for="dk-what">What&#8217;s wrong?</label>',
+         '<textarea id="dk-what" maxlength="2000" placeholder="Example: a pole broke off and a piece of metal is sticking out of the road."></textarea>',
+         '<p class="hint">The match works in English.</p>',
+         '<label class="f" for="dk-where">Where?</label>',
+         '<div class="row"><input type="text" id="dk-where" maxlength="300" placeholder="Street address or the nearest corner" autocomplete="street-address">'
+         '<button type="button" class="dk-btn alt" id="dk-loc">Use where I am</button></div>',
+         f'<p class="dk-note" id="dk-wherenote" style="display:none">Add a place. Of the {N(wp["no_point"]["cases"])} reports filed on the City&#8217;s website with no place on the map, '
+         f'{P(wp["no_point"]["cm"], wp["no_point"]["cases"])} were cancelled or merged.</p>',
+         '<p class="dk-note" id="dk-out" style="display:none">That location looks like it&#8217;s outside Providence.</p>',
+         '<p class="dk-note" id="dk-locfail" style="display:none">Couldn&#8217;t get your location. Type the address or the nearest corner.</p>',
+         '<p class="hint">Your location goes only into the email you send.</p>',
+         '<h2>Which City team handles it</h2>',
+         '<p>The closest of the City&#8217;s case types to what you wrote, with what the City&#8217;s own record shows about reports of each type. Pick one.</p>',
+         '<div class="dk-cards" id="dk-cards" aria-live="polite"></div>',
+         '<label class="f" for="dk-all">Or pick from all of the City&#8217;s case types</label>',
+         '<select id="dk-all"><option value="">All case types, A to Z</option></select>',
+         '<h2>Can you fix it yourself?</h2>',
+         f'<p>Optional. Say what you&#8217;d do, and for how much, if anything. The City&#8217;s form has no place for an offer: none of its {len(d["types"])} case types takes one. It goes in your email.</p>',
+         '<label class="f" for="dk-offer">Your offer</label>',
+         '<textarea id="dk-offer" maxlength="600" placeholder="Example: I can clear the drain this weekend; no charge."></textarea>',
+         '<h2>Send it</h2>',
+         '<label class="f" for="dk-name">Your name (optional)</label><input type="text" id="dk-name" maxlength="80" autocomplete="name">',
+         '<label class="f" for="dk-phone">Phone (optional)</label><input type="tel" id="dk-phone" maxlength="30" autocomplete="tel">',
+         '<p class="hint">PVD311 reaches out for missing details when it has a way to reach you.</p>',
+         '<div class="dk-btns"><a class="dk-btn" id="dk-send" href="mailto:' + TO + '" rel="nofollow" style="text-decoration:none">Write the email</a>'
+         '<button type="button" class="dk-btn alt" id="dk-copy">Copy the text</button></div>',
+         '<p class="hint">Add your photo to the email before you send it.</p>',
+         '<p class="dk-alt" id="dk-formalt" style="display:none">' + C('Or file it on the City&#8217;s own guest form, with <b id="dk-formtype"></b> already chosen:') + ' <a id="dk-formlink" href="https://311.providenceri.gov/guest-support/request/" rel="nofollow">open the City&#8217;s form</a>. '
+         + C('No account needed. You give the place on its map or by address and type a code from an image. It takes no photo, and what you wrote here doesn&#8217;t carry over.') + '</p>',
+         '<p class="dk-note" id="dk-long" style="display:none">This is long for an email opened from a page. If it comes out cut off, use Copy the text and paste it into an email.</p>',
+         '<div class="dk-mail" id="dk-mail"></div>',
+         '</div>']
+
+    b.append('<h2>Why email</h2>')
+    b.append(f'<p>The City lists <a href="mailto:{TO}">{TO}</a> on its <a href="{HOME}">homepage</a> for anyone having trouble with the PVD311 site. '
+             f'Its own record shows {N(em["cases"])} reports logged as arriving by email since March 2025. {P(em["resolved"], em["cases"])} are marked Resolved, '
+             f'about the same as reports made by phone ({P(phn["resolved"], phn["cases"])}), against {P(web["resolved"], web["cases"])} of reports made on the website.</p>')
+    b.append(f'<p>On the website, most of the difference is reports with no place on the map. {P(wp["no_point"]["cm"], wp["no_point"]["cases"])} of those '
+             f'({N(wp["no_point"]["cases"])}) were cancelled or merged, against {P(wp["with_place"]["cm"], wp["with_place"]["cases"])} of the website reports that had one.</p>')
+    b.append('<p class="cite">Source: PVD311 case export, APRA request 26-2498, cases opened March 10, 2025, to Nov. 12, 2026; the City of Providence homepage.</p>')
+
+    b.append(f'<h2>{C("What happens after you send it")}</h2>')
+    b.append('<p>' + C('The City&#8217;s PVD311 user guide, released to me under APRA request 26-2497, sets out the steps.') + ' ' + C('A report that arrives by email is entered as a case by PVD311 staff.') + ' '
+             'Once they have checked it, the system emails the person who reported it, if there is an address to write to, and staff route the case to a department. '
+             'When the department has finished, it marks the case &#8220;Department Responded,&#8221; and PVD311 closes it as Resolved. That is what &#8220;marked Resolved&#8221; means on this page.</p>')
+    b.append('<p class="cite">Source: Providence 311 User Guide, version 2.2 (Oct. 5, 2026), &#8220;Case Processes and Workflow&#8221; and &#8220;Updates 2025-2026&#8221;; released by the City of Providence on Nov. 13, 2026.</p>')
+
+    b.append(f'<h2>{C("What this page does and doesn&#8217;t do")}</h2><ul class="open">'
+             '<li>It doesn&#8217;t file anything. You send the email, from your own account, or file on the City&#8217;s form yourself, and the City decides what to do with it.</li>'
+             '<li>Nothing you type leaves this page except in that email; the link to the City&#8217;s form carries only the case type. The site counts visits to its pages; it doesn&#8217;t read or keep what you type here.</li>'
+             f'<li>The match is a comparison of your words with the names and descriptions the City gives its {len(d["types"])} case types. No AI model is involved. '
+             'Providence&#8217;s records don&#8217;t include what residents wrote, so it was tested on 588 reports residents wrote to New Haven&#8217;s 311 system, '
+             'held back while it was tuned: the right type was among the three shown for 66%, and first for 45%. Residents there had picked a category before writing, '
+             'so their words often leave out what it said; here your sentence is all there is.</li>'
+             '<li>&#8220;What became of them&#8221; doesn&#8217;t include how long it took: the export gives a resolution date for 447 of the 25,520 reports marked Resolved.</li>'
+             f'<li>The offer is from an argument I made in an <a href="{E2}">ecoRI News column</a> (opinion): that 311 should take offers as well as complaints.</li></ul>')
+
+    b.append('<h2>Method</h2>')
+    b.append(f'<p>The record is &#8220;All Cases - APRA26-2498.xlsx,&#8221; released to me by the City of Providence on Nov. 14, 2026. The counts cover the {N(d["cases"])} reports '
+             'opened on the City&#8217;s current system from March 10, 2025, to Nov. 12, 2026, as on <a href="../vote/">Providence&#8217;s 311 vote, counted</a>. '
+             'A type&#8217;s department is the department on its case records; some carry none. The case types and their descriptions are the City&#8217;s, from the PVD311 form. '
+             'The link to the City&#8217;s guest form uses each case type&#8217;s id from the City&#8217;s list of active case types and the link format in its PVD311 user guide, '
+             'both released to me under APRA request 26-2497 on Nov. 13, 2026. '
+             'Counts only: no addresses, case numbers or map points are published here.</p>')
+    b.append('<h2>Data</h2><p><a href="data/desk.json">desk.json</a>: every count on this page. <a href="matcher.js">matcher.js</a>: the match, in full.</p></main>')
+    b.append("<!--DESK_DATA-->" + SCRIPT.replace("__TO__", TO))
+
+    out = SITE / "311" / "desk"; (out / "data").mkdir(parents=True, exist_ok=True)
+    shutil.copy(DATA, out / "data" / "desk.json")
+    shutil.copy(MATCHER, out / "matcher.js")
+    head_extra = '<script src="matcher.js"></script>'
+    html_ = page("Write to Providence’s 311 in a sentence — Providence, on the record",
+                 "Say what's wrong in a sentence: see which City team handles it and what became of reports like it, offer to fix it, and send it to PVD311.",
+                 "../../", "".join(b), "311/desk/")
+    assert html_.count("</head>") == 1
+    html_ = html_.replace("</head>", head_extra + "</head>", 1)
+    (out / "index.html").write_text(html_)
+    return dict(types=len(d["types"]), cases=d["cases"])
+
+
+def preview():
+    src = (ROOT / "build.py").read_text()
+    head = src.split("# ---------------------------------------------------------------- data")[0]
+    ns = {"__file__": str(ROOT / "build.py"), "__name__": "build_head"}
+    exec(compile(head, "build.py", "exec"), ns)
+    out = HERE / "out"
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir()
+    (out / "style.css").write_text(ns["CSS"])
+    z = render(ns["page"], ns["e"], out, ns["DATELINE"], preview=True)
+    h = (out / "311/desk/index.html").read_text()
+    link = '<link rel="stylesheet" href="../../style.css">'
+    tag = '<script src="matcher.js"></script>'
+    assert h.count(link) == 1 and h.count(tag) == 1 and h.count("<!--DESK_DATA-->") == 1 and h.count("<body>") == 1
+    one = (h.replace(link, "<style>" + ns["CSS"] + "</style>")
+            .replace(tag, "<script>" + MATCHER.read_text() + "</script>")
+            .replace("<!--DESK_DATA-->", "<script>window.DESK_DATA=" + DATA.read_text() + ";</script>")
+            .replace("<body>", '<body><div style="background:#b3261e;color:#fff;font:700 13px/18px system-ui,sans-serif;padding:8px 16px;text-align:center">'
+                               'PREVIEW · not published · highlighted lines are Claude&#8217;s wording or framing</div>'))
+    (out / "311-desk-preview.html").write_text(one)
+    return z
+
+
+if __name__ == "__main__":
+    if (sys.argv[1:] or [""])[0] == "preview":
+        print("preview", preview(), "->", HERE / "out")
+    else:
+        print(__doc__)
