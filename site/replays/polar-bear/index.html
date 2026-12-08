@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Polar bear replay, 1979–2026</title><meta name="author" content="Liam Freaney"><link rel="canonical" href="https://providenceontherecord.org/replays/polar-bear/">
 <style>
+/* atlas-kit base theme (B1923), lifted from bear-atlas/out/index.html as published Nov 17. */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0a1620;color:#e6edf3;font:13px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow:hidden}
 #app{display:flex;flex-direction:column;height:100dvh}
@@ -42,6 +43,7 @@ button:active{background:#22394b}
 .sheet a{color:#8fc7ea}
 .sheet .x{float:right}
 .draft{color:#f4a261;font-size:11px}
+
 </style><script defer src="/_vercel/insights/script.js"></script></head>
 <body><div id="app">
 <header><div id="title">Polar bear replay <span class="draft">draft</span></div><div id="date">loading…</div></header>
@@ -58,30 +60,117 @@ button:active{background:#22394b}
 <div class="sheet" id="intro"><div><h2>Polar bear replay, 1979–2026</h2>
 <p>Daily satellite sea ice over the 20 polar bear subpopulations, played forward from 1979.</p>
 <p>When the ice in a subpopulation's water falls below a critical extent, the bears there lose the platform they hunt seals from. The days until it returns are the fast. The map colours each subpopulation by how far into that fast it is, against published thresholds for cubs and adults.</p>
-<p>Press play. Tap a subpopulation for its record. Use Follow to ride one bear's year.</p>
+<p>Press play. Tap a subpopulation for its record. Use Follow to ride one bear's year. With nothing selected, the panel shows every subpopulation's record at once, and the September core of the pack.</p>
 <p class="draft">Draft. Method and limits are under Layers → Sources and method.</p>
 <p><button id="start">Start</button></p></div></div>
 </div>
 <script>
+/* atlas-kit (B1923, Nov 18 2026): the parts every atlas page shares - the clock, the map camera
+   (pan, pinch, wheel, fit, eased follow), the controls row, the layer / about / intro sheets, and the
+   canvas helpers. A page supplies hooks; the kit owns the loop. Lifted from bear-atlas/out/index.html
+   (published Nov 17) so that page ports onto it without a visible change. Classic script, one global: Atlas. */
 "use strict";
+const Atlas=(function(){
 const $=id=>document.getElementById(id);
-const MS=864e5,D0=Date.UTC(1979,0,1);
+const MS=864e5,MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const A={$,MS,MON,day:0,playing:false,spdI:0,SPD:[],on:{},view:{cx:0,cy:0,s:1},dirty:true,last:0,auto:true,H:{}};
+A.lerp=(a,b,t)=>a+(b-a)*t;
+// ---------- clock
+A.dateOf=d=>new Date(A.D0+Math.floor(d)*MS);
+A.yearOf=d=>A.dateOf(d).getUTCFullYear();
+A.ystart=y=>(Date.UTC(y,0,1)-A.D0)/MS;
+A.fmt=d=>{const t=A.dateOf(d);return t.getUTCDate()+' '+MON[t.getUTCMonth()]+' '+t.getUTCFullYear()};
+A.fmtS=d=>{const t=A.dateOf(d);return t.getUTCDate()+' '+MON[t.getUTCMonth()]};
+A.setDay=d=>{A.day=Math.max(0,Math.min(A.nd-1,d));$('scrub').value=Math.floor(A.day);A.dirty=true};
+A.setSpd=i=>{A.spdI=i;$('spd').textContent=A.SPD[i][1]};
+A.pause=()=>{A.playing=false;$('play').textContent='▶'};
+function tick(t){
+  const dt=Math.min(.1,(t-A.last)/1000);A.last=t;
+  if(A.playing){A.setDay(A.day+A.SPD[A.spdI][0]*dt);if(A.day>=A.nd-1)A.pause()}
+  camera();
+  if(A.dirty){A.dirty=false;$('date').textContent=(A.H.dateLabel||A.fmt)(A.day);A.H.draw();A.H.panel()}
+  requestAnimationFrame(tick);
+}
+// ---------- map
+const cv=$('map'),cx=cv.getContext('2d');A.cv=cv;A.cx=cx;A.hit=document.createElement('canvas').getContext('2d');
+const view=A.view;
+A.resize=()=>{const r=cv.getBoundingClientRect(),dpr=Math.min(2.5,window.devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);cv._w=r.width;cv._h=r.height;cv._dpr=dpr;A.dirty=true};
+A.fitBox=(x0,y0,x1,y1,pad)=>{const w=cv._w,h=cv._h;view.s=Math.min(w/(x1-x0),h/(y1-y0))*(pad||.94);view.cx=(x0+x1)/2;view.cy=(y0+y1)/2;A.dirty=true};
+A.toScr=(x,y)=>[(x-view.cx)*view.s+cv._w/2,(y-view.cy)*view.s+cv._h/2];
+A.toGrid=(x,y)=>[(x-cv._w/2)/view.s+view.cx,(y-cv._h/2)/view.s+view.cy];
+// grid -> screen transform for drawing in grid units; screen transform for labels
+A.gridXf=()=>{const d=cv._dpr,s=view.s;cx.setTransform(d*s,0,0,d*s,d*(cv._w/2-view.cx*s),d*(cv._h/2-view.cy*s))};
+A.screenXf=()=>{const d=cv._dpr;cx.setTransform(d,0,0,d,0,0)};
+A.zoomAt=(x,y,k)=>{const g=A.toGrid(x,y),min=A.H.minScale();view.s=Math.max(min,Math.min(A.maxScale||40,view.s*k));view.cx=g[0]-(x-cv._w/2)/view.s;view.cy=g[1]-(y-cv._h/2)/view.s;A.dirty=true};
+// eased camera toward the page's target box (grid units, margins included); stops when the user moves the map
+function camera(){
+  if(!A.auto||ptr.size||!A.H.target)return;const b=A.H.target();if(!b)return;const [x0,y0,x1,y1]=b;
+  const ts=Math.min(cv._w/(x1-x0),cv._h/(y1-y0))*.8,tx=(x0+x1)/2,ty=(y0+y1)/2;
+  if(Math.abs(ts-view.s)/view.s>.004||Math.abs(tx-view.cx)>.05||Math.abs(ty-view.cy)>.05){view.s+=(ts-view.s)*.07;view.cx+=(tx-view.cx)*.07;view.cy+=(ty-view.cy)*.07;A.dirty=true}
+}
+const ptr=new Map();A.ptr=ptr;let moved=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.offsetX,e.offsetY]);moved=0});
+cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const o=ptr.get(e.pointerId),n=[e.offsetX,e.offsetY];
+  if(ptr.size===1){view.cx-=(n[0]-o[0])/view.s;view.cy-=(n[1]-o[1])/view.s;moved+=Math.abs(n[0]-o[0])+Math.abs(n[1]-o[1])}
+  else if(ptr.size===2){const other=[...ptr.entries()].find(a=>a[0]!==e.pointerId)[1],d0=Math.hypot(o[0]-other[0],o[1]-other[1]),d1=Math.hypot(n[0]-other[0],n[1]-other[1]);if(d0>0)A.zoomAt((n[0]+other[0])/2,(n[1]+other[1])/2,d1/d0);moved=99}
+  ptr.set(e.pointerId,n);if(moved>7)A.auto=false;A.dirty=true});
+const up=e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(moved<7&&e.type==='pointerup'&&A.H.tap)A.H.tap(e.offsetX,e.offsetY)};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();A.auto=false;A.zoomAt(e.offsetX,e.offsetY,Math.exp(-e.deltaY*.0015))},{passive:false});
+// ---------- canvas helpers
+A.text=(s,x,y,o)=>{cx.font=(o&&o.b?'600 ':'')+((o&&o.sz)||11)+'px -apple-system,Segoe UI,sans-serif';cx.textAlign=(o&&o.al)||'center';cx.lineWidth=3;cx.strokeStyle='rgba(8,18,26,.85)';cx.strokeText(s,x,y);cx.fillStyle=(o&&o.c)||'#e6edf3';cx.fillText(s,x,y)};
+A.setup=(c,hgt)=>{const dpr=Math.min(2.5,window.devicePixelRatio||1),w=c.clientWidth||300;c.style.height=hgt+'px';c.width=Math.round(w*dpr);c.height=Math.round(hgt*dpr);const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);return[g,w,hgt]};
+A.paths=rs=>{const p=new Path2D();for(const r of rs){p.moveTo(r[0],r[1]);for(let i=2;i<r.length;i+=2)p.lineTo(r[i],r[i+1]);p.closePath()}return p};
+const imgs=new Map();
+// lazily fetched image by key; returns null until loaded, redraws when it arrives
+A.img=(key,url)=>{let v=imgs.get(key);if(v!==undefined)return v===0?null:v;imgs.set(key,0);
+  fetch(url).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>createImageBitmap(b)).then(bm=>{imgs.set(key,bm);A.dirty=true}).catch(()=>{});return null};
+// ---------- layers and sheets
+A.layers=list=>{list.forEach(l=>A.on[l[0]]=!!l[2]);
+  $('laylist').innerHTML=list.map(l=>'<label><input type="checkbox" data-k="'+l[0]+'"'+(A.on[l[0]]?' checked':'')+'>'+l[1]+'</label>').join('');
+  $('laylist').onchange=e=>{A.on[e.target.dataset.k]=e.target.checked;A.dirty=true}};
+// ---------- start: o = {d0 (ms UTC), nd, speeds [[days per s, label]], spd, startDay, hooks}
+// hooks: draw(), panel(), fit(), onResize(), minScale(), target() -> box or null, tap(x,y), dateLabel(d)
+A.start=o=>{
+  A.D0=o.d0;A.nd=o.nd;A.SPD=o.speeds;Object.assign(A.H,o.hooks);
+  $('scrub').max=A.nd-1;
+  A.resize();A.H.fit();A.setSpd(o.spd);A.setDay(o.startDay);
+  window.addEventListener('resize',()=>{A.resize();if(A.H.onResize)A.H.onResize()});
+  $('play').onclick=()=>{if(A.day>=A.nd-2)A.setDay(0);A.playing=!A.playing;$('play').textContent=A.playing?'❚❚':'▶'};
+  const step=n=>{A.pause();A.setDay(Math.floor(A.day)+n)};
+  $('dm').onclick=()=>step(-1);$('dp').onclick=()=>step(1);$('ym').onclick=()=>step(-365);$('yp').onclick=()=>step(365);
+  $('spd').onclick=()=>A.setSpd((A.spdI+1)%A.SPD.length);
+  $('scrub').oninput=e=>{A.setDay(+e.target.value)};
+  $('fit').onclick=()=>A.H.fit(true);
+  $('lay').onclick=()=>$('laysheet').classList.add('show');$('close').onclick=()=>$('laysheet').classList.remove('show');
+  $('aboutbtn').onclick=()=>{$('laysheet').classList.remove('show');$('about').classList.add('show')};$('close2').onclick=()=>$('about').classList.remove('show');
+  $('start').onclick=()=>$('intro').classList.remove('show');$('intro').classList.add('show');
+  requestAnimationFrame(t=>{A.last=t;tick(t)});
+};
+return A;
+})();
+
+/* Polar bear replay on atlas-kit (B1923). Everything here is the bear's own: the ice, the fast,
+   the traveller, the collars, the panel. Clock, camera, controls and sheets are the kit's. */
+"use strict";
+const A=Atlas,{$,MS,MON,dateOf,yearOf,ystart,fmt,fmtS,lerp,toScr,toGrid,text,setup,setDay,setSpd}=A,cv=A.cv,cx=A.cx,hit=A.hit,view=A.view,on=A.on;
+const D0=Date.UTC(1979,0,1);A.D0=D0;
 const SPD=[[1,'1 day/s'],[7,'1 wk/s'],[30,'1 mo/s'],[91,'3 mo/s'],[365,'1 yr/s']];
 const CLS=[null,{k:'cubs',name:'Mother with cubs',short:'Mother',what:'cub recruitment starts to fall'},{k:'female',name:'Solitary female',short:'Female',what:'adult female survival starts to fall'},{k:'male',name:'Adult male',short:'Male',what:'adult male survival starts to fall'}];
 const ECO={seasonal:'Seasonal ice: the ice melts out each summer and bears wait on land.',divergent:'Divergent ice: the pack retreats from the coast in summer. Bears can stay with it, so the fast here is an upper bound.',convergent:'Convergent ice: ice collects against the coast; summer ice usually persists.',archipelago:'Archipelago: ice persists between the islands most summers.',basin:'Arctic Basin: multiyear pack; few bears.',glacial:'Southeast Greenland: these bears hunt from glacier ice in fjords, which this satellite record does not resolve. Not measured.'};
-const LAYERS=[['ice','Sea ice',1],['hud','3-day ice in Hudson Bay, Beaufort and Chukchi',1],['tint','Fast status colour',1],['pops','Subpopulation boundaries',1],['labels','Subpopulation names',1],['towns','Communities',1],['tracks','Collared females (Hudson Bay 2013–18; Beaufort and Chukchi, Jul–Nov 1985–2017)',1]];
+const LAYERS=[['ice','Sea ice',1],['hud','3-day ice inside every measured subpopulation',1],['tint','Fast status colour',1],
+  ['core','Summer core: the latest September\'s ice at 80% or more (solid), where it usually lay in 1979–2006 (dashed), and the part of that lost since 2007 (yellow)',1],['pops','Subpopulation boundaries',1],['labels','Subpopulation names',1],['towns','Communities',1],['tracks','Collared females (Hudson Bay 2013–18; Beaufort and Chukchi, Jul–Nov 1985–2017)',1],
+  ['legs','Collar legs by Liam\'s orders this year (Beaufort and Chukchi, Jul–Nov; the classing rules are Claude\'s)',0],
+  ['dens','Maternal dens by decade (USGS catalogue, 1910–2018)',0]];
+// B2023: landed layers from out/layers.json (src/build_layers.py) - legs B1963 [C rules], dens B1915, removals B1970, treadmill B1972 [MODEL]
+// v2 (x-bear-night-dec8): out/v2.json (src/build_v2.py) - the summer core, the species view, shelf ice-free days, spring mass
+let V=null,coreRef=null,coreLost=null;const corePath={};
+function septYear(d){const t=dateOf(d),y=t.getUTCFullYear()-(t.getUTCMonth()>=8?0:1);return y>=1979?y:null}
+function coreOf(y){if(!V||y==null||!V.core.rings[y])return null;return corePath[y]||(corePath[y]=A.paths(V.core.rings[y]))}
+let LY=null;const LEGC=['#e63946','#4cc9f0','rgba(220,236,247,.28)','rgba(160,170,180,.45)','rgba(244,162,97,.5)'];
 const TOWNNOTE={Churchill:'Churchill: the Polar Bear Alert Program takes about 250 calls and holds about 50 bears in an average year (Manitoba government figures).',Arviat:'Arviat: patrols, hotlines and fences took defence kills from about 8 a year to about 1 (WWF-Canada). About 190 encounters were logged in fall 2015.'};
-let B,F,T,day=0,playing=false,spdI=2,follow=0,sel=-1,note='',on={},view={cx:0,cy:0,s:1},landPath,popPath=[],imgs=new Map(),dirty=true,last=0,trk=[],WHi=0;
-LAYERS.forEach(l=>on[l[0]]=!!l[2]);
-const cv=$('map'),cx=cv.getContext('2d'),hit=document.createElement('canvas').getContext('2d');
-const dateOf=d=>new Date(D0+Math.floor(d)*MS);
-const yearOf=d=>dateOf(d).getUTCFullYear();
-const ystart=y=>(Date.UTC(y,0,1)-D0)/MS;
-const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const fmt=d=>{const t=dateOf(d);return t.getUTCDate()+' '+MON[t.getUTCMonth()]+' '+t.getUTCFullYear()};
-const fmtS=d=>{const t=dateOf(d);return t.getUTCDate()+' '+MON[t.getUTCMonth()]};
+let B,F,T,follow=0,sel=-1,note='',landPath,popPath=[],trk=[],WHi=0;
 const frac=(pi,d)=>F[pi*B.nd+Math.max(0,Math.min(B.nd-1,Math.floor(d)))]/200;
-const lerp=(a,b,t)=>a+(b-a)*t;
 function fastState(p,d){
   const y=yearOf(d);
   for(const yy of [y,y-1]){const r=p.fast[yy-1979];if(!r||r[1]==null||r[2]<=24)continue;
@@ -99,24 +188,19 @@ function statusColor(p,d){
 }
 function mean(p,a,b){let s=0,n=0;for(const r of p.fast)if(r[0]>=a&&r[0]<=b){s+=r[3];n++}return n?s/n:0}
 // ---------- images
-function img(key){
-  let v=imgs.get(key);if(v!==undefined)return v===0?null:v;
-  imgs.set(key,0);
-  fetch('ice/'+key+'.png').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>createImageBitmap(b)).then(bm=>{imgs.set(key,bm);dirty=true}).catch(()=>{});
-  return null;
-}
+const img=key=>A.img(key,'ice/'+key+'.png');
 function monthPos(d){const t=dateOf(d),y=t.getUTCFullYear(),m=t.getUTCMonth(),dim=new Date(Date.UTC(y,m+1,0)).getUTCDate();
   let mf=(y-1979)*12+m+(t.getUTCDate()-.5+(d%1))/dim-.5;const lastI=B.last_month-1979*12;mf=Math.max(0,Math.min(lastI,mf));
   const a=Math.floor(mf);return{a,b:Math.min(lastI,a+1),t:mf-a}}
 function drawMonthly(){
-  const {a,b,t}=monthPos(day),W=B.W,H=B.H;
+  const {a,b,t}=monthPos(A.day),W=B.W,H=B.H;
   const ia=img('m'+(1979+Math.floor(a/12))),ib=img('m'+(1979+Math.floor(b/12)));
   if(ia){cx.globalAlpha=ib?1-t:1;cx.drawImage(ia,(a%12)*W,0,W,H,0,0,W,H)}
   if(ib&&t>0){cx.globalAlpha=t;cx.drawImage(ib,(b%12)*W,0,W,H,0,0,W,H)}
   cx.globalAlpha=1;
 }
 function hudFrames(h){
-  const y=yearOf(day),d0=day-ystart(y),k=Math.min(h.n[y]-1,Math.floor(d0/h.step)),t=Math.min(1,d0/h.step-k);
+  const y=yearOf(A.day),d0=A.day-ystart(y),k=Math.min(h.n[y]-1,Math.floor(d0/h.step)),t=Math.min(1,d0/h.step-k);
   let y2=y,k2=k+1;if(k2>=h.n[y]){y2=y+1;k2=0}if(!h.n[y2]){y2=y;k2=k}
   const a=img(h.key+y),b=img(h.key+y2);if(!a)return null;return{a,k,b,k2,t,h};
 }
@@ -132,28 +216,23 @@ function drawIce(){
     fr(hf.a,hf.k,hf.b?1-hf.t:1);if(hf.b&&hf.t>0)fr(hf.b,hf.k2,hf.t);cx.restore();cx.globalAlpha=1}
 }
 // ---------- traveller
-function centroid(p,d){const {a,b,t}=monthPos(d);const A=p.cent[a],Bc=p.cent[b];if(A&&Bc)return[lerp(A[0],Bc[0],t),lerp(A[1],Bc[1],t)];return A||Bc||null}
+function centroid(p,d){const {a,b,t}=monthPos(d);const A_=p.cent[a],Bc=p.cent[b];if(A_&&Bc)return[lerp(A_[0],Bc[0],t),lerp(A_[1],Bc[1],t)];return A_||Bc||null}
 function lastCentroid(p,d){for(let i=monthPos(d).a;i>=0;i--)if(p.cent[i])return p.cent[i];return p.at}
 function travPos(p,d){
   const s=fastState(p,d),c=centroid(p,d)||lastCentroid(p,d);
-  if(s.phase==='fast'&&p.pack){const m=monthPos(d),A=p.pack[m.a],Bp=p.pack[m.b];if(A&&Bp){const pk=[lerp(A[0],Bp[0],m.t),lerp(A[1],Bp[1],m.t)],k=Math.min(1,(d-s.on)/8,Math.max(0,(s.off-d)/4)),e=k*k*(3-2*k);return{at:[lerp(c[0],pk[0],e),lerp(c[1],pk[1],e)],s,pack:1}}}
+  if(s.phase==='fast'&&p.pack){const m=monthPos(d),A_=p.pack[m.a],Bp=p.pack[m.b];if(A_&&Bp){const pk=[lerp(A_[0],Bp[0],m.t),lerp(A_[1],Bp[1],m.t)],k=Math.min(1,(d-s.on)/8,Math.max(0,(s.off-d)/4)),e=k*k*(3-2*k);return{at:[lerp(c[0],pk[0],e),lerp(c[1],pk[1],e)],s,pack:1}}}
   if(s.phase!=='fast'||!p.shore)return{at:c,s};
   const tin=Math.min(1,(d-s.on)/8),tout=Math.min(1,Math.max(0,(s.off-d)/4)),k=Math.min(tin,tout),e=k*k*(3-2*k);
   return{at:[lerp(c[0],p.shore[0],e),lerp(c[1],p.shore[1],e)],s};
 }
 // ---------- map
-function resize(){const r=cv.getBoundingClientRect(),dpr=Math.min(2.5,window.devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);cv._w=r.width;cv._h=r.height;cv._dpr=dpr;dirty=true}
-function fitBox(x0,y0,x1,y1,pad){const w=cv._w,h=cv._h;view.s=Math.min(w/(x1-x0),h/(y1-y0))*(pad||.94);view.cx=(x0+x1)/2;view.cy=(y0+y1)/2;dirty=true}
-function fitArctic(){fitBox(0,0,B.W,B.H,1)}
+function fitArctic(){A.fitBox(0,0,B.W,B.H,1)}
 function popBox(p){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const r of p.rings)for(let i=0;i<r.length;i+=2){a=Math.min(a,r[i]);c=Math.max(c,r[i]);b=Math.min(b,r[i+1]);d=Math.max(d,r[i+1])}return[a,b,c,d]}
-function fitPop(p){const b=popBox(p);fitBox(b[0],b[1],b[2],b[3],.8)}
-const toScr=(x,y)=>[(x-view.cx)*view.s+cv._w/2,(y-view.cy)*view.s+cv._h/2];
-const toGrid=(x,y)=>[(x-cv._w/2)/view.s+view.cx,(y-cv._h/2)/view.s+view.cy];
-function text(s,x,y,o){cx.font=(o&&o.b?'600 ':'')+((o&&o.sz)||11)+'px -apple-system,Segoe UI,sans-serif';cx.textAlign=(o&&o.al)||'center';cx.lineWidth=3;cx.strokeStyle='rgba(8,18,26,.85)';cx.strokeText(s,x,y);cx.fillStyle=(o&&o.c)||'#e6edf3';cx.fillText(s,x,y)}
+function fitPop(p){const b=popBox(p);A.fitBox(b[0],b[1],b[2],b[3],.8)}
 function draw(){
-  const dpr=cv._dpr,w=cv._w,h=cv._h,s=view.s;
-  cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle='#0d2a3d';cx.fillRect(0,0,w,h);
-  cx.setTransform(dpr*s,0,0,dpr*s,dpr*(w/2-view.cx*s),dpr*(h/2-view.cy*s));
+  const w=cv._w,h=cv._h,s=view.s,day=A.day;
+  A.screenXf();cx.fillStyle='#0d2a3d';cx.fillRect(0,0,w,h);
+  A.gridXf();
   if(on.ice)drawIce();
   const cols=B.pops.map(p=>on.tint?statusColor(p,day):null);
   B.pops.forEach((p,i)=>{if(cols[i]){cx.globalAlpha=p.eco==='seasonal'?.42:.2;cx.fillStyle=cols[i];cx.fill(popPath[i]);cx.globalAlpha=1}});
@@ -162,13 +241,23 @@ function draw(){
     const col=cols[i],seas=p.eco==='seasonal';
     if(on.pops||i===sel){cx.lineWidth=(i===sel?2.2:.9)/s;cx.strokeStyle=i===sel?'#fff':(col||'rgba(255,255,255,.3)');cx.setLineDash(seas||i===sel?[]:[4/s,3/s]);cx.stroke(popPath[i]);cx.setLineDash([])}
   });
+  if(V&&on.core){const cp=coreOf(septYear(day));cx.lineJoin='round';
+    if(coreLost){cx.fillStyle='rgba(255,209,102,.22)';cx.fill(coreLost,'evenodd')}
+    if(coreRef){cx.setLineDash([5/s,4/s]);cx.lineWidth=1.1/s;cx.strokeStyle='rgba(127,219,255,.6)';cx.stroke(coreRef);cx.setLineDash([])}
+    if(cp){cx.lineWidth=1.8/s;cx.strokeStyle='#7fdbff';cx.stroke(cp)}}
   if(on.tracks||bear>=0){cx.lineJoin='round';
     trk.forEach((t,ti)=>{if(day<t.d0||day>t.d1+3)return;if(!on.tracks&&ti!==bear)return;const a=t.a,me=ti===bear;cx.beginPath();
       for(let i=0;i<a.length;i+=3){if(a[i]>day)break;i?cx.lineTo(a[i+1],a[i+2]):cx.moveTo(a[i+1],a[i+2])}
       const q=trkPos(t,day);if(q)cx.lineTo(q[0],q[1]);
       cx.lineWidth=(me?2.2:1.1)/s;cx.strokeStyle=me?'#fff':bear>=0?'rgba(255,209,102,.2)':'rgba(255,209,102,.55)';cx.stroke();
       if(q){cx.beginPath();cx.arc(q[0],q[1],(me?5:2.6)/s,0,7);cx.fillStyle=me?SC[+t.st[q[2]]]:bear>=0?'rgba(255,209,102,.35)':'#ffd166';cx.fill();if(me){cx.lineWidth=2/s;cx.strokeStyle='#fff';cx.stroke()}}})}
-  cx.setTransform(dpr,0,0,dpr,0,0);
+  if(LY&&on.legs){const y=yearOf(day);cx.lineCap='round';
+    for(const l of LY.legs){if(l[0]>day||yearOf(l[0])!==y)continue;const k=Math.min(1,(day-l[0])/Math.max(1,l[1]-l[0]));
+      cx.beginPath();cx.moveTo(l[2],l[3]);cx.lineTo(lerp(l[2],l[4],k),lerp(l[3],l[5],k));cx.lineWidth=(l[6]<2?2.4:1)/s;cx.strokeStyle=LEGC[l[6]];cx.stroke()}}
+  if(LY&&on.dens){const y=yearOf(day),dec=Math.floor(y/10)*10;
+    for(const d of LY.dens){if(d[0]>y)continue;const cur=d[0]>=dec;cx.beginPath();cx.arc(d[1],d[2],(cur?3:1.6)/s,0,7);
+      cx.fillStyle=d[3]==='L'?(cur?'#f4a261':'rgba(244,162,97,.35)'):(cur?'#ffffff':'rgba(255,255,255,.3)');cx.fill()}}
+  A.screenXf();
   if(on.labels)B.pops.forEach((p,i)=>{const big=view.s*Math.sqrt(p.march_km2/625)>26;if(!big&&i!==sel)return;if((follow||bear>=0)&&i===sel)return;const q=toScr(p.at[0],p.at[1]);text(i===sel||view.s>3.2?p.name:p.code,q[0],q[1],{sz:i===sel?12:10.5,b:i===sel,c:i===sel?'#fff':'#c4d3de'})});
   if(on.towns)for(const t of B.towns){const q=toScr(t.at[0],t.at[1]);if(q[0]<-20||q[1]<-20||q[0]>w+20||q[1]>h+20)continue;cx.fillStyle='#f6f1e7';cx.fillRect(q[0]-2,q[1]-2,4,4);cx.strokeStyle='#10202c';cx.lineWidth=1;cx.strokeRect(q[0]-2.5,q[1]-2.5,5,5);if(view.s>4.2)text(t.n,q[0]+6,q[1]+3.5,{al:'left',sz:10,c:'#f1e9d8'})}
   if(follow&&sel>=0&&bear<0){const p=B.pops[sel],tp=travPos(p,day);if(tp.at){const q=toScr(tp.at[0],tp.at[1]),col=statusColor(p,day)||'#ffffff';
@@ -177,9 +266,8 @@ function draw(){
     text(CLS[follow].short+(tp.s.phase==='fast'?(p.shore?' · ashore':tp.pack?' · at the pack edge':' · off the ice'):' · on the ice'),q[0],q[1]-16,{b:1,sz:11.5})}}
 }
 // ---------- charts
-function setup(c,hgt){const dpr=Math.min(2.5,window.devicePixelRatio||1),w=c.clientWidth||300;c.style.height=hgt+'px';c.width=Math.round(w*dpr);c.height=Math.round(hgt*dpr);const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);return[g,w,hgt]}
 function drawBars(c,p,k){
-  const [g,w,h]=setup(c,100),L=30,R=4,Tp=6,Bm=14,max=280,n=p.fast.length,bw=(w-L-R)/n,yr=yearOf(day),Y=v=>Tp+(h-Tp-Bm)*(1-Math.min(v,max)/max);
+  const [g,w,h]=setup(c,100),L=30,R=4,Tp=6,Bm=14,max=280,n=p.fast.length,bw=(w-L-R)/n,yr=yearOf(A.day),Y=v=>Tp+(h-Tp-Bm)*(1-Math.min(v,max)/max);
   const th=T[k],lab=k==='cubs'?'cubs':k==='male'?'males':'females';
   g.font='9.5px -apple-system,Segoe UI,sans-serif';g.fillStyle='#8fa4b3';g.textAlign='right';
   for(const v of [0,100,200]){g.fillText(v,L-4,Y(v)+3);g.strokeStyle='rgba(255,255,255,.07)';g.beginPath();g.moveTo(L,Y(v));g.lineTo(w-R,Y(v));g.stroke()}
@@ -190,7 +278,7 @@ function drawBars(c,p,k){
   c._hit=x=>{const i=Math.floor((x-L)/bw);return i>=0&&i<n?p.fast[i]:null};
 }
 function drawYear(c,pi){
-  const [g,w,h]=setup(c,58),p=B.pops[pi],y=yearOf(day),a=ystart(y),nd=Math.min(ystart(y+1),B.nd)-a,L=30,R=4,Tp=5,Bm=13,X=d=>L+(w-L-R)*(d-a)/365,Y=v=>Tp+(h-Tp-Bm)*(1-Math.min(1.1,v)/1.1);
+  const day=A.day,[g,w,h]=setup(c,58),p=B.pops[pi],y=yearOf(day),a=ystart(y),nd=Math.min(ystart(y+1),B.nd)-a,L=30,R=4,Tp=5,Bm=13,X=d=>L+(w-L-R)*(d-a)/365,Y=v=>Tp+(h-Tp-Bm)*(1-Math.min(1.1,v)/1.1);
   const r=p.fast[y-1979];
   if(r&&r[1]!=null&&r[2]>24){const on_=r[1]+T.lag_on,off=Math.min(r[1]+r[2]+T.lag_off,a+365);g.fillStyle='rgba(143,184,208,.16)';g.fillRect(X(r[1]),Tp,X(Math.min(r[1]+r[2],a+365))-X(r[1]),h-Tp-Bm);g.fillStyle='rgba(244,162,97,.3)';g.fillRect(X(on_),Tp,Math.max(0,X(off)-X(on_)),h-Tp-Bm)}
   g.strokeStyle='rgba(255,255,255,.5)';g.setLineDash([3,3]);g.beginPath();g.moveTo(L,Y(.3));g.lineTo(w-R,Y(.3));g.stroke();g.setLineDash([]);
@@ -200,7 +288,7 @@ function drawYear(c,pi){
   g.textAlign='center';[0,3,6,9].forEach(m=>g.fillText(MON[m],X(ystart(y)+(Date.UTC(y,m,15)-Date.UTC(y,0,1))/MS),h-2));
 }
 function drawStrip(c,t){
-  const [g,w,h]=setup(c,34),y=t.m[1],a=ystart(y)+181,b=ystart(y)+334,L=4,R=4,X=d=>L+(w-L-R)*(d-a)/(b-a);
+  const day=A.day,[g,w,h]=setup(c,34),y=t.m[1],a=ystart(y)+181,b=ystart(y)+334,L=4,R=4,X=d=>L+(w-L-R)*(d-a)/(b-a);
   for(let i=0;i<t.st.length;i++){const d=t.a[i*3];g.fillStyle=SC[+t.st[i]];g.fillRect(X(d-1),2,Math.max(1,X(d+2)-X(d-1)+.5),18)}
   g.strokeStyle='#fff';g.lineWidth=1.5;if(day>=a&&day<=b){g.beginPath();g.moveTo(X(day),0);g.lineTo(X(day),22);g.stroke()}
   g.font='9.5px -apple-system,Segoe UI,sans-serif';g.fillStyle='#8fa4b3';g.textAlign='left';[6,7,8,9,10].forEach(m=>g.fillText(MON[m],X(ystart(y)+(Date.UTC(y,m,1)-Date.UTC(y,0,1))/MS)+1,32));
@@ -212,44 +300,161 @@ function drawLand(c,reg,yr){
     if(r[0]===yr){g.strokeStyle='#fff';g.lineWidth=1.5;g.strokeRect(x,Tp,bw,h-Tp-Bm)}}
   g.fillStyle='#8fa4b3';g.textAlign='center';for(const y of [1990,2000,2010])g.fillText(y,L+(y-y0+.5)*bw,h-3);
 }
+// ---------- v2 charts
+const FASTC=v=>v==null||v<=0?'#16303f':v>=200?'#c1121f':v>=117?'#e76f51':v>=67?'#f4a261':'#e9c46a';
+const YTICK=(g,L,bw,h,y0)=>{g.fillStyle='#8fa4b3';g.textAlign='center';for(const y of [1980,1990,2000,2010,2020])g.fillText(y,L+(y-y0+.5)*bw,h-2)};
+// the grid shows the fast (every subpopulation) or, for the divergent-ice five, September's distance from the coast to the ice
+let GM='fast';const GAPC=v=>v==null?'#16303f':v>=600?'#ffffff':v>=400?'#a8d4f2':v>=250?'#5aa2d8':v>=100?'#2f6fb5':'#1f4b6e';
+const septDist=k=>{const p=B.pops.find(q=>q.code===k);return [...Array(48)].map((_,j)=>p&&p.dist?p.dist[j*12+8]:null)};
+function drawGrid(c){
+  const S=V.species,gm=GM==='gap',rows=gm?S.order.filter(k=>S.eco[k]==='divergent'):S.order,ny=S.years.length,gap=4,rh=gm?10:8,L=22,R=4,Tp=3,Bm=13,ys=[];let gp=0;
+  rows.forEach((k,i)=>{if(i&&S.eco[k]!==S.eco[rows[i-1]])gp+=gap;ys.push(Tp+i*rh+gp)});
+  const [g,w,h]=setup(c,Math.round(Tp+rows.length*rh+gp+Bm)),cw=(w-L-R)/ny,yr=yearOf(A.day),sk=sel>=0?B.pops[sel].code:null;
+  g.font='7.5px -apple-system,Segoe UI,sans-serif';g.textAlign='right';
+  rows.forEach((k,i)=>{const r=gm?septDist(k):S.grid[k],y0=ys[i];g.fillStyle=k===sk?'#fff':'#8fa4b3';g.fillText(k,L-3,y0+rh-1.6);
+    for(let j=0;j<ny;j++){g.fillStyle=gm?GAPC(r[j]):FASTC(r[j]);g.globalAlpha=!gm&&S.years[j]===2026&&S.ongoing_2026[k]?.55:1;g.fillRect(L+j*cw+.25,y0+.3,Math.max(.8,cw-.5),rh-.6)}g.globalAlpha=1});
+  const jx=yr-S.years[0];if(jx>=0&&jx<ny){g.strokeStyle='#fff';g.lineWidth=1;g.strokeRect(L+jx*cw,Tp-1,cw,ys[ys.length-1]+rh-Tp+2)}
+  g.font='9.5px -apple-system,Segoe UI,sans-serif';YTICK(g,L,cw,h,S.years[0]);
+  c._hit=(x,y)=>{const j=Math.floor((x-L)/cw);if(j<0||j>=ny)return null;const i=ys.findIndex(y0=>y>=y0-1&&y<y0+rh+1);return i<0?null:{k:rows[i],y:S.years[j]}};
+}
+function gridGo(hh){const i=B.pops.findIndex(p=>p.code===hh.k);if(i<0)return;select(i);const r=B.pops[i].fast[hh.y-1979];setDay(GM==='gap'?ystart(hh.y)+257:r&&r[1]!=null?r[1]-10:ystart(hh.y)+200)}
+function drawWeighted(c){
+  const S=V.species,Wt=S.weighted[WTK],ny=S.years.length,[g,w,h]=setup(c,84),L=30,R=4,Tp=6,Bm=13,
+    mx=Math.ceil(Math.max(S.totals.seasonal,...Wt.seasonal.map((v,i)=>v+Wt.divergent[i]))/5000)*5000,bw=(w-L-R)/ny,Y=v=>Tp+(h-Tp-Bm)*(1-v/mx),yr=yearOf(A.day);
+  g.font='9.5px -apple-system,Segoe UI,sans-serif';g.textAlign='right';
+  for(let v=0;v<=mx;v+=5000){g.fillStyle='#8fa4b3';g.fillText(v?v/1000+'k':'0',L-4,Y(v)+3);g.strokeStyle='rgba(255,255,255,.07)';g.beginPath();g.moveTo(L,Y(v));g.lineTo(w-R,Y(v));g.stroke()}
+  for(let j=0;j<ny;j++){const s=Wt.seasonal[j],d=Wt.divergent[j],x=L+j*bw,pt=S.years[j]===2026;
+    g.fillStyle='#e76f51';g.globalAlpha=pt?.5:1;g.fillRect(x+.5,Y(s),Math.max(1,bw-1),Y(0)-Y(s));
+    g.globalAlpha=pt?.2:.38;g.fillRect(x+.5,Y(s+d),Math.max(1,bw-1),Y(s)-Y(s+d));g.globalAlpha=1;
+    if(S.years[j]===yr){g.strokeStyle='#fff';g.lineWidth=1;g.strokeRect(x,Tp,bw,h-Tp-Bm)}}
+  g.setLineDash([3,3]);g.strokeStyle='rgba(255,255,255,.5)';g.beginPath();g.moveTo(L,Y(S.totals.seasonal));g.lineTo(w-R,Y(S.totals.seasonal));g.stroke();g.setLineDash([]);
+  YTICK(g,L,bw,h,S.years[0]);
+  c._hit=x=>{const j=Math.floor((x-L)/bw);return j>=0&&j<ny?S.years[j]:null};
+}
+function drawCore(c){
+  const C_=V.core,ys=Object.keys(C_.sep80).map(Number).sort((a,b)=>a-b),ny=ys.length,[g,w,h]=setup(c,84),L=30,R=4,Tp=6,Bm=13,mx=7,
+    bw=(w-L-R)/ny,X=y=>L+(y-ys[0]+.5)*bw,Y=v=>Tp+(h-Tp-Bm)*(1-v/mx),cy=septYear(A.day),tl=C_.two_lines,s=tl.year;
+  g.font='9.5px -apple-system,Segoe UI,sans-serif';g.textAlign='right';
+  for(const v of [0,2,4,6]){g.fillStyle='#8fa4b3';g.fillText(v,L-4,Y(v)+3);g.strokeStyle='rgba(255,255,255,.07)';g.beginPath();g.moveTo(L,Y(v));g.lineTo(w-R,Y(v));g.stroke()}
+  ys.forEach((y,j)=>{const v=C_.sep80[y];g.fillStyle=y===cy?'#ffffff':'#7fdbff';g.globalAlpha=y===cy?1:.6;g.fillRect(L+j*bw+.5,Y(v),Math.max(1,bw-1),Y(0)-Y(v))});g.globalAlpha=1;
+  const ln=(b,a0,a1)=>{g.beginPath();g.moveTo(X(a0),Y(b[0]*a0+b[1]));g.lineTo(X(a1),Y(b[0]*a1+b[1]));g.stroke()};
+  g.strokeStyle='#ffd166';g.lineWidth=1.6;ln(tl.before,ys[0],s-1);ln(tl.after,s,ys[ny-1]);
+  g.setLineDash([3,3]);g.strokeStyle='rgba(255,209,102,.7)';g.lineWidth=1;g.beginPath();g.moveTo(X(s)-bw/2,Tp);g.lineTo(X(s)-bw/2,h-Bm);g.stroke();g.setLineDash([]);
+  g.fillStyle='#ffd166';g.textAlign='left';g.fillText(s,X(s)-bw/2+3,Tp+9);
+  YTICK(g,L,bw,h,ys[0]);
+  c._hit=x=>{const j=Math.floor((x-L)/bw);return j>=0&&j<ny?ys[j]:null};
+}
+function drawDist(c,p){
+  const n=48,v=[...Array(n)].map((_,j)=>p.dist[j*12+8]),[g,w,h]=setup(c,64),L=30,R=4,Tp=5,Bm=13,mx=Math.max(800,...v.filter(x=>x!=null)),bw=(w-L-R)/n,Y=x=>Tp+(h-Tp-Bm)*(1-Math.min(x,mx)/mx),yr=yearOf(A.day);
+  g.font='9.5px -apple-system,Segoe UI,sans-serif';g.textAlign='right';
+  for(const t of [0,400,800]){g.fillStyle='#8fa4b3';g.fillText(t,L-4,Y(t)+3);g.strokeStyle='rgba(255,255,255,.07)';g.beginPath();g.moveTo(L,Y(t));g.lineTo(w-R,Y(t));g.stroke()}
+  v.forEach((x,j)=>{if(x==null)return;g.fillStyle=1979+j===yr?'#ffffff':'#3d8fd1';g.fillRect(L+j*bw+.5,Y(x),Math.max(1,bw-1),Y(0)-Y(x))});
+  YTICK(g,L,bw,h,1979);
+}
+let WTK='cubs_1';const WTL={cubs_1:['cubs',1,'the cub-recruitment threshold'],male_1:['male',1,'the adult-male survival threshold'],female_1:['female',1,'the solitary-female survival threshold'],cubs_0:['cubs',0,'the cub-recruitment threshold for bears 20% lighter']};
+function drawShelf(c,code){
+  const S=V.shelf,a=S[code],n=a.length,[g,w,h]=setup(c,64),L=30,R=4,Tp=5,Bm=13,mx=140,bw=(w-L-R)/n,Y=v=>Tp+(h-Tp-Bm)*(1-Math.min(v,mx)/mx),yr=yearOf(A.day);
+  g.font='9.5px -apple-system,Segoe UI,sans-serif';g.textAlign='right';
+  for(const v of [0,50,100]){g.fillStyle='#8fa4b3';g.fillText(v,L-4,Y(v)+3);g.strokeStyle='rgba(255,255,255,.07)';g.beginPath();g.moveTo(L,Y(v));g.lineTo(w-R,Y(v));g.stroke()}
+  a.forEach((v,j)=>{const y=S.years[j];g.fillStyle=y===yr?'#ffffff':'#8fb8d0';g.globalAlpha=S.partial.includes(y)?.5:1;g.fillRect(L+j*bw+.5,Y(v),Math.max(1,bw-1),Y(0)-Y(v))});g.globalAlpha=1;
+  YTICK(g,L,bw,h,S.years[0]);
+}
+function drawMass(c,code){
+  const Fm=V.mass[code+'_F']||[],Mm=V.mass[code+'_M']||[],all=Fm.concat(Mm),[g,w,h]=setup(c,76),L=30,R=4,Tp=6,Bm=13,
+    lo=Math.floor((Math.min(...all.map(r=>r[1]))-10)/50)*50,hi=Math.ceil((Math.max(...all.map(r=>r[1]))+10)/50)*50,
+    X=y=>L+(w-L-R)*(y-1979+.5)/48,Y=v=>Tp+(h-Tp-Bm)*(1-(v-lo)/(hi-lo)),yr=yearOf(A.day);
+  g.font='9.5px -apple-system,Segoe UI,sans-serif';g.textAlign='right';
+  for(let v=lo;v<=hi;v+=50){g.fillStyle='#8fa4b3';if((v-lo)%100===0)g.fillText(v,L-4,Y(v)+3);g.strokeStyle='rgba(255,255,255,.07)';g.beginPath();g.moveTo(L,Y(v));g.lineTo(w-R,Y(v));g.stroke()}
+  if(yr>=1979&&yr<=2026){g.strokeStyle='rgba(255,255,255,.6)';g.beginPath();g.moveTo(X(yr),Tp);g.lineTo(X(yr),h-Bm);g.stroke()}
+  for(const [ser,col] of [[Fm,'#f4a261'],[Mm,'#8fb8d0']]){g.strokeStyle=col;g.globalAlpha=.45;g.lineWidth=1;g.beginPath();ser.forEach((r,i)=>i?g.lineTo(X(r[0]),Y(r[1])):g.moveTo(X(r[0]),Y(r[1])));g.stroke();g.globalAlpha=1;
+    g.fillStyle=col;for(const r of ser){g.beginPath();g.arc(X(r[0]),Y(r[1]),1.4+Math.sqrt(r[2])/3,0,7);g.fill()}}
+  YTICK(g,L,(w-L-R)/48,h,1979);
+}
+const PKC=['#f4a261','#3d8fd1','#8d99ae','#dcecf7'];   // land, open, pack over deep water, pack over the shelf
+function drawPack(c,code,yr){
+  const rows=V.offshelf.by_year[code],[g,w,h]=setup(c,92),L=30,R=4,Tp=5,Bm=14,y0=1985,n=33,bw=(w-L-R)/n,Y=v=>Tp+(h-Tp-Bm)*(1-v);
+  g.font='9.5px -apple-system,Segoe UI,sans-serif';g.fillStyle='#8fa4b3';g.textAlign='right';for(const v of [0,.5,1])g.fillText(Math.round(v*100)+'%',L-3,Y(v)+3);
+  for(const r of rows){const x=L+(r[0]-y0)*bw;g.globalAlpha=r[1]<3?.35:1;let b=0;[2,3,5,4].forEach((k,ci)=>{g.fillStyle=PKC[ci];g.fillRect(x+.5,Y(b+r[k]),Math.max(1,bw-1),Y(b)-Y(b+r[k]));b+=r[k]});g.globalAlpha=1;
+    if(r[0]===yr){g.strokeStyle='#fff';g.lineWidth=1.5;g.strokeRect(x,Tp,bw,h-Tp-Bm)}}
+  g.fillStyle='#8fa4b3';g.textAlign='center';for(const y of [1990,2000,2010])g.fillText(y,L+(y-y0+.5)*bw,h-3);
+}
+const meanOf=(a,y0,y1,base)=>{let s=0,n=0;a.forEach((v,j)=>{const y=base+j;if(y>=y0&&y<=y1&&v!=null){s+=v;n++}});return n?s/n:NaN};
 const LANDCAP=r=>'Where collared females in the '+RN[r]+' spent July–November, each year 1985–2017 (faint: fewer than 3 bears). Orange: on or near land. Blue: sparse ice or open water. Pale: pack ice.';
 // ---------- panel
-let pkey='',auto=true,bear=-1;
+let pkey='',bear=-1;
 const SN=['On pack ice','On sparse ice or open water','On or near land'],SC=['#dcecf7','#3d8fd1','#f4a261'],RN={SB:'Beaufort Sea',CS:'Chukchi Sea'};
 function trkPos(t,d){const a=t.a;let i=0;while(i+3<a.length&&a[i+3]<=d)i+=3;if(a[i]>d)return null;if(i+3<a.length&&d<=t.d1){const k=(d-a[i])/(a[i+3]-a[i]);return[lerp(a[i+1],a[i+4],k),lerp(a[i+2],a[i+5],k),i/3]}return d<=t.d1+3?[a[i+1],a[i+2],i/3]:null}
-function camera(){
-  if(!auto||ptr.size)return;let x0,y0,x1,y1;
-  if(bear>=0){const t=trk[bear];if(!t._box){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(let i=0;i<t.a.length;i+=3){a=Math.min(a,t.a[i+1]);c=Math.max(c,t.a[i+1]);b=Math.min(b,t.a[i+2]);d=Math.max(d,t.a[i+2])}t._box=[a-9,b-9,c+9,d+9]}[x0,y0,x1,y1]=t._box}
-  else{if(!follow||sel<0)return;const p=B.pops[sel],tp=travPos(p,day);if(!tp.at)return;
-  const b=p._box||(p._box=popBox(p)),m=7;x0=Math.min(b[0],tp.at[0]-m);y0=Math.min(b[1],tp.at[1]-m);x1=Math.max(b[2],tp.at[0]+m);y1=Math.max(b[3],tp.at[1]+m)}
-  const ts=Math.min(cv._w/(x1-x0),cv._h/(y1-y0))*.8,tx=(x0+x1)/2,ty=(y0+y1)/2;
-  if(Math.abs(ts-view.s)/view.s>.004||Math.abs(tx-view.cx)>.05||Math.abs(ty-view.cy)>.05){view.s+=(ts-view.s)*.07;view.cx+=(tx-view.cx)*.07;view.cy+=(ty-view.cy)*.07;dirty=true}
+// the camera's target box (grid units, margins included); the kit eases toward it
+function target(){
+  let x0,y0,x1,y1;
+  if(bear>=0){const t=trk[bear];if(!t._box){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(let i=0;i<t.a.length;i+=3){a=Math.min(a,t.a[i+1]);c=Math.max(c,t.a[i+1]);b=Math.min(b,t.a[i+2]);d=Math.max(d,t.a[i+2])}t._box=[a-9,b-9,c+9,d+9]}return t._box}
+  if(!follow||sel<0)return null;const p=B.pops[sel],tp=travPos(p,A.day);if(!tp.at)return null;
+  const b=p._box||(p._box=popBox(p)),m=7;return[Math.min(b[0],tp.at[0]-m),Math.min(b[1],tp.at[1]-m),Math.max(b[2],tp.at[0]+m),Math.max(b[3],tp.at[1]+m)];
 }
 function panel(force){
-  const P=$('panel'),y=yearOf(day);
+  const P=$('panel'),y=yearOf(A.day);
   if(bear>=0){const t=trk[bear],m=t.m,key='b'+bear;
-    if(pkey.split('|')[0]!==key||force){P.innerHTML='<h3>Collared female '+m[0]+', '+m[1]+'</h3><div class="sub">'+RN[m[7]]+'. Positions estimated from her satellite collar (USGS, Rode et al. 2022).</div><div class="big" id="bbig"></div><div class="sub" id="bline"></div><canvas id="cstrip"></canvas><div class="cap">Her July–November, 3 days per block. Pale: pack ice. Blue: sparse ice or open water. Orange: on or near land.</div><canvas id="cland"></canvas><div class="cap">'+LANDCAP(m[7])+'</div><div class="note">Sparse ice or open water means the satellite reads under 15% ice in her 25 km cell. That covers swimming and also ice too thin or broken for the sensor to see; this record cannot separate the two. Tap the map to leave this bear.</div>'}
-    pkey=key+'|'+Math.floor(day);const q=trkPos(t,day),c=[0,0,0];for(let i=0;i<t.st.length&&t.a[i*3]<=day;i++)c[+t.st[i]]+=3;
-    $('bbig').textContent=q?SN[+t.st[q[2]]]:day<t.d0?'Record starts '+fmtS(t.d0):'Record ended '+fmtS(t.d1);
+    if(pkey.split('|')[0]!==key||force){P.innerHTML='<h3>Collared female '+m[0]+', '+m[1]+'</h3><div class="sub">'+RN[m[7]]+'. Positions estimated from her satellite collar (USGS, Rode et al. 2022).</div><div class="big" id="bbig"></div><div class="sub" id="bline"></div><div class="sub" id="btread"></div><canvas id="cstrip"></canvas><div class="cap">Her July–November, 3 days per block. Pale: pack ice. Blue: sparse ice or open water. Orange: on or near land.</div><canvas id="cland"></canvas><div class="cap">'+LANDCAP(m[7])+'</div><div class="note">Sparse ice or open water means the satellite reads under 15% ice in her 25 km cell. That covers swimming and also ice too thin or broken for the sensor to see. Re-read on NOAA’s 4 km daily ice analysis (IMS, 2004 on), about half of these positions sit on or beside ice the coarse sensor missed; the rest read as water, but those runs still last days to weeks, longer than measured swims, so this record still cannot isolate swimming. Tap the map to leave this bear.</div>'}
+    pkey=key+'|'+Math.floor(A.day);const q=trkPos(t,A.day),c=[0,0,0];for(let i=0;i<t.st.length&&t.a[i*3]<=A.day;i++)c[+t.st[i]]+=3;
+    $('bbig').textContent=q?SN[+t.st[q[2]]]:A.day<t.d0?'Record starts '+fmtS(t.d0):'Record ended '+fmtS(t.d1);
     $('bline').textContent=(q?'So far: about '+c[0]+' days on pack ice, '+c[1]+' on sparse ice or open water, '+c[2]+' on or near land. ':'')+'Whole season ('+Math.round(m[8])+' days tracked): '+Math.round(m[2])+' on pack ice, '+Math.round(m[3])+' on sparse ice or open water, '+Math.round(m[4])+' on or near land.';
+    const tw=LY&&LY.treadmill[m[0]+'|'+m[1]];$('btread').textContent=tw?'On the ice this season (on '+tw[2]+' days with drift data) she walked about '+tw[0].toLocaleString()+' km relative to the ice; '+(tw[1]>=0?'net, about '+tw[1].toLocaleString()+' km of that went against the drift under her':'net, she walked with the drift, not against it ('+Math.abs(tw[1]).toLocaleString()+' km)')+' (model: collar displacement minus satellite ice drift; an upper bound).':'';
     drawStrip($('cstrip'),t);drawLand($('cland'),m[7],m[1]);return}
   if(sel<0){
-    const key='o'+Math.floor(day)+note;if(key===pkey&&!force)return;pkey=key;
-    let lag=[],fs=[],over=[];B.pops.forEach(p=>{if(p.eco==='glacial')return;const s=fastState(p,day);if(s.phase==='lag')lag.push(p.name);if(s.phase==='fast'){fs.push(p.name);if(s.fastDay>=117)over.push(p.name+' ('+s.fastDay+')')}});
-    P.innerHTML='<h3>The Arctic today</h3><div class="sub">'+(lag.length+fs.length)+' of 19 measured subpopulations have ice below the critical extent. '+fs.length+' are past the 27-day lag and counted as fasting.</div>'+
-      (over.length?'<div class="note" style="color:#f0b49f">Past 117 fasting days: '+over.join(', ')+'.</div>':'')+
-      '<div class="note">'+(note||'Tap a subpopulation for its record, or press Follow.')+'</div>';
+    const key='o|'+Math.floor(A.day)+note;if(key===pkey&&!force)return;
+    if(pkey.split('|')[0]!=='o'||force){
+      P.innerHTML='<h3>The Arctic today</h3><div class="sub" id="osub"></div><div class="note" id="oover" style="color:#f0b49f"></div>'+
+        (V?'<div class="cap" id="gtog" style="margin-top:6px">Show: '+[['fast','fasting days, all 19'],['gap','distance to ice each September, the divergent five']].map(([k,t])=>'<span data-g="'+k+'" style="cursor:pointer;margin-right:9px;'+(k===GM?'color:#fff;font-weight:650;text-decoration:underline':'color:#9fb3c2')+'">'+t+'</span>').join('')+'</div>'+
+          '<canvas id="cgrid"></canvas><div class="cap" id="capgrid"></div><div class="cap" id="wtog" style="margin-top:8px">Threshold: '+
+          Object.keys(WTL).map(k=>'<span data-k="'+k+'" style="cursor:pointer;margin-right:9px;'+(k===WTK?'color:#fff;font-weight:650;text-decoration:underline':'color:#9fb3c2')+'">'+({cubs_1:'cubs 117 d',cubs_0:'cubs, lighter bears 67 d',male_1:'males 200 d',female_1:'females 255 d'})[k]+'</span>').join('')+
+          '</div><canvas id="cwt"></canvas><div class="cap" id="capwt"></div><canvas id="ccore"></canvas><div class="cap" id="capcore"></div>':'')+
+        '<div class="note" id="onote"></div>';
+      if(V){$('wtog').onclick=e=>{const k=e.target&&e.target.dataset&&e.target.dataset.k;if(k&&k!==WTK){WTK=k;pkey='';A.dirty=true}};
+        $('gtog').onclick=e=>{const k=e.target&&e.target.dataset&&e.target.dataset.g;if(k&&k!==GM){GM=k;pkey='';A.dirty=true}};
+        $('cgrid').onclick=e=>{const hh=$('cgrid')._hit&&$('cgrid')._hit(e.offsetX,e.offsetY);if(hh)gridGo(hh)};
+        $('cwt').onclick=e=>{const y=$('cwt')._hit&&$('cwt')._hit(e.offsetX);if(y)setDay(ystart(y)+200)};
+        $('ccore').onclick=e=>{const y=$('ccore')._hit&&$('ccore')._hit(e.offsetX);if(y)setDay(ystart(y)+257)}}
+    }
+    pkey=key;
+    let lag=[],fs=[],over=[];B.pops.forEach(p=>{if(p.eco==='glacial')return;const s=fastState(p,A.day);if(s.phase==='lag')lag.push(p.name);if(s.phase==='fast'){fs.push(p.name);if(s.fastDay>=117)over.push(p.name+' ('+s.fastDay+')')}});
+    $('osub').textContent=(lag.length+fs.length)+' of 19 measured subpopulations have ice below the critical extent. '+fs.length+' are past the 27-day lag and counted as fasting.';
+    $('oover').textContent=over.length?'Past 117 fasting days: '+over.join(', ')+'.':'';
+    $('onote').textContent=note||'Tap a subpopulation for its record, or press Follow.';
+    if(V){const S=V.species,yr=yearOf(A.day),j=yr-S.years[0],Wt=S.weighted[WTK],[ck,ci,lab]=WTL[WTK],thr=T[ck][ci],seas=S.order.filter(k=>S.eco[k]==='seasonal'),
+        all5=S.years.find((y,i)=>seas.every(k=>(S.grid[k][i]||0)>=thr)),past=[];S.order.forEach(k=>S.grid[k].forEach((v,i)=>{if(v!=null&&v>=thr)past.push(k+' '+S.years[i])}));
+      if(GM==='gap'){const big=[];S.order.filter(k=>S.eco[k]==='divergent').forEach(k=>septDist(k).forEach((v,i)=>{if(v!=null)big.push([v,k,1979+i])}));big.sort((a,b)=>b[0]-a[0]);
+        $('capgrid').textContent='The five divergent-ice subpopulations, every September: how far the ice lay from the coast, the mean over the coastal cells of the distance to the nearest cell with at least 15% ice (monthly record). Darkest: under 100 km; then 100–250, 250–400, 400–600; white: 600 km or more. For a bear ashore it is the distance to the pack, not a measured swim. Widest: '+big.slice(0,3).map(b=>b[1]+' '+b[2]+' ('+Math.round(b[0]/10)*10+' km)').join(', ')+'. White outline: '+yr+'. Tap a cell to go to that September.'}
+      else $('capgrid').textContent='Every measured subpopulation, every year: its fasting days in the colours of the map (dark: no fast that year). Top five rows: seasonal ice, where bears wait ashore. Next five: divergent ice, an upper bound. Then the rest. White: '+yr+'.'+(Object.values(S.ongoing_2026||{}).some(Boolean)?' Faded: a 2026 season still running.':'')+' Tap a cell to go there.'+
+        (S.gap_cells&&S.gap_cells.length?(()=>{const gc=S.gap_cells,d=gc.map(c=>Math.abs(c[2]-c[3])),ys=[...new Set(gc.map(c=>c[1]))].sort();return' In '+ys.join(' and ')+', years with gaps in the satellite record, '+gc.length+' cells move by '+Math.min(...d)+' to '+Math.max(...d)+' days between two ways of filling the gaps (the v2 recheck): '+gc.map(c=>c[0]+' '+c[1]).join(', ')+'.'})():'');
+      $('capwt').textContent='Bears estimated to live where that year\'s fast passed '+thr+' days, '+lab+(ci===1?' for bears in reference condition':'')+'. Solid: seasonal ice. Light: divergent ice, an upper bound. Dashed: every bear estimated in the seasonal-ice subpopulations ('+S.totals.seasonal.toLocaleString()+'). Today\'s estimates are held fixed (PBSG 2024; no estimate for '+S.no_estimate.join(', ')+'), so a bar is not a count of the bears alive that year.'+
+        (j>=0&&j<S.years.length?' '+yr+(yr===2026?' so far':'')+': '+Wt.seasonal[j].toLocaleString()+' in seasonal-ice water'+(Wt.divergent[j]?', up to '+Wt.divergent[j].toLocaleString()+' more in divergent':'')+'.':'')+
+        (all5?' '+all5+' is the first year the fast passed '+thr+' days in all five seasonal-ice subpopulations.':'')+
+        (!past.length?' No subpopulation\'s fast has reached '+thr+' days in this record.':past.length<=12?' Subpopulation-years past it: '+past.join(', ')+'.':'')+' Tap the names above to change the threshold.';
+      const C_=V.core,tl=C_.two_lines,cy=septYear(A.day),sv=C_.sep80,yk=Object.keys(sv).map(Number),mn=yk.reduce((a,b)=>sv[b]<sv[a]?b:a),mm=(a,b)=>{const v=yk.filter(y=>y>=a&&y<=b).map(y=>sv[y]);return v.reduce((x,y)=>x+y,0)/v.length};
+      $('capcore').textContent='The September core of the pack: ice at 80% or more, million km² (the satellite\'s pole hole counted as ice). '+(cy&&sv[cy]!=null?'September '+cy+': '+sv[cy].toFixed(2)+'. ':'')+
+        'It fell about '+(-tl.before[0]*10).toFixed(2)+' a decade to '+(tl.year-1)+', dropped '+(-tl.jump).toFixed(1)+' in '+tl.year+', and has stayed level since: '+mm(2007,2016).toFixed(2)+' a year in 2007–16, '+mm(2017,2026).toFixed(2)+' in 2017–26. Lowest: '+mn+', '+sv[mn].toFixed(2)+'. The step was seen by eye in this replay before it was measured; the two lines describe it and test nothing. Tap a bar for that September.'+
+        (C_.lost?(()=>{const t=C_.lost.totals,r=C_.lost.rows.filter(x=>x.code!=='outside'&&x.lost>=40000);return' The core of 1979–2006 covered '+(t.before_core/1e6).toFixed(2)+' million km². '+Math.round(100*t.lost/t.before_core)+'% of that area has been core in fewer than half the Septembers since 2007 (yellow on the map): '+r.map(x=>x.name+' '+Math.round(x.lost/1000).toLocaleString()+'k km² ('+Math.round(100*x.lost/Math.max(1,x.lost+x.kept))+'% of its core)').join(', ')+'.'})():'')+
+        (C_.checks&&Object.keys(C_.checks).length?(()=>{const k=C_.checks,n=x=>(x<0?'−':'+')+Math.abs(x).toFixed(2),
+          say=(c,u)=>c.word==='SAME STEP'?'breaks in '+c.s+' and is level after it ('+n(c.after)+' '+u+' a decade, against '+n(c.before)+' before)':
+            c.word==='STEP, NOT LEVEL'?'breaks in '+c.s+' too, but keeps falling after it ('+n(c.after)+' '+u+' a decade, against '+n(c.before)+' before)':
+            c.word==='A STEP ELSEWHERE'?'breaks in '+c.s+' instead':'shows no step by the same rule',out=[];
+          if(k.piomas)out.push('ice volume (PIOMAS, a model reanalysis, '+k.piomas.years.join('–')+') '+say(k.piomas,'thousand km³'));
+          if(k.osisaf)out.push('the same 80% core on a second satellite record (EUMETSAT OSI SAF, another algorithm, '+k.osisaf.years.join('–')+') '+say(k.osisaf,'million km²'));
+          return' '+(out.length>1?'Two checks':'One check')+', written down before '+(out.length>1?'they were':'it was')+' run, by the chat that built this page (so not independent): '+out.join('; ')+'.'})():'');
+      drawGrid($('cgrid'));drawWeighted($('cwt'));drawCore($('ccore'))}
     return;
   }
-  const p=B.pops[sel],s=fastState(p,day),k=follow?CLS[follow].k:'cubs',r=p.fast[y-1979],base=mean(p,1979,1988),rec=mean(p,2016,2025);
+  const p=B.pops[sel],s=fastState(p,A.day),k=follow?CLS[follow].k:'cubs',r=p.fast[y-1979],base=mean(p,1979,1988),rec=mean(p,2016,2025);
   const struct='p'+sel+follow;
   if(struct!==pkey.split('|')[0]||force){
     P.innerHTML='<h3 id="ph"></h3><div class="sub" id="psub"></div><div class="big" id="pbig"></div><div class="sub" id="pline"></div>'+
       '<canvas id="cyear"></canvas><div class="cap">Ice in this water this year, as a share of its March extent. Dashed: the 30% critical extent. Blue: ice-free season. Orange: the fast.</div>'+
-      '<canvas id="cbars"></canvas><div class="cap" id="capbars"></div>'+(B.landuse[p.code]?'<canvas id="cland"></canvas><div class="cap">'+LANDCAP(p.code)+' Tap a yellow dot on the map to follow one bear.</div>':'')+'<div class="note" id="pnote"></div>';
+      '<canvas id="cbars"></canvas><div class="cap" id="capbars"></div>'+(V&&p.dist?'<canvas id="cdist"></canvas><div class="cap" id="capdist"></div>':'')+(V&&V.offshelf&&V.offshelf.by_year[p.code]?'<canvas id="cpack"></canvas><div class="cap" id="cappack"></div>':B.landuse[p.code]?'<canvas id="cland"></canvas><div class="cap">'+LANDCAP(p.code)+' Tap a yellow dot on the map to follow one bear.</div>':'')+
+      (V&&V.shelf[p.code]?'<canvas id="cshelf"></canvas><div class="cap" id="capshelf"></div>':'')+(V&&V.mass[p.code+'_F']?'<canvas id="cmass"></canvas><div class="cap" id="capmass"></div>':'')+
+      '<div class="note" id="pab"></div><div class="note" id="prem"></div><div class="note" id="pnote"></div>';
     $('cbars').onclick=e=>{const r=$('cbars')._hit&&$('cbars')._hit(e.offsetX);if(r&&r[1]!=null){setDay(r[1]-10);}};
   }
-  pkey=struct+'|'+Math.floor(day);
+  pkey=struct+'|'+Math.floor(A.day);
   $('ph').textContent=(follow?CLS[follow].name+', ':'')+p.name;
   $('psub').textContent=ECO[p.eco];
   let big,line;
@@ -257,49 +462,42 @@ function panel(force){
   else if(s.phase==='fast'){const th=T[k];big=p.eco==='seasonal'?'Day '+s.fastDay+' of the fast':'Day '+s.fastDay+' with the ice away';const nx=th.find(v=>v>s.fastDay);
     line=(s.fastDay>=th[1]?'Past '+th[1]+' days, where '+CLS[follow||1].what+' for bears in Western Hudson Bay\'s 1989–96 condition.':s.fastDay>=th[0]?'Past '+th[0]+' days, the threshold for bears 20% lighter. '+(th[1]-s.fastDay)+' days to the '+th[1]+'-day threshold.':(th[0]-s.fastDay)+' days to the first threshold ('+th[0]+' days, lighter bears).')+(s.row[4]?' Ice had not returned by '+B.lastLabel+', the last day of data.':' Ice returns '+fmtS(s.row[1]+s.row[2])+'.')}
   else if(s.phase==='lag'){big='Ice below the critical extent';line='Since '+fmtS(s.row[1])+'. Bears are taken to come ashore 27 days after that date (the Western Hudson Bay calibration): in '+s.toShore+' days.'}
-  else{big=follow?'On the ice, hunting':'Ice above the critical extent';const f=frac(sel,day);line='Ice at '+Math.round(f*100)+'% of its March extent.'+(r&&r[1]!=null&&r[2]>24&&day<r[1]?' Falls below 30% on '+fmtS(r[1])+'.':'')}
-  if(p.dist){const m=monthPos(day),A=p.dist[m.a],Bd=p.dist[m.b];if(A!=null&&Bd!=null)line+=' The nearest ice is about '+Math.round(lerp(A,Bd,m.t)/10)*10+' km from this coast on average (monthly ice).'}
+  else{big=follow?'On the ice, hunting':'Ice above the critical extent';const f=frac(sel,A.day);line='Ice at '+Math.round(f*100)+'% of its March extent.'+(r&&r[1]!=null&&r[2]>24&&A.day<r[1]?' Falls below 30% on '+fmtS(r[1])+'.':'')}
+  if(p.dist){const m=monthPos(A.day),Ad=p.dist[m.a],Bd=p.dist[m.b];if(Ad!=null&&Bd!=null)line+=' The nearest ice is about '+Math.round(lerp(Ad,Bd,m.t)/10)*10+' km from this coast on average (monthly ice).'}
   $('pbig').textContent=big;$('pline').textContent=line;
   drawYear($('cyear'),sel);drawBars($('cbars'),p,k);if($('cland'))drawLand($('cland'),p.code,y);
   $('capbars').textContent='Fasting days each year (white: '+y+(r?', '+r[3]+(r[4]?' so far':''):'')+'). Mean '+Math.round(base)+' in 1979–88, '+Math.round(rec)+' in 2016–25. Dashed: thresholds for '+(k==='cubs'?'cub recruitment':k==='male'?'adult male survival':'solitary female survival')+', lighter / reference / heavier bears. Tap a bar to go to that year.';
+  const rm=LY&&LY.removals[p.code];$('prem').textContent=rm?'Removals, all causes (hunting and defence kills are not split in the public tables): '+rm.rows.map(r=>r[0]+' '+(r[1]==null?'n/a':r[1])+(r[5]!=null?' (fast '+r[5]+' d)':'')).join(' · ')+'. '+(rm.rows[0][3]?(V?'That table\'s abundance: ':'Abundance ')+rm.rows[0][3].toLocaleString()+'. ':'')+'Polar Bear Technical Committee 2025; fasting days from this page.':'';
+  if(V&&$('cpack')){const pc=v=>Math.round(v*100)+'%';drawPack($('cpack'),p.code,y);
+    $('cappack').textContent='Where collared females in the '+RN[p.code]+' spent July–November, each year 1985–2017 (faint: fewer than 3 bears). Orange: on or near land. Blue: sparse ice or open water. Grey: on the pack over water deeper than 300 m, off the shelf where seals are mostly found: Liam\'s order 2, as far as depth can say it. Pale: on the pack over the shelf. '+
+      V.offshelf.eras_pct[p.code].map(e=>e[0].replace('-','–')+' ('+e[1]+' bear-seasons): '+e[4]+' of their days on the pack over the shelf, '+e[5]+' over deep water').join('; ')+'. Tap a yellow dot on the map to follow one bear.'}
+  if(V&&$('cdist')){const sd=[...Array(48)].map((_,j)=>p.dist[j*12+8]),r10=v=>Math.round(v/10)*10,m1=meanOf(sd,1979,1988,1979),m2=meanOf(sd,2016,2025,1979),cur=sd[y-1979];drawDist($('cdist'),p);
+    $('capdist').textContent='How far the ice was from this coast each September: the mean distance from the subpopulation\'s coastal cells to the nearest cell with at least 15% ice, in km (monthly record). 1979–88: about '+r10(m1)+'. 2016–25: about '+r10(m2)+'.'+(cur!=null?' September '+y+': '+r10(cur)+'.':'')+' For a bear ashore it is the distance to the pack; for a bear on the pack, the distance to land. A gap, not a measured swim.'}
+  if(V){const ab=V.species.abundance[p.code],th=T[k];
+    const iv=ab&&ab.est?ab.interval.split('-').map(n=>isNaN(+n)?n:(+n).toLocaleString()).join('–'):'',it=ab&&ab.est?ab.interval_type.match(/^(.*?)\s*\((SE [\d.]+)\)$/):null;
+    const lr=V.core.lost&&V.core.lost.rows.find(x=>x.code===p.code),lostTxt=lr&&lr.lost+lr.kept>=20000?' Its share of the September core (ice at 80% or more in at least half the Septembers of 1979–2006): '+Math.round((lr.lost+lr.kept)/1000).toLocaleString()+'k km², of which '+Math.round(100*lr.lost/(lr.lost+lr.kept))+'% has been core in fewer than half the Septembers since 2007.':'';
+    $('pab').textContent=(ab&&ab.est?'Population estimate (PBSG 2024 status table): '+(ab.approx?'about ':'')+ab.est.toLocaleString()+' ('+(it?it[1]+' '+iv+', '+it[2]:ab.interval_type+' '+iv)+'), surveyed '+ab.year+'. Change as the table states it: long term '+ab.long.toLowerCase()+', short term '+ab.short.toLowerCase()+'.':'No population estimate in the PBSG 2024 status table.')+lostTxt;
+    if($('cshelf')){const S=V.shelf,a=S[p.code],j=y-1979,rl=S.relation;drawShelf($('cshelf'),p.code);
+      $('capshelf').textContent='Days each year the '+RN[p.code].replace(' Sea','')+' shelf was ice-free: no more than 15% of the shelf (to 300 m) under ice above 15%, the definition of Atwood et al. 2016. Means: '+S.means[p.code].map(m=>m[0]+' '+m[1]).join(', ')+'.'+(j>=0&&j<a.length?' '+y+': '+a[j]+(S.partial.includes(y)?' so far':'')+'.':'')+' Across the 2004–17 collared females, legs over open water rose ×'+rl[0]+' for every 10 more such days (90% interval ×'+rl[1]+'–'+rl[2]+'): a model fitted on those years.'}
+    if($('cmass')){const mi=V.massice,sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2);drawMass($('cmass'),p.code);
+      $('capmass').textContent='Median spring (March–May) mass of adult bears weighed at capture, each year five or more were weighed (USGS, Rode 2020, CC0). Orange: females. Blue: males. A test registered before it was run asked whether spring mass falls after a summer with more days below the critical extent, both series detrended, Beaufort and Chukchi pooled: rho '+sg(mi.rho)+', 95% interval '+sg(mi.lo)+' to '+sg(mi.hi)+'. Its word: '+mi.word+'. At this resolution the year medians did not track the prior summer\'s ice.'}}
   $('pnote').textContent=(follow?(p.shore?'The marker is the centre of the remaining ice in her subpopulation\'s water, then the coast where its bears usually summer. It is not a tracked animal.':p.pack?'The marker is the centre of the remaining ice in this water, then the nearest edge of the pack once the ice is away. It is not a tracked animal. Collared bears here do both: some stay with the pack, some come ashore.':'The marker is the centre of the remaining ice in this subpopulation\'s water. It is not a tracked animal.'):'')+(note?' '+note:'');
 }
-// ---------- time
-function setDay(d){day=Math.max(0,Math.min(B.nd-1,d));$('scrub').value=Math.floor(day);dirty=true}
-function tick(t){
-  const dt=Math.min(.1,(t-last)/1000);last=t;
-  if(playing){setDay(day+SPD[spdI][0]*dt);if(day>=B.nd-1){playing=false;$('play').textContent='▶'}}
-  camera();
-  if(dirty){dirty=false;$('date').textContent=fmt(day);draw();panel()}
-  requestAnimationFrame(tick);
-}
-function setSpd(i){spdI=i;$('spd').textContent=SPD[i][1]}
-function setFollow(f){follow=f;auto=true;$('follow').textContent='Follow: '+(f?CLS[f].short.toLowerCase():'off');$('follow').classList.toggle('on',!!f);
-  if(f){if(sel<0)sel=WHi;fitPop(B.pops[sel]);if(spdI>1)setSpd(1)}pkey='';dirty=true}
-function select(i){bear=-1;sel=i;note='';pkey='';auto=true;if(follow&&i>=0)fitPop(B.pops[i]);if(i<0&&follow)setFollow(0);dirty=true}
-// ---------- input
-const ptr=new Map();let moved=0,pinch=0;
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.offsetX,e.offsetY]);moved=0;pinch=0});
-const userMove=()=>{if(moved>7)auto=false};
-cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const o=ptr.get(e.pointerId),n=[e.offsetX,e.offsetY];
-  if(ptr.size===1){view.cx-=(n[0]-o[0])/view.s;view.cy-=(n[1]-o[1])/view.s;moved+=Math.abs(n[0]-o[0])+Math.abs(n[1]-o[1])}
-  else if(ptr.size===2){const other=[...ptr.entries()].find(a=>a[0]!==e.pointerId)[1],d0=Math.hypot(o[0]-other[0],o[1]-other[1]),d1=Math.hypot(n[0]-other[0],n[1]-other[1]);if(d0>0)zoomAt((n[0]+other[0])/2,(n[1]+other[1])/2,d1/d0);moved=99}
-  ptr.set(e.pointerId,n);userMove();dirty=true});
-const up=e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(moved<7&&e.type==='pointerup')tap(e.offsetX,e.offsetY)};
-cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-cv.addEventListener('wheel',e=>{e.preventDefault();auto=false;zoomAt(e.offsetX,e.offsetY,Math.exp(-e.deltaY*.0015))},{passive:false});
-function zoomAt(x,y,k){const g=toGrid(x,y),min=Math.min(cv._w/B.W,cv._h/B.H)*.8;view.s=Math.max(min,Math.min(40,view.s*k));view.cx=g[0]-(x-cv._w/2)/view.s;view.cy=g[1]-(y-cv._h/2)/view.s;dirty=true}
+// ---------- follow and select
+function setFollow(f){follow=f;A.auto=true;$('follow').textContent='Follow: '+(f?CLS[f].short.toLowerCase():'off');$('follow').classList.toggle('on',!!f);
+  if(f){if(sel<0)sel=WHi;fitPop(B.pops[sel]);if(A.spdI>1)setSpd(1)}pkey='';A.dirty=true}
+function select(i){bear=-1;sel=i;note='';pkey='';A.auto=true;if(follow&&i>=0)fitPop(B.pops[i]);if(i<0&&follow)setFollow(0);A.dirty=true}
 function tap(x,y){
-  if(on.tracks){let bi=-1,bd=18;trk.forEach((t,i)=>{if(!t.m)return;const q=trkPos(t,day);if(!q)return;const p=toScr(q[0],q[1]),d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;bi=i}});
-    if(bi>=0){if(follow)setFollow(0);bear=bi;sel=B.pops.findIndex(p=>p.code===trk[bi].m[7]);auto=true;pkey='';note='';if(spdI>1)setSpd(1);dirty=true;return}}
-  if(on.towns)for(const t of B.towns){const q=toScr(t.at[0],t.at[1]);if(Math.hypot(q[0]-x,q[1]-y)<14){note=TOWNNOTE[t.n]||t.n+'.';pkey='';dirty=true;return}}
+  if(on.tracks){let bi=-1,bd=18;trk.forEach((t,i)=>{if(!t.m)return;const q=trkPos(t,A.day);if(!q)return;const p=toScr(q[0],q[1]),d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;bi=i}});
+    if(bi>=0){if(follow)setFollow(0);bear=bi;sel=B.pops.findIndex(p=>p.code===trk[bi].m[7]);A.auto=true;pkey='';note='';if(A.spdI>1)setSpd(1);A.dirty=true;return}}
+  if(on.towns)for(const t of B.towns){const q=toScr(t.at[0],t.at[1]);if(Math.hypot(q[0]-x,q[1]-y)<14){note=TOWNNOTE[t.n]||t.n+'.';pkey='';A.dirty=true;return}}
   const g=toGrid(x,y);let f=-1;popPath.forEach((pp,i)=>{if(hit.isPointInPath(pp,g[0],g[1]))f=i});
   select(f===sel&&!follow?-1:f>=0?f:(follow?sel:-1));
 }
 // ---------- start
 function about(){
   $('abouttxt').innerHTML=
-  '<p><b>Ice.</b> NOAA/NSIDC Climate Data Record of Passive Microwave Sea Ice Concentration, version 6 (G02202), 25 km grid, daily, 1 Jan 1979 to '+B.lastLabel+'. The map shows monthly means, and 3-day frames inside Hudson Bay and the Beaufort and Chukchi seas. Every count of days is computed from the daily record.</p>'+
+  '<p><b>Ice.</b> NOAA/NSIDC Climate Data Record of Passive Microwave Sea Ice Concentration, version 6 (G02202), 25 km grid, daily, 1 Jan 1979 to '+B.lastLabel+'. The map shows monthly means, and 3-day frames inside every measured subpopulation (Southeast Greenland, not measured, stays monthly). Every count of days is computed from the daily record.</p>'+
   '<p><b>Boundaries.</b> IUCN/SSC Polar Bear Specialist Group, 2024 subpopulation boundaries.</p>'+
   '<p><b>The fast.</b> Method of Molnár et al. 2020, <i>Nature Climate Change</i> 10:732–738. The critical extent is 30% of the subpopulation\'s mean March ice extent in 1979–88. The ice-free season is the longest run of days below it that starts in the year. Bears are taken to be ashore 27 days after it starts and back on the ice 3 days after it ends, offsets Molnár fitted to Western Hudson Bay migration dates. So the fast is the ice-free season minus 24 days.</p>'+
   '<p><b>Thresholds.</b> Molnár et al. 2020, Table 1, in fasting days, for bears that start the fast 20% lighter than, as heavy as, or 20% heavier than Western Hudson Bay bears in 1989–96. Cub recruitment: 67 / 117 / 164. Adult male survival: 125 / 200 / 265. Solitary adult female survival: 158 / 255 / 342.</p>'+
@@ -307,35 +505,41 @@ function about(){
   '<p><b>Limits.</b> The thresholds describe Western Hudson Bay bears; other subpopulations differ in condition. In divergent-ice subpopulations (dashed outlines) bears can follow the pack offshore, so the count is the time the ice is away from their water, an upper bound on fasting. Southeast Greenland is not measured. The follow marker is the centre of the remaining ice, not a tracked bear.</p>'+
   '<p><b>Collared bears.</b> Biddlecombe et al. 2020, <i>Ecology and Evolution</i>; replication data on Borealis, doi:10.7939/DVN/17BG6J (CC0). Adult females, Western Hudson Bay, 2013–2018 break-up seasons, shown as daily mean positions.</p>'+
   '<p>Rode et al. 2022, U.S. Geological Survey data release, doi:10.5066/P9XEOBWV. Adult females collared in the Beaufort and Chukchi seas, July–November 1985–2017. These are positions estimated by a movement model fitted to the satellite fixes (standard error around 10 km), shown here as 3-day means.</p>'+
-  '<p><b>Where each bear was.</b> Each 6-hourly position is classed as on or near land (within 10 km of the coast), on pack ice (at least 15% ice in the 25 km cell that day), or on sparse ice or open water (neither). The last class is not a count of swimming: the satellite misses thin and broken summer ice. Pagano et al. 2012 (<i>Canadian Journal of Zoology</i> 90:663) isolated swims with GPS collars.</p>'+
+  '<p><b>Where each bear was.</b> Each 6-hourly position is classed as on or near land (within 10 km of the coast), on pack ice (at least 15% ice in the 25 km cell that day), or on sparse ice or open water (neither). The last class is not a count of swimming: the satellite misses thin and broken summer ice. Pagano et al. 2012 (<i>Canadian Journal of Zoology</i> 90:663) isolated swims with GPS collars. From 2004 each such position was re-read on NOAA’s 4 km daily ice analysis (IMS; NSIDC G02156): 52% fall on ice or within one 4 km cell of it. Runs that stay water for 50 km or more number 124 in 2004–2009, against Pagano’s 50 swims by 20 bears, and last 8 days on average against their 3.4: the finer map removes about half the misread, not all of it.</p>'+
   '<p><b>Distance to ice.</b> For divergent-ice subpopulations, the mean distance from the subpopulation\'s coastal cells to the nearest cell with at least 15% ice, from the monthly record.</p>'+
   '<p><b>Communities.</b> Churchill figures: Manitoba government statistics as reported by Live Science. Arviat: WWF-Canada.</p>'+
-  '<p><b>Land.</b> Natural Earth, 1:50m.</p>';
+  '<p><b>Land.</b> Natural Earth, 1:50m.</p>'+
+  '<p><b>Legs by Liam\'s orders</b> (layer off by default). Each collared female\'s season cut into legs at changes of state; a leg is order 1 (no ice) when most of it reads sparse on the 25 km sensor and water on the 4 km IMS map, order 2 (thin ice) when sparse at 25 km but ice at 4 km, order 3 when on the pack. IMS starts in 2004, so before then sparse legs are unresolved (grey). The rules are Claude\'s reading of Liam\'s orders, not a published method.</p>'+
+  '<p><b>Dens.</b> USGS maternal den catalogue, Durner et al. 2020, doi:10.5066/P9RPHH50 (CC0), 530 dens 1910–2018. Bright: this decade; faint: earlier. Orange on land, white on the pack.</p>'+
+  '<p><b>Removals.</b> Polar Bear Technical Committee 2025 status table, removals by season 2019/20–2023/24, all causes; the public tables do not split hunting from defence kills. Shown beside this page\'s fasting days for the same year. No view on quotas.</p>'+
+  '<p><b>Against the ice.</b> For Beaufort and Chukchi collars July–November 1991–2017, the day-to-day collar displacement minus the satellite ice drift under her (OSI SAF OSI-455, Copyright EUMETSAT; most summer drift is wind-filled, not observed): km walked, and the part of it that went against the drift. A model, not a measurement.</p>'+
+  (V?aboutV2():'');
+}
+function aboutV2(){
+  const C_=V.core,S=V.species,yrs=Object.values(S.abundance).map(a=>a.year).filter(Boolean);
+  return '<p><b>The summer core</b> (the overview\'s third chart and the Summer core layer). From the same ice record\'s monthly means: the September cells at 80% concentration or more, with the satellite\'s pole hole counted as ice (the hole\'s size changed with the sensor), each cell at its true area. The dashed outline on the map is where the core lay in at least half the Septembers of 1979–2006; the yellow fill is the part of that which has been core in fewer than half the Septembers of 2007–2026, and the areas by subpopulation use the PBSG 2024 polygons. The step was seen by eye in this replay first (Liam, 17 Nov 2026) and measured after. Two straight lines with a break in '+C_.two_lines.year+' fit the record far better than one line (squared error '+C_.two_lines.sse.toFixed(1)+' against '+C_.one_line.sse.toFixed(1)+'); splitting it into two flat levels would put the break in '+C_.split.year+'. Both describe the step; neither tests it. Sumata et al. 2023 (<i>Nature</i> 615:443) found that ice leaving the Arctic through Fram Strait turned abruptly thinner and smoother in 2007 and stayed that way, after the time ice spends in the Arctic Basin dropped in 2005 and again in 2007.</p>'+
+  '<p><b>Every subpopulation, every year</b> (the overview\'s first chart). This page\'s fasting days for the 19 measured subpopulations, coloured as on the map. The seasonal-ice subpopulations (Western and Southern Hudson Bay, Foxe Basin, Davis Strait, Baffin Bay) are the case the thresholds were built for. For divergent ice the count is the time the ice is away from the water, an upper bound on fasting.</p>'+
+  '<p><b>Bears past the threshold</b> (the overview\'s second chart) and <b>population estimates</b> (each subpopulation). IUCN/SSC Polar Bear Specialist Group, <i>Status Table for the World\'s Polar Bear Subpopulations</i>, version 20241007. Each subpopulation\'s latest estimate is held fixed across the years and summed over the subpopulations whose fast passed 117 days that year. The estimates were made between '+Math.min(...yrs)+' and '+Math.max(...yrs)+' by different methods, and '+S.no_estimate.length+' subpopulations have none. Canada\'s Polar Bear Technical Committee (2025) prints different estimates for Northern Beaufort, Southern Beaufort and Viscount Melville.</p>'+
+  '<p><b>Shelf ice-free days</b> (Southern Beaufort and Chukchi). Days each year when no more than 15% of the subpopulation\'s continental shelf (to 300 m; NOAA ETOPO1 depths) carries ice above 15%, the measure of Atwood et al. 2016 (<i>PLoS ONE</i> 11:e0155932), from the daily record. The link to legs over open water is a Poisson model fitted to the collared females of 2004–17, not a measurement of swimming.</p>'+
+  '<p><b>On the pack, over the shelf or over deep water</b> (Southern Beaufort and Chukchi). Each collared female\'s 6-hourly position on pack ice is placed against NOAA ETOPO1 depth (the nearest 0.1° point): over the shelf at 300 m or shallower, or over deep water. Pack over deep water is Liam\'s order 2, off the feeding ground, as far as depth can say it; that the seals are mostly on the shelf is the literature\'s common reading, not measured here.</p>'+
+  '<p><b>Spring mass</b> (Southern Beaufort and Chukchi). U.S. Geological Survey, Rode 2020, <i>Measurement data of polar bears captured in the Chukchi and Southern Beaufort Seas, 1981–2017</i>, version 4.0 (March 2026), doi:10.5066/P9TVK3PX (CC0). Adults weighed in March–May; year medians where five or more were weighed. The test\'s rule was fixed and committed before it was run.</p>';
 }
 async function init(){
   B=await (await fetch('data.json')).json();T=B.thresholds;
   const bin=atob(B.frac);F=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)F[i]=bin.charCodeAt(i);
   const ld=new Date(D0+(B.nd-1)*MS);B.lastLabel=ld.getUTCDate()+' '+MON[ld.getUTCMonth()]+' '+ld.getUTCFullYear();
-  const mk=rs=>{const p=new Path2D();for(const r of rs){p.moveTo(r[0],r[1]);for(let i=2;i<r.length;i+=2)p.lineTo(r[i],r[i+1]);p.closePath()}return p};
-  landPath=mk(B.land);popPath=B.pops.map(p=>mk(p.rings));WHi=B.pops.findIndex(p=>p.code==='WH');
-  const RP={h:['WH','SH','FB'],b:['SB','NB','CS']};B.regs.forEach(r=>{r.path=new Path2D();B.pops.forEach((p,i)=>{if(RP[r.key].includes(p.code))r.path.addPath(popPath[i])})});
+  landPath=A.paths(B.land);popPath=B.pops.map(p=>A.paths(p.rings));WHi=B.pops.findIndex(p=>p.code==='WH');
+  const RP={h:['WH','SH','FB'],b:['SB','NB','CS'],d:['DS','BB'],e:['BS','KS'],f:['LP'],g:['EG'],a:['GB','KB','LS','MC','NW','VM'],k:['AB']};B.regs.forEach(r=>{r.path=new Path2D();B.pops.forEach((p,i)=>{if(RP[r.key].includes(p.code))r.path.addPath(popPath[i])})});
   trk=B.tracks.map(a=>({a,d0:a[0],d1:a[a.length-3]})).concat(B.tracks2.map((a,i)=>({a,d0:a[0],d1:a[a.length-3],m:B.bears[i],st:B.bst[i]})));
-  $('scrub').max=B.nd-1;
-  $('laylist').innerHTML=LAYERS.map(l=>'<label><input type="checkbox" data-k="'+l[0]+'"'+(on[l[0]]?' checked':'')+'>'+l[1]+'</label>').join('');
-  $('laylist').onchange=e=>{on[e.target.dataset.k]=e.target.checked;dirty=true};
-  about();resize();fitArctic();setSpd(2);setDay(ystart(1979)+150);
-  window.addEventListener('resize',()=>{resize();if(!follow&&sel<0)fitArctic()});
-  $('play').onclick=()=>{if(day>=B.nd-2)setDay(0);playing=!playing;$('play').textContent=playing?'❚❚':'▶'};
-  const step=n=>{playing=false;$('play').textContent='▶';setDay(Math.floor(day)+n)};
-  $('dm').onclick=()=>step(-1);$('dp').onclick=()=>step(1);$('ym').onclick=()=>step(-365);$('yp').onclick=()=>step(365);
-  $('spd').onclick=()=>setSpd((spdI+1)%SPD.length);
+  try{LY=await (await fetch('layers.json')).json()}catch(e){LY=null}
+  try{V=await (await fetch('v2.json')).json();coreRef=A.paths(V.core.ref_rings);coreLost=V.core.lost?A.paths(V.core.lost.rings):null}catch(e){V=null}
+  A.layers(LAYERS);about();
+  A.start({d0:D0,nd:B.nd,speeds:SPD,spd:2,startDay:ystart(1979)+150,hooks:{draw,panel:()=>panel(),target,tap,
+    minScale:()=>Math.min(cv._w/B.W,cv._h/B.H)*.8,
+    fit:btn=>{if(btn){if(follow)setFollow(0);bear=-1;pkey=''}fitArctic()},
+    onResize:()=>{if(!follow&&sel<0)fitArctic()}}});
   $('follow').onclick=()=>setFollow((follow+1)%CLS.length);
-  $('scrub').oninput=e=>{setDay(+e.target.value)};
-  $('fit').onclick=()=>{if(follow)setFollow(0);bear=-1;pkey='';fitArctic()};
-  $('lay').onclick=()=>$('laysheet').classList.add('show');$('close').onclick=()=>$('laysheet').classList.remove('show');
-  $('aboutbtn').onclick=()=>{$('laysheet').classList.remove('show');$('about').classList.add('show')};$('close2').onclick=()=>$('about').classList.remove('show');
-  $('start').onclick=()=>$('intro').classList.remove('show');$('intro').classList.add('show');
-  requestAnimationFrame(t=>{last=t;tick(t)});
 }
 init().catch(e=>{$('date').textContent='could not load data';console.error(e)});
+
 </script></body></html>
