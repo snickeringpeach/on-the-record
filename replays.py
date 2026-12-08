@@ -2,7 +2,7 @@
 
 The four pages are static bundles in static/replays/<slug>/, copied into site/ by build.py with the rest of static/. Each is the
 version that was published as a private artifact on Nov 17-18 2026, taken from its repo at that commit:
-  polar-bear   ../bear-atlas @ 620d1eb        out/index.html, data.json, ice/*.png
+  polar-bear   ../bear-atlas @ eeeaff8        out/index.html, data.json, layers.json, v2.json, ice/*.png
   manatees     ../manatee-atlas @ 4dfd6a0     out/index.html
   rices-whale  ../whale-mesh @ 478fb07        atlas/rice/out/index.html
   wildfire     ../wildfire-atlas @ 9a88240    out/index.html, data.json, img/*.png
