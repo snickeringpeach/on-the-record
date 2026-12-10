@@ -14,6 +14,9 @@ Added later the same day, on his word ("v1 without table", then "yes" to the not
                data.json, cf.json, field.png are byte copies; viewer.html is served as viewer/index.html with its two fetch paths pointed up a level (the site serves viewer.html at viewer/, which broke them). index.html is ../whale-mesh/atlas/v1/public-2026-12-07/index.html
                (the eleven holders' rows and one sentence naming a holder cut from the terms table; author and canonical tags) with the
                seven Tier A lines of v1/CHANGES-PROPOSED-2026-11-22.md in the strip under the title. The Nov 18 build with PACM is not here.
+Wildfire, Dec 10 2026, on his word ("phd readers need to be able to see"): rebuilt from ../wildfire-atlas @ e4cf33e (wildfire-maptest a64374c) - the December
+spread tests as a section of the Findings sheet, a dated note on the Camp replay, and the page updates of Nov 18-26 that had been built and not
+published (the chain on Camp, Tubbs and Marshall; the corrected fire origins). Same head tags; one build now serves the private and the public copy.
 This module writes the index at /replays/."""
 PAGES = [
     ("right-whale", "Right whale replay, 2010\u20132026",
@@ -25,7 +28,7 @@ PAGES = [
     ("rices-whale", "Rice\u2019s whale: ships over the habitat, 2023",
      "Where ships ran through the whales\u2019 100\u2013400 m depth band in 2023, weighted by how likely a strike would be to kill at each ship\u2019s speed and size, with every public sighting on top."),
     ("wildfire", "Wildfire map test",
-     "California: the federal burn-probability map, what has burned since it was made, and what the high-rated land holds."),
+     "California: the federal burn-probability map, what has burned since it was made, and what the high-rated land holds. Updated Dec. 10, 2026, with tests of how fires spread from one satellite look to the next, on 782 fires in the lower 48 and 140 in Alaska."),
 ]
 
 

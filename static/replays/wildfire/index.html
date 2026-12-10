@@ -90,10 +90,11 @@ button:active{background:#22394b}
 <div class="sheet" id="about"><div><button class="x" id="close2">Done</button><h2>Sources and method</h2><div id="abouttxt"></div></div></div>
 <div class="sheet" id="findsheet"><div><button class="x" id="close3">Done</button><h2>What the wildfire blocks found</h2><div id="findtxt"></div></div></div>
 <div class="sheet" id="intro"><div><h2>Wildfire map test</h2>
-<p>One place to look at what the wildfire blocks of Nov 18 found. Draft.</p>
+<p>What the wildfire work found, Nov 18 to Dec 10 2026. Draft.</p>
+<div id="latest"></div>
 <p><b>California.</b> The federal burn-probability map, what has burned since it was made, and what the high-rated land holds. Press play on the first layer to run the fire years.</p>
 <p><b>Spark test.</b> One 60 × 70 km box, a spark every 1.35 km, and the Camp fire as the check.</p>
-<p><b>Findings.</b> Liam Freaney&#8217;s questions from Nov 18, each with its answer and whether a second chat has re-run the numbers.</p>
+<p><b>Findings.</b> The December spread tests, then Liam Freaney&#8217;s questions from Nov 18, each with its answer and whether a second chat has run or re-run the numbers.</p>
 <p><button id="start">Open the map</button> <button id="start2">Findings first</button></p></div></div>
 </div>
 <script>
@@ -188,16 +189,16 @@ return A;
    what is drawn: cells burned so far in the replay, and the share of sparks that escape at the chosen delay. */
 "use strict";
 const A=Atlas,$=A.$,cx=A.cx,cv=A.cv;
-let B,scene='ca',sel=null,pday='e',delay=1,cstart=1;      // delay 0/1/2 = 10/30/90 min; cstart 1 = fast start, 0 = ignition cell
+let B,scene='ca',sel=null,pday='e',delay=1,run='c20';      // delay 0/1/2 = 10/30/90 min; run = which Camp-check run (B.pb.runs)
 const chip={ca:'rating',pb:'camp'},D={},OFF={},PATH={py:{}},BYY={},FIRETOP={},ST={};
 const CLOCKED={rating:1,camp:1};
-const BLOCKS={rating:['B1916'],scars:['B1916a','B1916b'],value:['B1920'],eco:['B1920'],holds:['B1920'],camp:['B1918','B1918a','B1918b'],area:['B1918'],esc:['B1919','B1919a'],homes:['B1919a']};
+const BLOCKS={rating:['B1916'],scars:['B1916a','B1916b'],value:['B1920'],eco:['B1920'],holds:['B1920'],camp:['B1918','B1918a','B1918b','B1979','B1979a','B1980','B2017'],nodes:['B1962','B2016','B2062'],area:['B1918'],esc:['B1919','B1919a'],homes:['B1919a']};
 const SC={
  ca:{nd:12,d0:10,sp:[[.5,'2 s a year'],[1.3,'faster']],fit:'Whole state',
      chips:[['rating','Map vs fires'],['scars','Scars aged'],['holds','Holds something'],['value','Homes & grid'],['eco','Forest & habitat']],
      layers:[['fires','Fires of 1,000 acres and up',1],['names','Names of each year\'s largest fires',1],['counties','County lines',1],['cities','Towns',1],['grid','Hospitals, plants and lines',1]]},
  pb:{nd:145,d0:69,sp:[[6,'1 h a second'],[18,'3 h a second'],[2,'20 min a second']],fit:'Whole box',
-     chips:[['camp','Camp check'],['area','If it starts here'],['esc','Does it escape?'],['homes','Homes in the path']],
+     chips:[['camp','Camp check'],['area','If it starts here'],['esc','Does it escape?'],['homes','Homes in the path'],['nodes','Detector sites']],
      layers:[['scars','Fire perimeters, 2017–18',1],['places','Places',1],['stations','Fire stations',0]]}};
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const ac=a=>a>=1e6?(a/1e6).toFixed(2)+' M ac':Math.round(a/1e3).toLocaleString()+'k ac';
@@ -225,8 +226,8 @@ function fireCanvas(yi){
 }
 // Paradise: cells the modelled fire has reached by step t (10-minute steps); the last half hour drawn lighter
 function arrCanvas(t){
-  const P=planes('pb_arrival',B.pb.W,B.pb.H);if(!P)return null;const L=layer('arr',B.pb.W,B.pb.H),key=t+'|'+cstart;if(L.k===key)return L.c;
-  const src=cstart?P.g:P.r,d=L.im.data,c1=hex(B.pal.warm[1]),c2=hex(B.pal.warm[4]);let n=0;
+  const two=run==='ign'||run==='fast',P=planes(two?'pb_arrival':'pb_chain',B.pb.W,B.pb.H);if(!P)return null;const L=layer('arr',B.pb.W,B.pb.H),key=t+'|'+run;if(L.k===key)return L.c;
+  const src=run==='ign'?P.r:run==='fast'?P.g:run==='wf'?P.r:run==='c20'?P.g:P.b,d=L.im.data,c1=hex(B.pal.warm[1]),c2=hex(B.pal.warm[4]);let n=0;
   for(let i=0,p=0;i<P.n;i++,p+=4){const v=src[i];if(v&&v-1<=t){n++;const c=(t-(v-1)<3)?c2:c1;d[p]=c[0];d[p+1]=c[1];d[p+2]=c[2];d[p+3]=232}else d[p+3]=0}
   L.x.putImageData(L.im,0,0);L.k=key;L.n=n;return L.c;
 }
@@ -269,12 +270,16 @@ function drawPB(){
   A.gridXf();cx.imageSmoothingEnabled=s<2;
   const im=img('pb_base');if(im)cx.drawImage(im,0,0,P.W,P.H);
   if(k==='camp'){const a=arrCanvas(t);if(a)cx.drawImage(a,0,0)}
-  else{const st=S.step,h=st/2;cx.globalAlpha=.86;for(let i=0;i<S.col.length;i++){cx.fillStyle=sparkColor(i,k);cx.fillRect(S.col[i]-h+.5,S.row[i]-h+.5,st-1,st-1)}cx.globalAlpha=1}
+  else{const st=S.step,h=st/2;cx.globalAlpha=k==='nodes'?.6:.86;for(let i=0;i<S.col.length;i++){cx.fillStyle=sparkColor(i,k==='nodes'?'homes':k);cx.fillRect(S.col[i]-h+.5,S.row[i]-h+.5,st-1,st-1)}cx.globalAlpha=1}
   if(A.on.scars){cx.lineWidth=1.1/s;cx.strokeStyle='rgba(255,255,255,.6)';cx.setLineDash([5/s,3/s]);cx.stroke(PATH.scars);cx.setLineDash([])}
   if(sel&&sel.t==='spark'){const h=S.step/2;cx.lineWidth=2/s;cx.strokeStyle='#ffffff';cx.strokeRect(S.col[sel.i]-h,S.row[sel.i]-h,S.step,S.step)}
   const ig=P.places.find(p=>p[0].startsWith('Ignition'));
   if(k==='camp'&&t>=69&&ig){cx.lineWidth=2/s;cx.strokeStyle=B.pal.stale;cx.beginPath();cx.arc(ig[1],ig[2],P.head_obs_km/.09,110*Math.PI/180,160*Math.PI/180);cx.stroke()}
+  if(k==='nodes'){const N=P.nodes,r=N.reach_cells;cx.lineWidth=2/s;
+    cx.strokeStyle=B.pal.ink;for(const q of N.b1962){cx.beginPath();cx.arc(q[0],q[1],r,0,6.3);cx.stroke()}
+    cx.strokeStyle=B.pal.stale;cx.setLineDash([6/s,4/s]);for(const q of N.chain){cx.beginPath();cx.arc(q[0],q[1],r,0,6.3);cx.stroke()}cx.setLineDash([])}
   A.screenXf();
+  if(k==='nodes'){P.nodes.b1962.forEach((q,i)=>{const z=A.toScr(q[0],q[1]);A.text(String(i+1),z[0],z[1]+4,{sz:11,b:1})})}
   if(A.on.stations){cx.fillStyle='#9fc4e6';for(const p of P.stations){const q=A.toScr(p[0],p[1]);if(off(q))continue;cx.beginPath();cx.moveTo(q[0],q[1]-4);cx.lineTo(q[0]+3.6,q[1]+3);cx.lineTo(q[0]-3.6,q[1]+3);cx.closePath();cx.fill()}}
   if(k==='camp'){
     for(const o of P.obs){if(t<o.h*6)continue;const q=A.toScr(o.x,o.y);cx.strokeStyle=B.pal.stale;cx.lineWidth=2;cx.beginPath();cx.arc(q[0],q[1],5,0,6.3);cx.stroke()}
@@ -286,10 +291,10 @@ function drawPB(){
 }
 
 // ---------- panel
-const pills=ids=>ids.map(id=>{const b=ST[id]||{s:'not'};return '<span class="pill '+(b.s==='checked'?'c':b.s==='running'?'r':'n')+'">'+id+(b.s==='checked'?' · re-run by a second chat':b.s==='running'?' · running now':' · not re-run yet')+'</span>'}).join('');
+const pills=ids=>ids.map(id=>{const b=ST[id]||{s:'not'};return '<span class="pill '+(b.s==='checked'||b.s==='cold'?'c':b.s==='running'?'r':'n')+'">'+id+(b.s==='checked'?' · re-run by a second chat':b.s==='cold'?' · run cold by a second chat':b.s==='running'?' · running now':' · not re-run yet')+'</span>'}).join('');
 const tog=(id,v,label,cur)=>'<button data-t="'+id+'" data-v="'+v+'"'+(String(cur)===String(v)?' class="on"':'')+'>'+label+'</button>';
 function toggles(k){
-  if(k==='camp')return '<div class="row">'+tog('cstart',1,'Fast start, 300 m away',cstart)+tog('cstart',0,'Ignition cell',cstart)+'</div>';
+  if(k==='camp')return '<div class="row">'+B.pb.runs.map(r=>tog('run',r.id,r.label,run)).join('')+'</div>';
   const day=tog('pday','e','Camp-fire wind day',pday)+tog('pday','t','Typical afternoon',pday);
   if(k==='area')return '<div class="row">'+day+'</div>';
   if(k==='esc')return '<div class="row">'+day+'</div><div class="row">'+tog('delay',0,'Reported in 10 min',delay)+tog('delay',1,'30 min',delay)+tog('delay',2,'90 min',delay)+'</div>';
@@ -311,21 +316,22 @@ function dynHTML(k){
   if(k==='rating'){const Y=yearNow(),C=B.ca,a=C.year_acres[Y];
     if(Y<=2020)return '<div class="big">'+Y+': '+ac(a)+' burned</div><div class="sub">This edition was built after these fires. Grey scars have been regraded; yellow ones are still rated in the top tenth.</div>';
     const c=C.cum[Y];return '<div class="big">'+(c[1]/1e6).toFixed(2)+' of '+(c[0]/1e6).toFixed(2)+' million acres</div><div class="sub">burned from 2021 through '+(Y===2026?'2026 so far':Y)+' and still rated in California\'s top tenth: '+Math.round(100*c[1]/c[0])+'%. Counted on this page\'s grid.</div>'}
-  if(k==='camp'){const t=Math.floor(A.day),L=OFF.arr;return '<div class="big">'+(L?(L.n*B.pb.cell_km2).toFixed(L.n*B.pb.cell_km2<10?1:0):'0')+' km² burned</div><div class="sub">'+Math.floor(t/6)+' h '+String(t%6*10).padStart(2,'0')+' min after ignition, '+(cstart?'from the fast start':'from the ignition cell')+'.</div>'}
+  if(k==='camp'){const t=Math.floor(A.day),L=OFF.arr;return '<div class="big">'+(L?(L.n*B.pb.cell_km2).toFixed(L.n*B.pb.cell_km2<10?1:0):'0')+' km² burned</div><div class="sub">'+Math.floor(t/6)+' h '+String(t%6*10).padStart(2,'0')+' min after ignition.'+(t>72&&run[0]==='c'?' This run stops at 12 hours.':'')+'</div><div class="note">'+B.pb.runs.find(r=>r.id===run).note+'</div>'}
   if(k==='esc'){const S=B.pb.sparks,b=pday==='e'?S.ee:S.et;let n=0;for(let i=0;i<b.length;i++)n+=(b[i]>>delay)&1;return '<div class="big">'+(100*n/b.length).toFixed(1)+'% of sparks escape</div>'}
   return '';
 }
 function panel(){
-  const k=chip[scene],P=$('panel'),key=[scene,k,sel?sel.id:'',pday,delay,cstart].join('|');
+  const k=chip[scene],P=$('panel'),key=[scene,k,sel?sel.id:'',pday,delay,run].join('|');
   if(P._k!==key){P._k=key;P.innerHTML=selHTML()+B.panel[k].replace("<div id='dyn'></div>",toggles(k)+"<div id='dyn'></div>")+'<div>'+pills(BLOCKS[k])+'</div>';P.scrollTop=0}
   const d=$('dyn');if(d){const h=dynHTML(k);if(d._h!==h){d._h=h;d.innerHTML=h}}
 }
 $('panel').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;const v=b.dataset.v;
-  if(b.dataset.t==='pday')pday=v;else if(b.dataset.t==='delay')delay=+v;else cstart=+v;A.dirty=true});
+  if(b.dataset.t==='pday')pday=v;else if(b.dataset.t==='delay')delay=+v;else run=v;A.dirty=true});
 
 // ---------- sheets
 function findings(){
-  let h='<p class="src">Re-run means a chat that did not write the block ran its script again and got the same file, byte for byte. That checks the arithmetic and the inputs. It does not check the method.</p>';
+  let h='<p class="src">Re-run means a chat that did not write the block ran its script again and got the same file, byte for byte. That checks the arithmetic and the inputs. It does not check the method. Run cold means one chat wrote the test and its pass–fail bars down, and a second chat that had not seen the data wrote the code and ran it.</p>';
+  if(B.spread){h+='<h2 style="margin-top:14px">'+B.spread.title+'</h2><p class="src">'+B.spread.intro+'</p>';B.spread.items.forEach(f=>{h+='<div class="q">'+f.q+'</div><div class="a">'+f.a+'</div><div>'+pills(f.blocks.map(b=>b.id))+'</div>'});h+='<h2 style="margin-top:22px">Questions from Nov 18</h2>'}
   B.findings.forEach((f,i)=>{h+='<div class="q">“'+f.q+'”</div><div class="a">'+f.a+'</div><div>'+pills(f.blocks.map(b=>b.id))+'</div>'+(f.see?'<button class="see" data-see="'+f.see+'">Show it on the map</button>':'')});
   h+='<h2 style="margin-top:22px">What is not in it</h2><ul>'+B.missing.map(m=>'<li>'+m+'</li>').join('')+'</ul>';
   h+='<p class="src">'+B.meta.note+' Built '+B.meta.built+' from wildfire-maptest at '+B.meta.wf_head+'.</p>';
@@ -377,6 +383,8 @@ $('findtxt').addEventListener('click',e=>{const b=e.target.closest('button[data-
     FIRETOP[y]=BYY[y].slice(0,3).map(p=>{const r=p.r[0];let sx=0,sy=0;for(let i=0;i<r.length;i+=2){sx+=r[i];sy+=r[i+1]}return {n:p.n,a:p.a,cx:sx/(r.length/2),cy:sy/(r.length/2)}})}
   PATH.scars=A.paths(B.pb.scars.flatMap(s=>s.r));
   for(const f of B.findings)for(const b of f.blocks)ST[b.id]=b;
+  for(const f of (B.spread?B.spread.items:[]))for(const b of f.blocks)ST[b.id]=b;
+  if(B.spread&&$('latest'))$('latest').innerHTML='<p><b>Latest, '+B.spread.date+'.</b></p><ul>'+B.spread.lead.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
   findings();about();A.layers(SC.ca.layers);
   A.start({d0:0,nd:SC.ca.nd,speeds:SC.ca.sp,spd:0,startDay:SC.ca.d0,hooks:{draw,panel,fit,tap,dateLabel,minScale:()=>{const d=dims();return Math.min(cv._w/d.W,cv._h/d.H)*.6}}});
   // the map's box changes when the panel or legend does; the kit only re-measures on a window resize
@@ -384,7 +392,7 @@ $('findtxt').addEventListener('click',e=>{const b=e.target.closest('button[data-
   new ResizeObserver(()=>{A.resize();if(atFit)fit()}).observe($('mapwrap'));
   $('ym').onclick=()=>{A.pause();A.setDay(0)};$('yp').onclick=()=>{A.pause();A.setDay(A.nd-1)};
   $('start2').onclick=()=>{sheet('intro',false);sheet('findsheet',true)};
-  const h=location.hash;setScene(h==='#paradise'?'pb':'ca');if(h==='#findings')sheet('findsheet',true);
+  const h=location.hash;setScene(h==='#paradise'?'pb':'ca');if(h==='#findings'){sheet('intro',false);sheet('findsheet',true)}
   window.addEventListener('hashchange',()=>{const s=location.hash==='#paradise'?'pb':location.hash==='#california'?'ca':null;if(s&&s!==scene)setScene(s)});
 })();
 
