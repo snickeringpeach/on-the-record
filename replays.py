@@ -28,7 +28,7 @@ PAGES = [
     ("rices-whale", "Rice\u2019s whale: ships over the habitat, 2023",
      "Where ships ran through the whales\u2019 100\u2013400 m depth band in 2023, weighted by how likely a strike would be to kill at each ship\u2019s speed and size, with every public sighting on top."),
     ("wildfire", "Wildfire map test",
-     "California: the federal burn-probability map, what has burned since it was made, and what the high-rated land holds. Updated Dec. 10, 2026, with tests of how fires spread from one satellite look to the next, on 782 fires in the lower 48, 140 in Alaska and 1,415 in Canada; the lower-48 levels were corrected the same evening."),
+     "California: the federal burn-probability map, what has burned since it was made, and what the high-rated land holds. Updated Dec. 10, 2026, with tests of how fires spread from one satellite look to the next, on 782 fires in the lower 48, 140 in Alaska and 1,415 in Canada, and the day's weather; the lower-48 levels were corrected the same evening."),
 ]
 
 
