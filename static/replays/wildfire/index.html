@@ -331,7 +331,7 @@ $('panel').addEventListener('click',e=>{const b=e.target.closest('button[data-t]
 // ---------- sheets
 function findings(){
   let h='<p class="src">Re-run means a chat that did not write the block ran its script again and got the same file, byte for byte. That checks the arithmetic and the inputs. It does not check the method. Run cold means one chat wrote the test and its pass–fail bars down, and a second chat that had not seen the data wrote the code and ran it.</p>';
-  if(B.spread){h+='<h2 style="margin-top:14px">'+B.spread.title+'</h2>'+(B.spread.correction?'<p><b>'+B.spread.correction+'</b></p>':'')+'<p class="src">'+B.spread.intro+'</p>';B.spread.items.forEach(f=>{h+='<div class="q">'+f.q+'</div><div class="a">'+f.a+'</div><div>'+pills(f.blocks.map(b=>b.id))+'</div>'});h+='<h2 style="margin-top:22px">Questions from Nov 18</h2>'}
+  if(B.spread){h+='<h2 style="margin-top:14px">'+B.spread.title+'</h2>'+[].concat(B.spread.correction||[]).map(c=>'<p><b>'+c+'</b></p>').join('')+'<p class="src">'+B.spread.intro+'</p>';B.spread.items.forEach(f=>{h+='<div class="q">'+f.q+'</div><div class="a">'+f.a+'</div><div>'+pills(f.blocks.map(b=>b.id))+'</div>'});h+='<h2 style="margin-top:22px">Questions from Nov 18</h2>'}
   B.findings.forEach((f,i)=>{h+='<div class="q">“'+f.q+'”</div><div class="a">'+f.a+'</div><div>'+pills(f.blocks.map(b=>b.id))+'</div>'+(f.see?'<button class="see" data-see="'+f.see+'">Show it on the map</button>':'')});
   h+='<h2 style="margin-top:22px">What is not in it</h2><ul>'+B.missing.map(m=>'<li>'+m+'</li>').join('')+'</ul>';
   h+='<p class="src">'+B.meta.note+' Built '+B.meta.built+' from wildfire-maptest at '+B.meta.wf_head+'.</p>';
@@ -384,7 +384,7 @@ $('findtxt').addEventListener('click',e=>{const b=e.target.closest('button[data-
   PATH.scars=A.paths(B.pb.scars.flatMap(s=>s.r));
   for(const f of B.findings)for(const b of f.blocks)ST[b.id]=b;
   for(const f of (B.spread?B.spread.items:[]))for(const b of f.blocks)ST[b.id]=b;
-  if(B.spread&&$('latest'))$('latest').innerHTML=(B.spread.correction?'<p><b>'+B.spread.correction+'</b></p>':'')+'<p><b>Latest, '+B.spread.date+'.</b></p><ul>'+B.spread.lead.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+  if(B.spread&&$('latest'))$('latest').innerHTML=[].concat(B.spread.correction||[]).map(c=>'<p><b>'+c+'</b></p>').join('')+'<p><b>Latest, '+B.spread.date+'.</b></p><ul>'+B.spread.lead.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
   findings();about();A.layers(SC.ca.layers);
   A.start({d0:0,nd:SC.ca.nd,speeds:SC.ca.sp,spd:0,startDay:SC.ca.d0,hooks:{draw,panel,fit,tap,dateLabel,minScale:()=>{const d=dims();return Math.min(cv._w/d.W,cv._h/d.H)*.6}}});
   // the map's box changes when the panel or legend does; the kit only re-measures on a window resize
