@@ -38,9 +38,7 @@ _m = re.search(r'K-AMOUNT-HALF-DAY with REF in place of WX \(held out by year\)\
 l48_ref = [float(_m[1]), float(_m[2]), float(_m[3]), float(_m[4])]          # from size, time and night alone - what is known at the look
 w_ref = float(re.search(r'L48 HALF-DAY REF \(held out by year\)\s+band x([\d.]+)', open(_PRT).read())[1])
 assert abs(l48_ref[0]-0.792) < 1e-9 and abs(w_ref-31.02) < 1e-9
-CORR = ('<div class="draft"><b>Correction, Dec. 11, 2026.</b> The lower-48 forecast figure first published here today (' + f'{l48_half[0]*100:.0f}' + '% of fires inside the band, band ×' + f'{w_l48:.0f}'
-        + ') came from a version that uses the day\'s weather as measured afterward, which a forecast made at the satellite look would not have. From what is known at the look alone &#8212; the fire\'s size, the hour, and the time to the next pass &#8212; '
-        + f'{l48_ref[0]*100:.0f}' + '% of fires land inside, in a band ×' + f'{w_ref:.0f}' + ' wide. The page now leads with that figure and gives the other beside it.</div>')
+
 PR = f'{WM}/x-spread-product/PRODUCT.txt'
 ex_q = R(PR, r'"(By the next look the fire will add between 54.*?)"')
 ex_out = R(PR, r'(It added 1,794 cells.*?band missed, bound missed)')
@@ -72,6 +70,8 @@ vi_abroad_med = sorted(vi.values())[4]
 goes_ab = {'CL-LT': P('ga_lastablas', 0), 'US-LP': P('ga_lahaina_pm', 0)}
 la_scans = int(P('ga_lahaina_am_between', 0))
 ak_frac = float(R(f'{WM}/x-spread-alaska/ALASKA.txt', r'F / 0\.9545 = ([\d.]+)'))
+_c = re.search(r'town-destroying alone: W-CLOUD .*?\(missed (\d+): CLOUD (\d+), CLEAR (\d+)', open(f'{WM}/x-spread-goescloud/CLOUD.txt').read()); assert _c
+tc_missed, tc_cloud, tc_clear = int(_c[1]), int(_c[2]), int(_c[3]); assert tc_missed == go_blind_n == tc_cloud + tc_clear
 
 RW = f'{OTR}/static/replays/right-whale/index.html'
 rw_t = html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', open(RW).read())))
@@ -312,7 +312,7 @@ B = f"""<p class="dateline">Replays · wildfire</p>
 <tr><th>1 Replay</th><td>Fires 2021–25 played over the federal burn-probability map (below), and nine town fires abroad, report by report.</td></tr>
 <tr><th>2 Fair test</th><td>{st("met","ranks")} The federal map ranks where fire goes: AUC {fs_auc:.3f}, against {ct_auc:.3f} for a plain count of past burns, 2021–25. {st("miss","calibrated")} It does not mean what it says at the top: its highest tenth burned at {bp[-1][3]} of its stated rate. {st("miss","2026")} California's large 2026 starts landed in its top 5% at chance ({ca26:.0f}%, n 42).</td></tr>
 <tr><th>3 Forecast</th><td>{st("met","holds")} From the first satellite look: how much a fire adds by the next look, with an 80% band, stated from the fire's size, the hour and the time to the next pass. Held out by year in the lower 48, {pct(l48_ref[0])} of fires land inside; the band is ×{w_ref:.0f} wide, high to low. With the day's weather as measured afterward, {pct(l48_half[0])} land inside a band ×{w_l48:.0f} wide, and one such forecast read: <i>“{e(ex_q)}”</i> That one missed: {e(ex_out[0].lower() + ex_out[1:])}. {st("miss","travel")} Carried unchanged to Canada, Australia or the Mediterranean, the band runs wide; each region's own holds. {st("miss","narrower")} Nothing tried has narrowed it: gradient-boosted trees did not beat the straight line, and how hard the fire is burning at the look (its radiative power) buys about what the weather does ({frp_day:+.3f} in log error over a day) and moves the with-weather band only from ×{w_l48:.0f} to ×{frp_w:.0f}, inside its noise.</td></tr>
-<tr><th>4 Holes</th><td>Town-destroying fires go a median {vi_med:.1f} hours from report to the first VIIRS look in the U.S., {vi_abroad_med:.1f} abroad. GOES flags half of them within {go_med_min:.0f} minutes — {go_before} of 67 before anyone reported them — but {pct(go_blind,0)} were still unflagged six hours in, most of those under clear sky, and it did not flag Lahaina's morning fire in the eight hours before the afternoon fire.</td></tr>
+<tr><th>4 Holes</th><td>Town-destroying fires go a median {vi_med:.1f} hours from report to the first VIIRS look in the U.S., {vi_abroad_med:.1f} abroad. GOES flags half of them within {go_med_min:.0f} minutes — {go_before} of 67 before anyone reported them — but {pct(go_blind,0)} ({go_blind_n} of {go_blind_of}) were still unflagged six hours in — {tc_clear} of those {tc_missed} under clear sky, {tc_cloud} under cloud — and it did not flag Lahaina's morning fire in the eight hours before the afternoon fire.</td></tr>
 <tr><th>5 Sensors</th><td>Fixed sensors watching 20 km each, sited only on what was known by 2016, scored on the town fires of 2017–25. {st("met","California")} Fifty placed on the 2016 federal map's high ground would have watched {sen['MAP'][0]*100:.0f}% of California's 44 (random: {sen_med*100:.0f}%) and half their blind hours at about {hn} sites ({hlo}–{hhi}). {st("met","the West")} Across the eleven western states, 350 placed where fires had started before watched {sw['STARTS'][1]} of 69 (random: {sw_med*100:.0f}%) and half their blind hours at {swh['STARTS']} sites; placed on the map, {sw['MAP'][1]} of 69 and {swh['MAP']}. Seven fires of 2020 in Oregon and Colorado escaped every rule. Thinning Alaska's record to one look a pass shows about {ak_frac*100:.0f}% of the forecast's miss is the record's own scatter.</td></tr>
 </table></div>
 {fig_bands()}
@@ -326,6 +326,9 @@ print('ok', len(rows), ex_met, ex_all, round(go_med_min, 1), vi_med, vi_abroad_m
 
 # ---------- public bodies (Dec 11, on Liam's "yes"): fragments for on-the-record's page(), written to out/pub/ ----------
 PUB = os.path.join(OUT, 'pub'); os.makedirs(PUB, exist_ok=True)
+CORR = ('<div class="draft"><b>Correction, Dec. 11, 2026.</b> The lower-48 forecast figure first published here today (' + f'{l48_half[0]*100:.0f}' + '% of fires inside the band, band ×' + f'{w_l48:.0f}'
+        + ') came from a version that uses the day\'s weather as measured afterward, which a forecast made at the satellite look would not have. From what is known at the look alone &#8212; the fire\'s size, the hour, and the time to the next pass &#8212; '
+        + f'{l48_ref[0]*100:.0f}' + '% of fires land inside, in a band ×' + f'{w_ref:.0f}' + ' wide. The page now leads with that figure and gives the other beside it. Also corrected: the wildfire page said most of the town fires GOES had not flagged at six hours were under clear sky. Of those ' + str(tc_missed) + ', ' + str(tc_clear) + ' were under clear sky and ' + str(tc_cloud) + ' under cloud; counting the comparison fires too, ' + str(gc_cl) + ' of ' + str(gc_n) + ' were under clear sky.</div>')
 STYLE = f'<style>{EXTRA}</style>'
 BYL = '<p class="byline">By <a href="https://liamfreaney.com/" rel="author">Liam Freaney</a></p>'
 def pub_method(list_html):
