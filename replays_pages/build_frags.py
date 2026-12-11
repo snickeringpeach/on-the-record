@@ -33,6 +33,14 @@ can_car = pins['pr_K-CANADA-AMOUNT']['v']; can_own = pins['pr_ca_own']['v']
 au_car = pins['ab_K-AU-AMOUNT']['v']; au_own = pins['ab_K-AU-OWN-AMOUNT']['v']
 med_car = pins['ab_K-MED-AMOUNT']['v']; med_own = pins['ab_K-MED-OWN-AMOUNT']['v']
 w_l48, w_ca, w_au, w_med = P('pr_width_W1'), P('pr_width_WC'), P('ab_width_AU'), P('ab_width_MED')
+_PRT = f'{WM}/x-spread-product/PRODUCT.txt'
+_m = re.search(r'K-AMOUNT-HALF-DAY with REF in place of WX \(held out by year\)\s+([\d.]+) \[([\d.]+), ([\d.]+)\]\s+(\d+) fires', open(_PRT).read()); assert _m
+l48_ref = [float(_m[1]), float(_m[2]), float(_m[3]), float(_m[4])]          # from size, time and night alone - what is known at the look
+w_ref = float(re.search(r'L48 HALF-DAY REF \(held out by year\)\s+band x([\d.]+)', open(_PRT).read())[1])
+assert abs(l48_ref[0]-0.792) < 1e-9 and abs(w_ref-31.02) < 1e-9
+CORR = ('<div class="draft"><b>Correction, Dec. 11, 2026.</b> The lower-48 forecast figure first published here today (' + f'{l48_half[0]*100:.0f}' + '% of fires inside the band, band ×' + f'{w_l48:.0f}'
+        + ') came from a version that uses the day\'s weather as measured afterward, which a forecast made at the satellite look would not have. From what is known at the look alone &#8212; the fire\'s size, the hour, and the time to the next pass &#8212; '
+        + f'{l48_ref[0]*100:.0f}' + '% of fires land inside, in a band ×' + f'{w_ref:.0f}' + ' wide. The page now leads with that figure and gives the other beside it.</div>')
 PR = f'{WM}/x-spread-product/PRODUCT.txt'
 ex_q = R(PR, r'"(By the next look the fire will add between 54.*?)"')
 ex_out = R(PR, r'(It added 1,794 cells.*?band missed, bound missed)')
@@ -134,7 +142,7 @@ def st(k, txt):
     return f'<span class="st {k}">{txt}</span>'
 
 def fig_bands():
-    rows = [('Lower 48, held out by year', [('own', l48_half)], w_l48),
+    rows = [('Lower 48, held out by year', [('own', l48_ref)], w_ref),
             ('Canada', [('carried', can_car), ('own', can_own)], w_ca),
             ('Australia (NSW, Victoria)', [('carried', au_car), ('own', au_own)], w_au),
             ('Mediterranean (PT, ES, GR, TR)', [('carried', med_car), ('own', med_own)], w_med)]
@@ -169,7 +177,7 @@ def fig_bands():
 <div class="key"><span><i style="background:{BLUE}"></i>the region's own band, held out by year</span><span><i style="background:{ORANGE}"></i>the lower 48's band, carried unchanged</span></div>
 {''.join(s)}
 <details><summary>Table</summary><div class="tablewrap"><table><tr><th>region</th><th>band</th><th>inside</th><th>95% interval</th><th>fires</th></tr>{tbl}</table></div></details>
-<figcaption>Sources: wildfire-maptest x-spread-product/PRODUCT.txt, x-spread-canada/CANADA.txt, x-spread-abroad/ABROAD.txt. Each region's own band lands within a point of 80%; carried, the band runs wide - too cautious, never too narrow.</figcaption></figure>"""
+<figcaption>Sources: wildfire-maptest x-spread-product/PRODUCT.txt, x-spread-canada/CANADA.txt, x-spread-abroad/ABROAD.txt. Every band here is stated from what is known at the look: the fire's size, the hour and the time to the next pass. Each region's own band lands within a point or two of 80%; carried, the band runs wide - too cautious, never too narrow. With the day's weather as measured afterward, the lower 48's band holds {pct(l48_half[0])} at ×{w_l48:.0f}.</figcaption></figure>"""
 
 def fig_federal():
     W, L, Rm, top, Hh = 720, 46, 16, 22, 270
@@ -244,7 +252,7 @@ grid = [
  ('Wildfire', f'{SITE}/replays/wildfire/',
   'Fires 2021–25 played over the federal map; nine town fires abroad, report by report.',
   f'{st("met","ranks")} the federal map: AUC {fs_auc:.3f}, vs {ct_auc:.3f} for a count of past burns. {st("miss","calibration")} its top tenth burned at {bp[-1][3]} of its stated rate. {st("miss","2026")} California\'s large 2026 starts: {ca26:.0f}% in its top 5%, chance.',
-  f'{st("met","holds")} 80% band: {pct(l48_half[0])} inside, lower 48 held out by year; own bands abroad {pct(med_own[0])}–{pct(can_own[0])}. {st("miss","travel")} carried unchanged, it runs wide. Trees and the fire\'s radiative power do not narrow it.',
+  f'{st("met","holds")} 80% band from what is known at the look: {pct(l48_ref[0])} inside, lower 48 held out by year ({pct(l48_half[0])} with the day\'s weather); own bands abroad {pct(med_own[0])}–{pct(can_own[0])}. {st("miss","travel")} carried unchanged, it runs wide. Trees and the fire\'s radiative power do not narrow it.',
   f'Report to first VIIRS look: median {vi_med:.1f} h (U.S.), {vi_abroad_med:.1f} h (abroad). GOES: half within {go_med_min:.0f} min, but {pct(go_blind,0)} still unflagged at 6 h.',
   f'{st("met","California")} 50 sensors of 20 km sited on the 2016 federal map watched {sen["MAP"][0]*100:.0f}% of California\'s town fires of 2017–25 (random: {sen_med*100:.0f}%). {st("met","the West")} 350 sited on past fire starts watched {sw["STARTS"][1]} of the West\'s 69 town fires (random: {sw_med*100:.0f}%) and half their blind hours at {swh["STARTS"]} sites; the map took {swh["MAP"]}.'),
  ('Right whale', f'{SITE}/replays/right-whale/',
@@ -303,7 +311,7 @@ B = f"""<p class="dateline">Replays · wildfire</p>
 <div class="tablewrap"><table class="grid">
 <tr><th>1 Replay</th><td>Fires 2021–25 played over the federal burn-probability map (below), and nine town fires abroad, report by report.</td></tr>
 <tr><th>2 Fair test</th><td>{st("met","ranks")} The federal map ranks where fire goes: AUC {fs_auc:.3f}, against {ct_auc:.3f} for a plain count of past burns, 2021–25. {st("miss","calibrated")} It does not mean what it says at the top: its highest tenth burned at {bp[-1][3]} of its stated rate. {st("miss","2026")} California's large 2026 starts landed in its top 5% at chance ({ca26:.0f}%, n 42).</td></tr>
-<tr><th>3 Forecast</th><td>{st("met","holds")} From the first satellite look: how much a fire adds by the next look, with an 80% band. Held out by year in the lower 48, {pct(l48_half[0])} of fires land inside. A forecast reads: <i>“{e(ex_q)}”</i> That one missed: {e(ex_out[0].lower() + ex_out[1:])}. {st("miss","travel")} Carried unchanged to Canada, Australia or the Mediterranean, the band runs wide; each region's own holds. Gradient-boosted trees did not beat the straight line on the same six inputs, and how hard the fire is burning at the look (its radiative power) buys about what the weather does ({frp_day:+.3f} in log error over a day) and does not narrow the band: ×{w_l48:.0f} to ×{frp_w:.0f}, inside its noise.</td></tr>
+<tr><th>3 Forecast</th><td>{st("met","holds")} From the first satellite look: how much a fire adds by the next look, with an 80% band, stated from the fire's size, the hour and the time to the next pass. Held out by year in the lower 48, {pct(l48_ref[0])} of fires land inside; the band is ×{w_ref:.0f} wide, high to low. With the day's weather as measured afterward, {pct(l48_half[0])} land inside a band ×{w_l48:.0f} wide, and one such forecast read: <i>“{e(ex_q)}”</i> That one missed: {e(ex_out[0].lower() + ex_out[1:])}. {st("miss","travel")} Carried unchanged to Canada, Australia or the Mediterranean, the band runs wide; each region's own holds. {st("miss","narrower")} Nothing tried has narrowed it: gradient-boosted trees did not beat the straight line, and how hard the fire is burning at the look (its radiative power) buys about what the weather does ({frp_day:+.3f} in log error over a day) and moves the with-weather band only from ×{w_l48:.0f} to ×{frp_w:.0f}, inside its noise.</td></tr>
 <tr><th>4 Holes</th><td>Town-destroying fires go a median {vi_med:.1f} hours from report to the first VIIRS look in the U.S., {vi_abroad_med:.1f} abroad. GOES flags half of them within {go_med_min:.0f} minutes — {go_before} of 67 before anyone reported them — but {pct(go_blind,0)} were still unflagged six hours in, most of those under clear sky, and it did not flag Lahaina's morning fire in the eight hours before the afternoon fire.</td></tr>
 <tr><th>5 Sensors</th><td>Fixed sensors watching 20 km each, sited only on what was known by 2016, scored on the town fires of 2017–25. {st("met","California")} Fifty placed on the 2016 federal map's high ground would have watched {sen['MAP'][0]*100:.0f}% of California's 44 (random: {sen_med*100:.0f}%) and half their blind hours at about {hn} sites ({hlo}–{hhi}). {st("met","the West")} Across the eleven western states, 350 placed where fires had started before watched {sw['STARTS'][1]} of 69 (random: {sw_med*100:.0f}%) and half their blind hours at {swh['STARTS']} sites; placed on the map, {sw['MAP'][1]} of 69 and {swh['MAP']}. Seven fires of 2020 in Oregon and Colorado escaped every rule. Thinning Alaska's record to one look a pass shows about {ak_frac*100:.0f}% of the forecast's miss is the record's own scatter.</td></tr>
 </table></div>
@@ -327,7 +335,7 @@ def pub_method(list_html):
     a = a.replace('</p>\n<h2>The ladder</h2>', '</p>\n' + BYL + '\n<h2>The ladder</h2>', 1)
     a = a.replace('<h2>How every number here was made</h2>', '<h2>The replays</h2>\n' + list_html + '\n<h2>How every number here was made</h2>', 1)
     assert a.count('wildfire/forecast/') == 2 and a.count(BYL) == 1 and '<h2>The replays</h2>' in a
-    return '<main>' + STYLE + a + '</main>' + TIPJS
+    return '<main>' + STYLE + CORR + a + '</main>' + TIPJS
 b = B.replace('<p class="dateline">Replays · wildfire</p>', '<div class="dateline">REPLAYS · WILDFIRE · DEC. 11, 2026</div>')
 b = b.replace('</p>\n<h2>The five rungs, for wildfire</h2>', '</p>\n' + BYL + '\n<h2>The five rungs, for wildfire</h2>', 1)
 old = '<p class="cite">The replay map and the rest of the current page follow this top, unchanged.</p>'
@@ -335,7 +343,7 @@ assert old in b
 b = b.replace(old, '<p><a href="../"><b>Open the replay map</b></a> — California\'s fires over the federal map, the spark test, and the findings. '
                    'How the tests are run: <a href="../../">Replays</a>.</p>')
 assert BYL in b
-open(os.path.join(PUB, 'forecast.body.html'), 'w').write('<main>' + STYLE + b + '</main>' + TIPJS)
+open(os.path.join(PUB, 'forecast.body.html'), 'w').write('<main>' + STYLE + CORR + b + '</main>' + TIPJS)
 import subprocess
 src = subprocess.run(['git', '-C', OTR, 'show', 'origin/main:replays.py'], capture_output=True, text=True, check=True).stdout
 ns = {}; exec(src.split('def render')[0], ns)
