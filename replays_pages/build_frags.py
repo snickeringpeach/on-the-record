@@ -1,0 +1,332 @@
+"""Private drafts, Dec 11 2026: (A) /replays/ as a method page, (B) a new top for /replays/wildfire/.
+Every number is read from a committed file here (pins.json, the x-spread READINGs, WHAT-STANDS,
+the state page, the public right-whale page). Writes out/method.html and out/wildfire-top.html. [C]"""
+import json, re, html, os, math
+H = os.path.expanduser('~/Projects')
+WM = f'{H}/wildfire-maptest'
+OTR = f'{H}/on-the-record'
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out')
+os.makedirs(OUT, exist_ok=True)
+SITE = 'https://providenceontherecord.org'
+
+pins = json.load(open(f'{H}/wildfire-atlas/out/pins.json'))['pins']
+def P(k, i=0):
+    return pins[k]['v'][i]
+def R(path, rx, g=1, flags=0):
+    t = open(path).read()
+    m = re.search(rx, t, flags)
+    assert m, (path, rx)
+    return m.group(g)
+e = html.escape
+
+# ---------- numbers ----------
+fs_auc, ct_auc = P('ct_W-COUNT', 1), P('ct_W-COUNT', 0)
+bp = []
+for line in open(f'{WM}/x-spread-count/COUNT.txt'):
+    m = re.match(r'\s*bp:\s+(\d+)\s+([\d.]+)\s+([\d.]+)\s+(\S+)', line)
+    if m: bp.append((int(m[1]), float(m[2]), float(m[3]), m[4]))
+assert len(bp) == 10 and bp[-1][3] == '0.59'
+ca26 = P('hx_ca26', 2)
+
+l48_half = pins['pr_K-AMOUNT-HALF-DAY']['v']
+can_car = pins['pr_K-CANADA-AMOUNT']['v']; can_own = pins['pr_ca_own']['v']
+au_car = pins['ab_K-AU-AMOUNT']['v']; au_own = pins['ab_K-AU-OWN-AMOUNT']['v']
+med_car = pins['ab_K-MED-AMOUNT']['v']; med_own = pins['ab_K-MED-OWN-AMOUNT']['v']
+w_l48, w_ca, w_au, w_med = P('pr_width_W1'), P('pr_width_WC'), P('ab_width_AU'), P('ab_width_MED')
+PR = f'{WM}/x-spread-product/PRODUCT.txt'
+ex_q = R(PR, r'"(By the next look the fire will add between 54.*?)"')
+ex_out = R(PR, r'(It added 1,794 cells.*?band missed, bound missed)')
+
+go_med_min = P('go_disc', 1) * 60
+go_blind, go_blind_n, go_blind_of = P('go_blind', 0), int(P('go_blind', 3)), int(P('go_blind', 4))
+go_before = int(P('go_before', 0))
+vi_med = P('bl_window', 3)
+gc_n, gc_cl = int(P('gc_clear', 3)), int(P('gc_clear', 5))
+abroad = [('PT-PG', 'Pedrógão Grande, Portugal 2017'), ('GR-MT', 'Mati, Greece 2018'), ('AU-RS', 'Reedy Swamp (Tathra), NSW 2018'),
+          ('AU-WO', 'Wooroloo, WA 2021'), ('US-LA', 'Lahaina morning fire, 2023'), ('US-LP', 'Lahaina afternoon fire, 2023'),
+          ('CA-JS', 'Jasper south, Alberta 2024'), ('GR-VA', 'Varnavas, Greece 2024'), ('CL-LT', 'Las Tablas (Viña del Mar), Chile 2024')]
+vi = {k: P('ba_' + k) for k, _ in abroad}
+vi_abroad_med = sorted(vi.values())[4]
+goes_ab = {'CL-LT': P('ga_lastablas', 0), 'US-LP': P('ga_lahaina_pm', 0)}
+la_scans = int(P('ga_lahaina_am_between', 0))
+ak_frac = float(R(f'{WM}/x-spread-alaska/ALASKA.txt', r'F / 0\.9545 = ([\d.]+)'))
+
+RW = f'{OTR}/static/replays/right-whale/index.html'
+rw_t = html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', open(RW).read())))
+rw_gap = R(RW, r'Expected right-whale presence within 30 km of a working acoustic recorder, 2010-2025: ([\d.]+)%')
+rw_gap23 = re.search(r'in 2023: ([\d.]+)%', rw_t)[1]
+rw_strike_pct = re.search(r'top 5%: (\d+)% \(chance 5%; 90% 53-99%\)', rw_t)[1]
+rw_rope_pct = re.search(r'top 25%: (\d+)% \(chance 25\.5%', rw_t)[1]
+rw_gsl = re.search(r'top 5%: (\d+)% \(chance 5\.0%; 90% 0-31%\)', rw_t)[1]
+man_model = re.search(r'density \(survey allocation\) x boat access, B2181 .*? top 5%: ([\d.]+)%', rw_t)[1]
+man_v2 = re.search(r'habitat v2 with NHD water: density x boat access, B2197 .*? top 5%: ([\d.]+)%', rw_t)[1]
+man_past = re.search(r'habitat v2 with NHD water: past watercraft deaths through 2016 .*? top 5%: ([\d.]+)%', rw_t)[1]
+assert (rw_strike_pct, rw_rope_pct, rw_gsl) == ('88', '64', '0'), (rw_strike_pct, rw_rope_pct, rw_gsl)
+
+ws = open(f'{WM}/spark/WHAT-STANDS.md').read()
+rows = []
+for line in ws[ws.index('## Every test since'):].splitlines():
+    if not line.startswith('| ') or line.startswith('| block') or line.startswith('|---'): continue
+    c = [x.strip() for x in line.strip().strip('|').split('|')]
+    rows.append((c[0], ' | '.join(c[1:-1]), c[-1]))
+st_txt = open(f'{WM}/SPREAD-STATE-2026-12-09.md').read()
+exs = re.findall(r'Expectations: (\d+) of (\d+)', st_txt)
+ex_met, ex_all = sum(int(a) for a, b in exs), sum(int(b) for a, b in exs)
+
+css = open(f'{OTR}/site/style.css').read()
+EXTRA = """
+.draft{background:var(--record-soft);border-left:4px solid var(--record);padding:10px 14px;font:14px/1.45 'Public Sans',system-ui,sans-serif;margin:16px 0}
+.ladder{counter-reset:r;list-style:none;padding:0;margin:18px 0}
+.ladder li{counter-increment:r;border-top:1px solid var(--rule);padding:12px 0 12px 44px;position:relative}
+.ladder li:before{content:counter(r);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--harbor-soft);color:var(--harbor);font:600 15px/30px 'Public Sans',sans-serif;text-align:center}
+.ladder b{font-family:'Public Sans',system-ui,sans-serif}
+table.grid td,table.grid th{vertical-align:top;font-size:14px;line-height:1.45}
+table.grid td.na{color:var(--muted);font-style:italic}
+.st{display:inline-block;font:600 11px/1 'Public Sans',sans-serif;padding:3px 5px;border-radius:3px;margin-right:4px;vertical-align:1px}
+.st.met{background:var(--harbor-soft);color:var(--harbor)}
+.st.miss{background:var(--record-soft);color:var(--record)}
+figure{margin:28px 0}
+figcaption{font:13px/1.45 'Public Sans',system-ui,sans-serif;color:var(--muted);margin-top:6px}
+figure h3{font:600 17px/1.3 'Public Sans',system-ui,sans-serif;margin:0 0 4px}
+figure .sub{font:14px/1.45 'Public Sans',system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+svg text{font-family:'Public Sans',system-ui,sans-serif;fill:var(--ink)}
+svg text.mut{fill:var(--muted)}
+.key{font:13px/1 'Public Sans',sans-serif;display:flex;flex-wrap:wrap;gap:16px;margin:4px 0 8px;color:var(--ink)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font:13px/1.35 'Public Sans',sans-serif;padding:6px 8px;border-radius:4px;max-width:260px;display:none;z-index:9}
+[data-tip]{cursor:pointer}
+details.ledger td{font-size:13px}
+"""
+TIPJS = """<div id="tip"></div><script>(function(){var t=document.getElementById('tip');
+function show(e){var el=e.target.closest&&e.target.closest('[data-tip]');if(!el){t.style.display='none';return}
+t.textContent=el.getAttribute('data-tip');t.style.display='block';var x=(e.clientX||0)+12,y=(e.clientY||0)+12;
+if(x+270>innerWidth)x=innerWidth-275;t.style.left=x+'px';t.style.top=y+'px'}
+document.addEventListener('pointermove',show);document.addEventListener('click',show);})();</script>"""
+
+BLUE, ORANGE = '#257de0', '#f47230'   # validate_palette.js light, surface #f7f5f0: pass; orange < 3:1 -> direct labels + tables
+
+def page(title, body):
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)} — draft</title><style>{css}{EXTRA}</style></head><body>
+<header class="mast"><div class="wrap"><a href="{SITE}/">Providence, on the record</a></div></header>
+<main class="wrap">
+<div class="draft"><b>Private draft, Dec 11 2026.</b> Not on the public site. Every number is read by a build script from a committed file and named where it is used; models are labeled MODEL.</div>
+{body}
+</main>{TIPJS}</body></html>"""
+
+def pct(x, d=0):
+    return f'{x*100:.{d}f}%'
+def st(k, txt):
+    return f'<span class="st {k}">{txt}</span>'
+
+def fig_bands():
+    rows = [('Lower 48, held out by year', [('own', l48_half)], w_l48),
+            ('Canada', [('carried', can_car), ('own', can_own)], w_ca),
+            ('Australia (NSW, Victoria)', [('carried', au_car), ('own', au_own)], w_au),
+            ('Mediterranean (PT, ES, GR, TR)', [('carried', med_car), ('own', med_own)], w_med)]
+    W, L, Rm, rowh, top = 720, 230, 60, 50, 30
+    x0, x1 = 0.70, 0.95
+    X = lambda v: L + (v - x0) / (x1 - x0) * (W - L - Rm)
+    Hh = top + rowh * len(rows) + 26
+    s = [f'<svg viewBox="0 0 {W} {Hh}" width="100%" role="img" aria-label="Forecast band coverage by region">']
+    s.append(f'<rect x="{X(0.75):.1f}" y="{top-6}" width="{X(0.85)-X(0.75):.1f}" height="{rowh*len(rows)}" fill="#e1ebf1" opacity=".6"/>')
+    s.append(f'<line x1="{X(0.80):.1f}" x2="{X(0.80):.1f}" y1="{top-6}" y2="{top+rowh*len(rows)-6}" stroke="#16181b" stroke-dasharray="3 3"/>')
+    s.append(f'<text x="{X(0.80):.1f}" y="{top-12}" font-size="12" text-anchor="middle" class="mut">stated 80%</text>')
+    for t in (0.70, 0.75, 0.80, 0.85, 0.90, 0.95):
+        s.append(f'<text x="{X(t):.1f}" y="{Hh-6}" font-size="12" text-anchor="middle" class="mut">{int(round(t*100))}%</text>')
+    for i, (name, pts, w) in enumerate(rows):
+        y = top + i * rowh + 16
+        if i: s.append(f'<line x1="0" x2="{W}" y1="{y-16}" y2="{y-16}" stroke="#d9d4ca"/>')
+        s.append(f'<text x="0" y="{y+2}" font-size="14">{e(name)}</text>')
+        s.append(f'<text x="0" y="{y+19}" font-size="12" class="mut">own band ×{w:.0f}, high to low</text>')
+        for j, (kind, v) in enumerate(pts):
+            c = BLUE if kind == 'own' else ORANGE
+            yy = y + 6 if len(pts) == 1 else y - 2 + j * 16
+            tip = f'{name}, {"its own band" if kind=="own" else "the lower 48 band carried unchanged"}: {pct(v[0],1)} of fires inside (95% interval {pct(v[1],1)}–{pct(v[2],1)}; {int(v[3])} fires)'
+            s.append(f'<g data-tip="{e(tip)}"><line x1="{X(v[1]):.1f}" x2="{X(v[2]):.1f}" y1="{yy}" y2="{yy}" stroke="{c}" stroke-width="2"/>'
+                     f'<circle cx="{X(v[0]):.1f}" cy="{yy}" r="5" fill="{c}" stroke="#f7f5f0" stroke-width="2"/>'
+                     f'<rect x="{X(v[1])-6:.1f}" y="{yy-8}" width="{X(v[2])-X(v[1])+12:.1f}" height="16" fill="transparent"/></g>')
+            s.append(f'<text x="{X(v[2])+6:.1f}" y="{yy+4}" font-size="12">{pct(v[0])}{"" if i!=1 else (" own" if kind=="own" else " carried")}</text>')
+    s.append('</svg>')
+    tbl = ''.join(f'<tr><td>{e(n)}</td><td>{k}</td><td class="n">{pct(v[0],1)}</td><td class="n">{pct(v[1],1)}–{pct(v[2],1)}</td><td class="n">{int(v[3])}</td></tr>'
+                  for n, pts, _ in rows for k, v in pts)
+    return f"""<figure><h3>Does an 80% band hold 80%?</h3>
+<p class="sub">Share of fires whose growth by the next satellite look fell inside the forecast's 80% band, half-day horizon. The shaded strip is the bar written before the run: 75–85% holds. MODEL.</p>
+<div class="key"><span><i style="background:{BLUE}"></i>the region's own band, held out by year</span><span><i style="background:{ORANGE}"></i>the lower 48's band, carried unchanged</span></div>
+{''.join(s)}
+<details><summary>Table</summary><div class="tablewrap"><table><tr><th>region</th><th>band</th><th>inside</th><th>95% interval</th><th>fires</th></tr>{tbl}</table></div></details>
+<figcaption>Sources: wildfire-maptest x-spread-product/PRODUCT.txt, x-spread-canada/CANADA.txt, x-spread-abroad/ABROAD.txt. Each region's own band lands within a point of 80%; carried, the band runs wide - too cautious, never too narrow.</figcaption></figure>"""
+
+def fig_federal():
+    W, L, Rm, top, Hh = 720, 46, 16, 22, 270
+    lo, hi = math.log10(0.4), math.log10(25)
+    Y = lambda v: top + (hi - math.log10(v)) / (hi - lo) * (Hh - top - 44)
+    X = lambda i: L + (i - 0.5) / 10 * (W - L - Rm)
+    s = [f'<svg viewBox="0 0 {W} {Hh}" width="100%" role="img" aria-label="Federal burn probability, stated against burned, by tenth">']
+    for v in (0.5, 1, 2, 5, 10, 20):
+        dash = ' stroke-dasharray="3 3"' if v == 1 else ''
+        s.append(f'<line x1="{L}" x2="{W-Rm}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="{"#16181b" if v==1 else "#e6e2da"}"{dash}/>')
+        s.append(f'<text x="{L-6}" y="{Y(v)+4:.1f}" font-size="12" text-anchor="end" class="mut">×{v:g}</text>')
+    s.append(f'<text x="{L+4}" y="{Y(1)+16:.1f}" font-size="12" class="mut">burned as stated</text>')
+    for t, m, o, r in bp:
+        s.append(f'<text x="{X(t):.1f}" y="{Hh-24}" font-size="12" text-anchor="middle" class="mut">{t}</text>')
+        if r == 'nan':
+            s.append(f'<text x="{X(t):.1f}" y="{Y(1)-8:.1f}" font-size="11" text-anchor="middle" class="mut" data-tip="Tenth 1: the map says 0.00000 a year; {o:.5f} burned a year.">map 0</text>')
+            continue
+        v = float(r)
+        tip = f'Tenth {t}: the map says {m:.5f} a year; {o:.5f} burned a year, 2021–25 (×{v:.2f})'
+        s.append(f'<g data-tip="{e(tip)}"><line x1="{X(t):.1f}" x2="{X(t):.1f}" y1="{Y(1):.1f}" y2="{Y(v):.1f}" stroke="{BLUE}" stroke-width="2"/>'
+                 f'<circle cx="{X(t):.1f}" cy="{Y(v):.1f}" r="5" fill="{BLUE}" stroke="#f7f5f0" stroke-width="2"/>'
+                 f'<rect x="{X(t)-16:.1f}" y="{min(Y(v),Y(1))-8:.1f}" width="32" height="{abs(Y(v)-Y(1))+16:.1f}" fill="transparent"/></g>')
+        if t in (2, 10):
+            s.append(f'<text x="{X(t)+9:.1f}" y="{Y(v)+4:.1f}" font-size="12">×{v:.2f}</text>')
+    s.append(f'<text x="{(L+W)/2:.0f}" y="{Hh-6}" font-size="12" text-anchor="middle" class="mut">tenths of the West by the map’s stated burn probability, low to high</text></svg>')
+    tbl = ''.join(f'<tr><td class="n">{t}</td><td class="n">{m:.5f}</td><td class="n">{o:.5f}</td><td class="n">{r}</td></tr>' for t, m, o, r in bp)
+    return f"""<figure><h3>Does the federal 1% mean 1%?</h3>
+<p class="sub">The U.S. Forest Service's burn-probability map (FSim), cut into tenths across the 11 western states, against the share that burned a year in 2021–25. Above the line, more burned than the map said; below it, less.</p>
+{''.join(s)}
+<details><summary>Table</summary><div class="tablewrap"><table><tr><th>tenth</th><th>map, a year</th><th>burned, a year</th><th>ratio</th></tr>{tbl}</table></div></details>
+<figcaption>The map ranks well (AUC {fs_auc:.3f}, against {ct_auc:.3f} for a plain count of past burns) but its top tenth burned at {bp[-1][3]} of its stated rate. The low tenths' ratios sit on very small numbers; see the table. Source: x-spread-count/COUNT.txt.</figcaption></figure>"""
+
+def fig_clock():
+    names = dict(abroad)
+    rows = [('Lower 48, 67 town fires (median)', go_med_min / 60, vi_med, None)]
+    for k in ['CL-LT', 'US-LP', 'US-LA', 'GR-VA', 'AU-WO', 'AU-RS', 'GR-MT', 'CA-JS', 'PT-PG']:
+        note = f'GOES: no flag in {la_scans} scans' if k == 'US-LA' else (None if k in goes_ab else 'GOES not run')
+        rows.append((names[k], goes_ab.get(k), vi[k], note))
+    W, L, Rm, rowh, top = 720, 250, 16, 30, 24
+    X = lambda h: L + h / 20 * (W - L - Rm)
+    Hh = top + rowh * len(rows) + 22
+    s = [f'<svg viewBox="0 0 {W} {Hh}" width="100%" role="img" aria-label="Hours from report to first satellite detection">']
+    for h in (0, 3, 6, 9, 12, 15, 18):
+        s.append(f'<line x1="{X(h):.1f}" x2="{X(h):.1f}" y1="{top-8}" y2="{Hh-20}" stroke="#e6e2da"/>'
+                 f'<text x="{X(h):.1f}" y="{Hh-4}" font-size="12" text-anchor="middle" class="mut">{h} h</text>')
+    for i, (n, g, v, note) in enumerate(rows):
+        y = top + i * rowh + 8
+        fw = ' font-weight="600"' if i == 0 else ''
+        s.append(f'<text x="0" y="{y+4}" font-size="13"{fw}>{e(n)}</text>')
+        if g is not None:
+            s.append(f'<line x1="{X(g):.1f}" x2="{X(v):.1f}" y1="{y}" y2="{y}" stroke="#c9c3b8" stroke-width="2"/>')
+            s.append(f'<g data-tip="{e(n)}: GOES first flag {g*60:.0f} min after the report"><circle cx="{X(g):.1f}" cy="{y}" r="5" fill="{BLUE}" stroke="#f7f5f0" stroke-width="2"/><rect x="{X(g)-10:.1f}" y="{y-10}" width="20" height="20" fill="transparent"/></g>')
+        s.append(f'<g data-tip="{e(n)}: first VIIRS look {v:.2f} h after the report"><circle cx="{X(v):.1f}" cy="{y}" r="5" fill="{ORANGE}" stroke="#f7f5f0" stroke-width="2"/><rect x="{X(v)-10:.1f}" y="{y-10}" width="20" height="20" fill="transparent"/></g>')
+        if i == 0:
+            s.append(f'<text x="{X(g):.1f}" y="{y-10}" font-size="12">GOES {g*60:.0f} min</text><text x="{X(v):.1f}" y="{y-10}" font-size="12" text-anchor="middle">VIIRS {v:.1f} h</text>')
+        if note:
+            if v < 12:
+                s.append(f'<text x="{X(v)+10:.1f}" y="{y+4}" font-size="11" class="mut">{e(note)}</text>')
+            else:
+                s.append(f'<text x="{X(v)-10:.1f}" y="{y+4}" font-size="11" class="mut" text-anchor="end">{e(note)}</text>')
+    s.append('</svg>')
+    tbl = ''.join(f'<tr><td>{e(n)}</td><td class="n">{"—" if g is None else f"{g*60:.0f} min"}</td><td class="n">{v:.2f} h</td></tr>' for n, g, v, _ in rows)
+    return f"""<figure><h3>The blind window: report to first satellite detection</h3>
+<p class="sub">Hours from the first public report of a fire that went on to take a town, to the first detection near its origin. VIIRS passes twice a day at fine detail; GOES watches a fixed half of the globe every 5–10 minutes at coarse detail.</p>
+<div class="key"><span><i style="background:{BLUE}"></i>GOES first flag</span><span><i style="background:{ORANGE}"></i>VIIRS first look</span></div>
+{''.join(s)}
+<details><summary>Table</summary><div class="tablewrap"><table><tr><th>fire</th><th>GOES</th><th>VIIRS</th></tr>{tbl}</table></div></details>
+<figcaption>Lower 48: x-spread-blind/BLIND.txt, x-spread-goes/GOES.txt. Abroad: x-spread-blindabroad/BLINDABROAD.txt, x-spread-goesabroad/GOESABROAD.txt. GOES flagged {go_before} of the 67 U.S. fires before they were reported; {pct(go_blind,0)} ({go_blind_n} of {go_blind_of}) were still unflagged six hours in, and of {gc_n} fires it missed for six hours, {gc_cl} sat under clear sky (x-spread-goescloud).</figcaption></figure>"""
+
+# ---------- page A: the method ----------
+grid = [
+ ('Wildfire', f'{SITE}/replays/wildfire/',
+  'Fires 2021–25 played over the federal map; nine town fires abroad, report by report.',
+  f'{st("met","ranks")} the federal map: AUC {fs_auc:.3f}, vs {ct_auc:.3f} for a count of past burns. {st("miss","calibration")} its top tenth burned at {bp[-1][3]} of its stated rate. {st("miss","2026")} California\'s large 2026 starts: {ca26:.0f}% in its top 5%, chance.',
+  f'{st("met","holds")} 80% band: {pct(l48_half[0])} inside, lower 48 held out by year; own bands abroad {pct(med_own[0])}–{pct(can_own[0])}. {st("miss","travel")} carried unchanged, it runs wide. Trees do not beat the straight line.',
+  f'Report to first VIIRS look: median {vi_med:.1f} h (U.S.), {vi_abroad_med:.1f} h (abroad). GOES: half within {go_med_min:.0f} min, but {pct(go_blind,0)} still unflagged at 6 h.',
+  f'Alaska\'s record thinned to one look a pass: about {ak_frac*100:.0f}% of the forecast\'s miss is the record\'s own scatter.'),
+ ('Right whale', f'{SITE}/replays/right-whale/',
+  '2010–2026: sightings, recorders, traffic and rope, played forward.',
+  f'{st("met","strikes")} {rw_strike_pct}% of strike carcasses in the lethal field\'s top 5% (n 8). {st("met","rope")} {rw_rope_pct}% of entanglements in the rope field\'s top 25% (n 56). {st("miss","Gulf")} Gulf of St. Lawrence: {rw_gsl}% (n 8).',
+  None,
+  f'Presence within 30 km of a working recorder: {rw_gap}% of expected presence, 2010–2025 ({rw_gap23}% in 2023).',
+  None),
+ ('Manatee', None, 'Draft replay.',
+  f'{st("miss","model")} density × boat access: {man_model}% of watercraft deaths in its top 5%; on better water, {man_v2}%. Past deaths alone reach {man_past}%.', None, None, None),
+ ('Rice\'s whale', None, 'Draft replay.', 'Cannot be tested: two or three known strikes, none located in the habitat.', None, None, None),
+ ('Polar bear', None, 'Draft replay.', 'Cannot be tested yet: no record of deaths by place.', None, None, None),
+]
+OPEN = {('Right whale', 3): 'Open: a forecast needs individual re-sightings — the request to the Consortium.',
+        ('Right whale', 5): 'Built; its numbers stay off the record until a cold run.'}
+trs = []
+for name, link, *cells in grid:
+    tds = ''.join(f'<td class="na">{e(OPEN.get((name, j), "open"))}</td>' if c is None else f'<td>{c}</td>' for j, c in enumerate(cells, 1))
+    nm = f'<a href="{link}">{e(name)}</a>' if link else e(name)
+    trs.append(f'<tr><th scope="row">{nm}</th>{tds}</tr>')
+
+A = f"""<p class="dateline">Replays · method</p>
+<h1>A replay is the first rung</h1>
+<p class="deck">A replay plays a public record forward on a map. On its own it is a picture. The work climbs four more rungs: a field with a fair test, a forecast with a score, the holes in hours, and sensor experiments run on the replay. Each rung is a test whose bar was written before the run.</p>
+<h2>The ladder</h2>
+<ol class="ladder">
+<li><b>Replay.</b> A public record played forward on a map, in its own time order. It shows what happened and claims nothing.</li>
+<li><b>A field and a fair test.</b> A surface that says where the harm should be, scored against what happened after it was drawn. Chance is printed beside every score, with its interval.</li>
+<li><b>A forecast with a score.</b> A statement about the next few hours, made only from what was known at the time, with a stated band. The score is how often the truth lands inside it.</li>
+<li><b>Holes, in hours.</b> How long a harm goes unseen by the instruments that exist: the gap between the first report and the first record.</li>
+<li><b>Sensor experiments on the replay.</b> Thin the record or add an instrument, rerun the history, and measure what changes. A proposed sensor earns its place here, before anything goes in the water or on a ridge.</li>
+</ol>
+<h2>Where each system stands</h2>
+<p>One cell per rung. Blue tags are bars met, red tags bars missed. Grey cells are open and say what they wait on.</p>
+<div class="tablewrap"><table class="grid"><tr><th></th><th>1 Replay</th><th>2 Field, fair test</th><th>3 Forecast</th><th>4 Holes</th><th>5 Sensors</th></tr>{''.join(trs)}</table></div>
+<p class="cite">Wildfire: wildfire-maptest's x-spread READINGs, via wildfire-atlas/out/pins.json. Right whale, manatee, Rice's whale, polar bear: the public right-whale page, "The same test on other systems". MODEL throughout.</p>
+<h2>How every number here was made</h2>
+<ol>
+<li><b>The test is written first.</b> Each run starts as a rule file: the data, the bar that decides each word, guards that must pass, and the registrant's own expectations. It is committed before the data is opened.</li>
+<li><b>Someone else runs it.</b> A second session that has not seen the work runs the rule cold. If a guard fails, the run is not read; it is rerun alone. On Dec 11 two runs sharing a machine tripped each other's guards; rerun alone, every value came back the same.</li>
+<li><b>Every result is kept.</b> The wildfire ledger lists {len(rows)} tests one line each, misses with the rest.</li>
+<li><b>The registrant is scored too.</b> About {round(ex_met/ex_all*4)} in 4 of the expectations written before the runs came true, scored run by run on the state page — so the registrant is not reading the answer first.</li>
+<li><b>Every public number traces to a record.</b> The page builders read each figure from a committed file and stop if it changes; models are labeled MODEL; corrections go at the top of the page they correct, dated.</li>
+</ol>
+<h2>What the climb is for</h2>
+<p>Under every system sits the same question: where does harm land, when is it seen, and what would see it sooner. The replay answers none of these. The fair test answers the first, the holes the second in hours, and the sensor experiments the third — on the record, before money is spent.</p>
+<p class="byline">The frame — replay as the floor, and the question of what would see harm sooner — is Liam Freaney's. The five-rung decomposition and this wording are Claude's; the tests were registered and run by Claude sessions and are listed in the ledgers.</p>"""
+open(f'{OUT}/method.html', 'w').write(page('Replays — the method', A))
+
+# ---------- page B: new top of the wildfire page ----------
+led = ''.join(f'<tr><td>{e(b)}</td><td>{e(w)}</td><td>{e(v)}</td></tr>' for b, w, v in rows)
+B = f"""<p class="dateline">Replays · wildfire</p>
+<h1>Wildfire: from replay to forecast</h1>
+<p class="deck">The map below replays fires against the federal risk map. Above it is what the replay is for: a fair test of that map, a forecast of the next few hours with a score, and the hours a fire goes unseen. MODEL throughout. Every test, its bar set before the run, is listed at the end — misses included.</p>
+<h2>The five rungs, for wildfire</h2>
+<div class="tablewrap"><table class="grid">
+<tr><th>1 Replay</th><td>Fires 2021–25 played over the federal burn-probability map (below), and nine town fires abroad, report by report.</td></tr>
+<tr><th>2 Fair test</th><td>{st("met","ranks")} The federal map ranks where fire goes: AUC {fs_auc:.3f}, against {ct_auc:.3f} for a plain count of past burns, 2021–25. {st("miss","calibrated")} It does not mean what it says at the top: its highest tenth burned at {bp[-1][3]} of its stated rate. {st("miss","2026")} California's large 2026 starts landed in its top 5% at chance ({ca26:.0f}%, n 42).</td></tr>
+<tr><th>3 Forecast</th><td>{st("met","holds")} From the first satellite look: how much a fire adds by the next look, with an 80% band. Held out by year in the lower 48, {pct(l48_half[0])} of fires land inside. A forecast reads: <i>“{e(ex_q)}”</i> That one missed: {e(ex_out[0].lower() + ex_out[1:])}. {st("miss","travel")} Carried unchanged to Canada, Australia or the Mediterranean, the band runs wide; each region's own holds. Gradient-boosted trees did not beat the straight line on the same six inputs.</td></tr>
+<tr><th>4 Holes</th><td>Town-destroying fires go a median {vi_med:.1f} hours from report to the first VIIRS look in the U.S., {vi_abroad_med:.1f} abroad. GOES flags half of them within {go_med_min:.0f} minutes — {go_before} of 67 before anyone reported them — but {pct(go_blind,0)} were still unflagged six hours in, most of those under clear sky, and it did not flag Lahaina's morning fire in the eight hours before the afternoon fire.</td></tr>
+<tr><th>5 Sensors</th><td>Thinning Alaska's record to one look a pass shows about {ak_frac*100:.0f}% of the forecast's miss is the record's own scatter. Next, to be registered after the West runs: where a fixed sensor would close the hole first.</td></tr>
+</table></div>
+{fig_bands()}
+{fig_federal()}
+{fig_clock()}
+<details class="ledger"><summary><b>Every test, one line each ({len(rows)})</b> — from spark/WHAT-STANDS.md</summary>
+<div class="tablewrap"><table><tr><th>block</th><th>what was tested</th><th>verdict</th></tr>{led}</table></div></details>
+<p class="cite">The replay map and the rest of the current page follow this top, unchanged.</p>"""
+open(f'{OUT}/wildfire-top.html', 'w').write(page('Wildfire: from replay to forecast', B))
+print('ok', len(rows), ex_met, ex_all, round(go_med_min, 1), vi_med, vi_abroad_med, ak_frac, rw_gap, rw_gap23, man_model, man_v2, man_past)
+
+# ---------- public bodies (Dec 11, on Liam's "yes"): fragments for on-the-record's page(), written to out/pub/ ----------
+PUB = os.path.join(OUT, 'pub'); os.makedirs(PUB, exist_ok=True)
+STYLE = f'<style>{EXTRA}</style>'
+BYL = '<p class="byline">By <a href="https://liamfreaney.com/" rel="author">Liam Freaney</a></p>'
+def pub_method(list_html):
+    a = A.replace(f'<a href="{SITE}/replays/wildfire/">Wildfire</a>', '<a href="wildfire/forecast/">Wildfire</a>')
+    a = a.replace(f'<a href="{SITE}/replays/right-whale/">Right whale</a>', '<a href="right-whale/">Right whale</a>')
+    a = a.replace('<p class="dateline">Replays · method</p>', '<div class="dateline">REPLAYS · DEC. 11, 2026</div>')
+    a = a.replace('</p>\n<h2>The ladder</h2>', '</p>\n' + BYL + '\n<h2>The ladder</h2>', 1)
+    a = a.replace('<h2>How every number here was made</h2>', '<h2>The replays</h2>\n' + list_html + '\n<h2>How every number here was made</h2>', 1)
+    assert a.count('wildfire/forecast/') == 2 and a.count(BYL) == 1 and '<h2>The replays</h2>' in a
+    return '<main>' + STYLE + a + '</main>' + TIPJS
+b = B.replace('<p class="dateline">Replays · wildfire</p>', '<div class="dateline">REPLAYS · WILDFIRE · DEC. 11, 2026</div>')
+b = b.replace('</p>\n<h2>The five rungs, for wildfire</h2>', '</p>\n' + BYL + '\n<h2>The five rungs, for wildfire</h2>', 1)
+old = '<p class="cite">The replay map and the rest of the current page follow this top, unchanged.</p>'
+assert old in b
+b = b.replace(old, '<p><a href="../"><b>Open the replay map</b></a> — California\'s fires over the federal map, the spark test, and the findings. '
+                   'How the tests are run: <a href="../../">Replays</a>.</p>')
+assert BYL in b
+open(os.path.join(PUB, 'forecast.body.html'), 'w').write('<main>' + STYLE + b + '</main>' + TIPJS)
+import subprocess
+src = subprocess.run(['git', '-C', OTR, 'show', 'origin/main:replays.py'], capture_output=True, text=True, check=True).stdout
+ns = {}; exec(src.split('def render')[0], ns)
+items = ['<li style="margin-bottom:14px"><a href="wildfire/forecast/"><b>Wildfire: from replay to forecast</b></a><br>The fair test of the federal map, the forecast and its score, and the hours a fire goes unseen, with every test listed.</li>']
+items += [f'<li style="margin-bottom:14px"><a href="{slug}/"><b>{e(t)}</b></a><br>{e(l)}</li>' for slug, t, l in ns['PAGES']]
+assert len(ns['PAGES']) == 5
+open(os.path.join(PUB, 'method.body.html'), 'w').write(pub_method('<ul>' + ''.join(items) + '</ul>'))
+print('pub ok')

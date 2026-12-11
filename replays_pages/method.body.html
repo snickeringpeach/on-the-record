@@ -1,0 +1,55 @@
+<main><style>
+.draft{background:var(--record-soft);border-left:4px solid var(--record);padding:10px 14px;font:14px/1.45 'Public Sans',system-ui,sans-serif;margin:16px 0}
+.ladder{counter-reset:r;list-style:none;padding:0;margin:18px 0}
+.ladder li{counter-increment:r;border-top:1px solid var(--rule);padding:12px 0 12px 44px;position:relative}
+.ladder li:before{content:counter(r);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--harbor-soft);color:var(--harbor);font:600 15px/30px 'Public Sans',sans-serif;text-align:center}
+.ladder b{font-family:'Public Sans',system-ui,sans-serif}
+table.grid td,table.grid th{vertical-align:top;font-size:14px;line-height:1.45}
+table.grid td.na{color:var(--muted);font-style:italic}
+.st{display:inline-block;font:600 11px/1 'Public Sans',sans-serif;padding:3px 5px;border-radius:3px;margin-right:4px;vertical-align:1px}
+.st.met{background:var(--harbor-soft);color:var(--harbor)}
+.st.miss{background:var(--record-soft);color:var(--record)}
+figure{margin:28px 0}
+figcaption{font:13px/1.45 'Public Sans',system-ui,sans-serif;color:var(--muted);margin-top:6px}
+figure h3{font:600 17px/1.3 'Public Sans',system-ui,sans-serif;margin:0 0 4px}
+figure .sub{font:14px/1.45 'Public Sans',system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+svg text{font-family:'Public Sans',system-ui,sans-serif;fill:var(--ink)}
+svg text.mut{fill:var(--muted)}
+.key{font:13px/1 'Public Sans',sans-serif;display:flex;flex-wrap:wrap;gap:16px;margin:4px 0 8px;color:var(--ink)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font:13px/1.35 'Public Sans',sans-serif;padding:6px 8px;border-radius:4px;max-width:260px;display:none;z-index:9}
+[data-tip]{cursor:pointer}
+details.ledger td{font-size:13px}
+</style><div class="dateline">REPLAYS · DEC. 11, 2026</div>
+<h1>A replay is the first rung</h1>
+<p class="deck">A replay plays a public record forward on a map. On its own it is a picture. The work climbs four more rungs: a field with a fair test, a forecast with a score, the holes in hours, and sensor experiments run on the replay. Each rung is a test whose bar was written before the run.</p>
+<p class="byline">By <a href="https://liamfreaney.com/" rel="author">Liam Freaney</a></p>
+<h2>The ladder</h2>
+<ol class="ladder">
+<li><b>Replay.</b> A public record played forward on a map, in its own time order. It shows what happened and claims nothing.</li>
+<li><b>A field and a fair test.</b> A surface that says where the harm should be, scored against what happened after it was drawn. Chance is printed beside every score, with its interval.</li>
+<li><b>A forecast with a score.</b> A statement about the next few hours, made only from what was known at the time, with a stated band. The score is how often the truth lands inside it.</li>
+<li><b>Holes, in hours.</b> How long a harm goes unseen by the instruments that exist: the gap between the first report and the first record.</li>
+<li><b>Sensor experiments on the replay.</b> Thin the record or add an instrument, rerun the history, and measure what changes. A proposed sensor earns its place here, before anything goes in the water or on a ridge.</li>
+</ol>
+<h2>Where each system stands</h2>
+<p>One cell per rung. Blue tags are bars met, red tags bars missed. Grey cells are open and say what they wait on.</p>
+<div class="tablewrap"><table class="grid"><tr><th></th><th>1 Replay</th><th>2 Field, fair test</th><th>3 Forecast</th><th>4 Holes</th><th>5 Sensors</th></tr><tr><th scope="row"><a href="wildfire/forecast/">Wildfire</a></th><td>Fires 2021–25 played over the federal map; nine town fires abroad, report by report.</td><td><span class="st met">ranks</span> the federal map: AUC 0.787, vs 0.716 for a count of past burns. <span class="st miss">calibration</span> its top tenth burned at 0.59 of its stated rate. <span class="st miss">2026</span> California's large 2026 starts: 5% in its top 5%, chance.</td><td><span class="st met">holds</span> 80% band: 81% inside, lower 48 held out by year; own bands abroad 79%–80%. <span class="st miss">travel</span> carried unchanged, it runs wide. Trees do not beat the straight line.</td><td>Report to first VIIRS look: median 5.5 h (U.S.), 9.3 h (abroad). GOES: half within 19 min, but 21% still unflagged at 6 h.</td><td>Alaska's record thinned to one look a pass: about 31% of the forecast's miss is the record's own scatter.</td></tr><tr><th scope="row"><a href="right-whale/">Right whale</a></th><td>2010–2026: sightings, recorders, traffic and rope, played forward.</td><td><span class="st met">strikes</span> 88% of strike carcasses in the lethal field's top 5% (n 8). <span class="st met">rope</span> 64% of entanglements in the rope field's top 25% (n 56). <span class="st miss">Gulf</span> Gulf of St. Lawrence: 0% (n 8).</td><td class="na">Open: a forecast needs individual re-sightings — the request to the Consortium.</td><td>Presence within 30 km of a working recorder: 22.0% of expected presence, 2010–2025 (47.0% in 2023).</td><td class="na">Built; its numbers stay off the record until a cold run.</td></tr><tr><th scope="row">Manatee</th><td>Draft replay.</td><td><span class="st miss">model</span> density × boat access: 21.5% of watercraft deaths in its top 5%; on better water, 56.5%. Past deaths alone reach 76.6%.</td><td class="na">open</td><td class="na">open</td><td class="na">open</td></tr><tr><th scope="row">Rice&#x27;s whale</th><td>Draft replay.</td><td>Cannot be tested: two or three known strikes, none located in the habitat.</td><td class="na">open</td><td class="na">open</td><td class="na">open</td></tr><tr><th scope="row">Polar bear</th><td>Draft replay.</td><td>Cannot be tested yet: no record of deaths by place.</td><td class="na">open</td><td class="na">open</td><td class="na">open</td></tr></table></div>
+<p class="cite">Wildfire: wildfire-maptest's x-spread READINGs, via wildfire-atlas/out/pins.json. Right whale, manatee, Rice's whale, polar bear: the public right-whale page, "The same test on other systems". MODEL throughout.</p>
+<h2>The replays</h2>
+<ul><li style="margin-bottom:14px"><a href="wildfire/forecast/"><b>Wildfire: from replay to forecast</b></a><br>The fair test of the federal map, the forecast and its score, and the hours a fire goes unseen, with every test listed.</li><li style="margin-bottom:14px"><a href="right-whale/"><b>Right whale replay, 2010–2026</b></a><br>A replay of the public record along the right whale’s route, 2010 to 2026, and a map made from it: where modelled whales meet ships and rope.</li><li style="margin-bottom:14px"><a href="polar-bear/"><b>Polar bear replay, 1979–2026</b></a><br>Daily satellite sea ice over the 20 polar bear subpopulations, played forward from 1979.</li><li style="margin-bottom:14px"><a href="manatees/"><b>Florida manatees: every death on record, 1974–2023</b></a><br>Each dot is a manatee carcass the state recovered, placed where it was found and coloured by what the necropsy found.</li><li style="margin-bottom:14px"><a href="rices-whale/"><b>Rice’s whale: ships over the habitat, 2023</b></a><br>Where ships ran through the whales’ 100–400 m depth band in 2023, weighted by how likely a strike would be to kill at each ship’s speed and size, with every public sighting on top.</li><li style="margin-bottom:14px"><a href="wildfire/"><b>Wildfire map test</b></a><br>California: the federal burn-probability map, what has burned since it was made, and what the high-rated land holds. Updated Dec. 10, 2026, with tests of how fires spread from one satellite look to the next, on 782 fires in the lower 48, 140 in Alaska and 1,415 in Canada, and the day&#x27;s weather; the lower-48 levels were corrected the same evening.</li></ul>
+<h2>How every number here was made</h2>
+<ol>
+<li><b>The test is written first.</b> Each run starts as a rule file: the data, the bar that decides each word, guards that must pass, and the registrant's own expectations. It is committed before the data is opened.</li>
+<li><b>Someone else runs it.</b> A second session that has not seen the work runs the rule cold. If a guard fails, the run is not read; it is rerun alone. On Dec 11 two runs sharing a machine tripped each other's guards; rerun alone, every value came back the same.</li>
+<li><b>Every result is kept.</b> The wildfire ledger lists 74 tests one line each, misses with the rest.</li>
+<li><b>The registrant is scored too.</b> About 3 in 4 of the expectations written before the runs came true, scored run by run on the state page — so the registrant is not reading the answer first.</li>
+<li><b>Every public number traces to a record.</b> The page builders read each figure from a committed file and stop if it changes; models are labeled MODEL; corrections go at the top of the page they correct, dated.</li>
+</ol>
+<h2>What the climb is for</h2>
+<p>Under every system sits the same question: where does harm land, when is it seen, and what would see it sooner. The replay answers none of these. The fair test answers the first, the holes the second in hours, and the sensor experiments the third — on the record, before money is spent.</p>
+<p class="byline">The frame — replay as the floor, and the question of what would see harm sooner — is Liam Freaney's. The five-rung decomposition and this wording are Claude's; the tests were registered and run by Claude sessions and are listed in the ledgers.</p></main><div id="tip"></div><script>(function(){var t=document.getElementById('tip');
+function show(e){var el=e.target.closest&&e.target.closest('[data-tip]');if(!el){t.style.display='none';return}
+t.textContent=el.getAttribute('data-tip');t.style.display='block';var x=(e.clientX||0)+12,y=(e.clientY||0)+12;
+if(x+270>innerWidth)x=innerWidth-275;t.style.left=x+'px';t.style.top=y+'px'}
+document.addEventListener('pointermove',show);document.addEventListener('click',show);})();</script>

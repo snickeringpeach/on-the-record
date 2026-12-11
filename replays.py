@@ -33,15 +33,18 @@ PAGES = [
 
 
 def render(page, e, SITE, DATELINE):
-    b = ['<main><div class="dateline">PROVIDENCE \u00b7 DEC. 7, 2026</div>', '<h1>Replays</h1>',
-         '<p class="deck">Five public records played forward on a map. Each page names its sources. All were built from public data in November 2026; four are still drafts.</p>',
-         '<p class="byline">By <a href="https://liamfreaney.com/" rel="author">Liam Freaney</a></p>', '<ul>']
+    """Dec 11 2026: /replays/ is the method page (the five rungs, where each system stands, the replays, how the numbers are made)
+    and /replays/wildfire/forecast/ the wildfire ladder with three figures and the test list. Both bodies are generated on the
+    Mac by replays_pages/build_frags.py from wildfire-maptest's committed READINGs and the right-whale page; read here as is."""
+    here = __import__("pathlib").Path(__file__).parent / "replays_pages"
     for slug, title, line in PAGES:
         assert (SITE / "replays" / slug / "index.html").exists(), f"replays: static/replays/{slug}/index.html is missing"
-        b.append(f'<li style="margin-bottom:14px"><a href="{slug}/"><b>{e(title)}</b></a><br>{e(line)}</li>')
-    b.append('</ul></main>')
     out = SITE / "replays"; out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(page("Replays \u2014 Providence, on the record",
-        "Public records played forward on a map: the right whale’s route, polar bear sea ice, Florida manatee deaths, ships over the Rice\u2019s whale habitat, California wildfire.",
-        "../", "".join(b), "replays/"))
+        "A replay is the first rung: public records played forward on a map, then a fair test, a forecast with a score, the holes in hours, and sensor experiments run on the replay.",
+        "../", (here / "method.body.html").read_text(), "replays/"))
+    f = out / "wildfire" / "forecast"; f.mkdir(parents=True, exist_ok=True)
+    (f / "index.html").write_text(page("Wildfire: from replay to forecast \u2014 Providence, on the record",
+        "A fair test of the federal wildfire map, a forecast of the next few hours with its score, and the hours a fire goes unseen.",
+        "../../../", (here / "forecast.body.html").read_text(), "replays/wildfire/forecast/"))
     return {"n": len(PAGES)}
