@@ -30,11 +30,11 @@ g = a["data"]["16000US4459000"]; rel = a["release"]["name"]
 B = g["B25038"]["estimate"]; C = g["C16002"]["estimate"]
 rent = B["B25038009"]; recent = B["B25038010"]
 print(f"\n{rel}: renter households {rent:,.0f}; moved in 2023 or later {recent:,.0f} ({recent/rent:.1%})")
-per_year = recent / rent / 2   # survey year 2024: 2023-2024 is about two years of move-ins
-print(f"  ~{per_year:.1%} of renter households move in per year (two-year window halved) -> ~{cov*per_year:,.0f} covered units turn over a year")
+per_year = recent / rent / 1.5   # survey year 2024: interviews run through 2024, so 'Jan 2023 or later' averages ~1.5 years (as dark.py)
+print(f"  ~{per_year:.1%} of renter households move in per year (window of ~1.5 years) -> ~{cov*per_year:,.0f} covered units turn over a year")
 lep = {"Spanish": C["C16002004"], "Other Indo-European": C["C16002007"], "Asian and Pacific Island": C["C16002010"], "Other": C["C16002013"]}
 hh = C["C16002001"]
 print(f"  limited-English households (all tenures) {sum(lep.values()):,.0f} of {hh:,.0f} ({sum(lep.values())/hh:.1%}); non-Spanish {sum(lep.values())-lep['Spanish']:,.0f}")
 
-for lo, hi, name in [(96, 96, "Mountain View 2022"), (137, 137, "Oakland FY26"), (344, 344, "Berkeley FY26 full")]:
+for lo, hi, name in [(130, 130, "Mountain View FY26"), (137, 137, "Oakland FY26"), (344, 344, "Berkeley FY26 full")]:
     print(f"  at {name} ${lo}/unit: ${cov*lo/1e6:,.1f}M a year for {cov:,} covered units")

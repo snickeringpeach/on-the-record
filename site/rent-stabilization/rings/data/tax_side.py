@@ -19,5 +19,9 @@ print(f"citywide roll: assessed ${tot_av/1e9:,.2f}B, taxes ${tot_tax/1e6:,.1f}M"
 for k, (n, av, tx, u) in cls.items():
     print(f"{k:8} parcels {n:,}  units {u:,}  assessed ${av/1e9:,.2f}B  taxes ${tx/1e6:,.1f}M ({tx/tot_tax:.1%} of the levy)  tax per unit ${tx/u:,.0f}")
 cov_tax = cls["covered"][2]
+# At a fixed levy the rate rises to make up what comes off covered parcels' bills, and covered parcels pay their share of
+# the rise. If every class's rate rises alike: others pay (L - T) * g, where 1 + g = L / (L - d*T).
 for pct in (1, 5, 10, 20):
-    print(f"  a {pct}% drop in covered parcels' assessed value shifts ~${cov_tax*pct/100/1e6:,.1f}M of a fixed levy onto other taxpayers")
+    d = pct / 100; off = cov_tax * d; others = (tot_tax - cov_tax) * (tot_tax / (tot_tax - off) - 1)
+    print(f"  a {pct}% drop in covered parcels' assessed value takes ~${off/1e6:,.2f}M off their bills at today's rates; "
+          f"at a fixed levy, every rate rising alike, ~${others/1e6:,.2f}M of it lands on other taxpayers")

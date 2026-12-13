@@ -6,19 +6,19 @@
   },
   {
    "label": "Trash or Recycling Bins or Carts",
-   "count": 2598
+   "count": 2614
   },
   {
    "label": "Missed Trash Day Pick-up Issue",
-   "count": 1804
+   "count": 1823
   },
   {
    "label": "Pothole Report",
-   "count": 1536
+   "count": 1537
   },
   {
    "label": "Parking Issues to Report",
-   "count": 1039
+   "count": 1043
   },
   {
    "label": "Report Un-shoveled Sidewalks",
@@ -28,15 +28,15 @@
  "origins_ytd": [
   {
    "label": "Web",
-   "count": 15570
+   "count": 15731
   },
   {
    "label": "Phone",
-   "count": 4893
+   "count": 4951
   },
   {
    "label": null,
-   "count": 1183
+   "count": 1189
   },
   {
    "label": "Guest Support",
@@ -44,11 +44,11 @@
   },
   {
    "label": "Office Visit",
-   "count": 226
+   "count": 230
   },
   {
    "label": "Email",
-   "count": 143
+   "count": 147
   }
  ]
 }
