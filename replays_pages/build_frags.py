@@ -129,6 +129,7 @@ _ss = re.search(r'W-SCARSTART: NO DIFFERENCE\n  s_T = [\d.]+ \((\d+) of 62 on an
 assert _ss, 'scarstart line'
 ss_n, ss_b = int(_ss[1]), float(_ss[2])
 CPS = open(f'{WM}/x-spread-campspots/CAMPSPOTS.txt').read(); CPJ = json.load(open(f'{WM}/x-spread-campspots/campspots.json'))
+ALC = open(f'{WM}/x-spread-alertcode/ALERTCODE.txt').read(); _alc = re.search(r'W-SILENT-CODE\s+THE SILENCE STANDS\s+S = (\d+) of 69', ALC); assert _alc; alc_silent = int(_alc[1])
 _cp1 = re.search(r'W-APART: BETWEEN - [\d.]+ \((\d+) of 159\)', CPS); _cp2 = re.search(r'W-CAUGHT: SOME - [\d.]+ \((\d+) of 159\)', CPS); assert _cp1 and _cp2
 cp_apart, cp_caught = int(_cp1[1]), int(_cp2[1])
 _seen = False; _gap = []
@@ -365,7 +366,7 @@ grid = [
   'Fires 2021–25 played over the federal map; nine town fires abroad, report by report.',
   f'{st("met","ranks")} the federal map: AUC {fs_auc:.3f}, vs {ct_auc:.3f} for a count of past burns. {st("miss","calibration")} its top tenth burned at {bp[-1][3]} of its stated rate. {st("miss","2026")} California\'s large 2026 starts: {ca26:.0f}% in its top 5%, chance.',
   f'{st("met","holds")} 80% band from what is known at the look: {pct(l48_ref[0])} inside, lower 48 held out by year ({pct(l48_half[0])} with the day\'s weather); own bands abroad {pct(med_own[0])}–{pct(can_own[0])}. {st("miss","travel")} carried unchanged, it runs wide. Over half a day nothing tried narrows it - not GOES’s record, not hourly weather; over a day a quantile forest does (×{zoo_wp:.0f} against ×{zoo_w0:.0f}).',
-  f'Report to first VIIRS look: median {vi_med:.1f} h (U.S.), {vi_abroad_med:.1f} h (abroad). GOES: half within {go_med_min:.0f} min, but {pct(go_blind,0)} still unflagged at 6 h. The public alert (IPAWS): none within 6 h for {al_silent6} of 69; GOES first by a median {al_ag:.1f} h.',
+  f'Report to first VIIRS look: median {vi_med:.1f} h (U.S.), {vi_abroad_med:.1f} h (abroad). GOES: half within {go_med_min:.0f} min, but {pct(go_blind,0)} still unflagged at 6 h. The public alert (IPAWS): none within 6 h for {al_silent6} of 69 by the message words, {alc_silent} of 69 when fire and evacuation event codes count too; GOES first by a median {al_ag:.1f} h.',
   f'{st("met","California")} 50 sensors of 20 km sited on the 2016 federal map watched {sen["MAP"][0]*100:.0f}% of California\'s town fires of 2017–25 (random: {sen_med*100:.0f}%). {st("met","the West")} 350 sited on past fire starts watched {sw["STARTS"][1]} of the West\'s 69 town fires (random: {sw_med*100:.0f}%) and half their blind hours at {swh["STARTS"]} sites; the map took {swh["MAP"]}. Today\'s 1,430 fire cameras see {cam_seen} of California\'s 44 town-fire origins. The best 1% of ground-days by map and dryness held {fr_n} of the West\'s 62.'),
  ('Right whale', f'{SITE}/replays/right-whale/',
   '2010–2026: sightings, recorders, traffic and rope, played forward.',
