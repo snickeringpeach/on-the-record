@@ -510,3 +510,56 @@ for _f in SITE.rglob("*.html"):
     if INSIGHTS not in _t and "</head>" in _t:
         _f.write_text(_t.replace("</head>", INSIGHTS + "</head>", 1)); _k += 1
 print(f"analytics tag on {_k} pages")
+
+
+# ---------------------------------------------------------------- dataset markup (Dec 14 2026)
+# schema.org Dataset JSON-LD on the data sections, creator = the same Person as About's ProfilePage,
+# so Google Dataset Search lists the datasets under his name. Runs after folding, so it reaches Inside the Line.
+import json as _json
+_PERSON = {"@type": "Person", "name": "Liam Freaney", "url": "https://liamfreaney.com/",
+           "sameAs": ["https://orcid.org/0009-0006-9591-0446", "https://figshare.com/authors/Liam_Freaney/",
+                      "https://www.kaggle.com/lfreaney", "https://huggingface.co/lfreaney",
+                      "https://providenceontherecord.org/about/"]}
+_LIC = "https://creativecommons.org/licenses/by/4.0/"
+_PVD = {"@type": "Place", "name": "Providence, Rhode Island"}
+DATASETS = {
+    "inside-the-line/index.html": {
+        "name": "Fox Point Hurricane Barrier operations log, Providence, Rhode Island, 2010-2025",
+        "description": "Gate closures of the Fox Point Hurricane Barrier in Providence, Rhode Island, 2010-2025, transcribed from the operations log and checked against NOAA tide gauge 8454000. The data behind Inside the Line, which shows who the barrier protects.",
+        "url": "https://providenceontherecord.org/inside-the-line/",
+        "temporalCoverage": "2010-01-01/2025-12-31",
+        "identifier": "https://doi.org/10.5281/zenodo.25019316",
+        "sameAs": ["https://doi.org/10.5281/zenodo.25019316", "https://doi.org/10.17613/3b1wv-qpe08",
+                   "https://huggingface.co/datasets/lfreaney/fox-point-hurricane-barrier-operations-2010-2025",
+                   "https://pypi.org/project/fox-point-barrier/"],
+        "keywords": ["Fox Point Hurricane Barrier", "storm surge", "flood control", "Providence", "Narragansett Bay"]},
+    "off-the-roll/index.html": {
+        "name": "Providence, Rhode Island: tax-exempt and tax-agreement property by owner, 2025",
+        "description": "One row per organization on the City of Providence 2025 property tax roll that holds exempt property or property under a tax agreement (498 owners): exempt parcels and assessed value, tax stabilization agreement parcels, taxed parcels and tax billed, and fiscal 2025 payments in lieu of taxes where published. The data behind Off the Roll.",
+        "url": "https://providenceontherecord.org/off-the-roll/",
+        "temporalCoverage": "2025",
+        "identifier": "https://doi.org/10.6084/m9.figshare.35270620",
+        "sameAs": ["https://doi.org/10.6084/m9.figshare.35270620"],
+        "keywords": ["property tax", "tax exemption", "PILOT", "tax stabilization agreements", "Providence"]},
+    "311/vote/index.html": {
+        "name": "Providence, Rhode Island: PVD311 service requests by type, ward and month, March 2025 to November 2026",
+        "description": "Counts of the 32,559 resident-initiated cases opened on Providence's PVD311 system from March 10, 2025, to November 12, 2026, by case type, City Council ward and month, with what became of each. From the City's case export released under APRA request 26-2498.",
+        "url": "https://providenceontherecord.org/311/vote/",
+        "temporalCoverage": "2025-03-10/2026-11-12",
+        "identifier": "https://doi.org/10.6084/m9.figshare.35319034",
+        "sameAs": ["https://doi.org/10.6084/m9.figshare.35319034"],
+        "keywords": ["311", "PVD311", "service requests", "Providence", "City Council wards"]},
+}
+DATASETS["311/index.html"] = DATASETS["311/vote/index.html"]
+_n = 0
+for _rel, _d in DATASETS.items():
+    _f = SITE / _rel
+    if not _f.exists():
+        print(f"dataset markup: {_rel} missing"); continue
+    _ld = {"@context": "https://schema.org", "@type": "Dataset", **_d, "creator": _PERSON,
+           "license": _LIC, "isAccessibleForFree": True, "spatialCoverage": _PVD}
+    _tag = '<script type="application/ld+json" data-ds="1">' + _json.dumps(_ld, ensure_ascii=False) + '</script>'
+    _t = _f.read_text()
+    if 'data-ds="1"' not in _t and "</head>" in _t:
+        _f.write_text(_t.replace("</head>", _tag + "</head>", 1)); _n += 1
+print(f"dataset markup on {_n} pages")
