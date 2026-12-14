@@ -1,69 +1,15 @@
 {
- "as_of": "2026-12-07",
- "note": "Built from sourced research on Sept 30 2026, refreshed Oct 3, Oct 5, Oct 8, Oct 10, Oct 17, Oct 19, Oct 26, Nov 2, Nov 9, Nov 16, Nov 23, Nov 30 and Dec 7, and the site's own records. Confirmed means a source states the date; likely means a statute or past pattern sets it.",
+ "as_of": "2026-12-14",
+ "note": "Built from sourced research on Sept 30 2026, refreshed Oct 3, Oct 5, Oct 8, Oct 10, Oct 17, Oct 19, Oct 26, Nov 2, Nov 9, Nov 16, Nov 23, Nov 30, Dec 7 and Dec 14, and the site's own records. Confirmed means a source states the date; likely means a statute or past pattern sets it.",
  "items": [
-  {
-   "d": "2026-12-07",
-   "when": "Dec 7, 5:30 PM",
-   "desk": "pvd",
-   "title": "North Main Street Task Force meets",
-   "why": "Listed on IQM2; agenda not read as of Dec 7.",
-   "conf": "C",
-   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16250"
-  },
-  {
-   "d": "2026-12-07",
-   "when": "Dec 7, 5:30 PM",
-   "desk": "pvd",
-   "title": "Council's HOPE special committee (health, opportunity, prosperity, education) meets",
-   "why": "Listed on IQM2; agenda not read as of Dec 7.",
-   "conf": "C",
-   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16251"
-  },
-  {
-   "d": "2026-12-09",
-   "when": "Dec 9, 5:30 PM",
-   "desk": "pvd",
-   "title": "Zoning Board of Review meets",
-   "why": "Listed on IQM2; agenda not read as of Dec 7.",
-   "conf": "C",
-   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16202"
-  },
-  {
-   "d": "2026-12-10",
-   "when": "Dec 10, 4:30 PM",
-   "desk": "pvd",
-   "title": "Board of Licenses meets",
-   "why": "Listed on IQM2; agenda not read as of Dec 7.",
-   "conf": "C",
-   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16132"
-  },
-  {
-   "d": "2026-12-13",
-   "when": "Dec 13",
-   "desk": "pvd",
-   "title": "One year since the shooting at Brown",
-   "why": "Brown's safety action plan runs through 2026–27.",
-   "conf": "C",
-   "src": "https://www.brown.edu/news/2026-08-28/brown-safety-security-report-action-plan"
-  },
   {
    "d": "2026-12-14",
    "when": "Dec 14, 2 PM",
    "desk": "pvd",
    "title": "Board of Contract and Supply meets",
-   "why": "Listed on IQM2; agenda not read as of Dec 7.",
+   "why": "Agenda: Rochambeau fire station sale re-bid (280 Rochambeau Ave); lead remediation and embankment work at the police firing range; Peace & Plenty Park site work; bids opened for HOME-ARP technical assistance and 2026-27 snow/ice suppliers.",
    "conf": "C",
    "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=15740"
-  },
-  {
-   "d": "2026-12-14",
-   "when": "Dec 14, 4:45 PM",
-   "desk": "pvd",
-   "title": "Historic District Commission meets",
-   "why": "Listed on IQM2; agenda not read as of Dec 7.",
-   "conf": "C",
-   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=15841"
   },
   {
    "d": "2026-12-17",
@@ -73,6 +19,42 @@
    "why": "Listed on IQM2; agenda not read as of Dec 7.",
    "conf": "C",
    "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16185"
+  },
+  {
+   "d": "2026-12-17",
+   "when": "Dec 17, 3 PM",
+   "desk": "pvd",
+   "title": "Building Board of Review meets",
+   "why": "Listed on IQM2; agenda not read as of Dec 14.",
+   "conf": "C",
+   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16254"
+  },
+  {
+   "d": "2026-12-23",
+   "when": "Dec 23, 1 PM",
+   "desk": "pvd",
+   "title": "Board of Licenses meets",
+   "why": "Listed on IQM2; agenda not read as of Dec 14.",
+   "conf": "C",
+   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16269"
+  },
+  {
+   "d": "2026-12-24",
+   "when": "Dec 24, 4:30 PM",
+   "desk": "pvd",
+   "title": "Board of Licenses meets",
+   "why": "Listed on IQM2; agenda not read as of Dec 14.",
+   "conf": "C",
+   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16186"
+  },
+  {
+   "d": "2026-12-28",
+   "when": "Dec 28, 2 PM",
+   "desk": "pvd",
+   "title": "Board of Contract and Supply meets",
+   "why": "Listed on IQM2; agenda not read as of Dec 14.",
+   "conf": "C",
+   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=15741"
   },
   {
    "d": "2026-12-31",
