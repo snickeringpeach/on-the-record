@@ -1,7 +1,7 @@
 """Private drafts, Dec 11 2026: (A) /replays/ as a method page, (B) a new top for /replays/wildfire/.
 Every number is read from a committed file here (pins.json, the x-spread READINGs, WHAT-STANDS,
 the state page, the public right-whale page). Writes out/method.html and out/wildfire-top.html. [C]"""
-import json, re, html, os, math
+import json, re, html, os, math, subprocess
 H = os.path.expanduser('~/Projects')
 WM = f'{H}/wildfire-maptest'
 OTR = f'{H}/on-the-record'
@@ -212,6 +212,70 @@ for line in ws[ws.index('## Every test since'):].splitlines():
 st_txt = open(f'{WM}/SPREAD-STATE-2026-12-09.md').read()
 exs = re.findall(r'Expectations: (\d+) of (\d+)', st_txt)
 ex_met, ex_all = sum(int(a) for a, b in exs), sum(int(b) for a, b in exs)
+
+# ---------- Dec 14 2026 corrections: PUBLIC-CHECK-2026-12-14.md C3-C7 (staged on staged-corrections-2026-12-14; not published) ----------
+# Every figure below is read by a regular expression from a committed wildfire-maptest file; the build stops if one moves.
+def RD(rel, name='READING.md'): return open(f'{WM}/{rel}/{name}').read()
+def row_i(block):
+    ix = [i for i, r in enumerate(rows) if r[0] == block]; assert len(ix) == 1, block; return ix[0]
+WORD = {2: 'two', 3: 'three', 4: 'four', 5: 'five'}
+# C3 - the full-grid 12-hour figures the ledger prints, against the record's eye (x-spread-eye-overrun, x-spread-tubbs-rest)
+fg_ts = float(re.search(r'W-OVERRUN STILL OVERRUNS \(Tubbs ([\d.]+)x\)', rows[row_i('x-spread-tsfull-cold')][2])[1])
+fg_fg = float(re.search(r'W-OVERRUN STILL OVERRUNS \(([\d.]+)x\)', rows[row_i('x-spread-flamegate-cold')][2])[1])
+assert re.search(r'W-OVERRUN: STILL OVERRUNS\.\*\* Tubbs ' + re.escape(f'{fg_fg:.2f}') + r'x', RD('x-spread-flamegate-cold'))
+EO = RD('x-spread-eye-overrun')
+_eo = re.search(r'\*\*W-MULTIPLE\*\*: Tubbs \*\*BETWEEN\*\* \(M_E ([\d.]+) = [\d,]+ / [\d,]+\); Marshall \*\*AS THE RECORD\*\* \(M_E ([\d.]+) = ', EO); assert _eo
+eo_t, eo_m = float(_eo[1]), float(_eo[2])
+_lk = re.search(r'Tubbs X\(TIME\) [\d,]+ at ([\d.]+) h \(of [\d,]+ at (\d+) h\), Marshall [\d,]+ at\s+([\d.]+) h', EO); assert _lk
+lk_t, lk_h, lk_m = float(_lk[1]), int(_lk[2]), float(_lk[3])
+assert re.search(r"\*\*W-STAGE\*\*: Tubbs \*\*THE LOOK'S TIMES\*\* .*?Marshall \*\*THE LOOK'S TIMES\*\*", EO)
+TRS = RD('x-spread-tubbs-rest')
+_tr = re.search(r'\*\*W-MEMBERS: NOT FIRM\*\* - I_K [\d.]+ to [\d.]+ over the (\d+) members; median ([\d.]+)', TRS); assert _tr
+tr_n, tr_med = int(_tr[1]), float(_tr[2]); assert 0.4 < tr_med < 0.6          # "about half the record's"
+tr_over3 = re.search(r'but (\w+) members pass 3 \(', TRS)[1]
+n_fixed = re.search(r'the (\w+) fixed ember distances', rows[row_i('x-spread-kernel')][1])[1]
+new3 = ('x-spread-eye-overrun', 'x-spread-runclock', 'x-spread-tubbs-rest'); [row_i(b) for b in new3]
+# the count the page printed before the fix: WHAT-STANDS as committed just before the first of the three rows went in (0ba82e0, x-spread-ledger131)
+_ws_old = subprocess.run(['git', '-C', WM, 'show', '0ba82e0~1:spark/WHAT-STANDS.md'], capture_output=True, text=True, check=True).stdout
+_old_rows = [l.split('|')[1].strip() for l in _ws_old[_ws_old.index('## Every test since'):].splitlines() if l.startswith('| ') and not l.startswith('| block') and not l.startswith('|---')]
+n_old = len(_old_rows); assert all(b not in _old_rows for b in new3) and set(_old_rows) <= {r[0] for r in rows}
+# C4 - x-spread-carrier's W-RUN, read by x-spread-entries' W-BACK
+EN = RD('x-spread-entries')
+assert re.search(r'\*\*W-BACK: THE CAP LEAKS BACK THROUGH FUEL\*\*', EN) and 'W-RUN BY FIRE (r Tubbs' in rows[row_i('x-spread-carrier')][2]
+# C5 - x-spread-entries' W-COUNT and its five draws
+_ct = re.search(r'\*\*W-COUNT: BY FIRE\*\* - S_TENTH Tubbs ([\d.]+), Marshall ([\d.]+)\. Tubbs is \*\*near\*\* its bar: [\d.]+ against "([\d.]+) or less"', EN); assert _ct
+_dr = re.search(r'Its five draws: ([\d., ]+)\. Marshall\'s: ([\d., ]+)\.', EN); assert _dr
+dr_t = [float(x) for x in _dr[1].split(', ')]; dr_m = [float(x) for x in _dr[2].split(', ')]; ct_bar = float(_ct[3])
+assert sorted(dr_t)[len(dr_t) // 2] == float(_ct[1]) and sorted(dr_m)[len(dr_m) // 2] == float(_ct[2])
+dr_under = sum(x <= ct_bar for x in dr_t)
+C5_OLD = f'W-COUNT BY FIRE (Tubbs {_ct[1]}, Marshall {_ct[2]})'
+C5_NEW = (f'W-COUNT BY FIRE (Tubbs {_ct[1]}, the median of {WORD[len(dr_t)]} draws {min(dr_t):.3f}-{max(dr_t):.3f}, {WORD[dr_under]} under the {ct_bar:g} bar; '
+          f'Marshall {_ct[2]}, draws {min(dr_m):.3f}-{max(dr_m):.3f} - the draw decides it)')
+# C6 - x-spread-decorrelate's W-HELD
+DC = RD('x-spread-decorrelate')
+_dc = re.search(r'inside the\s+perimeter grown (\d+) m the difference is gone \(D_HELD ([-+][\d.]+),', DC); assert _dc
+_dc2 = re.search(r"the interval's upper end is ([\d.]+) from 0 on (\d+) pair fires", DC); assert _dc2
+assert "W-HELD THE HOUR'S WIND TIES THEM" in rows[row_i('x-spread-decorrelate')][2]
+# C7 - x-spread-kernel's W-WITHIN, through the record's eye (x-spread-eye)
+_ey = re.search(r'\*\*W-EYE: BETWEEN\*\* - rho_EYE \+([\d.]+) \[', RD('x-spread-eye')); assert _ey
+assert 'W-WITHIN THE FIRE SETS THE PACE' in rows[row_i('x-spread-kernel')][2]
+ANNOT = {
+ 'x-spread-carrier': '; W-RUN read the run\'s leak back through fuel, not the run (x-spread-entries, W-BACK) - r is not the town run\'s share',
+ 'x-spread-decorrelate': f'; W-HELD is thin (interval\'s upper end {_dc2[1]} from 0, {_dc2[2]} fires) and gone inside the perimeter grown {_dc[1]} m (D_HELD {_dc[2]}) - the tie it loosens sits in the model\'s burn outside the perimeter (x-spread-eye)',
+ 'x-spread-kernel': f'; through the record\'s eye the model\'s tie is {_ey[1]}, between (x-spread-eye)'}
+for b_, add in ANNOT.items():
+    i = row_i(b_); rows[i] = (rows[i][0], rows[i][1], rows[i][2] + add)
+i = row_i('x-spread-entries'); assert rows[i][2].count(C5_OLD) == 1
+rows[i] = (rows[i][0], rows[i][1], rows[i][2].replace(C5_OLD, C5_NEW))
+_ann = ['x-spread-kernel', 'x-spread-decorrelate', 'x-spread-carrier', 'x-spread-entries']
+CORR_FC = ('<div class="draft"><b>Correction, Dec. 14, 2026.</b> The overrun figures in the test list (Tubbs ' + f'{fg_fg:.2f}' + '× and ' + f'{fg_ts:.2f}' + '× its record, and the shares that carry it) '
+           'count the model\'s burn on its full grid at ' + str(lk_h) + ' hours against the fire\'s final perimeter. Counted only through the satellite looks the record itself has - to '
+           + f'{lk_t:g}' + ' hours on Tubbs, ' + f'{lk_m:.1f}' + ' on Marshall - the model burns ' + f'{eo_t:.1f}' + ' times the record\'s ground on Tubbs and ' + f'{eo_m:.2f}' + ' times on Marshall; '
+           'most of the ' + str(lk_h) + '-hour excess comes after the last look. Tubbs\' ' + f'{eo_t:.1f}' + ' is not firm: with the ' + n_fixed + ' fixed ember distances drawn at random, '
+           'the median of ' + str(tr_n) + ' draws puts it at about half the record\'s, and ' + tr_over3 + ' draws put it above 3. ' + WORD[len(new3)].capitalize() + ' runs that show this ('
+           + ', '.join(new3) + ') were missing from the list and are now in it. MODEL.</div>'
+           '<div class="draft"><b>Correction, Dec. 14, 2026.</b> ' + WORD[len(_ann)].capitalize() + ' rows of the test list (' + ', '.join(_ann) + ') now carry what later runs found about them.</div>')
+CORR_M = ('<div class="draft"><b>Correction, Dec. 14, 2026.</b> This page said the wildfire ledger lists ' + str(n_old) + ' tests. It was a version behind: ' + WORD[len(new3)] + ' runs that count the model\'s overrun through the satellite record\'s own looks were missing, and are now in it.</div>')
 
 css = open(f'{OTR}/site/style.css').read()
 EXTRA = """
@@ -457,7 +521,7 @@ def pub_method(list_html):
     a = a.replace('</p>\n<h2>The ladder</h2>', '</p>\n' + BYL + '\n<h2>The ladder</h2>', 1)
     a = a.replace('<h2>How every number here was made</h2>', '<h2>The replays</h2>\n' + list_html + '\n<h2>How every number here was made</h2>', 1)
     assert a.count('wildfire/forecast/') == 2 and a.count(BYL) == 1 and '<h2>The replays</h2>' in a
-    return '<main>' + STYLE + CORR + a + '</main>' + TIPJS
+    return '<main>' + STYLE + CORR_M + CORR + a + '</main>' + TIPJS
 b = B.replace('<p class="dateline">Replays · wildfire</p>', '<div class="dateline">REPLAYS · WILDFIRE · DEC. 11, 2026</div>')
 b = b.replace('</p>\n<h2>The five rungs, for wildfire</h2>', '</p>\n' + BYL + '\n<h2>The five rungs, for wildfire</h2>', 1)
 old = '<p class="cite">The replay map and the rest of the current page follow this top, unchanged.</p>'
@@ -465,7 +529,7 @@ assert old in b
 b = b.replace(old, '<p><a href="../"><b>Open the replay map</b></a> — California\'s fires over the federal map, the spark test, and the findings. '
                    'How the tests are run: <a href="../../">Replays</a>.</p>')
 assert BYL in b
-open(os.path.join(PUB, 'forecast.body.html'), 'w').write('<main>' + STYLE + CORR + b + '</main>' + TIPJS)
+open(os.path.join(PUB, 'forecast.body.html'), 'w').write('<main>' + STYLE + CORR_FC + CORR + b + '</main>' + TIPJS)
 import subprocess
 src = subprocess.run(['git', '-C', OTR, 'show', 'origin/main:replays.py'], capture_output=True, text=True, check=True).stdout
 ns = {}; exec(src.split('def render')[0], ns)
