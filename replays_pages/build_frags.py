@@ -203,22 +203,30 @@ man_v2 = re.search(r'habitat v2 with NHD water: density x boat access, B2197 .*?
 man_past = re.search(r'habitat v2 with NHD water: past watercraft deaths through 2016 .*? top 5%: ([\d.]+)%', rw_t)[1]
 assert (rw_strike_pct, rw_rope_pct, rw_gsl) == ('88', '64', '0'), (rw_strike_pct, rw_rope_pct, rw_gsl)
 
-ws = open(f'{WM}/spark/WHAT-STANDS.md').read()
+# Dec 14 2026 (P1, P2 of wildfire-maptest's PUBLIC-STALE-2026-12-14c.md): the ledger and the state page are read as committed at HEAD
+def HEADF(rel): return subprocess.run(['git', '-C', WM, 'show', f'HEAD:{rel}'], capture_output=True, text=True, check=True).stdout
+ws = HEADF('spark/WHAT-STANDS.md')
 rows = []
 for line in ws[ws.index('## Every test since'):].splitlines():
     if not line.startswith('| ') or line.startswith('| block') or line.startswith('|---'): continue
     c = [x.strip() for x in line.strip().strip('|').split('|')]
     rows.append((c[0], ' | '.join(c[1:-1]), c[-1]))
-st_txt = open(f'{WM}/SPREAD-STATE-2026-12-09.md').read()
-exs = re.findall(r'Expectations: (\d+) of (\d+)', st_txt)
+st_txt = HEADF('SPREAD-STATE-2026-12-09.md')
+# P1: every written form the state page scores expectations by number - "Expectations: N of M" (any case, colon or not, singular or plural,
+# line-wrapped) and "N of M expectations met". Words-only lines (entry 81's "expected met on W-PAIR and W-GRID", 54-69, 75) are not read.
+exs = re.findall(r'(?i)\bexpectations?:?\s+(\d+) of (\d+)', st_txt) + re.findall(r'(?i)\b(\d+) of (\d+)\s+expectations met', st_txt)
 ex_met, ex_all = sum(int(a) for a, b in exs), sum(int(b) for a, b in exs)
+# what the page printed before: the one form it read ("Expectations: N of M"), rounded to quarters
+exs_old = re.findall(r'Expectations: (\d+) of (\d+)', st_txt)
+exo_met, exo_all = sum(int(a) for a, b in exs_old), sum(int(b) for a, b in exs_old)
+assert round(exo_met / exo_all * 4) == 3 and len(exs) > len(exs_old), (exo_met, exo_all, len(exs))
 
 # ---------- Dec 14 2026 corrections: PUBLIC-CHECK-2026-12-14.md C3-C7 (staged on staged-corrections-2026-12-14; not published) ----------
 # Every figure below is read by a regular expression from a committed wildfire-maptest file; the build stops if one moves.
 def RD(rel, name='READING.md'): return open(f'{WM}/{rel}/{name}').read()
 def row_i(block):
     ix = [i for i, r in enumerate(rows) if r[0] == block]; assert len(ix) == 1, block; return ix[0]
-WORD = {2: 'two', 3: 'three', 4: 'four', 5: 'five'}
+WORD = {2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten', 11: 'eleven', 12: 'twelve'}
 # C3 - the full-grid 12-hour figures the ledger prints, against the record's eye (x-spread-eye-overrun, x-spread-tubbs-rest)
 fg_ts = float(re.search(r'W-OVERRUN STILL OVERRUNS \(Tubbs ([\d.]+)x\)', rows[row_i('x-spread-tsfull-cold')][2])[1])
 fg_fg = float(re.search(r'W-OVERRUN STILL OVERRUNS \(([\d.]+)x\)', rows[row_i('x-spread-flamegate-cold')][2])[1])
@@ -239,6 +247,16 @@ new3 = ('x-spread-eye-overrun', 'x-spread-runclock', 'x-spread-tubbs-rest'); [ro
 _ws_old = subprocess.run(['git', '-C', WM, 'show', '0ba82e0~1:spark/WHAT-STANDS.md'], capture_output=True, text=True, check=True).stdout
 _old_rows = [l.split('|')[1].strip() for l in _ws_old[_ws_old.index('## Every test since'):].splitlines() if l.startswith('| ') and not l.startswith('| block') and not l.startswith('|---')]
 n_old = len(_old_rows); assert all(b not in _old_rows for b in new3) and set(_old_rows) <= {r[0] for r in rows}
+# P2: every run on the ledger at HEAD that was not on it at 0ba82e0~1, named from the rows; the later ones are those after the three
+new_all = [r[0] for r in rows if r[0] not in _old_rows]; assert len(new_all) == len(rows) - n_old and new_all[:len(new3)] == list(new3), new_all
+new_later = new_all[len(new3):]; assert new_later
+# what the pages printed after the first correction (on-the-record 3b00ef4, Dec 14 10:25): the count, and which rows its list held
+_lv_m = subprocess.run(['git', '-C', OTR, 'show', '3b00ef4:replays_pages/method.body.html'], capture_output=True, text=True, check=True).stdout
+_lv_f = subprocess.run(['git', '-C', OTR, 'show', '3b00ef4:replays_pages/forecast.body.html'], capture_output=True, text=True, check=True).stdout
+n_mid = int(re.search(r'The wildfire ledger lists (\d+) tests one line each', _lv_m)[1]); assert n_mid == int(re.search(r'one line each \((\d+)\)</b>', _lv_f)[1])
+mid = new_all[:n_mid - n_old]; after = new_all[n_mid - n_old:]
+assert all(f'<td>{b}</td>' in _lv_f for b in mid) and not any(f'<td>{b}</td>' in _lv_f for b in after) and after
+mid_changed = [b for b in mid if f'<td>{e(rows[row_i(b)][2])}</td>' not in _lv_f]   # rows on the list since 10:25 whose verdict line has since been corrected
 # C4 - x-spread-carrier's W-RUN, read by x-spread-entries' W-BACK
 EN = RD('x-spread-entries')
 assert re.search(r'\*\*W-BACK: THE CAP LEAKS BACK THROUGH FUEL\*\*', EN) and 'W-RUN BY FIRE (r Tubbs' in rows[row_i('x-spread-carrier')][2]
@@ -274,8 +292,18 @@ CORR_FC = ('<div class="draft"><b>Correction, Dec. 14, 2026.</b> The overrun fig
            'most of the ' + str(lk_h) + '-hour excess comes after the last look. Tubbs\' ' + f'{eo_t:.1f}' + ' is not firm: with the ' + n_fixed + ' fixed ember distances drawn at random, '
            'the median of ' + str(tr_n) + ' draws puts it at about half the record\'s, and ' + tr_over3 + ' draws put it above 3. ' + WORD[len(new3)].capitalize() + ' runs that show this ('
            + ', '.join(new3) + ') were missing from the list and are now in it. MODEL.</div>'
+           '<div class="draft"><b>Correction, Dec. 14, 2026.</b> The test list said it held ' + str(n_old) + ' tests, one line each, and after the first correction today, ' + str(n_mid) + '. '
+           'It was a version behind: ' + WORD[len(after)] + ' later runs (' + ', '.join(after) + ') were missing, and are now in it'
+           + ('; the row for ' + ', '.join(mid_changed) + ' now carries the rest of its reading' if mid_changed else '') + '. The list now holds ' + str(len(rows)) + '.</div>'
            '<div class="draft"><b>Correction, Dec. 14, 2026.</b> ' + WORD[len(_ann)].capitalize() + ' rows of the test list (' + ', '.join(_ann) + ') now carry what later runs found about them.</div>')
-CORR_M = ('<div class="draft"><b>Correction, Dec. 14, 2026.</b> This page said the wildfire ledger lists ' + str(n_old) + ' tests. It was a version behind: ' + WORD[len(new3)] + ' runs that count the model\'s overrun through the satellite record\'s own looks were missing, and are now in it.</div>')
+CORR_M = ('<div class="draft"><b>Correction, Dec. 14, 2026.</b> This page said the wildfire ledger lists ' + str(n_old) + ' tests, and after the first correction today, ' + str(n_mid) + '. '
+          'It was a version behind: ' + WORD[len(new_all)] + ' runs were missing from the ' + str(n_old) + ' and are now in it - '
+          + WORD[len(new3)] + ' that count the model\'s overrun through the satellite record\'s own looks (' + ', '.join(new3) + '), and ' + WORD[len(new_later)] + ' later runs ('
+          + ', '.join(new_later) + '), ' + WORD[len(after)] + ' of them not in the ' + str(n_mid) + '. The ledger now lists ' + str(len(rows)) + '.</div>'
+          '<div class="draft"><b>Correction, Dec. 14, 2026.</b> This page said about ' + str(round(exo_met / exo_all * 4)) + ' in 4 of the expectations written before the runs came true. '
+          'That count read only the runs whose score is written in one form on the state page - ' + str(exo_met) + ' of ' + str(exo_all) + ', about ' + str(round(exo_met / exo_all * 3))
+          + ' in 3. Read in every form the state page scores expectations by number, ' + str(ex_met) + ' of ' + str(ex_all) + ' came true: about ' + str(round(ex_met / ex_all * 10))
+          + ' in 10. The page now says so.</div>')
 
 css = open(f'{OTR}/site/style.css').read()
 EXTRA = """
@@ -476,7 +504,7 @@ A = f"""<p class="dateline">Replays · method</p>
 <li><b>The test is written first.</b> Each run starts as a rule file: the data, the bar that decides each word, guards that must pass, and the registrant's own expectations. It is committed before the data is opened.</li>
 <li><b>Someone else runs it.</b> A second session that has not seen the work runs the rule cold. If a guard fails, the run is not read; it is rerun alone. On Dec 11 two runs sharing a machine tripped each other's guards; rerun alone, every value came back the same.</li>
 <li><b>Every result is kept.</b> The wildfire ledger lists {len(rows)} tests one line each, misses with the rest.</li>
-<li><b>The registrant is scored too.</b> About {round(ex_met/ex_all*4)} in 4 of the expectations written before the runs came true, scored run by run on the state page — so the registrant is not reading the answer first.</li>
+<li><b>The registrant is scored too.</b> About {round(ex_met/ex_all*10)} in 10 of the expectations written before the runs came true ({ex_met} of {ex_all}), scored run by run on the state page — so the registrant is not reading the answer first.</li>
 <li><b>Every public number traces to a record.</b> The page builders read each figure from a committed file and stop if it changes; models are labeled MODEL; corrections go at the top of the page they correct, dated.</li>
 </ol>
 <h2>What the climb is for</h2>
