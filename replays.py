@@ -37,6 +37,33 @@ PAGES = [
 ]
 
 
+def right_whale_guard(root):
+    """Dec 21 2026: the right whale page and the Replays page were corrected (three of the eight strikes in the fair test, and ten deaths in the
+    injury-report list, were humpback whales). Older copies still exist outside this repo, and some scripts can bring them back. This runs when the
+    module is imported, so any build or publish step that uses replays.py stops here if either page is the old one."""
+    import datetime, json, re
+    def bare(t):    # the text without the places that say what the page used to say
+        t = re.sub(r'<div class="(?:limit|draft)"><b>Correction, Dec\. 21, 2026\.</b>.*?</div>', " ", t, flags=re.S)
+        t = re.sub(r"the (?:7 of 8|28) was cold", " ", re.sub(r"[Cc]orrected Dec\. 21, 2026[:,][^<]*", " ", t))
+        return re.sub(r"\s+", " ", re.sub(r"</?(?:b|i|small|span)\b[^>]*>", " ", t))
+    d = root / "static/replays/right-whale"; page = (d / "index.html").read_text(); body = (root / "replays_pages/method.body.html").read_text()
+    harm = json.loads((d / "data.json").read_text())["harm"]; bad = []
+    for rx in (r"\b[67] of 8\b", r"\b88%", r"\b28 fresh\b", r"\b178 (?:records|injury|events|rows)\b", r"\b31,368\b"):
+        m = re.search(rx, bare(page))
+        if m: bad.append(f"right-whale/index.html says '{m.group(0)}' outside a dated correction")
+    bad += [f"right-whale/index.html has lost '{s}'" for s in ("Correction, Dec. 21, 2026.", "4 of 5; chance 5%", "of the 21 fresh", "168 injury events") if s not in page]
+    ok = {"2016-04": 0, "2016-06": 0, "2016-09": 1, "2016-10": 0, "2016-12": 0, "2017-02": 0}    # right whale deaths in the six months that had humpbacks
+    mon = [(datetime.date(2010, 1, 1) + datetime.timedelta(days=int(r[0]))).strftime("%Y-%m") for r in harm if r[3] == 1]
+    extra = sum(max(0, mon.count(k) - n) for k, n in ok.items())
+    if extra or len(harm) == 178: bad.append(f"right-whale/data.json has {len(harm)} injury-report rows, {extra} of them humpback deaths")
+    if re.search(r"\b88% of strike carcasses|\b7 of 8 strike carcasses", bare(body)): bad.append("the Replays page (method.body.html) says 88% of right whale strike carcasses, n 8")
+    if "4 of 5 strike carcasses" not in body: bad.append("the Replays page (method.body.html) has lost '4 of 5 strike carcasses'")
+    if bad: raise SystemExit("replays: a page from before the Dec. 21, 2026 right whale correction - stopped, do not deploy.\n  - " + "\n  - ".join(bad))
+
+
+right_whale_guard(__import__("pathlib").Path(__file__).resolve().parent)
+
+
 def render(page, e, SITE, DATELINE):
     """Dec 11 2026: /replays/ is the method page (the five rungs, where each system stands, the replays, how the numbers are made)
     and /replays/wildfire/forecast/ the wildfire ladder with three figures and the test list. Both bodies are generated on the
