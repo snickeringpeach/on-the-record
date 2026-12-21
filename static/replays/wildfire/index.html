@@ -90,8 +90,8 @@ button:active{background:#22394b}
 <div class="sheet" id="about"><div><button class="x" id="close2">Done</button><h2>Sources and method</h2><div id="abouttxt"></div></div></div>
 <div class="sheet" id="findsheet"><div><button class="x" id="close3">Done</button><h2>What the wildfire blocks found</h2><div id="findtxt"></div></div></div>
 <div class="sheet" id="intro"><div><h2>Wildfire map test</h2>
-<p>What the wildfire work found, Nov 18 to Dec 10 2026. Draft.</p>
-<p><b>Read first: <a href="/replays/wildfire/forecast/" style="color:#9fc4e6">from replay to forecast</a></b> &#8212; the fair test of the federal map, the forecast and its score, and the hours a fire goes unseen, with every test listed.</p>
+<p>What the wildfire work found, Nov 18 to Dec 20 2026. Draft.</p>
+<p><b>Read first: <a href="https://providenceontherecord.org/replays/wildfire/forecast/" style="color:#9fc4e6">from replay to forecast</a></b> &#8212; the fair test of the federal map, the forecast and its score, and the hours a fire goes unseen, with every test listed.</p>
 <div id="latest"></div>
 <p><b>California.</b> The federal burn-probability map, what has burned since it was made, and what the high-rated land holds. Press play on the first layer to run the fire years.</p>
 <p><b>Spark test.</b> One 60 × 70 km box, a spark every 1.35 km, and the Camp fire as the check.</p>
@@ -385,7 +385,7 @@ $('findtxt').addEventListener('click',e=>{const b=e.target.closest('button[data-
   PATH.scars=A.paths(B.pb.scars.flatMap(s=>s.r));
   for(const f of B.findings)for(const b of f.blocks)ST[b.id]=b;
   for(const f of (B.spread?B.spread.items:[]))for(const b of f.blocks)ST[b.id]=b;
-  if(B.spread&&$('latest'))$('latest').innerHTML=[].concat(B.spread.correction||[]).map(c=>'<p><b>'+c+'</b></p>').join('')+'<p><b>Latest, '+B.spread.date+'.</b></p><ul>'+B.spread.lead.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+  if(B.spread&&$('latest'))$('latest').innerHTML=(B.start10||'')+[].concat(B.spread.correction||[]).map(c=>'<p><b>'+c+'</b></p>').join('')+'<p><b>Latest, '+B.spread.date+'.</b></p><ul>'+B.spread.lead.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
   findings();about();A.layers(SC.ca.layers);
   A.start({d0:0,nd:SC.ca.nd,speeds:SC.ca.sp,spd:0,startDay:SC.ca.d0,hooks:{draw,panel,fit,tap,dateLabel,minScale:()=>{const d=dims();return Math.min(cv._w/d.W,cv._h/d.H)*.6}}});
   // the map's box changes when the panel or legend does; the kit only re-measures on a window resize
