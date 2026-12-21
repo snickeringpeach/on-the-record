@@ -17,6 +17,11 @@ Added later the same day, on his word ("v1 without table", then "yes" to the not
 Wildfire, Dec 10 2026, on his word ("phd readers need to be able to see"): rebuilt from ../wildfire-atlas @ e4cf33e (wildfire-maptest a64374c) - the December
 spread tests as a section of the Findings sheet, a dated note on the Camp replay, and the page updates of Nov 18-26 that had been built and not
 published (the chain on Camp, Tubbs and Marshall; the corrected fire origins). Same head tags; one build now serves the private and the public copy.
+Right whale, Dec 21 2026 (prepared on branch replay-corrections-2026-12-21): the public copy no longer matches whale-mesh's v1 - do NOT re-copy
+atlas/v1/public-2026-12-07/index.html or atlas/v1/frozen/data.json over it until v1 is rebuilt on the corrected strike list. Changed here: a dated
+correction under the title; the fair test 7 of 8 -> 4 of 5 (the headline card, c13, c14, L06, L08 and the row in "The same test on other systems");
+178 -> 168 injury-report rows in data.json (ten humpback deaths out of the harm list; nothing else in the bundle differs) with the page's counts.
+replays_pages/build_frags.py reads the corrected figures from this page and stops if they move.
 This module writes the index at /replays/."""
 PAGES = [
     ("right-whale", "Right whale replay, 2010\u20132026",
