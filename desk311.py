@@ -18,6 +18,8 @@ RELEASED = (HERE / "build.py").exists()
 ROOT = HERE if RELEASED else HERE.parent.parent
 DATA = (HERE / "data" / "311-desk.json") if RELEASED else (HERE / "311-desk.json")
 MATCHER = (HERE / "data" / "311-desk-matcher.js") if RELEASED else (HERE / "matcher.js")
+# the emergency check, generated in pvd311 (build311/emergency_js.py): copy desk-emergency-patch/patched/emergency.js here before a build
+EMERGENCY = (HERE / "data" / "311-desk-emergency.js") if RELEASED else (HERE / "emergency.js")
 RELEASE = True 
 TO = "pvd311@providenceri.gov"
 E2 = "https://ecori.org/most-people-think-a-311-is-a-number-where-you-complain/"
@@ -26,6 +28,11 @@ HOME = "https://www.providenceri.gov/"
 STYLE = """<style>
 .dk .dk-alt{font:400 15px/22px var(--sans);margin:12px 0 0}
 .dk-emerg{font:600 14px/20px var(--sans);color:var(--record);margin:0 0 20px}
+.dk-urgent{border:2px solid var(--record);background:var(--raised);padding:12px 14px;margin:14px 0 4px}
+.dk-urgent p{font:600 16px/23px var(--sans);color:var(--ink);margin:0 0 8px}
+.dk-urgent.hot p:first-child{color:var(--record)}
+.dk-urgent .hint{font:400 13px/19px var(--sans);color:var(--muted);margin:6px 0 8px}
+.dk-urgent .dk-btns{margin:8px 0}
 .dk label.f{display:block;font:600 15px/22px var(--sans);margin:18px 0 6px}
 .dk .hint{font:400 13px/19px var(--sans);color:var(--muted);margin:6px 0 0}
 .dk textarea,.dk input[type=text],.dk input[type=tel],.dk select{width:100%;font:400 17px/25px var(--serif);padding:10px 12px;border:1px solid var(--rule);border-radius:2px;background:var(--raised);color:var(--ink)}
@@ -53,6 +60,8 @@ SCRIPT = r"""<script>
 (function(){
  "use strict";
  var TO="__TO__", D=null, IDX=null, chosen=null, lastTop=[], picked=false;
+ var EM={level:"none",categories:[]}, EMKEY="none:", cleared="", LANG=null;
+ var URGENT={"Report a Smell of Gas":1,"Downed Wire or Leaning Utility Pole":1};   // never chosen for the person; picking one is checked
  var $=function(id){return document.getElementById(id)};
  var txt=$("dk-what"), where=$("dk-where"), offer=$("dk-offer"), nm=$("dk-name"), ph=$("dk-phone");
  var cards=$("dk-cards"), all=$("dk-all"), mail=$("dk-mail"), note=$("dk-wherenote"), longnote=$("dk-long");
@@ -63,7 +72,7 @@ SCRIPT = r"""<script>
  function bar(t){var b=el("span","dk-bar"),n=t.cases||1;[["r",t.resolved],["c",t.cm],["o",t.open]].forEach(function(p){var i=el("i",p[0]);i.style.width=(100*p[1]/n)+"%";b.appendChild(i)});return b}
  function card(t,label){
   var c=el("label","dk-card"+(chosen===t.name?" on":"")),r=el("input");r.type="radio";r.name="dk-type";r.value=t.name;r.checked=chosen===t.name;
-  r.addEventListener("change",function(){chosen=t.name;picked=true;mark();mailbox()});
+  r.addEventListener("change",function(){chosen=t.name;picked=true;recheck();mark();mailbox()});
   c.appendChild(r);c.appendChild(el("b",null,label||t.name));
   if(t.cases){
    var who;
@@ -78,6 +87,36 @@ SCRIPT = r"""<script>
   else if(t.description)c.appendChild(el("div","city","The City's description: “"+t.description+"”"));
   return c;
  }
+ // The emergency check (emergency.js). It runs first, on every change. If it is missing or throws, the page is unsure and says 911.
+ function emcheck(){
+  try{LANG=DeskEmergency.language(txt.value)[0];return DeskEmergency.check([txt.value],picked&&chosen?chosen:null,null,LANG)}
+  catch(e){LANG=null;return{level:"unsure",categories:[],why:["the check is not available"]}}
+ }
+ function emlines(){
+  try{return DeskEmergency.lines(EM,LANG)}
+  catch(e){return["If this is an emergency (fire, a gas smell, a downed wire, someone hurt or in danger), call 911 first."]}
+ }
+ function held(){return EM.level==="emergency"&&cleared!==EMKEY}
+ function recheck(){
+  var k;EM=emcheck();k=EM.level+":"+EM.categories.join("+");
+  if(k!==EMKEY){EMKEY=k;cleared="";lastTop=["\u0000"]}   // a new finding is held afresh, and the match is drawn again
+  urgent();
+ }
+ function urgent(){
+  var u=$("dk-urgent");u.innerHTML="";
+  if(EM.level==="none"){u.style.display="none";return}
+  u.style.display="";u.className="dk-urgent"+(EM.level==="emergency"?" hot":"");
+  emlines().forEach(function(s){u.appendChild(el("p",null,s))});
+  var calls=el("div","dk-btns"),a=el("a","dk-btn","Call 911");a.setAttribute("href","tel:911");calls.appendChild(a);
+  if(EM.categories.indexOf("gas")>=0){var g=el("a","dk-btn alt","Call Rhode Island Energy\u2019s gas line, 1-800-640-1595");g.setAttribute("href","tel:+18006401595");calls.appendChild(g)}
+  u.appendChild(calls);
+  if(EM.level!=="emergency")return;
+  if(held()){
+   u.appendChild(el("p","hint","Your email to 311 is held. If this is not an emergency, say so and it will be written."));
+   var b=el("button","dk-btn alt","This is not an emergency");b.type="button";b.id="dk-notem";
+   b.addEventListener("click",function(){cleared=EMKEY;draw()});u.appendChild(b);
+  } else u.appendChild(el("p","hint","You said this is not an emergency."+(chosen?"":" No case type is chosen for you; pick one below.")));
+ }
  function suggest(){
   var q=txt.value.trim(), top=[];
   if(q.split(/\s+/).length>=2){top=DeskMatcher.rank(IDX,q).filter(function(x){return x.score>0}).slice(0,3)}
@@ -86,6 +125,7 @@ SCRIPT = r"""<script>
    lastTop=names;
    if(!picked||(names.indexOf(chosen)<0&&chosen!==D.catch_all.name&&!all.value)){picked=false;chosen=top.length&&top[0].score>=2?top[0].name:(q?D.catch_all.name:null)}
   }
+  if(!picked&&(EM.level==="emergency"||(chosen&&URGENT[chosen])))chosen=null;
   cards.innerHTML="";
   if(!q&&!all.value){picked=false;chosen=null;cards.appendChild(el("p","hint","Write a sentence above and the City's closest case types appear here."));return}
   if(all.value&&names.indexOf(all.value)<0){var pt=byName(all.value);if(pt)cards.appendChild(card(pt))}
@@ -113,8 +153,10 @@ SCRIPT = r"""<script>
  }
  function href(){return "mailto:"+TO+"?subject="+encodeURIComponent(subject())+"&body="+encodeURIComponent(body())}
  function mark(){Array.prototype.forEach.call(cards.querySelectorAll(".dk-card"),function(c){var r=c.querySelector("input");r.checked=(r.value===chosen);c.classList.toggle("on",r.checked)})}
- function draw(){suggest();mark();mailbox()}
+ function draw(){recheck();suggest();mark();mailbox()}
  function mailbox(){
+  var hold=held();$("dk-sendbox").style.display=hold?"none":"";$("dk-heldnote").style.display=hold?"":"none";
+  if(hold){mail.textContent="";$("dk-send").removeAttribute("href");$("dk-formalt").style.display="none";note.style.display=(txt.value.trim()&&!where.value.trim())?"":"none";return}
   mail.textContent="To: "+TO+"\nSubject: "+subject()+"\n\n"+body().replace(/\r\n/g,"\n");
   $("dk-send").setAttribute("href",href());
   var ft=chosen?byName(chosen):null, fa=$("dk-formalt");
@@ -127,9 +169,10 @@ SCRIPT = r"""<script>
   D=data;IDX=DeskMatcher.build(D.types.map(function(t){return{name:t.name,description:t.description,cases:t.cases}}));
   D.types.slice().sort(function(a,b){return a.name<b.name?-1:1}).forEach(function(t){var o=el("option",null,t.name);o.value=t.name;all.appendChild(o)});
   all.addEventListener("change",function(){if(all.value){chosen=all.value;picked=true}else{picked=false}lastTop=[];draw()});
-  var timer=null;txt.addEventListener("input",function(){clearTimeout(timer);timer=setTimeout(draw,120)});
+  var timer=null;txt.addEventListener("input",function(){recheck();mailbox();clearTimeout(timer);timer=setTimeout(draw,120)});
   [where,offer,nm,ph].forEach(function(x){x.addEventListener("input",mailbox)});
   $("dk-copy").addEventListener("click",function(){
+   if(held())return;
    var s="To: "+TO+"\nSubject: "+subject()+"\n\n"+body().replace(/\r\n/g,"\n"), b=$("dk-copy");
    function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy the text"},1600)}
    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(ok,function(){});
@@ -179,6 +222,7 @@ def render(page, e, SITE, DATELINE, preview=False):
          '<label class="f" for="dk-what">What&#8217;s wrong?</label>',
          '<textarea id="dk-what" maxlength="2000" placeholder="Example: a pole broke off and a piece of metal is sticking out of the road."></textarea>',
          '<p class="hint">The match works in English.</p>',
+         '<div class="dk-urgent" id="dk-urgent" role="alert" aria-live="assertive" style="display:none"></div>',
          '<label class="f" for="dk-where">Where?</label>',
          '<div class="row"><input type="text" id="dk-where" maxlength="300" placeholder="Street address or the nearest corner" autocomplete="street-address">'
          '<button type="button" class="dk-btn alt" id="dk-loc">Use where I am</button></div>',
@@ -200,13 +244,14 @@ def render(page, e, SITE, DATELINE, preview=False):
          '<label class="f" for="dk-name">Your name (optional)</label><input type="text" id="dk-name" maxlength="80" autocomplete="name">',
          '<label class="f" for="dk-phone">Phone (optional)</label><input type="tel" id="dk-phone" maxlength="30" autocomplete="tel">',
          '<p class="hint">PVD311 reaches out for missing details when it has a way to reach you.</p>',
+         '<p class="dk-note" id="dk-heldnote" style="display:none">Held. If someone is hurt or in danger, call 911. If this is not an emergency, press &#8220;This is not an emergency&#8221; above and the email is written here.</p><div id="dk-sendbox"><p class="dk-emerg" style="margin:14px 0 10px">Is anyone hurt or in danger? Don&#8217;t send this. Call <a href="tel:911">911</a>.</p>',
          '<div class="dk-btns"><a class="dk-btn" id="dk-send" href="mailto:' + TO + '" rel="nofollow" style="text-decoration:none">Write the email</a>'
          '<button type="button" class="dk-btn alt" id="dk-copy">Copy the text</button></div>',
          '<p class="hint">Add your photo to the email before you send it.</p>',
          '<p class="dk-alt" id="dk-formalt" style="display:none">' + C('Or file it on the City&#8217;s own guest form, with <b id="dk-formtype"></b> already chosen:') + ' <a id="dk-formlink" href="https://311.providenceri.gov/guest-support/request/" rel="nofollow">open the City&#8217;s form</a>. '
          + C('No account needed. You give the place on its map or by address and type a code from an image. It takes no photo, and what you wrote here doesn&#8217;t carry over.') + '</p>',
          '<p class="dk-note" id="dk-long" style="display:none">This is long for an email opened from a page. If it comes out cut off, use Copy the text and paste it into an email.</p>',
-         '<div class="dk-mail" id="dk-mail"></div>',
+         '<div class="dk-mail" id="dk-mail"></div></div>',
          '</div>']
 
     b.append('<h2>Why email</h2>')
@@ -224,6 +269,7 @@ def render(page, e, SITE, DATELINE, preview=False):
     b.append('<p class="cite">Source: Providence 311 User Guide, version 2.2 (Oct. 5, 2026), &#8220;Case Processes and Workflow&#8221; and &#8220;Updates 2025-2026&#8221;; released by the City of Providence on Nov. 13, 2026.</p>')
 
     b.append(f'<h2>{C("What this page does and doesn&#8217;t do")}</h2><ul class="open">'
+             '<li>Before the match, the page reads your words for signs of an emergency (fire, gas, a downed wire, someone hurt) and shows 911 first. It is a word list, with no AI model, and it misses things. If you think it is an emergency, call 911.</li>'
              '<li>It doesn&#8217;t file anything. You send the email, from your own account, or file on the City&#8217;s form yourself, and the City decides what to do with it.</li>'
              '<li>Nothing you type leaves this page except in that email; the link to the City&#8217;s form carries only the case type. The site counts visits to its pages; it doesn&#8217;t read or keep what you type here.</li>'
              f'<li>The match is a comparison of your words with the names and descriptions the City gives its {len(d["types"])} case types. No AI model is involved. '
@@ -240,13 +286,14 @@ def render(page, e, SITE, DATELINE, preview=False):
              'The link to the City&#8217;s guest form uses each case type&#8217;s id from the City&#8217;s list of active case types and the link format in its PVD311 user guide, '
              'both released to me under APRA request 26-2497 on Nov. 13, 2026. '
              'Counts only: no addresses, case numbers or map points are published here.</p>')
-    b.append('<h2>Data</h2><p><a href="data/desk.json">desk.json</a>: every count on this page. <a href="matcher.js">matcher.js</a>: the match, in full.</p></main>')
+    b.append('<h2>Data</h2><p><a href="data/desk.json">desk.json</a>: every count on this page. <a href="matcher.js">matcher.js</a>: the match, in full. <a href="emergency.js">emergency.js</a>: the emergency check, in full.</p></main>')
     b.append("<!--DESK_DATA-->" + SCRIPT.replace("__TO__", TO))
 
     out = SITE / "311" / "desk"; (out / "data").mkdir(parents=True, exist_ok=True)
     shutil.copy(DATA, out / "data" / "desk.json")
     shutil.copy(MATCHER, out / "matcher.js")
-    head_extra = '<script src="matcher.js"></script>'
+    shutil.copy(EMERGENCY, out / "emergency.js")
+    head_extra = '<script src="matcher.js"></script><script src="emergency.js"></script>'
     html_ = page("Write to Providence’s 311 in a sentence — Providence, on the record",
                  "Say what's wrong in a sentence: see which City team handles it and what became of reports like it, offer to fix it, and send it to PVD311.",
                  "../../", "".join(b), "311/desk/")
@@ -269,10 +316,11 @@ def preview():
     z = render(ns["page"], ns["e"], out, ns["DATELINE"], preview=True)
     h = (out / "311/desk/index.html").read_text()
     link = '<link rel="stylesheet" href="../../style.css">'
-    tag = '<script src="matcher.js"></script>'
+    tag = '<script src="matcher.js"></script>'; tag2 = '<script src="emergency.js"></script>'
     assert h.count(link) == 1 and h.count(tag) == 1 and h.count("<!--DESK_DATA-->") == 1 and h.count("<body>") == 1
     one = (h.replace(link, "<style>" + ns["CSS"] + "</style>")
             .replace(tag, "<script>" + MATCHER.read_text() + "</script>")
+            .replace(tag2, "<script>" + EMERGENCY.read_text() + "</script>")
             .replace("<!--DESK_DATA-->", "<script>window.DESK_DATA=" + DATA.read_text() + ";</script>")
             .replace("<body>", '<body><div style="background:#b3261e;color:#fff;font:700 13px/18px system-ui,sans-serif;padding:8px 16px;text-align:center">'
                                'PREVIEW · not published · highlighted lines are Claude&#8217;s wording or framing</div>'))
