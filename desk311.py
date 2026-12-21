@@ -74,7 +74,8 @@ SCRIPT = r"""<script>
    c.appendChild(el("div","what","Since March 2025: "+f(t.cases)+" reports. "+pc(t.resolved,t.cases)+" marked Resolved, "+pc(t.cm,t.cases)+" cancelled or merged, "+pc(t.open,t.cases)+" not closed."));
    c.appendChild(bar(t));
   } else c.appendChild(el("div","what","No reports of this type in the City's record since March 2025."));
-  if(t.description)c.appendChild(el("div","city","The City's description: “"+t.description+"”"));
+  if(t.name==="Report a Smell of Gas")c.appendChild(el("div","dk-note","Smell gas? Leave first. Then, from outside, call 911 or Rhode Island Energy’s gas emergency line, 1-800-640-1595. The City’s description of this type is left out here because the number it gives is the one for power outages."));
+  else if(t.description)c.appendChild(el("div","city","The City's description: “"+t.description+"”"));
   return c;
  }
  function suggest(){
@@ -167,6 +168,10 @@ def render(page, e, SITE, DATELINE, preview=False):
          '<p class="deck">Say what&#8217;s wrong the way you&#8217;d tell a neighbor. This page shows which City team handles reports like yours and what became of them, '
          'lets you offer to fix it, and writes the email to PVD311 for you to send, or opens the City&#8217;s own form with the case type already chosen.</p>',
          '<p class="byline">By Liam Freaney · built on the City of Providence&#8217;s PVD311 case export (APRA request 26-2498) and the case types on its PVD311 form</p>',
+         # Dec 21 2026: the City's description of "Report a Smell of Gas" gives (855) 743-1102; Rhode Island Energy lists that for outages and
+         # 1-800-640-1595 or 911 for gas (rienergy.com/Contact-Us, riema.ri.gov/resources/power-outage-maps, read Dec 21 2026)
+         '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Dec. 21, 2026: For a smell of gas, this page repeated the phone number in the City&#8217;s description of that case type, '
+         '(855) 743-1102. Rhode Island Energy <a href="https://riema.ri.gov/resources/power-outage-maps">lists that number for power outages</a>. For gas, leave, then call 911 or 1-800-640-1595.</p>',
          '<p class="dk-emerg">For an emergency, call 911.</p>',
          '<noscript><p>This page needs JavaScript. You can still write to PVD311 at '
          f'<a href="mailto:{TO}">{TO}</a> or call 3-1-1.</p></noscript>',
