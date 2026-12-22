@@ -423,6 +423,40 @@ CORR_M = ('<div class="draft"><b>Correction, Dec. 14, 2026.</b> This page said t
           + ' in 3. Read in every form the state page scores expectations by number, ' + str(ex_met) + ' of ' + str(ex_all) + ' came true: about ' + str(round(ex_met / ex_all * 10))
           + ' in 10. The page now says so.</div>')
 
+# ---------- Dec 21 2026: tests read that day and not yet on the ledger, added to the list in plain words ----------
+# Added after the Dec 14 notes are written, so their dated counts stay as they were. Every figure is read from the test's committed result
+# file; the build stops if one moves, or if the ledger gains the row (then take it out here).
+_I = r'\[([-+][\d.]+), ([-+][\d.]+)\]'
+def pt(x, lo, hi): return f'{100*float(x):+.1f} points [{100*float(lo):+.1f}, {100*float(hi):+.1f}]'
+def add_row(block, tested, verdict):
+    assert all(r[0] != block for r in rows), f'{block} is on the ledger now: take it out of the Dec 21 tests'
+    rows.append((block, tested, verdict))
+n_ledger = len(rows)
+RANK_ = "the daily ranking of ground (the federal map times the day's dryness times its strongest gust)"
+_wi = re.search(r'D_I = .*? = ([-+][\d.]+) \(([\d.]+) vs ([\d.]+) of \d+\); interval ' + _I, W10); assert _wi and '1 of 3 expected met' in W10R
+add_row('x-spread-warn10',
+        f"does {RANK_} hold more fire starts than the National Weather Service's Red Flag Warnings, at the warnings' own share of ground-days ({w10_q*100:.1f}%)? "
+        f"On the {w10_n} western starts of 2017-24 whose fires destroyed ten or more structures. Mark set beforehand: 5 points ahead, with the whole 95% interval above zero "
+        "(registered 7b0d241; runner f19dc0c; cold run c5a2f07; rechecked by separate code 679b2fb)",
+        f"MISS. THE WARNING HOLDS MORE: the warnings held {w10_kr} of the {w10_n}, the ranking {w10_kg} ({pt(*dW)}). With the gust over two days the ranking held {w10_ks}: NEITHER ({pt(*dWS)}). "
+        f"Taking only warned ground-days, in the ranking's order, held {float(_wi[2]):.0f} against {float(_wi[3]):.0f} for the ranking alone, each on 1% of all ground-days: NO DIFFERENCE ({pt(_wi[1], _wi[4], _wi[5])}). "
+        f"Limits: how much more the warning holds is uncertain - {w10_shared} of the {w10_n} share a start date with another, and with whole days resampled the first interval reaches zero "
+        f"[{100*float(_wc[1]):+.1f}, {abs(100*float(_wc[2])):.1f}]. The ranking had the wind as measured afterward; the warning is a forecast. Expectations 1 of 3")
+IN10 = HEADF('x-spread-inside10/INSIDE10.txt'); IN10R = HEADF('x-spread-inside10/READING.md')
+assert re.search(r'^W-MAP-IN: NO GAIN WORTH HAVING$', IN10, re.M) and re.search(r'^W-CHANCE-IN: THE RANKING FINDS THEM$', IN10, re.M)
+_ie = re.search(r'E = mean\(v_FG - v_g\) = ([\d.]+) - ([\d.]+) = ([-+][\d.]+) ' + _I + r' \((\d+) starts', IN10)
+_ia = re.search(r'A = mean v_FG on the 1-9 band = ([\d.]+) \[([\d.]+), ([\d.]+)\] \((\d+) starts', IN10)
+_im = re.search(r"the same (\d+) the map alone has mean percentile ([\d.]+) \[", IN10R); assert _ie and _ia and _im and _im[1] == _ia[4]
+assert float(_ie[3]) < 0.03 and float(_ie[4]) < 0 and float(_ie[5]) < 0.06 and float(_im[2]) > float(_ia[1]) and '2 of 2 met' in IN10R
+add_row('x-spread-inside10',
+        f"where a Red Flag Warning is already out, does the same ranking place the starts of structure-destroying fires higher than the federal map alone? {_ie[6]} western starts of 2017-24, "
+        "on a scale from 0 to 1 where 0.5 is chance. Marks set beforehand: a gain of 0.03 with the whole 95% interval above zero; short of that, an interval that tops out below 0.06 means no gain worth having "
+        "(registered 6372b7d; runner 6126da1; cold run 31415ad)",
+        f"MISS. NO GAIN WORTH HAVING: the ranking placed them at {_ie[1]} on average, the map alone at {_ie[2]}, a gain of {_ie[3]} [{_ie[4]}, {_ie[5]}]. "
+        f"THE RANKING FINDS THEM: on the {_ia[4]} whose fires destroyed one to nine structures it beat chance, at {_ia[1]} [{_ia[2]}, {_ia[3]}] - but the map alone put the same {_ia[4]} at {_im[2]}, so the ranking gets no credit for it. "
+        "Limits: the test rules out a gain of 0.06, not one of 0.03. The ranking had the weather as measured afterward. Small fires that burned one structure are mostly missing from the records. Expectations 2 of 2")
+# ---- end of the Dec 21 tests ----
+
 css = open(f'{OTR}/site/style.css').read()
 EXTRA = """
 .draft{background:var(--record-soft);border-left:4px solid var(--record);padding:10px 14px;font:14px/1.45 'Public Sans',system-ui,sans-serif;margin:16px 0}
@@ -646,7 +680,7 @@ B = f"""<p class="dateline">Replays · wildfire</p>
 {fig_bands()}
 {fig_federal()}
 {fig_clock()}
-<details class="ledger"><summary><b>Every test, one line each ({len(rows)})</b> — from spark/WHAT-STANDS.md</summary>
+<details class="ledger"><summary><b>Every test, one line each ({len(rows)})</b> — from spark/WHAT-STANDS.md; the last {WORD[len(rows) - n_ledger]}, read Dec. 21, from their own result files</summary>
 <div class="tablewrap"><table><tr><th>block</th><th>what was tested</th><th>verdict</th></tr>{led}</table></div></details>
 <p class="cite">The replay map and the rest of the current page follow this top, unchanged.</p>"""
 open(f'{OUT}/wildfire-top.html', 'w').write(page('Wildfire: from replay to forecast', B))
