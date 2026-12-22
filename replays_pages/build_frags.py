@@ -678,7 +678,7 @@ assert BYL in b
 open(os.path.join(PUB, 'forecast.body.html'), 'w').write('<main>' + STYLE + CORR_F21 + CORR_FC + CORR + b + '</main>' + TIPJS)
 import subprocess
 src = subprocess.run(['git', '-C', OTR, 'show', 'origin/main:replays.py'], capture_output=True, text=True, check=True).stdout
-ns = {}; exec(src.split('def render')[0], ns)
+ns = {'__file__': f'{OTR}/replays.py'}; exec(src.split('def render')[0], ns)
 items = ['<li style="margin-bottom:14px"><a href="wildfire/forecast/"><b>Wildfire: from replay to forecast</b></a><br>The fair test of the federal map, the forecast and its score, and the hours a fire goes unseen, with every test listed.</li>']
 items += [f'<li style="margin-bottom:14px"><a href="{slug}/"><b>{e(t)}</b></a><br>{e(l)}</li>' for slug, t, l in ns['PAGES']]
 assert len(ns['PAGES']) == 5
