@@ -13,11 +13,18 @@ cd "$(dirname "$0")"
 MSG="${1:-Build: deploy}"
 ID=(-c user.name=snickeringpeach -c user.email=snickeringpeach@gmail.com)
 
-dirty=$(git status --porcelain | grep -v '^?? drafts/' | grep -v ' site/' || true)
+# Dec 21 2026: site/ edits count too (this script used to throw them away). DISCARD_SITE=1 when they are only an old build.
+dirty=$(git status --porcelain | grep -v '^?? drafts/' || true)
+[ -n "${DISCARD_SITE:-}" ] && dirty=$(echo "$dirty" | grep -v '^.. site/' || true)
 if [ -n "$dirty" ]; then echo "uncommitted source changes — commit or stash first:"; echo "$dirty"; exit 1; fi
-git checkout -q -- site 2>/dev/null || true; git clean -qfd site 2>/dev/null || true
-
 git fetch -q origin
+# Dec 21 2026: commits already waiting here go out with this push. Name how many, after reading them: PUBLISH=<n>.
+waiting=$(git rev-list --count origin/main..HEAD)
+if [ "$waiting" != 0 ] && [ "${PUBLISH:-}" != "$waiting" ]; then
+  echo "$waiting commit(s) here are not on GitHub, and this would publish them:"; git log --oneline origin/main..HEAD
+  echo "read them, then run again with PUBLISH=$waiting in front"; exit 1
+fi
+git checkout -q -- site 2>/dev/null || true; git clean -qfd site 2>/dev/null || true
 if ! git "${ID[@]}" rebase -q origin/main 2>/dev/null; then
   while git diff --name-only --diff-filter=U | grep -q .; do
     bad=$(git diff --name-only --diff-filter=U | grep -v '^site/' || true)

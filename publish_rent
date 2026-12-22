@@ -17,9 +17,17 @@ if [ "${1:-}" = "--release-night" ]; then
 fi
 MSG="${1:-Build: rent stabilization pages}"
 
-dirty=$(git status --porcelain | grep -v '^?? drafts/' | grep -v ' site/' || true)
+# Dec 21 2026: site/ edits count too (this script used to throw them away). DISCARD_SITE=1 when they are only an old build.
+dirty=$(git status --porcelain | grep -v '^?? drafts/' || true)
+[ -n "${DISCARD_SITE:-}" ] && dirty=$(echo "$dirty" | grep -v '^.. site/' || true)
 if [ -n "$dirty" ]; then echo "uncommitted source changes - commit or stash first:"; echo "$dirty"; exit 1; fi
 git fetch -q origin
+# Dec 21 2026: commits already waiting here go out with this push. Name how many, after reading them: PUBLISH=<n>.
+waiting=$(git rev-list --count origin/main..HEAD)
+if [ "$waiting" != 0 ] && [ "${PUBLISH:-}" != "$waiting" ]; then
+  echo "$waiting commit(s) here are not on GitHub, and this would publish them:"; git log --oneline origin/main..HEAD
+  echo "read them, then run again with PUBLISH=$waiting in front"; exit 1
+fi
 if [ "$(git rev-list --count HEAD..origin/main)" != "0" ]; then
   git "${ID[@]}" rebase -q origin/main || { git rebase --abort; echo "rebase conflict - sync by hand (./deploy's step 1)"; exit 1; }
 fi
