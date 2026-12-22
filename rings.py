@@ -14,7 +14,7 @@ SRC = RC / "rings" / "site" / "index.html"
 CODE = [RC / "rings" / n for n in ("rings.py", "tax_side.py", "dark.py", "fetch_backtest.py", "fetch_acs_hist.py", "backtest.py")] \
     + [RC / "exemption_distribution.py"]
 DATA = [RC / "rings" / "data" / n for n in ("backtest.json", "tax_series.json", "dark.json", "exemption_curve.json", "acs_censusreporter.json")]
-DATE = "DEC. 8, 2026"
+DATE = "DEC. 21, 2026"
 URL = "https://providenceontherecord.org/rent-stabilization/rings/"
 TITLE = "Rent stabilization in rings — Providence, on the record"
 DESC = ("Three versions of Providence rent stabilization, from a full registry to the ordinance as written: who is in, "
@@ -46,7 +46,10 @@ body.potr-rr{--bg:var(--potr-paper);--ink:var(--potr-ink);--mute:var(--potr-mute
 </style>"""
 
 # Corrections go at the top, dated (site rule). The source page (rent-coverage/rings/site/index.html) carries the corrected text.
-CORRECTION = ('<div class=correction><p><b>Corrections, Dec. 8, 2026.</b> This page first said:</p><ul>'
+CORRECTION = ('<div class=correction><p><b>Correction, Dec. 21, 2026.</b> This page first said Northeast consumer prices rose 33% by 2026, beside '
+              'the flat 4%&#8217;s +54% from 2015 to 2026. The 33% is the change from 2014 to 2025. From 2015 to 2026, through November, it is 38% '
+              '(<a href="https://data.bls.gov/timeseries/CUUR0100SA0">Bureau of Labor Statistics</a>).</p></div>'
+              '<div class=correction><p><b>Corrections, Dec. 8, 2026.</b> This page first said:</p><ul>'
               '<li>about 26% of Montgomery County&#8217;s stabilized units were registered 15 months after its portal opened. The '
               'county&#8217;s 17,032 registered units include exempt units, which must also register '
               '(<a href="https://montgomerycountymd.gov/dhca/rental-housing-portal/rental-housing-portal.html">county portal</a>), '
