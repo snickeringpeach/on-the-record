@@ -394,6 +394,7 @@ assert f'{w10_q*100:.1f}' == f'{rf_q*100:.1f}'                    # the same sha
 _wd = re.search(r'(\d+) of them share a start date\s+with another', W10R); _wc = re.search(r"D_W's interval runs to 0 or past it:\s+\[([-+][\d.]+), ([-+][\d.]+)\] by date", W10R)
 _wm = re.search(r"moved it from (\d+) to (\d+) against the warning's (\d+)", W10R); assert _wd and _wc and _wm
 w10_shared = int(_wd[1]); assert float(_wc[1]) < 0 and float(_wc[2]) == 0 and (int(_wm[1]), int(_wm[2]), int(_wm[3])) == (w10_kf, w10_kg, w10_kr)
+CORR_D20 = '<div class="draft"><b>Correction, Dec. 20, 2026.</b> The passage on gusts at every start first said that what helps is "that year\'s wind on that day, not windy places." The gust enters the ranking as a percentile within each place\'s own record, so which places are windy never entered it. The sentence now reads "not the windy time of year at that place," and the passage was rewritten the same evening to give the claim with its limits.</div>'  # dated note for d414cab
 CORR_F21 = ('<div class="draft"><b>Correction, Dec. 21, 2026.</b> The passage on gusts at every start listed what that result does not show and left out the official warning. '
             'A test run Dec. 21 set the gust ranking against the National Weather Service\'s Red Flag Warnings on the same ' + str(w10_n) + ' starts, at the same share of ground-days: '
             'the warnings held ' + str(w10_kr) + ', the ranking ' + str(w10_kg) + ' with that day\'s gust and ' + str(w10_ks) + ' with the gust over two days. '
@@ -709,7 +710,7 @@ assert old in b
 b = b.replace(old, '<p><a href="../"><b>Open the replay map</b></a> — California\'s fires over the federal map, the spark test, and the findings. '
                    'How the tests are run: <a href="../../">Replays</a>.</p>')
 assert BYL in b
-open(os.path.join(PUB, 'forecast.body.html'), 'w').write('<main>' + STYLE + CORR_F21 + CORR_FC + CORR + b + '</main>' + TIPJS)
+open(os.path.join(PUB, 'forecast.body.html'), 'w').write('<main>' + STYLE + CORR_F21 + CORR_D20 + CORR_FC + CORR + b + '</main>' + TIPJS)
 import subprocess
 src = subprocess.run(['git', '-C', OTR, 'show', 'origin/main:replays.py'], capture_output=True, text=True, check=True).stdout
 ns = {'__file__': f'{OTR}/replays.py'}; exec(src.split('def render')[0], ns)
