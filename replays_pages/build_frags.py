@@ -716,7 +716,14 @@ assert old in b
 b = b.replace(old, '<p><a href="../"><b>Open the replay map</b></a> — California\'s fires over the federal map, the spark test, and the findings. '
                    'How the tests are run: <a href="../../">Replays</a>.</p>')
 assert BYL in b
-open(os.path.join(PUB, 'forecast.body.html'), 'w').write('<main>' + STYLE + CORR_F21 + CORR_D20 + CORR_FC + CORR + b + '</main>' + TIPJS)
+def fold_corr(h):
+    """Dec 22 2026 (Liam's yes): a stack of correction notices opens as one dated line at the top; every notice stays, in full, inside it."""
+    ds = re.findall(r'<div class="draft"><b>Correction, Dec\. (\d+), 2026\.</b>.*?</div>', h, re.S); assert len(ds) == h.count('<div class="draft">') > 1, ds
+    u = sorted({int(d) for d in ds}); days = ', '.join(map(str, u[:-1])) + (' and ' if len(u) > 1 else '') + str(u[-1])
+    return ('<details class="draft corr"><summary style="cursor:pointer"><b>Corrected Dec. ' + days + f', 2026</b> ({len(ds)} notices). See what changed.</summary>' + h + '</details>')
+
+
+open(os.path.join(PUB, 'forecast.body.html'), 'w').write('<main>' + STYLE + fold_corr(CORR_F21 + CORR_D20 + CORR_FC + CORR) + b + '</main>' + TIPJS)
 import subprocess
 src = subprocess.run(['git', '-C', OTR, 'show', 'origin/main:replays.py'], capture_output=True, text=True, check=True).stdout
 ns = {'__file__': f'{OTR}/replays.py'}; exec(src.split('def render')[0], ns)
