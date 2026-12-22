@@ -22,6 +22,9 @@ atlas/v1/public-2026-12-07/index.html or atlas/v1/frozen/data.json over it until
 correction under the title; the fair test 7 of 8 -> 4 of 5 (the headline card, c13, c14, L06, L08 and the row in "The same test on other systems");
 178 -> 168 injury-report rows in data.json (ten humpback deaths out of the harm list; nothing else in the bundle differs) with the page's counts.
 replays_pages/build_frags.py reads the corrected figures from this page and stops if they move.
+Right whale and Rice's whale, Dec 22 2026 (branch whale-public): each ship at one length in every year; the fair test on every day of January-April 2023
+with two strikes at NOAA's own coordinates, 4 of 5 -> 3 of 5. Changed here: right-whale/index.html, viewer/index.html, cf.json, data.json (its lethal and
+midgap parts), field.png; rices-whale/index.html. The Dec. 21 notes keep the figures they were published with; the guard below now holds both corrections.
 This module writes the index at /replays/."""
 PAGES = [
     ("right-whale", "Right whale replay, 2010\u20132026",
@@ -39,26 +42,34 @@ PAGES = [
 
 def right_whale_guard(root):
     """Dec 21 2026: the right whale page and the Replays page were corrected (three of the eight strikes in the fair test, and ten deaths in the
-    injury-report list, were humpback whales). Older copies still exist outside this repo, and some scripts can bring them back. This runs when the
+    injury-report list, were humpback whales). Dec 22 2026: corrected again (one length per ship, every day, NOAA's coordinates for two strikes: 4 of 5 ->
+    3 of 5). The guard stops on the figures of either older page, and if the Dec. 21 note has lost the figures it was published with. Older copies still exist outside this repo, and some scripts can bring them back. This runs when the
     module is imported, so any build or publish step that uses replays.py stops here if either page is the old one."""
     import datetime, json, re
+    day = r"Dec\. (?:2[1-9]|3[01]), 2026"    # the days a right whale correction can carry
+    def note(t, d):    # the text of the dated notes that begin with that day
+        return " ".join(re.findall(r'<div class="(?:limit|draft)"><b>Correction, ' + d + r'\.</b>.*?</div>', t, re.S))
     def bare(t):    # the text without the places that say what the page used to say
-        t = re.sub(r'<div class="(?:limit|draft)"><b>Correction, Dec\. 21, 2026\.</b>.*?</div>', " ", t, flags=re.S)
-        t = re.sub(r"the (?:7 of 8|28) was cold", " ", re.sub(r"[Cc]orrected Dec\. 21, 2026[:,][^<]*", " ", t))
+        t = re.sub(r'<div class="(?:limit|draft)"><b>Correction, ' + day + r'\.</b>.*?</div>', " ", t, flags=re.S)
+        t = re.sub(r"the (?:7 of 8|28) was cold", " ", re.sub(r"[Cc]orrected " + day + r"[:,][^<]*", " ", t))
         return re.sub(r"\s+", " ", re.sub(r"</?(?:b|i|small|span)\b[^>]*>", " ", t))
     d = root / "static/replays/right-whale"; page = (d / "index.html").read_text(); body = (root / "replays_pages/method.body.html").read_text()
     harm = json.loads((d / "data.json").read_text())["harm"]; bad = []
-    for rx in (r"\b[67] of 8\b", r"\b88%", r"\b28 fresh\b", r"\b178 (?:records|injury|events|rows)\b", r"\b31,368\b"):
+    for rx in (r"\b[67] of 8\b", r"\b88%", r"\b28 fresh\b", r"\b178 (?:records|injury|events|rows)\b", r"\b31,368\b",
+               r"\b80% \(4 of 5", r"\b4 of 5; chance 5%", r"\bp 0\.17\b", r"top 5%: 80%"):    # the last four: the page as it was on Dec. 21
         m = re.search(rx, bare(page))
         if m: bad.append(f"right-whale/index.html says '{m.group(0)}' outside a dated correction")
-    bad += [f"right-whale/index.html has lost '{s}'" for s in ("Correction, Dec. 21, 2026.", "4 of 5; chance 5%", "of the 21 fresh", "168 injury events") if s not in page]
+    bad += [f"right-whale/index.html has lost '{s}'" for s in ("Correction, Dec. 21, 2026.", "3 of 5; chance 5%", "of the 21 fresh", "168 injury events") if s not in page]
+    n21, b21 = note(page, r"Dec\. 21, 2026"), note(body, r"Dec\. 21, 2026")
+    if "it is 4 of 5 (80%; chance 5%)" not in n21 or "it is 4 of 5 (80%)" not in b21 or "(p 0.17)" not in b21: bad.append("a Dec. 21, 2026 correction note no longer gives the figures it was published with")
     ok = {"2016-04": 0, "2016-06": 0, "2016-09": 1, "2016-10": 0, "2016-12": 0, "2017-02": 0}    # right whale deaths in the six months that had humpbacks
     mon = [(datetime.date(2010, 1, 1) + datetime.timedelta(days=int(r[0]))).strftime("%Y-%m") for r in harm if r[3] == 1]
     extra = sum(max(0, mon.count(k) - n) for k, n in ok.items())
     if extra or len(harm) == 178: bad.append(f"right-whale/data.json has {len(harm)} injury-report rows, {extra} of them humpback deaths")
     if re.search(r"\b88% of strike carcasses|\b7 of 8 strike carcasses", bare(body)): bad.append("the Replays page (method.body.html) says 88% of right whale strike carcasses, n 8")
-    if "4 of 5 strike carcasses" not in body: bad.append("the Replays page (method.body.html) has lost '4 of 5 strike carcasses'")
-    if bad: raise SystemExit("replays: a page from before the Dec. 21, 2026 right whale correction - stopped, do not deploy.\n  - " + "\n  - ".join(bad))
+    if "4 of 5 strike carcasses" in bare(body): bad.append("the Replays page (method.body.html) says 4 of 5 strike carcasses, as it did on Dec. 21")
+    if "3 of 5 strike carcasses" not in body: bad.append("the Replays page (method.body.html) has lost '3 of 5 strike carcasses'")
+    if bad: raise SystemExit("replays: a page from before the Dec. 21 or Dec. 22, 2026 right whale correction - stopped, do not deploy.\n  - " + "\n  - ".join(bad))
 
 
 right_whale_guard(__import__("pathlib").Path(__file__).resolve().parent)

@@ -278,7 +278,7 @@ RW = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '
 rw_t = html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', open(RW).read())))
 rw_gap = R(RW, r'Expected right-whale presence within 30 km of a working acoustic recorder, 2010-2025: ([\d.]+)%')
 rw_gap23 = re.search(r'in 2023: ([\d.]+)%', rw_t)[1]
-rw_strike_pct = re.search(r'top 5%: (\d+)% \(chance 5%; 90% 34-99%\)', rw_t)[1]
+rw_strike_pct = re.search(r'top 5%: (\d+)% \(chance 5%; 90% 19-92%\)', rw_t)[1]
 rw_rope_pct = re.search(r'top 25%: (\d+)% \(chance 25\.5%', rw_t)[1]
 rw_gsl = re.search(r'top 5%: (\d+)% \(chance 5\.0%; 90% 0-31%\)', rw_t)[1]
 man_model = re.search(r'density \(survey allocation\) x boat access, B2181 .*? top 5%: ([\d.]+)%', rw_t)[1]
@@ -289,8 +289,13 @@ man_past = re.search(r'habitat v2 with NHD water: past watercraft deaths through
 _rwn = re.search(r'fresh vessel-strike carcasses/injuries, Jan-Apr, 2012-22 \(n (\d+)\)', rw_t)
 _rws = re.search(r'the same (\d+) of (\d+) against chance drawn where whales are reported \(sightings null\): chance (\d+)%, p ([\d.]+)', rw_t); assert _rwn and _rws
 rw_strike_n, rw_sk, rw_sn, rw_sch, rw_sp = int(_rwn[1]), int(_rws[1]), int(_rws[2]), _rws[3], _rws[4]
-assert (rw_strike_pct, rw_rope_pct, rw_gsl) == ('80', '64', '0'), (rw_strike_pct, rw_rope_pct, rw_gsl)
-assert (rw_sk, rw_sn, rw_strike_n, rw_sch, rw_sp) == (4, 5, 5, '49', '0.17') and round(100 * rw_sk / rw_sn) == int(rw_strike_pct)
+assert (rw_strike_pct, rw_rope_pct, rw_gsl) == ('60', '64', '0'), (rw_strike_pct, rw_rope_pct, rw_gsl)
+assert (rw_sk, rw_sn, rw_strike_n, rw_sch, rw_sp) == (3, 5, 5, '49', '0.49') and round(100 * rw_sk / rw_sn) == int(rw_strike_pct)
+# Dec 22 2026: corrected again (4 of 5 -> 3 of 5: one length per ship, every day of January-April 2023, two strikes at NOAA's own coordinates). The page's
+# count at the positions used before is read too. DATED: if this goes up on another day, change RW_DAY and the two whale pages' notes.
+RW_DAY = 'Dec. 22, 2026'; assert f'<b>Correction, {RW_DAY}.</b>' in open(RW).read()
+_rwb = re.search(r'At the positions used before it is (\d+) of (\d+), p ([\d.]+), not a clear difference either', rw_t); assert _rwb
+rw_bk, rw_bn, rw_bp = int(_rwb[1]), int(_rwb[2]), _rwb[3]; assert (rw_bk, rw_bn, rw_bp) == (4, 5, '0.18')
 
 # Dec 14 2026 (P1, P2 of wildfire-maptest's PUBLIC-STALE-2026-12-14c.md): the ledger and the state page are read as committed at HEAD
 def HEADF(rel): return subprocess.run(['git', '-C', WM, 'show', f'HEAD:{rel}'], capture_output=True, text=True, check=True).stdout
@@ -418,9 +423,15 @@ CORR_F21 = ('<div class="draft"><b>Correction, Dec. 21, 2026.</b> The passage on
             'The passage on the warning said the live warning, "which carries the forecast wind," does more than the fixed ranking. That could be read as the whole reason; '
             'given the wind as measured afterward, the ranking was still not ahead. Both passages now say so.</div>')
 CORR_M21 = ('<div class="draft"><b>Correction, Dec. 21, 2026.</b> This page said 88% of right whale strike carcasses fell in the lethal field\'s top 5% (n 8). '
-            'Three of the eight were humpback whales, not right whales. On the five right whale strikes it is ' + str(rw_sk) + ' of ' + str(rw_sn) + ' (' + rw_strike_pct + '%), '
-            'and against chance drawn where whales are reported (' + rw_sch + '%) that is not a clear difference (p ' + rw_sp + '). '
-            'The <a href="right-whale/">right whale page</a> carries the correction line by line.</div>')
+            'Three of the eight were humpback whales, not right whales. On the five right whale strikes it is 4 of 5 (80%), '      # as published on Dec. 21: fixed text, never read from the page
+            'and against chance drawn where whales are reported (49%) that is not a clear difference (p 0.17). '
+            'The <a href="right-whale/">right whale page</a> carries the correction line by line. The 4 of 5 and the p 0.17 are replaced by the note of ' + RW_DAY + ' on the right whale fair test.</div>')
+CORR_RW22 = ('<div class="draft"><b>Correction, ' + RW_DAY + '.</b> This page said 4 of 5 right whale strikes (80%) fell in the lethal field\'s top 5%. It is ' + f'{rw_sk} of {rw_sn} ({rw_strike_pct}%). '
+             'The field took each ship\'s length from NOAA\'s position files as filed, and those files changed how they fill in length on March 29, 2021 and again in January 2024. Each ship now counts at one length in every year. '
+             'The test also uses every day of January to April 2023, not every third, and two of the strikes are placed at NOAA\'s own coordinates, not by hand from place names in its injury reports. '
+             f'Against chance drawn where whales are reported ({rw_sch}%) it is still not a clear difference (p {rw_sp}; it was 0.17). At the positions used before it is {rw_bk} of {rw_bn}, not a clear difference either (p {rw_bp}), '
+             'one of them a miss if either of two ships, or either of two days, is left out. NOAA\'s coordinates were chosen after both counts were known: they are NOAA\'s own, and one rule then holds for every strike on its map. '
+             'One of the two marks where the whale stranded the next day, not where it was hit. The <a href="right-whale/">right whale page</a> carries the correction line by line.</div>')
 CORR_FC = ('<div class="draft"><b>Correction, Dec. 14, 2026.</b> The overrun figures in the test list (Tubbs ' + f'{fg_fg:.2f}' + '× and ' + f'{fg_ts:.2f}' + '× its record, and the shares that carry it) '
            'count the model\'s burn on its full grid at ' + str(lk_h) + ' hours against the fire\'s final perimeter. Counted only through the satellite looks the record itself has - to '
            + f'{lk_t:g}' + ' hours on Tubbs, ' + f'{lk_m:.1f}' + ' on Marshall - the model burns ' + f'{eo_t:.1f}' + ' times the record\'s ground on Tubbs and ' + f'{eo_m:.2f}' + ' times on Marshall; '
@@ -730,7 +741,7 @@ grid = [
   f'{st("met","California")} 50 sensors of 20 km sited on the 2016 federal map watched {sen["MAP"][0]*100:.0f}% of California\'s town fires of 2017–25 (random: {sen_med*100:.0f}%). {st("met","the West")} 350 sited on past fire starts watched {sw["STARTS"][1]} of the West\'s 69 town fires (random: {sw_med*100:.0f}%) and half their blind hours at {swh["STARTS"]} sites; the map took {swh["MAP"]}. Today\'s 1,430 fire cameras see {cam_seen} of California\'s 44 town-fire origins. The best 1% of ground-days by map and dryness held {fr_n} of the West\'s 62.'),
  ('Right whale', f'{SITE}/replays/right-whale/',
   '2010–2026: sightings, recorders, traffic and rope, played forward.',
-  f'{st("met","strikes")} {rw_sk} of {rw_sn} strike carcasses in the lethal field\'s top 5% ({rw_strike_pct}%; chance 5%). Against chance drawn where whales are reported ({rw_sch}%) that is not a clear difference (p {rw_sp}). {st("met","rope")} {rw_rope_pct}% of entanglements in the rope field\'s top 25% (n 56). {st("miss","Gulf")} Gulf of St. Lawrence: {rw_gsl}% (n 8).',
+  f'{st("met","strikes")} {rw_sk} of {rw_sn} strike carcasses in the lethal field\'s top 5% ({rw_strike_pct}%; chance 5%). Against chance drawn where whales are reported ({rw_sch}%) that is not a clear difference (p {rw_sp}); at the positions used before it is {rw_bk} of {rw_bn}, p {rw_bp}. {st("met","rope")} {rw_rope_pct}% of entanglements in the rope field\'s top 25% (n 56). {st("miss","Gulf")} Gulf of St. Lawrence: {rw_gsl}% (n 8).',
   None,
   f'Presence within 30 km of a working recorder: {rw_gap}% of expected presence, 2010–2025 ({rw_gap23}% in 2023).',
   None),
@@ -823,7 +834,7 @@ def pub_method(list_html):
     a = a.replace('</p>\n<h2>The ladder</h2>', '</p>\n' + BYL + '\n<h2>The ladder</h2>', 1)
     a = a.replace('<h2>How every number here was made</h2>', '<h2>The replays</h2>\n' + list_html + '\n<h2>How every number here was made</h2>', 1)
     assert a.count('wildfire/forecast/') == 2 and a.count(BYL) == 1 and '<h2>The replays</h2>' in a
-    return '<main>' + STYLE + CORR_M22 + CORR_M21 + CORR_M + CORR + a + '</main>' + TIPJS
+    return '<main>' + STYLE + CORR_M22 + CORR_RW22 + CORR_M21 + CORR_M + CORR + a + '</main>' + TIPJS
 b = B.replace('<p class="dateline">Replays · wildfire</p>', '<div class="dateline">REPLAYS · WILDFIRE · DEC. 11, 2026</div>')
 b = b.replace('</p>\n<h2>The five rungs, for wildfire</h2>', '</p>\n' + BYL + '\n<h2>The five rungs, for wildfire</h2>', 1)
 old = '<p class="cite">The replay map and the rest of the current page follow this top, unchanged.</p>'
@@ -840,8 +851,9 @@ def fold_corr(h):
 
 open(os.path.join(PUB, 'forecast.body.html'), 'w').write('<main>' + STYLE + fold_corr(CORR_F22 + CORR_F21 + CORR_D20 + CORR_FC + CORR) + b + '</main>' + TIPJS)
 import subprocess
-src = subprocess.run(['git', '-C', OTR, 'show', 'origin/main:replays.py'], capture_output=True, text=True, check=True).stdout
-ns = {'__file__': f'{OTR}/replays.py'}; exec(src.split('def render')[0], ns)
+# Dec 22 2026: this checkout's replays.py on this checkout's pages (was origin/main's, whose guard read the main folder's pages and stopped whenever that folder was behind)
+_rp = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'replays.py'); src = open(_rp).read().split('right_whale_guard(__import__')[0]      # the page list only: the guard runs in build.py, on the body written from this
+ns = {'__file__': _rp}; exec(src.split('def render')[0], ns)
 items = ['<li style="margin-bottom:14px"><a href="wildfire/forecast/"><b>Wildfire: from replay to forecast</b></a><br>The fair test of the federal map, the forecast and its score, and the hours a fire goes unseen, with every test listed.</li>']
 items += [f'<li style="margin-bottom:14px"><a href="{slug}/"><b>{e(t)}</b></a><br>{e(l)}</li>' for slug, t, l in ns['PAGES']]
 assert len(ns['PAGES']) == 5
