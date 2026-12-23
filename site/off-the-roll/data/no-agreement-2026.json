@@ -1,0 +1,61 @@
+{
+ "roll": "2026",
+ "owners": [
+  {
+   "name": "Moses Brown School (with New England Yearly Meeting of Friends)",
+   "kind": "school",
+   "parcels": 11,
+   "exempt_value": 140408500,
+   "exempt_value_2025": 140408500,
+   "note": ""
+  },
+  {
+   "name": "Providence Public Library",
+   "kind": "library",
+   "parcels": 10,
+   "exempt_value": 61658800,
+   "exempt_value_2025": 61658800,
+   "note": ""
+  },
+  {
+   "name": "Wheeler School",
+   "kind": "school",
+   "parcels": 4,
+   "exempt_value": 40294100,
+   "exempt_value_2025": 40294100,
+   "note": ""
+  },
+  {
+   "name": "Meeting Street",
+   "kind": "school",
+   "parcels": 2,
+   "exempt_value": 38262400,
+   "exempt_value_2025": 30118700,
+   "note": ""
+  },
+  {
+   "name": "Times2 STEM Academy",
+   "kind": "charter school",
+   "parcels": 6,
+   "exempt_value": 21405600,
+   "exempt_value_2025": 21221800,
+   "note": ""
+  },
+  {
+   "name": "Providence Community Health Centers",
+   "kind": "health center",
+   "parcels": 26,
+   "exempt_value": 20980200,
+   "exempt_value_2025": 20399400,
+   "note": "several spellings on the roll, combined here; it is billed $150,000 a year under a stabilization agreement on another parcel, 335R Prairie Ave"
+  },
+  {
+   "name": "Boys & Girls Clubs of Providence",
+   "kind": "youth",
+   "parcels": 7,
+   "exempt_value": 15034200,
+   "exempt_value_2025": 15019900,
+   "note": ""
+  }
+ ]
+}

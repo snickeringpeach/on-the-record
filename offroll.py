@@ -7,16 +7,80 @@ With an older ../untaxed the build stops here, before site/ is touched. That is 
 import csv, json, pathlib
 HERE = pathlib.Path(__file__).parent
 U = HERE.parent / "untaxed" / "data"
-DATELINE = "PROVIDENCE · UPDATED DEC. 23, 2026"
+# The day Off the Roll and its two subpages moved to the 2026 roll. One line: PUBLISH.sh sets it, here and on the three pages, to the day they go up.
+MOVED = "2026-12-23"
+import datetime as _dt
+_d = _dt.date.fromisoformat(MOVED)
+MOVED_TEXT = f"{_d:%b}. {_d.day}, {_d.year}".replace("May.", "May")
+DATELINE = f"PROVIDENCE · UPDATED {MOVED_TEXT.upper()}"
 OPEN = '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Dec. 23, 2026: '
+OPEN_MOVED = OPEN.replace("Dec. 23, 2026", f'<time datetime="{MOVED}">{MOVED_TEXT}</time>')      # the corrections that go up with the move
+assert MOVED_TEXT in OPEN_MOVED and "<time" in OPEN_MOVED
+def _no_corrections(t):
+    """A page without its correction notes, which may quote what was wrong."""
+    import re
+    return re.sub(re.escape(OPEN.split("Correction, ")[0]) + "Correction, .*?</p>", "", t, flags=re.S)
+LAW8 = "http://webserver.rilegislature.gov/Statutes/TITLE44/44-5/44-5-13.11.htm"
+_UP = '<p class="cite" style="border-left:3px solid var(--ink);padding-left:10px">'
+_MOVE = f'Update, <time datetime="{MOVED}">{MOVED_TEXT}</time>: This page moved today from the City&#8217;s 2025 tax roll to its 2026 roll. The 2025 figures are kept beside the new ones. '
+
+
+def update(sub=False):
+    """The plain notice at the top. A move to a new roll is an update; what was wrong is a correction, below it."""
+    if sub: return _UP + _MOVE + ('Payments are set against the roll that bills the same fiscal year: fiscal 2026 payments against the 2025 roll. The 2026 roll bills fiscal 2027 and is shown with what is scheduled for that year. '
+                                  'This page used to set fiscal 2025 payments against the 2025 roll; that result is in the notes.</p>')
+    return _UP + _MOVE + 'Payments from colleges, hospitals and the mall are now set against the roll that bills the same fiscal year.</p>'
+
+
+def correction_sort(s, g):
+    """The published split of the fully exempt property sorted owners by words in their names; the hand-checked list gives another."""
+    m = lambda x: f"${x/1e9:.2f} billion"
+    d, was, now = s["fully_exempt"]["sides"], s["model"]["2025_as_published"]["regimes"][3], s["model"]["2025"]["regimes"][3]
+    assert round(g["private"] / 1e7) != round(d["private"]["exempt_2025"] / 1e7)
+    return (OPEN_MOVED + f'On the 2025 roll this page counted {m(g["private"])} of fully exempt property as private, because it sorted owners by words in their names. Sorted by a hand-checked list, the same roll has '
+            f'{m(d["private"]["exempt_2025"])} private, {m(d["public"]["exempt_2025"])} public and {m(d["neither"]["exempt_2025"])} on neither side. '
+            f'For the same reason the model&#8217;s row for churches, charities and private schools was −${was["homestead_saves"]:,} for the homeowner and −${was["rental2_5_saves"]:,} for the rental; it is −${now["homestead_saves"]:,} and −${now["rental2_5_saves"]:,}.</p>')
+
+
+CORRECTION_PAID = (OPEN_MOVED + 'This page said the six colleges and hospitals &#8220;paid&#8221; their fiscal 2025 total. Part of it was the payments scheduled for RISD, Providence College and Johnson &amp; Wales, '
+                   'and $350,000 was Care New England&#8217;s payment of 2024, the last one found. It now says &#8220;paid or were scheduled to pay.&#8221;</p>')
+
+
+def full_last(rows):
+    """The agreements in the table whose schedule is already at full tax in its last year, from the ordinance table."""
+    n = [r["agreement"].split(" (")[0] for r in rows if r["full_tax_in_last_year"] == "yes"]
+    if sorted(n) != ["125 Clifford Street", "180 Friendship Street", "191 Dorrance Street", "225 Dyer Street", "80 Smith Street"]: stop(f"agreements at full tax in their last year: {n}")
+    return "At " + ", ".join(x.replace(" Street", "") for x in n[:-1]) + " and " + n[-1].replace(" Street", "") + " streets the ordinance&#8217;s schedule reaches full tax in that last year."
+
+
 UNITS = "UNIT OWNERS AT 225 WEYBOSSET ST (NOT NAMED)"
 GOLOCAL = "https://www.golocalprov.com/news/providence-and-np-poised-to-lose-11-million-in-back-taxes-due-to-chartercare-deal"
 MOA = "https://www.brown.edu/sites/default/files/2023_MOA_amended.pdf"
 MOU = "https://www.brown.edu/sites/default/files/2023_MOU_proposed.pdf"
 
-# Totals of the City's 2026 roll, from ../untaxed/LEDGER-2026.md; the pages themselves are still built on the 2025 roll.
-YEAR = ('<p class="cite">Providence&#8217;s property figures on this page are from the City&#8217;s 2025 tax roll. The City has since posted its 2026 roll, '
-        'with $12.54 billion exempt and $353.2 million billed; this page has not been rebuilt on it.</p>')
+# The two rolls, one label each on every page (x-otr-roll-2026). The years are the Council's levy ordinances': values of Dec 31, first quarter
+# due the next July, and the City's fiscal year starts July 1. The figures are ../untaxed/offroll_2026.py's, in data/offroll-2026/.
+IQM = "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID="
+YEAR = ('<p class="cite">The years: the <b>2026 roll</b> holds property values as of Dec. 31, 2025, and bills fiscal 2027. The <b>2025 roll</b> holds values as of Dec. 31, 2024, and bills '
+        f'fiscal 2026. The City Council&#8217;s tax ordinances say so (<a href="{IQM}15693">June 18, 2026</a>, and <a href="{IQM}15507">July 14, 2025</a>). Providence&#8217;s fiscal year starts July 1. '
+        'Billed is what the roll charges, not what was paid.</p>')
+U26 = U / "offroll-2026"
+FILES26 = ["roll-2026.json", "institutions-2026.csv", "agreements-2026.csv", "no-agreement-2026.json", "owners-2026.csv"]
+
+
+def load26():
+    """The 2026 figures with 2025 beside them, and the institutions on each roll."""
+    if not (U26 / "roll-2026.json").exists(): stop(f"{U26} is not there: ../untaxed needs its branch roll-2026, or run python3 offroll_2026.py there")
+    s = json.load(open(U26 / "roll-2026.json"))
+    rows = list(csv.DictReader(open(U26 / "institutions-2026.csv")))
+    if "payments" not in rows[0]: stop("../untaxed's institutions-2026.csv is the one with a single pairing of years; it needs its branch roll-2026-final")
+    # matched: fiscal 2026 payments on the roll that bills fiscal 2026, the pages' figure. 2026 and 2025: the two pairings kept for the notes
+    s["inst"] = {k: [r for r in rows if (r["roll"], r["payments"].split(":")[0]) == w]
+                 for k, w in (("matched", ("2025", "fiscal 2026")), ("2026", ("2026", "fiscal 2026")), ("2025", ("2025", "fiscal 2025")))}
+    if {len(v) for v in s["inst"].values()} != {7}: stop("institutions-2026.csv does not hold seven institutions in each of three pairings")
+    s["agr"] = list(csv.DictReader(open(U26 / "agreements-2026.csv")))
+    return s
+
 
 # The mall: one figure, everywhere. City receipts, records request 26-2544 (../untaxed/data/providence-place-payments.csv).
 MALL = {"FY2025": 1_163_325, "FY2026": 1_182_562}
@@ -46,18 +110,17 @@ CORRECTION_COMING = (OPEN + 'This page listed Board of Licenses meetings on Dec.
     'own schedules; they were this site&#8217;s estimates. It said Brown University Health had no payment scheduled for 2026; its second $750,000 is for '
     f'fiscal 2026. And it gave Brown&#8217;s fiscal 2028 payments as $9,493,343; they are $10,493,343, counting <a href="{MOA}">the $5 million due July 1, 2027</a>.</p>')
 
-ZERO = ('<p>On the 2025 roll, 68 of the 137 agreement parcels are billed $0. Each belongs to an agreement that covers several lots, with the bill on another '
-        'one. The building at 225 Weybosset St. is billed $96,998 on its main lot, and its 16 units are listed at $0. CharterCARE&#8217;s 2014 agreement covers '
-        '31 parcels and has one bill, $2.4 million, at 825 Chalkstone Ave.; 50 Convent St. is one of the 31. 35 Holden St. shares an agreement with '
-        '25 Holden St., billed $766,484. 45 Parade St. is in the 35 Parade St. agreement, billed $51,851. Two parcels the roll does bill, 355 Blackstone Blvd. '
-        '($338,554) and 60 Adrian Hall Way ($10,000), are not among the agreements in the auditor&#8217;s report.</p>'
-        '<p class="cite">2025 roll, set against the lots each agreement lists in the auditor&#8217;s fiscal 2025 and 2026 reports. Seven of the 68 are matched '
-        'by owner, because the report does not list their lots.</p>')
+ZERO = ('<p>On the 2026 roll, 36 of the 95 agreement parcels are billed $0. For 34 of them the agreement covers several lots and the bill is on another one: '
+        'the 16 units at 225 Weybosset St., whose building is billed $148,898; six lots in the 33 Bassett St. agreement; five at 49 Westfield St.; three at 745 Branch Ave.; two at 1-5 Avenue of the Arts; '
+        '35 Holden St.; and 45 Parade St. The other two are 350 Eddy St., which has no bill at all on this roll (see above). Two parcels the roll does bill, 355 Blackstone Blvd. '
+        '($343,256) and 201 Washington St. ($10,000; it was 60 Adrian Hall Way on the 2025 roll), are not among the agreements in the auditor&#8217;s reports. On the 2025 roll, 68 of the 137 were billed $0, each with its bill on another lot.</p>'
+        '<p class="cite">2026 roll, set against the lots each agreement lists in the auditor&#8217;s fiscal 2025 and 2026 reports. Nine of the 95 are tied to their agreement by a note or by owner, because the heading does not list their lots.</p>')
+ZERO_IS = {"225 Weybosset Street": 16, "33 Bassett Street": 6, "49 Westfield LLC": 5, "745 Branch Avenue": 3, "1-5 Avenue of the Arts": 2, "25 Holden Street": 1, "35 Parade Street": 1, "350 Eddy Street": 2}
 
-OPEN_CHARTERCARE = ('<li>Whether Roger Williams Medical Center&#8217;s new nonprofit owner, Centurion, has agreed to a payment in lieu of taxes. The hospital was '
-        'billed $2.42 million on the 2025 roll under its 2014 agreement; on the 2026 roll its 30 parcels are fully exempt and billed $0. For back taxes, '
+OPEN_CHARTERCARE = ('<li>Whether Roger Williams Medical Center&#8217;s new nonprofit owner, Centurion, has agreed to a payment in lieu of taxes, and why the City now lists the hospital as exempt. For back taxes, '
         f'<a href="{GOLOCAL}">a published account</a> says CharterCARE will make 17 payments of $218,937 over four years beginning Oct. 1, 2026, about '
-        '$3.7 million of the $10.29 million owed for 2024 and 2025. Whether any has been paid has not been reported.</li>')
+        '$3.7 million of the $10.29 million owed for 2024 and 2025. Whether any has been paid has not been reported.</li>'
+        '<li>How the $434,064 the ordinance sets for 350 Eddy St. for 2026 is being billed. The 2026 roll shows no bill for the building.</li>')
 
 # Coming up, further out: Downtown Ledger projects whose year is this site's estimate, not an agency's. id -> items (None: covered by another)
 FAR = {
@@ -132,17 +195,74 @@ def check(roll, tsa, inst, inc):
     if sum(o["exempt_value"] for o in others()) != 329_121_200: stop("the owners with no agreement no longer add to $329.1M")
 
 
+def check26(s, live):
+    """What the 2026 text says in words, each as a test on ../untaxed's figures."""
+    a, z = s["agreements"]["2026"], s["agreements"]["2026"]["zero_billed"]
+    want = dict(parcels=(a["parcels"], 95), owners=(a["owners"], 67), zero=((z["parcels"], z["billed_on_another_lot"], z["agreements_with_no_bill"]), (36, 34, ["350 Eddy Street"])),
+        eddy=((s["eddy_350"]["billed_2026"], s["eddy_350"]["billed_2025"], s["eddy_350"]["ordinance_payment"], s["eddy_350"]["owners_2026"]), (0, 434064, 434064, ["CV SOUTH STREET"])),
+        chartercare=((s["chartercare"]["parcels"], round(s["chartercare"]["exempt_2026"]), round(s["chartercare"]["billed_2025"]), s["chartercare"]["billed_2026"]), (30, 95_924_600, 2_418_027, 0)),
+        left=(s["agreements"]["billed_2026_after_leaving"], dict(chartercare=690_355, ended=1_610_019, revoked=16_094)), neither=(s["agreements"]["in_neither_report"], ["201 Washington St", "355 Blackstone Bl"]),
+        eight=(tuple(s["eight_law"].values()), (639, 12_449_539, 13_383_397, 8, 340_239, 0, 532_836, 513, 76, 620)),
+        risd=([s["risd_holdings"][y] for y in ("2025", "2026")], [dict(parcels=3, billed=252_574)] * 2),
+        scheduled=(s["scheduled_fiscal_2027"], {"Brown University": 10_385_631, "RISD": 636_725, "Providence College": 769_376, "Johnson & Wales": 636_725}),
+        pairs=([(k, r["roll_bills"], r["paid_year"]) for k in ("matched", "2026", "2025") for r in s["inst"][k][:1]], [("matched", "fiscal 2026", "FY2026"), ("2026", "fiscal 2027", "FY2026"), ("2025", "fiscal 2026", "FY2025")]), corporation=(s["building_corporation_exempt"], 38_499_700),
+        years=([s["rolls"][y]["bills"] for y in ("2026", "2025")], ["fiscal 2027", "fiscal 2026"]),
+        rate=(s["rate_per_1000"]["C01"], live["full_rate"]["commercial_per_1000"]), total=(round(s["totals"]["2025"]["exempt"]), round(live["totals"]["exempt"])),
+        mall=([float(r["paid"]) for y in ("2025", "2026") for r in s["inst"][y] if r["institution"] == "Providence Place"], list(MALL.values())))
+    lots = {}
+    for r in csv.DictReader(open(U / "ledger-2026" / "tsa-2026.csv")):
+        if float(r["billed"]) == 0: lots[r["agreement"]] = lots.get(r["agreement"], 0) + int(r["parcels"])
+    want["zero, by agreement"] = (lots, ZERO_IS)
+    for k, (got, w) in want.items():
+        if got != w: stop(f"the 2026 pages' words and ../untaxed disagree on {k}: {got}, the page says {w}")
+
+
+def names_check(site):
+    """No owner the ledger withholds is named in any Providence page or 2026 file (../untaxed/published_names.py). Boston's own files are Boston's."""
+    import sys
+    if not list((U / "roll").glob("2026_Property_Tax_Roll_*.csv")): stop("the 2026 roll is not in ../untaxed/data/roll, so the pages cannot be searched for private owners' names")
+    sys.path.insert(0, str(U.parent))
+    try: import published_names
+    finally: sys.path.pop(0)
+    otr = site / "off-the-roll"
+    todo = [f for f in otr.rglob("*") if f.is_file() and ("2026" in f.name or f.name == "index.html") and "_bos_" not in f.name]
+    bad = [str(f.relative_to(site)) for f in todo if published_names.hits(_plain(f))]
+    if bad: stop(f"a name that may be a private owner's is in {bad}")
+    print(f"offroll: {len(todo)} pages and 2026 files searched for the private owners on both rolls, none found")
+
+
+# Names the pages print that are no owner withheld on the roll, though a withheld entry holds the same two words: the author, a hospital, and
+# companies and institutions in the auditor's report and Boston's recap. Whole phrases, read by eye Dec 23 2026.
+OURS = ("Liam Freaney", "Roger Williams", "Massachusetts Eye & Ear", "Massachusetts Eye", "Blue Cross", "Blue Shield", "Narragansett Electric")
+
+
+def _plain(f):
+    import html, re
+    t = f.read_text(errors="ignore")
+    if f.suffix == ".html":
+        t = t[t.index("<main>"):t.index("</main>")]        # the masthead and byline name the site's author
+        t = html.unescape(re.sub(r"<[^>]+>", "\n", t))
+    for ours in OURS: t = re.sub(re.escape(ours), " 0 ", t, flags=re.I)
+    return t
+
+
 def check_site(site):
     """After the pages are written: none of the corrected statements is back, and no withheld owner's name is in a published file."""
     otr = site / "off-the-roll"
+    for p in ("index.html", "boston/index.html", "terms/index.html"):       # x-otr-roll-2026-list, Dec 23 2026: the cold read's list stays done
+        t = (otr / p).read_text(); body = t[t.index("<main>"):]
+        if body.index("moved today from the City&#8217;s 2025 tax roll to its 2026 roll") > body.index("Correction, "): stop(f"off-the-roll/{p}: the notice of the move is not first")
+        for x in ("mistake in the roll", "colleges and hospitals paid the City", "what the six paid the City", "agreements they paid $"):
+            if x in _no_corrections(body): stop(f"off-the-roll/{p} says again: {x}")
     old = {"off-the-roll/index.html": ["34 parcels held by 14", "levied on everyone else", "a quarter from Oct. 1", "RISD&#8217;s parcels carry no", "$19.0M", "about $1 million a year"],
            "off-the-roll/terms/index.html": ["$33.9 million", "$231.6M", "about $1 million a year", "other 65"],
            "cliffs/index.html": ["$24.9 million", "pays $500,000 a year"],
            "coming-up/index.html": ["ID=16186", "ID=16187", "second back-tax installment", "own schedule, not a date", "about $1 million a year"]}
     for p, texts in old.items():
-        t = (site / p).read_text().split("</p>", 1)[1]          # the correction itself may quote what was wrong
+        t = _no_corrections((site / p).read_text())          # a correction itself may quote what was wrong
         for s in texts:
             if s in t: stop(f"{p} says again: {s}")
+    names_check(site)
     roll = U / "roll" / "2025_Property_Tax_Roll_20260910.csv"
     if not roll.exists(): print("offroll: the roll is not here, so the published files were not searched for unit owners' names"); return
     names = set()

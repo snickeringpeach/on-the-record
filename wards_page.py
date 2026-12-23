@@ -13,7 +13,7 @@ CORRECTION = ('<p class="cite" style="border-left:3px solid var(--record);paddin
     'This page did not say that the rent stabilization ordinance was vetoed on April 17, 2026, and is not in force. '
     'Its rent figures also misread the federal list of assisted housing: the covered count changes in wards 3, 4, 8, 9, 10, 11 and 14, most of all in Ward 14, which is 1,692 homes, not 1,798. Four parcels the records do not settle are counted as neither. '
     'In wards 3, 6, 8, 11 and 15 it listed one corner twice, under two names; the corners are now folded together. '
-    'It gave no owner for $730 million in exempt property. The owners are named now: RISD, which was missing, is among the three largest in Ward 2. Owners the roll spells more than one way are added together.</p>')
+    'It gave no owner for $730 million in exempt property. The owners are named now: RISD, which was missing, is among the three largest in Ward 2. Owners the roll spells more than one way are added together. It also said 311 reports could not yet be placed; this site has counted them by ward since Dec. 7.</p>')
 
 def render(page, e, SITE, DATELINE):
     D = json.load(open(WD / "wards.json"))
@@ -55,7 +55,7 @@ def render(page, e, SITE, DATELINE):
              '<li>Rent: covered shares leave out buildings under the State&#8217;s 8 Law, which are affordable housing and exempt. With them the citywide share is 60 to 65 percent, not 69.</li>'
              '<li>Crashes: every crash in RIDOT&#8217;s extract for request 26-373 with a point inside Providence, 2019 through 2025, leaving out interstates, expressways and their ramps. 942 crashes without a point and 202 just outside the simplified lines are not placed. Corners come from the 300 street pairs police named most, each counted by the crashes within 40 meters whatever name the report gave; a corner within 80 meters of a higher one is folded into it. In Ward 14 only five corners are in that pool, so a busier one may be missing.</li>'
              '<li>Tax sale: the Tax Collector&#8217;s published lists for the 2024, 2025 and 2026 sales, joined to the roll by plat and lot. Owner-occupied means an owner-occupied levy code. No names are published here.</li>'
-             '<li>Cameras: the City&#8217;s 2022 list of 20 school-zone camera sites, 12 placed by address and 8 by the crashes recorded at the listed streets. 311 cases are not here yet: the City&#8217;s public feed does not carry locations.</li></ul>')
+             '<li>Cameras: the City&#8217;s 2022 list of 20 school-zone camera sites, 12 placed by address and 8 by the crashes recorded at the listed streets. 311 reports are not on this page. They are counted by ward, from the case export the City released, on <a href="../311/vote/">Providence&#8217;s 311 vote, counted</a>.</li></ul>')
     b.append('<p class="cite">Code and data: <a href="data/wards.json">wards.json</a>, <a href="data/build_wards.py">build_wards.py</a>, <a href="data/ward_polys.txt">ward lines</a>.</p></main>')
     out = SITE / "wards"; (out / "data").mkdir(parents=True, exist_ok=True)
     for f in ("wards.json", "build_wards.py", "ward_polys.txt"): shutil.copy(WD / f, out / "data" / f)

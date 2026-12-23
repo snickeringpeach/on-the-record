@@ -31,7 +31,7 @@ HEADX = (f'<title>{TITLE}</title>\n<meta name="author" content="Liam Freaney">\n
          '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
          '<meta property="og:site_name" content="Providence, on the record"><meta property="og:type" content="article">'
          f'<meta property="og:title" content="Rent stabilization in rings"><meta property="og:description" content="{DESC}">'
-         f'<meta property="og:url" content="{URL}"><meta name="twitter:card" content="summary">')
+         f'<meta property="og:url" content="{URL}"><meta property="og:image" content="https://providenceontherecord.org/icon-512.png"><meta name="twitter:card" content="summary">')
 
 STYLE = """<style>
 body.potr-rr{--bg:var(--potr-paper);--ink:var(--potr-ink);--mute:var(--potr-muted);--rule:var(--potr-rule)}

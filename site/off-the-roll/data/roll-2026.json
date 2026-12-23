@@ -1,0 +1,512 @@
+{
+ "rolls": {
+  "2026": {
+   "values_as_of": "2025-12-31",
+   "bills": "fiscal 2027"
+  },
+  "2025": {
+   "values_as_of": "2024-12-31",
+   "bills": "fiscal 2026"
+  }
+ },
+ "year_source": "City Council, levy ordinances, June 18, 2026 (2026 taxes) and July 14, 2025 (2025 taxes)",
+ "rate_per_1000": {
+  "C01": 29.2,
+  "NO01": 14.6,
+  "NOO25": 14.0,
+  "OO01": 8.4,
+  "OO25": 7.55
+ },
+ "totals": {
+  "2025": {
+   "parcels": 44062,
+   "assessed": 36004549217.0,
+   "exempt": 12507903085.52,
+   "taxes": 352655566.16
+  },
+  "2026": {
+   "parcels": 44090,
+   "assessed": 36149583274.0,
+   "exempt": 12538032696.19,
+   "taxes": 353194650.72
+  }
+ },
+ "regimes": {
+  "2025": {
+   "owner-occupied homes": {
+    "parcels": 20140,
+    "assessed": 11209938200.0,
+    "exempt": 406958287.0,
+    "taxes": 87321013.92000008,
+    "with_exempt_value": 4363
+   },
+   "fully exempt": {
+    "parcels": 2488,
+    "assessed": 10583895743.0,
+    "exempt": 10583895743.0,
+    "taxes": 0.0,
+    "with_exempt_value": 2488
+   },
+   "8% affordable-housing law": {
+    "parcels": 639,
+    "assessed": 1167052500.0,
+    "exempt": 741065841.1900003,
+    "taxes": 12449539.079999989,
+    "with_exempt_value": 639
+   },
+   "tax stabilization agreement": {
+    "parcels": 137,
+    "assessed": 1160868400.0,
+    "exempt": 770132978.33,
+    "taxes": 14860396.640000002,
+    "with_exempt_value": 135
+   }
+  },
+  "2026": {
+   "owner-occupied homes": {
+    "parcels": 20337,
+    "assessed": 11336137800.0,
+    "exempt": 436210842.0,
+    "taxes": 88062955.84000058,
+    "with_exempt_value": 4676
+   },
+   "fully exempt": {
+    "parcels": 2514,
+    "assessed": 10765012200.0,
+    "exempt": 10765012200.0,
+    "taxes": 0.0,
+    "with_exempt_value": 2514
+   },
+   "8% affordable-housing law": {
+    "parcels": 647,
+    "assessed": 1207537900.0,
+    "exempt": 737550406.38,
+    "taxes": 13723635.919999992,
+    "with_exempt_value": 647
+   },
+   "tax stabilization agreement": {
+    "parcels": 95,
+    "assessed": 949224000.0,
+    "exempt": 594181241.81,
+    "taxes": 12673355.32,
+    "with_exempt_value": 90
+   }
+  }
+ },
+ "outside_the_four": {
+  "2025": {
+   "parcels": 144,
+   "exempt": 5850236
+  },
+  "2026": {
+   "parcels": 142,
+   "exempt": 5078006
+  }
+ },
+ "counted_twice_2025": 39194400.0,
+ "fully_exempt": {
+  "sides": {
+   "public": {
+    "parcels_2025": 919,
+    "parcels_2026": 913,
+    "exempt_2025": 3374563643,
+    "exempt_2026": 3409547900
+   },
+   "private": {
+    "parcels_2025": 1506,
+    "parcels_2026": 1538,
+    "exempt_2025": 7084018100,
+    "exempt_2026": 7229773300
+   },
+   "neither": {
+    "parcels_2025": 63,
+    "parcels_2026": 63,
+    "exempt_2025": 125314000,
+    "exempt_2026": 125691000
+   }
+  },
+  "types": {
+   "government": {
+    "parcels_2025": 919,
+    "parcels_2026": 913,
+    "exempt_2025": 3374563643,
+    "exempt_2026": 3409547900
+   },
+   "higher education": {
+    "parcels_2025": 328,
+    "parcels_2026": 332,
+    "exempt_2025": 3275452200,
+    "exempt_2026": 3312265100
+   },
+   "hospital": {
+    "parcels_2025": 178,
+    "parcels_2026": 208,
+    "exempt_2025": 1440974600,
+    "exempt_2026": 1536899200
+   },
+   "exempt by Council vote": {
+    "parcels_2025": 22,
+    "parcels_2026": 21,
+    "exempt_2025": 760425300,
+    "exempt_2026": 760279300
+   },
+   "church": {
+    "parcels_2025": 451,
+    "parcels_2026": 446,
+    "exempt_2025": 522499900,
+    "exempt_2026": 519788500
+   },
+   "private school or other education": {
+    "parcels_2025": 99,
+    "parcels_2026": 99,
+    "exempt_2025": 356074600,
+    "exempt_2026": 356165600
+   },
+   "charity": {
+    "parcels_2025": 345,
+    "parcels_2026": 350,
+    "exempt_2025": 311340400,
+    "exempt_2026": 319046700
+   },
+   "cemetery": {
+    "parcels_2025": 16,
+    "parcels_2026": 16,
+    "exempt_2025": 243239400,
+    "exempt_2026": 243239400
+   },
+   "other": {
+    "parcels_2025": 42,
+    "parcels_2026": 40,
+    "exempt_2025": 69561000,
+    "exempt_2026": 77517800
+   },
+   "library": {
+    "parcels_2025": 13,
+    "parcels_2026": 13,
+    "exempt_2025": 70966400,
+    "exempt_2026": 70966400
+   },
+   "held by a body not placed": {
+    "parcels_2025": 13,
+    "parcels_2026": 13,
+    "exempt_2025": 65405200,
+    "exempt_2026": 65782200
+   },
+   "railroad names": {
+    "parcels_2025": 50,
+    "parcels_2026": 50,
+    "exempt_2025": 59908800,
+    "exempt_2026": 59908800
+   },
+   "other health": {
+    "parcels_2025": 8,
+    "parcels_2026": 9,
+    "exempt_2025": 30548700,
+    "exempt_2026": 30669700
+   },
+   "charter school": {
+    "parcels_2025": 4,
+    "parcels_2026": 4,
+    "exempt_2025": 2935600,
+    "exempt_2026": 2935600
+   }
+  },
+  "moved_by": {
+   "CharterCARE parcels recoded from the agreements": 95924600,
+   "new values on parcels exempt on both rolls": 73937057,
+   "other parcels that became fully exempt": 13730500,
+   "parcels that left full exemption": -7662900,
+   "parcel numbers only on the 2026 roll": 56346600,
+   "parcel numbers only on the 2025 roll": -51159400
+  }
+ },
+ "agreements": {
+  "2025": {
+   "parcels": 137,
+   "assessed": 1117431900,
+   "billed": 14860396.64,
+   "full_rate": 32629011,
+   "difference": 17768615,
+   "owners": 80,
+   "agreements": 67,
+   "counted_twice": 43436500,
+   "zero_billed": {
+    "parcels": 68,
+    "billed_on_another_lot": 68,
+    "agreements_with_no_bill": []
+   }
+  },
+  "2026": {
+   "parcels": 95,
+   "assessed": 944981900,
+   "billed": 12673355.32,
+   "full_rate": 27593471,
+   "difference": 14920116,
+   "owners": 67,
+   "agreements": 58,
+   "counted_twice": 4242100,
+   "zero_billed": {
+    "parcels": 36,
+    "billed_on_another_lot": 34,
+    "agreements_with_no_bill": [
+     "350 Eddy Street"
+    ]
+   }
+  },
+  "moved_by": [
+   {
+    "what": "CharterCARE's agreement ended",
+    "parcels": 31,
+    "difference_2025": 1073326,
+    "difference_2026": 0,
+    "billed_2025": 2418027,
+    "billed_2026": 0
+   },
+   {
+    "what": "eleven other agreements came off the roll",
+    "parcels": 11,
+    "difference_2025": 858203,
+    "difference_2026": 0,
+    "billed_2025": 785158,
+    "billed_2026": 0
+   },
+   {
+    "what": "one agreement revoked by the Council",
+    "parcels": 4,
+    "difference_2025": -37109,
+    "difference_2026": 0,
+    "billed_2025": 58376,
+    "billed_2026": 0
+   },
+   {
+    "what": "350 Eddy St, no bill on the 2026 roll",
+    "parcels": 2,
+    "difference_2025": 1897033,
+    "difference_2026": 2331097,
+    "billed_2025": 434064,
+    "billed_2026": 0
+   },
+   {
+    "what": "other parcels on both rolls",
+    "parcels": 87,
+    "difference_2025": 13059042,
+    "difference_2026": 11667270,
+    "billed_2025": 11100991,
+    "billed_2026": 11987195
+   },
+   {
+    "what": "two parcels renumbered",
+    "parcels": 2,
+    "difference_2025": 918120,
+    "difference_2026": 921749,
+    "billed_2025": 63780,
+    "billed_2026": 521855
+   },
+   {
+    "what": "four new agreements",
+    "parcels": 4,
+    "difference_2025": 0,
+    "difference_2026": 0,
+    "billed_2025": 0,
+    "billed_2026": 164305
+   }
+  ],
+  "billed_2026_after_leaving": {
+   "chartercare": 690355,
+   "ended": 1610019,
+   "revoked": 16094
+  },
+  "exits": {
+   "parcels": 46,
+   "chartercare": 30,
+   "others": 16,
+   "others_billed_2025": 843534.0,
+   "others_billed_2026": 2316467.64,
+   "final_year": 11,
+   "revoked": 4,
+   "chartercare_agreement_now_taxed": 1,
+   "relotted": 2
+  },
+  "in_neither_report": [
+   "201 Washington St",
+   "355 Blackstone Bl"
+  ]
+ },
+ "eight_law": {
+  "on_both": 639,
+  "billed_2025": 12449539,
+  "billed_2026": 13383397,
+  "new": 8,
+  "new_billed_2026": 340239,
+  "left": 0,
+  "new_billed_2025": 532836,
+  "bills_rose": 513,
+  "bills_fell": 76,
+  "same_assessment": 620
+ },
+ "risd_holdings": {
+  "2025": {
+   "parcels": 3,
+   "billed": 252574
+  },
+  "2026": {
+   "parcels": 3,
+   "billed": 252574
+  }
+ },
+ "scheduled_fiscal_2027": {
+  "Brown University": 10385631,
+  "RISD": 636725,
+  "Providence College": 769376,
+  "Johnson & Wales": 636725
+ },
+ "chartercare": {
+  "parcels": 30,
+  "assessed_2025": 95924600.0,
+  "exempt_2025": 95924600.0,
+  "exempt_2026": 95924600.0,
+  "billed_2025": 2418027.24,
+  "billed_2026": 0.0,
+  "billed_2025_main": 2418027.24
+ },
+ "model": {
+  "2025": {
+   "levy": 352655566.16,
+   "median_homestead_bill": 3154.2,
+   "median_2to5_rental_bill": 7654.5,
+   "regimes": [
+    {
+     "regime": "Colleges and hospitals, after their payments and the state's 27% (modeled)",
+     "forgone": 86458284,
+     "share_of_levy": 0.245,
+     "homestead_saves": 621,
+     "rental2_5_saves": 1507
+    },
+    {
+     "regime": "Tax stabilization agreements (difference from the full commercial rate)",
+     "forgone": 17768615,
+     "share_of_levy": 0.05,
+     "homestead_saves": 151,
+     "rental2_5_saves": 367
+    },
+    {
+     "regime": "Providence Place (exempt by Council vote, net of its payment)",
+     "forgone": 20175936,
+     "share_of_levy": 0.057,
+     "homestead_saves": 171,
+     "rental2_5_saves": 414
+    },
+    {
+     "regime": "Churches, charities, private schools, cemeteries, libraries (full rate)",
+     "forgone": 46929247,
+     "share_of_levy": 0.133,
+     "homestead_saves": 370,
+     "rental2_5_saves": 899
+    }
+   ]
+  },
+  "2026": {
+   "levy": 353194650.72,
+   "median_homestead_bill": 3144.96,
+   "median_2to5_rental_bill": 7682.5,
+   "regimes": [
+    {
+     "regime": "Colleges and hospitals, after their payments and the state's 27% (modeled)",
+     "forgone": 87017288,
+     "share_of_levy": 0.246,
+     "homestead_saves": 622,
+     "rental2_5_saves": 1519
+    },
+    {
+     "regime": "Tax stabilization agreements (difference from the full commercial rate)",
+     "forgone": 14920116,
+     "share_of_levy": 0.042,
+     "homestead_saves": 127,
+     "rental2_5_saves": 311
+    },
+    {
+     "regime": "Providence Place (exempt by Council vote, net of its payment)",
+     "forgone": 20156699,
+     "share_of_levy": 0.057,
+     "homestead_saves": 170,
+     "rental2_5_saves": 415
+    },
+    {
+     "regime": "Churches, charities, private schools, cemeteries, libraries (full rate)",
+     "forgone": 47313627,
+     "share_of_levy": 0.134,
+     "homestead_saves": 372,
+     "rental2_5_saves": 908
+    },
+    {
+     "regime": "Roger Williams Medical Center, fully exempt from this roll on (full rate; no payment found)",
+     "forgone": 2800998,
+     "share_of_levy": 0.008,
+     "homestead_saves": 25,
+     "rental2_5_saves": 60
+    }
+   ]
+  },
+  "2025_as_published": {
+   "levy": 352655566.16,
+   "median_homestead_bill": 3154.2,
+   "median_2to5_rental_bill": 7654.5,
+   "regimes": [
+    {
+     "regime": "Colleges and hospitals, after their payments and the state's 27% (modeled)",
+     "forgone": 86458284,
+     "share_of_levy": 0.245,
+     "homestead_saves": 621,
+     "rental2_5_saves": 1507
+    },
+    {
+     "regime": "Tax stabilization agreements (difference from the full commercial rate)",
+     "forgone": 17768615,
+     "share_of_levy": 0.05,
+     "homestead_saves": 151,
+     "rental2_5_saves": 367
+    },
+    {
+     "regime": "Providence Place (exempt by Council vote, net of its payment)",
+     "forgone": 20175936,
+     "share_of_levy": 0.057,
+     "homestead_saves": 171,
+     "rental2_5_saves": 414
+    },
+    {
+     "regime": "Churches, charities, private schools, cemeteries, libraries (full rate)",
+     "forgone": 49600192,
+     "share_of_levy": 0.141,
+     "homestead_saves": 389,
+     "rental2_5_saves": 944
+    }
+   ]
+  },
+  "colleges_matched_years": {
+   "2025": {
+    "regime": "Colleges and hospitals, after their payments and the state's 27% (modeled)",
+    "forgone": 86319014,
+    "share_of_levy": 0.245,
+    "homestead_saves": 620,
+    "rental2_5_saves": 1505
+   },
+   "2026": {
+    "regime": "Colleges and hospitals, after their payments and the state's 27% (modeled)",
+    "forgone": 88891599,
+    "share_of_levy": 0.252,
+    "homestead_saves": 632,
+    "rental2_5_saves": 1545
+   }
+  }
+ },
+ "building_corporation_exempt": 38499700,
+ "eddy_350": {
+  "ordinance_payment": 434064,
+  "billed_2025": 434064,
+  "billed_2026": 0,
+  "owners_2026": [
+   "CV SOUTH STREET"
+  ],
+  "exempt_over_assessed_2026": 24329195
+ }
+}
