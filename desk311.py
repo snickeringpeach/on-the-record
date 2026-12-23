@@ -28,6 +28,8 @@ HOME = "https://www.providenceri.gov/"
 STYLE = """<style>
 .dk .dk-alt{font:400 15px/22px var(--sans);margin:12px 0 0}
 .dk-emerg{font:600 14px/20px var(--sans);color:var(--record);margin:0 0 20px}
+.dk-top{position:sticky;top:0;z-index:5;background:var(--raised);border:2px solid var(--record);padding:6px 10px;margin:0 0 10px;font:600 14px/18px var(--sans);color:var(--ink)}.dk-top p{margin:0}.dk-top a{color:var(--record);white-space:nowrap}.dk-top span{display:block;font-weight:400;margin-top:2px}
+.dk textarea,.dk input,.dk select,.dk-urgent,.dk-card{scroll-margin-top:100px}
 .dk-urgent{border:2px solid var(--record);background:var(--raised);padding:12px 14px;margin:14px 0 4px}
 .dk-urgent p{font:600 16px/23px var(--sans);color:var(--ink);margin:0 0 8px}
 .dk-urgent.hot p:first-child{color:var(--record)}
@@ -82,6 +84,10 @@ ASK = ('<section class="dq" id="dq" aria-labelledby="dq-q">'
     '<p>After 911, Rhode Island Energy <span lang="es">/ Después del 911</span>: gas, <a href="tel:+18006401595">1-800-640-1595</a>; a wire down <span lang="es">/ un cable caído</span>, <a href="tel:+18557431101">1-855-743-1101</a>.</p>'
     f'<button type="button" id="dq-safe" hidden>{E("Everyone is safe now", "Todos están a salvo")}</button><button type="button" id="dq-none" hidden>{E("No, nothing like these", "No, nada de eso")}</button></div>'
     '<p class="dk-emerg">For an emergency, call <a href="tel:911">911</a>. In crisis? <a href="tel:988">Call</a> or <a href="sms:988">text 988</a>.</p></section>')
+# After a No, or a Not sure, the word check is alone, and it misses things: so this stays on screen over the whole form, whatever is typed (x-pvd311-safety-join, Dec 23 2026). The 988 line stays right above the box.
+TOP = ('<div class="dk-top" id="dk-top911" role="note"><p>Call <a href="tel:911">911</a> if anyone is hurt or in danger, or if a wire is down or there is smoke or gas.</p>'
+       '<p><span lang="es">Llame al 911 si hay alguien herido o en peligro, un cable caído, humo u olor a gas.</span></p></div>'
+       '<p class="dk-emerg">In crisis? <a href="tel:988">Call</a> or <a href="sms:988">text 988</a>.</p>')
 ASK_SCRIPT = r"""<script>
 (function(){
  "use strict";
@@ -274,7 +280,7 @@ def render(page, e, SITE, DATELINE, preview=False):
          '<noscript><p>This page needs JavaScript. You can still write to PVD311 at '
          f'<a href="mailto:{TO}">{TO}</a> or call 3-1-1.</p></noscript>',
          '<div id="dk-gated">',
-         '<p class="dk-emerg">For an emergency, call <a href="tel:911">911</a>. In crisis? <a href="tel:988">Call</a> or <a href="sms:988">text 988</a>.</p>',
+         TOP,
          f'<p id="dk-noform" tabindex="-1">The form is opening. If it doesn&#8217;t, write to PVD311 at <a href="mailto:{TO}">{TO}</a> or call 3-1-1.</p>',
          '<div id="dk-form" style="display:none"><h2 id="dk-top" tabindex="-1" style="outline:none">Write it here</h2>',
          '<label class="f" for="dk-what">What&#8217;s wrong?</label>',
