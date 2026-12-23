@@ -45,6 +45,8 @@ body {
   border-bottom: 1px solid #E0C766;
 }
 
+.correction { max-width: 70ch; margin: 0 0 22px; padding-left: 10px; border-left: 3px solid var(--sev3); font-size: 15px; color: var(--asphalt-2); }
+
 /* The one loud thing: a road sign. */
 .top { max-width: 1200px; margin: 0 auto; padding: 28px 16px 8px; }
 .sign {

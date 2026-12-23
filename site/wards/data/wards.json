@@ -15,8 +15,8 @@
     260907100
    ],
    [
-    "(no owner name on the roll)",
-    198657800
+    "RI Convention Center Authority",
+    247634700
    ]
   ],
   "rent_covered": 2901,
@@ -70,12 +70,12 @@
     1174485700
    ],
    [
-    "(no owner name on the roll)",
-    443333400
+    "Swan Point Cemetery",
+    235599000
    ],
    [
-    "Butler Hospital",
-    191982400
+    "RI School of Design",
+    221379700
    ]
   ],
   "rent_covered": 1466,
@@ -134,7 +134,7 @@
    ],
    [
     "Providence Public Buildings Authority",
-    74678600
+    81660300
    ],
    [
     "City of Providence",
@@ -157,18 +157,18 @@
     2
    ],
    [
-    163,
-    "NORTH MAIN ST @ RANDALL ST",
-    2,
-    6,
-    1
-   ],
-   [
     140,
     "CYPRESS ST @ NORTH MAIN ST",
     3,
     0,
     0
+   ],
+   [
+    117,
+    "CANAL ST @ MILL ST",
+    0,
+    1,
+    2
    ]
   ],
   "tax_sale_2026": 24,
@@ -194,7 +194,7 @@
     43040400
    ],
    [
-    "Housing Authority",
+    "Providence Housing Authority",
     28641700
    ],
    [
@@ -314,16 +314,16 @@
   "parcels": 2773,
   "top_exempt_owners": [
    [
-    "Housing Authority Of The",
-    28560100
+    "Providence Housing Authority",
+    33926400
    ],
    [
     "Providence Public Buildings Authority",
-    15250200
+    19177400
    ],
    [
-    "Church of The Blessed Sacrament",
-    7061600
+    "Church of the Blessed Sacrament",
+    11188100
    ]
   ],
   "rent_covered": 1627,
@@ -342,17 +342,17 @@
     0
    ],
    [
-    93,
-    "MANTON AVE @ ORTOLEVA DR",
-    0,
-    0,
-    0
-   ],
-   [
     80,
     "CHALKSTONE AVE @ FALLON AVE",
     0,
     1,
+    0
+   ],
+   [
+    55,
+    "ATWELLS AVE @ MANTON AVE",
+    0,
+    5,
     0
    ]
   ],
@@ -379,8 +379,8 @@
     84937300
    ],
    [
-    "Housing Authority Of The",
-    54857600
+    "Providence Housing Authority",
+    63589100
    ],
    [
     "City of Providence/Children's Friend",
@@ -437,15 +437,15 @@
   "top_exempt_owners": [
    [
     "Providence Public Buildings Authority",
-    29923300
+    42317000
    ],
    [
     "City of Providence",
-    24936500
+    26063100
    ],
    [
-    "Providence Public Bldg Authority",
-    12393700
+    "RI Public Transit Authority",
+    11196600
    ]
   ],
   "rent_covered": 1384,
@@ -471,10 +471,10 @@
     0
    ],
    [
-    133,
-    "CRANSTON ST @ HANOVER ST",
+    131,
+    "ELMWOOD AVE @ ROGER WILLIAMS AVE",
+    0,
     2,
-    4,
     2
    ]
   ],
@@ -500,15 +500,15 @@
   "top_exempt_owners": [
    [
     "City of Providence",
-    164137443
+    164368543
    ],
    [
     "Providence Public Buildings Authority",
-    23257500
+    24802000
    ],
    [
     "RI Public Transit Authority",
-    19528900
+    21853300
    ]
   ],
   "rent_covered": 1354,
@@ -563,11 +563,11 @@
    ],
    [
     "Providence Public Buildings Authority",
-    66807300
+    73295200
    ],
    [
-    "Meeting Street",
-    30118700
+    "City of Providence",
+    30403100
    ]
   ],
   "rent_covered": 1297,
@@ -623,12 +623,12 @@
     759787600
    ],
    [
-    "Women And Infants Hospital Of Ri",
-    167160600
+    "Women and Infants Hospital",
+    193597400
    ],
    [
     "Providence Public Buildings Authority",
-    99059000
+    102417000
    ]
   ],
   "rent_covered": 1093,
@@ -654,10 +654,10 @@
     0
    ],
    [
-    104,
-    "BRIDGHAM ST @ ELMWOOD AVE",
+    102,
+    "CRANSTON ST @ FRICKER ST",
     0,
-    1,
+    4,
     2
    ]
   ],
@@ -685,12 +685,12 @@
     730796600
    ],
    [
-    "United States of America",
-    200960800
+    "State of Rhode Island",
+    311030500
    ],
    [
-    "State of Rhode Island",
-    175240800
+    "United States of America",
+    200960800
    ]
   ],
   "rent_covered": 2544,
@@ -747,12 +747,12 @@
     49313800
    ],
    [
-    "Housing Authority Of The",
-    29782100
+    "Providence Housing Authority",
+    35800000
    ],
    [
-    "City of Providence/Children's Friend",
-    22117900
+    "Providence Public Buildings Authority",
+    22598200
    ]
   ],
   "rent_covered": 2830,
@@ -807,7 +807,7 @@
    ],
    [
     "Providence Public Buildings Authority",
-    28180800
+    30286500
    ],
    [
     "Board Of Regents For Elementary & Secondary Ed",
@@ -869,10 +869,10 @@
    ],
    [
     "Providence Public Buildings Authority",
-    5786500
+    9696100
    ],
    [
-    "Housing Authority",
+    "Providence Housing Authority",
     4986100
    ]
   ],
@@ -899,11 +899,11 @@
     1
    ],
    [
-    214,
-    "BROADWAY @ VALLEY ST",
+    158,
+    "ATWELLS AVE @ VALLEY ST",
     0,
     4,
-    6
+    1
    ]
   ],
   "tax_sale_2026": 36,

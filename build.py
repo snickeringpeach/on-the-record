@@ -95,7 +95,7 @@ HEAD = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Providence, on the record"><meta property="og:type" content="website">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
-<meta property="og:url" content="https://providenceontherecord.org/{path}"><meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://providenceontherecord.org/{path}"><meta property="og:image" content="https://providenceontherecord.org/icon-512.png"><meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&family=Roboto+Mono&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}style.css"></head><body>
@@ -327,6 +327,11 @@ import apartments
 if apartments.RELEASE or os.environ.get("APT_PREVIEW"):
     APZ = apartments.render(page, e, SITE, DATELINE)
 # Bike crashes: built in ../ri-bike-crashes (pipeline/build_from_373.py), folded below.
+# Dec 23 2026: the build stops if that file carries a report number, a day or time on a fatal or serious-injury crash, or a house
+# number, or if ../ri-bike-crashes is older than its check (merge its branch bike-wards into local master).
+import sys; sys.path.insert(0, str(HERE.parent / "ri-bike-crashes" / "pipeline"))
+import check_public
+check_public.check(HERE.parent / "ri-bike-crashes" / "site" / "data" / "crashes.json")
 _bk = json.load(open(HERE.parent / "ri-bike-crashes" / "site" / "data" / "crashes.json"))
 _mo = ["January","February","March","April","May","June","July","August","September","October","November","December"]
 BZ = {"n": _bk["meta"]["n"], "y0": _bk["meta"]["first"][:4],
@@ -349,10 +354,12 @@ items = [("off-the-roll/", "OFF THE ROLL", f'${T["exempt"]/1e9:.1f} billion of P
           "The events that change who pays for Providence, by stage and date, each with its record."),
          ("el-nino/", "EL NIÑO · NEW", "El Niño 2026–27 and Rhode Island",
           "Providence winters, river peaks, winter flounder in the bay and heating oil, from the public record. A series to come."),
-         ("sewer/", "WHO PAYS · NEW", "Every Providence home pays the Bay Commission $309.87 a year per apartment before using any water",
-          "About half the sewer bill goes to debt, much of it for a tunnel now estimated at $1.4 billion. There is no discount for households that can&#8217;t pay."),
+         ("sewer/", "WHO PAYS · NEW", "Providence houses of up to six units pay the Bay Commission $309.87 a year per apartment before using any water",
+          "Principal and interest take 41 percent of what the Commission raises. Its sewer-overflow project, which includes a 2.2-mile tunnel, is now put at $1.4 billion. There is no discount for households that can&#8217;t pay."),
          ("wards/", "BY WARD · NEW", f'The vetoed rent ordinance would reach {WZ["hi"]} percent of rental units in Ward {WZ["hi_ward"]} and {WZ["lo"]} percent in Ward {WZ["lo_ward"]}',
           "Rent coverage, crashes, untaxed property and the tax-sale list, for each of the 15 City Council wards."),
+         ("compared/", "COMPARED", "Three bills Providence pays, set against other places",
+          "The sewer-overflow tunnels, the dams upstream, and the line against the sea."),
          ("311/", "311 · NEW", f'Providence&#8217;s 311 logged {FZ["web"]:,} of its {FZ["total"]:,} cases this year as &#8220;Web.&#8221; Its New Request button leads to a sign-in screen',
           f'{FZ["guest"]:,} came through the guest form. What PVD311 publishes, what its menu of {FZ["types"]} case types asks, and who files.'),
          ("downtown-ledger/", "DOWNTOWN LEDGER", "What downtown has, what it lacks, and how long the missing takes to arrive",
@@ -382,13 +389,14 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
          '<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&family=Roboto+Mono&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">'
          '<link rel="stylesheet" href="/fold.css">')
 NAV = [("off-the-roll", "Off the Roll"), ("housing", "Housing"), ("311", "311"), ("downtown-ledger", "Downtown Ledger"),
-       ("inside-the-line", "Inside the Line"), ("coming-up", "Coming up")]
+       ("inside-the-line", "Inside the Line"), ("replays", "Replays"), ("coming-up", "Coming up")]
 def mast(slug):
     links = "".join(f'<a href="/{h}/"' + (' class="on" aria-current="page"' if h == slug else "") + f'>{t}</a>' for h, t in NAV)
     return ('<div class="potr-mast"><a class="name" href="/">Providence, on the record</a>'
             '<div class="tagline"><a href="https://liamfreaney.com/" rel="author">Liam Freaney</a> · reporting built on the public record</div>'
             f'<nav aria-label="Providence, on the record">{links}<a href="https://providenceontherecord.substack.com">Reporting</a><a href="/about/">About</a></nav></div>')
 BODYCLASS = {"downtown-ledger": "potr-dl", "inside-the-line": "potr-itl", "bike-crashes": "potr-bk"}
+import fold_meta      # canonical address and share tags for the folded pages
 def fold(slug, old, src_dir=None, body_attr=""):
     dst, pre = SITE / slug, f"/{slug}/"
     for src, to in fold_guard.sources(HERE.resolve(), slug, src_dir):      # held names stay out: fold_guard.HELD
@@ -402,7 +410,8 @@ def fold(slug, old, src_dir=None, body_attr=""):
         t, k = LINK.subn(lambda m: m.group(1) + pre, t); n += k
         if f.suffix == ".html":
             if body_attr: t = t.replace("<body>", f"<body {body_attr}>", 1)
-            t = t.replace("</head>", FONTS + "</head>", 1)
+            rel = f.relative_to(SITE).as_posix(); t = fold_meta.titled(t, rel)
+            t = t.replace("</head>", FONTS + fold_meta.tags(t, rel) + "</head>", 1)
             t = re.sub(r"<body([^>]*)>", lambda m: f'<body class="{BODYCLASS[slug]}"{m.group(1)}>' + mast(slug), t, count=1)
         f.write_text(t)
     print(f"folded {slug}: {sum(1 for _ in dst.rglob('*.html'))} pages, {n} links re-pointed")
