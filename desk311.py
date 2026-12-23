@@ -111,7 +111,7 @@ ASK_SCRIPT = r"""<script>
  function room(){var b=$("dk-top911");if(b&&b.offsetHeight)document.documentElement.style.setProperty("--dk-top",(b.offsetHeight+12)+"px")}
  addEventListener("resize",room);addEventListener("DOMContentLoaded",function(){room();if(window.ResizeObserver&&$("dk-top911"))new ResizeObserver(room).observe($("dk-top911"))});
  set("ask");if(!location.hash&&"scrollRestoration" in history)history.scrollRestoration="manual";
- [["yes","yes"],["no",null],["unsure","unsure"],["safe",null],["none",null]].forEach(function(x){$("dq-"+x[0]).addEventListener("click",function(){set(x[1],true)})});
+ [["yes","yes"],["no",null],["unsure","unsure"],["safe",null],["none",null]].forEach(function(x){$("dq-"+x[0]).addEventListener("click",function(){var c=$("dq-calls");c.style.pointerEvents="none";setTimeout(function(){c.style.pointerEvents=""},600);set(x[1],true)})});
  addEventListener("DOMContentLoaded",function(){if(!location.hash&&document.activeElement===document.body)$("dq-q").focus({preventScroll:true})});
  addEventListener("pageshow",function(e){if(e.persisted)set("ask",true)});
 })();
