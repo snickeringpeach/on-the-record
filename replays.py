@@ -27,6 +27,8 @@ with two strikes at NOAA's own coordinates, 4 of 5 -> 3 of 5. Changed here: righ
 midgap parts), field.png; rices-whale/index.html. The Dec. 21 notes keep the figures they were published with; the guard below now holds both corrections.
 Wildfire, Dec 23 2026 (branch wf-audit, after an audit of the live pages): rebuilt from ../wildfire-atlas branch wf-audit (WF_AT=5ec23b7, wildfire-maptest's
 commit) with a dated correction; the forecast page and this index corrected with it. replays_pages/build_frags.py holds the wording.
+Way back, Dec 23 2026: polar-bear, manatees and wildfire open with <nav id="back">, and wildfire has a fuller <title>. They are in the copies here, not in
+the atlas repos: put them back after re-copying one.
 This module writes the index at /replays/."""
 PAGES = [
     ("right-whale", "Right whale replay, 2010\u20132026",

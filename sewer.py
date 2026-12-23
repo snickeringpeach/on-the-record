@@ -12,8 +12,9 @@ def render(page, e, SITE, DATELINE):
     bur = list(csv.DictReader(open(SB / "burden.csv")))
     m = lambda x: f"${float(x):,.2f}"
     b = ['<main><div class="dateline">PROVIDENCE · OCT. 8, 2026</div>']
+    b.append('<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Dec. 23, 2026: This page said the Commission&#8217;s biggest debt is the combined-sewer tunnel. The record does not say how much of its debt is for the tunnel; that has been asked of the Commission.</p>')
     b.append('<h1>Who Pays for the Sewer</h1>')
-    b.append('<p class="deck">Every Providence home pays the Narragansett Bay Commission $309.87 a year per apartment before using a drop of water. About half of what the bill raises goes to debt, and the biggest debt is the combined-sewer tunnel now estimated at $1.4 billion. The Commission has no discount for households that can&#8217;t pay, and it can have their water shut off.</p>')
+    b.append('<p class="deck">Every Providence home pays the Narragansett Bay Commission $309.87 a year per apartment before using a drop of water. Principal and interest take 41% of what the Commission raises, 51% with the cushion lenders require. Its overflow project, now estimated at $1.4 billion, is about half of its current capital plan. The Commission has no discount for households that can&#8217;t pay, and it can have their water shut off.</p>')
     b.append('<p class="byline">By Liam Freaney · from the Public Utilities Commission&#8217;s rate dockets, the Commission&#8217;s own filings and tariffs, and the Census Bureau</p>')
     b.append('<div class="big">'
              '<div><b>$638</b><span>a year, the average residential bill, July 2026</span></div>'
