@@ -71,7 +71,7 @@ def render(page, e, SITE, DATELINE):
         'assisted housing: it left out housing for older and disabled tenants, and it mistook Washington Avenue for Washington Street. Corrected, the vetoed text would cover 26,030 rental homes, '
         'not 26,165, or 69.0 percent, not 69.4; it would exempt 11,633, not 11,538; and for 40 the records do not settle it. The range of 60 to 65 percent does not change.'))
     b.append(f'<h1>The Vetoed Rent Stabilization Ordinance Would Reach Roughly 60 to 65 Percent of Providence&#8217;s Rental Homes</h1>')
-    b.append('<p class="deck">The City&#8217;s chief financial officer told the Council fewer than 44 percent; the Council&#8217;s consultant assumed 60. This is a count, parcel by parcel, from the City&#8217;s own property records, against the final text of the ordinance, which the mayor vetoed.</p>')
+    b.append('<p class="deck">The City&#8217;s chief financial officer told the Council fewer than 44 percent; the City&#8217;s worksheet, released in November, shows that figure is buildings with two or more homes as a share of all residential buildings, not rental homes. The Council&#8217;s consultant assumed 60 percent. This is a count, parcel by parcel, from the City&#8217;s own property records, against the final text of the ordinance, which the mayor vetoed.</p>')
     b.append('<p class="byline">By Liam Freaney · from the 2025 property tax roll, the Assessor&#8217;s parcel database and HUD&#8217;s subsidized-housing files</p>')
     b.append('<div class="big">'
              f'<div><b>{N(cov)}</b><span>rental units the vetoed text would cover</span></div>'
@@ -114,7 +114,8 @@ def render(page, e, SITE, DATELINE):
         c, x = by_zip[z]
         if c + x >= 100: b.append(f'<tr><td>{z}</td><td class="n">{N(c)}</td><td class="n">{N(x)}</td><td class="n">{c/(c+x):.0%}</td></tr>')
     b.append('</table></div>')
-    b.append('<p class="cite">ZIP codes as the 2025 roll records each property&#8217;s location. 8 Law buildings are not in this table or the one by building size.</p>')
+    left = sum(sum(v) for v in by_ward.values()) - sum(sum(v) for v in by_zip.values() if sum(v) >= 100)
+    b.append(f'<p class="cite">ZIP codes as the 2025 roll records each property&#8217;s location. {N(left)} rental homes on parcels with no ZIP code, or an unusual one, on the roll are not shown. 8 Law buildings are not in this table or the one by building size.</p>')
 
     import rent_night                     # held additions (Dec 8 night build); off until RELEASE, see rent_night.py
     if rent_night.on(): b.append(rent_night.cfo_section(SITE / "rent-stabilization"))
@@ -125,9 +126,9 @@ def render(page, e, SITE, DATELINE):
              '<li>Owner-occupied buildings of 1 to 4 units would be exempt, as would a small landlord&#8217;s second building of 1 to 4 units when the owner holds no more than two parcels and lives in one. Owners are matched by name, so that test is approximate.</li>'
              '<li>New construction would be exempt for 10 years from its certificate of occupancy, reaching back 5 years from the effective date. Assuming the ordinance takes effect in 2027, buildings the Assessor dates 2022 or later are counted as exempt; that year field is the database&#8217;s weakest.</li>'
              f'<li>Federally assisted buildings are matched to the 69 Providence properties in HUD&#8217;s Multifamily Assistance and Section 8 database, 202/811 housing for older and disabled tenants included. The full street address has to agree, or the owner and the number of homes. That takes out {n_hud} parcels; most of the rest of HUD&#8217;s list is taxed under 8 Law and counted there. For four parcels only the owner agrees, and they are counted as neither. State subsidies, and federal ones outside that database, are not matched.</li>'
-             '<li>Not modeled: the 20-year exemption for new projects built with prevailing wages and apprentices, and state subsidy programs.</li></ul>')
+             '<li>Not modeled: the 20-year exemption for new projects built with prevailing wages and apprentices; state subsidy programs; and student overlay districts, where the vetoed text gives new buildings no exemption.</li></ul>')
     if rent_night.on(): b.append(rent_night.mixed_use_note())
-    b.append('<p class="cite">Code and data: <a href="data/coverage-by-parcel.csv">coverage by parcel (CSV)</a>; the scripts that produce it, <a href="data/coverage.py">coverage.py</a>, <a href="data/coverage_v2.py">coverage_v2.py</a> and <a href="data/coverage_8law.py">coverage_8law.py</a>; the ward lookup, <a href="data/wards.py">wards.py</a> with <a href="data/ward_runs.txt">ward_runs.txt</a>. The CFO&#8217;s figure and the consultant&#8217;s 60 percent: Boston Globe, Feb. 20, 2026. HUD Multifamily Assistance and Section 8 database; HUD Low-Income Housing Tax Credit database, placed in service through 2024.</p>')
+    b.append('<p class="cite">Code and data: <a href="data/coverage-by-parcel.csv">coverage by parcel (CSV)</a>; the scripts that produce it, <a href="data/coverage.py">coverage.py</a>, <a href="data/coverage_v2.py">coverage_v2.py</a> and <a href="data/coverage_8law.py">coverage_8law.py</a>; the ward lookup, <a href="data/wards.py">wards.py</a> with <a href="data/ward_runs.txt">ward_runs.txt</a>. The CFO&#8217;s figure and the consultant&#8217;s 60 percent: Boston Globe, Feb. 20, 2026; the City&#8217;s worksheet, records request 26-2542: 14,654 of 33,785 parcels, 43.4 percent. HUD Multifamily Assistance and Section 8 database; HUD Low-Income Housing Tax Credit database, placed in service through 2024.</p>')
     b.append('</main>')
 
     out = SITE / "rent-stabilization"; (out / "data").mkdir(parents=True, exist_ok=True)
