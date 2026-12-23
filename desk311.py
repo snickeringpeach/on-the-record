@@ -60,7 +60,7 @@ STYLE = """<style>
 SCRIPT = r"""<script>
 (function(){
  "use strict";
- var TO="__TO__", D=null, IDX=null, chosen=null, lastTop=[], picked=false;
+ var TO="__TO__", D=null, IDX=null, chosen=null, lastTop=["\u0000"], picked=false;
  var EM={level:"none",categories:[]}, EMKEY="none:", cleared="", LANG=null;
  var URGENT={"Report a Smell of Gas":1,"Downed Wire or Leaning Utility Pole":1};   // never chosen for the person; picking one is checked
  var $=function(id){return document.getElementById(id)};
@@ -110,13 +110,14 @@ SCRIPT = r"""<script>
   emlines().forEach(function(s){u.appendChild(el("p",null,s))});
   var calls=el("div","dk-btns"),a=el("a","dk-btn","Call 911");a.setAttribute("href","tel:911");calls.appendChild(a);
   if(EM.categories.indexOf("gas")>=0){var g=el("a","dk-btn alt","Call Rhode Island Energy\u2019s gas line, 1-800-640-1595");g.setAttribute("href","tel:+18006401595");calls.appendChild(g)}
+  if(EM.categories.indexOf("distress")>=0)[["Call 988","tel:988"],["Text 988","sms:988"]].forEach(function(x){var c=el("a","dk-btn alt",x[0]);c.setAttribute("href",x[1]);calls.appendChild(c)});
   u.appendChild(calls);
   if(EM.level!=="emergency")return;
   if(held()){
    u.appendChild(el("p","hint","Your email to 311 is held. If this is not an emergency, say so and it will be written."));
    var b=el("button","dk-btn alt","This is not an emergency");b.type="button";b.id="dk-notem";
-   b.addEventListener("click",function(){cleared=EMKEY;draw()});u.appendChild(b);
-  } else u.appendChild(el("p","hint","You said this is not an emergency."+(chosen?"":" No case type is chosen for you; pick one below.")));
+   b.addEventListener("click",function(){cleared=EMKEY;draw();var h=$("dk-cleared");if(h)h.focus()});u.appendChild(b);
+  } else {var h=el("p","hint","You said this is not an emergency."+(chosen?"":" No case type is chosen for you; pick one below."));h.id="dk-cleared";h.tabIndex=-1;u.appendChild(h)}
  }
  function suggest(){
   var q=txt.value.trim(), top=[];
@@ -128,7 +129,7 @@ SCRIPT = r"""<script>
   }
   if(!picked&&(EM.level==="emergency"||(chosen&&URGENT[chosen])))chosen=null;
   cards.innerHTML="";
-  if(!q&&!all.value){picked=false;chosen=null;cards.appendChild(el("p","hint","Write a sentence above and the City's closest case types appear here."));return}
+  if(!q&&!all.value){picked=false;chosen=null;lastTop=["\u0000"];cards.appendChild(el("p","hint","Write a sentence above and the City's closest case types appear here."));return}
   if(all.value&&names.indexOf(all.value)<0){var pt=byName(all.value);if(pt)cards.appendChild(card(pt))}
   top.forEach(function(x){var t=byName(x.name);if(t)cards.appendChild(card(t))});
   var ca=byName(D.catch_all.name)||{name:D.catch_all.name,description:"",cases:0,depts:[]};
@@ -169,7 +170,7 @@ SCRIPT = r"""<script>
  function start(data){
   D=data;IDX=DeskMatcher.build(D.types.map(function(t){return{name:t.name,description:t.description,cases:t.cases}}));
   D.types.slice().sort(function(a,b){return a.name<b.name?-1:1}).forEach(function(t){var o=el("option",null,t.name);o.value=t.name;all.appendChild(o)});
-  all.addEventListener("change",function(){if(all.value){chosen=all.value;picked=true}else{picked=false}lastTop=[];draw()});
+  all.addEventListener("change",function(){if(all.value){chosen=all.value;picked=true}else{picked=false}lastTop=["\u0000"];draw()});
   var timer=null;txt.addEventListener("input",function(){recheck();mailbox();clearTimeout(timer);timer=setTimeout(draw,120)});
   [where,offer,nm,ph].forEach(function(x){x.addEventListener("input",mailbox)});
   $("dk-copy").addEventListener("click",function(){
