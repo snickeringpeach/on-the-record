@@ -566,5 +566,7 @@ for _rel, _d in DATASETS.items():
     _t = _f.read_text()
     if 'data-ds="1"' not in _t and "</head>" in _t:
         _f.write_text(_t.replace("</head>", _tag + "</head>", 1)); _n += 1
+import photo_gps
+photo_gps.strip(SITE)      # Dec 22 2026: no GPS position in any published photo
 fold_guard.warn_changed(HERE.resolve(), _watched)
 print(f"dataset markup on {_n} pages")
