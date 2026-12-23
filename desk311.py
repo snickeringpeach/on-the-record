@@ -67,6 +67,7 @@ STYLE = """<style>
 
 # Before any box (Dec 23 2026): the same question for everyone, before a word is read. pvd311's build311/page/first.py has the same words and numbers. The word check stays as the second net.
 # Without script the question, 911, 988 and the gas and power lines are all still here, and only the three answers are not.
+# x-otr-desk-danger-cold (Dec 23 2026): the 911 / 988 line also stays where the live page has it, right above the box; an answer scrolls the question's box to the top, so the call buttons are on a short screen; a reload or a return starts at the question, not at a restored scroll with the form hidden.
 E = lambda en, es: f'{en}<span lang="es">{es}</span>'
 ASK = ('<section class="dq" id="dq" aria-labelledby="dq-q">'
     f'<h2 id="dq-q" tabindex="-1">{E("Is anyone hurt or in danger right now?", "¿Hay alguien herido o en peligro ahora mismo?")}</h2>'
@@ -92,9 +93,9 @@ ASK_SCRIPT = r"""<script>
   $("dq-calls").hidden=s!=="yes"&&s!=="unsure";$("dq-now").hidden=$("dq-safe").hidden=s!=="yes";$("dq-like").hidden=$("dq-none").hidden=s!=="unsure";
   if(s==="yes")$("dq-now").firstChild.nodeValue="Call 911 now",$("dq-now").lastChild.textContent="Llame al 911 ahora";
   if(s){if(!shut.parentNode)document.head.appendChild(shut)}else if(shut.parentNode)shut.parentNode.removeChild(shut);
-  if(focus){var g=$("dk-what"),t=s==="ask"?$("dq-q"):s==="yes"?$("dq-now"):s==="unsure"?$("dq-like-h"):g&&g.offsetParent?$("dk-top"):$("dk-noform");if(t)t.focus({preventScroll:!!s});if(!s&&t)t.scrollIntoView({block:"center"})}
+  if(focus){var g=$("dk-what"),t=s==="ask"?$("dq-q"):s==="yes"?$("dq-now"):s==="unsure"?$("dq-like-h"):g&&g.offsetParent?$("dk-top"):$("dk-noform");if(t){t.focus({preventScroll:true});(s?$("dq"):t).scrollIntoView({block:s?"start":"center"})}}
  }
- set("ask");
+ set("ask");if(!location.hash&&"scrollRestoration" in history)history.scrollRestoration="manual";
  [["yes","yes"],["no",null],["unsure","unsure"],["safe",null],["none",null]].forEach(function(x){$("dq-"+x[0]).addEventListener("click",function(){set(x[1],true)})});
  addEventListener("DOMContentLoaded",function(){if(!location.hash&&document.activeElement===document.body)$("dq-q").focus({preventScroll:true})});
  addEventListener("pageshow",function(e){if(e.persisted)set("ask",true)});
@@ -273,6 +274,7 @@ def render(page, e, SITE, DATELINE, preview=False):
          '<noscript><p>This page needs JavaScript. You can still write to PVD311 at '
          f'<a href="mailto:{TO}">{TO}</a> or call 3-1-1.</p></noscript>',
          '<div id="dk-gated">',
+         '<p class="dk-emerg">For an emergency, call <a href="tel:911">911</a>. In crisis? <a href="tel:988">Call</a> or <a href="sms:988">text 988</a>.</p>',
          f'<p id="dk-noform" tabindex="-1">The form is opening. If it doesn&#8217;t, write to PVD311 at <a href="mailto:{TO}">{TO}</a> or call 3-1-1.</p>',
          '<div id="dk-form" style="display:none"><h2 id="dk-top" tabindex="-1" style="outline:none">Write it here</h2>',
          '<label class="f" for="dk-what">What&#8217;s wrong?</label>',
