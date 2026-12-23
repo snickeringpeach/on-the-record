@@ -144,9 +144,9 @@ def render(page, e, SITE, DATELINE):
          "Capital $2,500 (the city&#8217;s $103 million) to $89,000&#8211;114,000 (the master plan); yearly, the fee on the property&#8217;s roof and pavement",
          "Sand $18,000 per household, $8,400 per housing unit; bridges $24,000 and $11,000; yearly $968 per household from visitors"),
         ("Outside the line",
-         "75 coastal-zone parcels on 301 acres of lower ground, the Fields Point treatment plant among them. 590 flood policies citywide; behind the barrier, 329 in zone X at a median $4,120, one on a primary residence" + c("itl"),
+         "75 coastal-zone parcels on 301 acres of lower ground, the Fields Point treatment plant among them. 584 homes and other units insured citywide on May 1, 2026, under 216 federal flood policies; behind the barrier, 329 of those units in zone X, under 42 policies at a median $4,120 a year, one on a primary residence" + c("itl"),
          "The mainland waits on the Corps&#8217; Back Bay plan: walls dropped, $2.66 billion of house-lifting and floodproofing, authorized in December 2024, unfunded" + c("backbay") + ". Flood premiums run eightfold from inland Hialeah ($357&#8211;402) to the beach ($2,480&#8211;3,080)" + c("nfip_v2"),
-         "Rodanthe and north Buxton, between sand cycles: 32 houses have fallen into the sea since 2020, 20 of them since September 2025" + c("nps") + ". The county now buys one at a time ($250,000)" + c("ifp_buxton") + ". Flood premiums there run $493&#8211;669 against $11,513 of claims paid per policy" + c("nfip_v2")),
+         "Rodanthe and north Buxton, between sand cycles: 32 houses have fallen into the sea since 2020, 20 of them since September 2025" + c("nps") + ". The county now buys one at a time ($250,000)" + c("ifp_buxton") + ". Flood premiums there run $493&#8211;669 against $11,513 of claims paid per insured unit" + c("nfip_v2")),
     ]
     for r in crows:
         b.append("<tr>" + "".join(f'<td>{x}</td>' for x in r) + "</tr>")
