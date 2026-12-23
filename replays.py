@@ -25,6 +25,8 @@ replays_pages/build_frags.py reads the corrected figures from this page and stop
 Right whale and Rice's whale, Dec 22 2026 (branch whale-public): each ship at one length in every year; the fair test on every day of January-April 2023
 with two strikes at NOAA's own coordinates, 4 of 5 -> 3 of 5. Changed here: right-whale/index.html, viewer/index.html, cf.json, data.json (its lethal and
 midgap parts), field.png; rices-whale/index.html. The Dec. 21 notes keep the figures they were published with; the guard below now holds both corrections.
+Wildfire, Dec 23 2026 (branch wf-audit, after an audit of the live pages): rebuilt from ../wildfire-atlas branch wf-audit (WF_AT=5ec23b7, wildfire-maptest's
+commit) with a dated correction; the forecast page and this index corrected with it. replays_pages/build_frags.py holds the wording.
 This module writes the index at /replays/."""
 PAGES = [
     ("right-whale", "Right whale replay, 2010\u20132026",
@@ -36,7 +38,7 @@ PAGES = [
     ("rices-whale", "Rice\u2019s whale: ships over the habitat, 2023",
      "Where ships ran through the whales\u2019 100\u2013400 m depth band in 2023, weighted by how likely a strike would be to kill at each ship\u2019s speed and size, with every public sighting on top."),
     ("wildfire", "Wildfire map test",
-     "California: the federal burn-probability map, what has burned since it was made, and what the high-rated land holds. Updated Dec. 10, 2026, with tests of how fires spread from one satellite look to the next, on 782 fires in the lower 48, 140 in Alaska and 1,415 in Canada, and the day's weather; the lower-48 levels were corrected the same evening."),
+     "California: the federal burn-probability map, what has burned since it was made, and what the high-rated land holds. With tests of how fires spread from one satellite look to the next, on 782 fires in the lower 48, 140 in Alaska and 1,415 in Canada, and the day's weather; the lower-48 levels were corrected on Dec. 10, 2026, and the page again on Dec. 23, 2026."),
 ]
 
 
