@@ -299,7 +299,13 @@ rw_rope_pct = re.search(r'top 25%: (\d+)% \(chance 25\.5%', rw_t)[1]
 rw_gsl = re.search(r'top 5%: (\d+)% \(chance 5\.0%; 90% 0-31%\)', rw_t)[1]
 man_model = re.search(r'density \(survey allocation\) x boat access, B2181 .*? top 5%: ([\d.]+)%', rw_t)[1]
 man_v2 = re.search(r'habitat v2 with NHD water: density x boat access, B2197 .*? top 5%: ([\d.]+)%', rw_t)[1]
+# Dec 23 2026: each version of the manatee field beside past deaths on the same water, from the tests' own outputs
+def _mt(f):
+    m = re.search(r'NOT MET - field ([\d.]+)% vs past ([\d.]+)% of 2017-23 watercraft deaths in the top 5%', open(f'{H}/manatee-atlas/out/{f}').read()); assert m, f
+    return m.group(1), m.group(2)
+man_t1, man_t2, man_t3 = _mt('DENSITY-TEST.txt'), _mt('HABITAT2.txt'), _mt('HABITAT3.txt')
 man_past = re.search(r'habitat v2 with NHD water: past watercraft deaths through 2016 .*? top 5%: ([\d.]+)%', rw_t)[1]
+assert (man_model, (man_v2, man_past)) == (man_t1[0], man_t2)
 # Dec 21 2026: the right-whale page's fair test was corrected (7 of 8 -> 4 of 5: three of the eight strikes were humpback whales; whale-mesh
 # atlas/REBUILD-NARW17-2026-12-20.md). The count, its n and the sightings null are read from the corrected page; the build stops if they move.
 _rwn = re.search(r'fresh vessel-strike carcasses/injuries, Jan-Apr, 2012-22 \(n (\d+)\)', rw_t)
@@ -786,9 +792,9 @@ grid = [
   f'Presence within 30 km of a working recorder: {rw_gap}% of expected presence, 2010–2025 ({rw_gap23}% in 2023).',
   None),
  ('Manatee', None, 'Draft replay.',
-  f'{st("miss","model")} density × boat access: {man_model}% of watercraft deaths in its top 5%; on better water, {man_v2}%. Past deaths alone reach {man_past}%.', None, None, None),
+  f'{st("miss","model")} density × boat access: {man_model}% of watercraft deaths in its top 5%, against {man_t1[1]}% for past deaths alone. On two later maps of the water, {man_v2}% against {man_past}% and {man_t3[0]}% against {man_t3[1]}%. All three missed.', None, None, None),
  ('Rice\'s whale', None, 'Draft replay.', 'Cannot be tested: two or three known strikes, none located in the habitat.', None, None, None),
- ('Polar bear', None, 'Draft replay.', 'Cannot be tested yet: no record of deaths by place.', None, None, None),
+ ('Polar bear', None, 'Draft replay.', 'Cannot be tested yet: no public record of deaths finer than a subpopulation.', None, None, None),
 ]
 OPEN = {('Right whale', 3): 'Open: a forecast needs individual re-sightings — the request to the Consortium.',
         ('Right whale', 5): 'Built; its numbers stay off the record until a cold run.'}
@@ -883,7 +889,7 @@ CORR_F23 = ('<div class="draft"><b>Correction, Dec. 23, 2026.</b> From a check o
             f'It said seven fires escaped every way of placing sensors in the West; {WORD.get(esc_n, esc_n)} did. '
             'It said every test had its bar set before the run; a few early ones and the case tables did not. The rest are smaller: which cameras, which years, what counts as a town fire.</div>')
 CORR_M23 = ('<div class="draft"><b>Correction, Dec. 23, 2026.</b> The wildfire row gave 9.3 hours as the median wait abroad from report to the first VIIRS look. That counted Lahaina, in Hawaii, twice; '
-            f'the seven fires abroad have a median of {vi7_med:.1f} hours, and the row now gives the range. It said today\'s fire cameras see {cam_seen} of 44 town-fire origins; that is a line of sight to a 100 m smoke column, from the cameras listed on Dec. 11, 2026. It said the replay plays fires of 2021–25; it plays 2015 to Nov. 18, 2026.</div>')
+            f'the seven fires abroad have a median of {vi7_med:.1f} hours, and the row now gives the range. It said today\'s fire cameras see {cam_seen} of 44 town-fire origins; that is a line of sight to a 100 m smoke column, from the cameras listed on Dec. 11, 2026. It said the replay plays fires of 2021–25; it plays 2015 to Nov. 18, 2026. The manatee entry said the dots show what the necropsy found; they show the state\'s cause of death, and many carcasses were never fully necropsied. The manatee row gave past deaths beside one of its three tests; all three now have them. The polar bear row said there is no record of deaths by place; there is one by subpopulation. The <a href="polar-bear/">polar bear</a> and <a href="manatees/">manatee</a> replays carry their own corrections.</div>')
 STYLE = f'<style>{EXTRA}</style>'
 BYL = '<p class="byline">By <a href="https://liamfreaney.com/" rel="author">Liam Freaney</a></p>'
 def pub_method(list_html):

@@ -2,8 +2,8 @@
 
 The four pages are static bundles in static/replays/<slug>/, copied into site/ by build.py with the rest of static/. Each is the
 version that was published as a private artifact on Nov 17-18 2026, taken from its repo at that commit:
-  polar-bear   ../bear-atlas @ 9e87195        out/index.html, data.json, layers.json, v2.json, ice/*.png
-  manatees     ../manatee-atlas @ 4dfd6a0     out/index.html
+  polar-bear   ../bear-atlas @ 6dab615        out/index.html, data.json, layers.json, v2.json, ice/*.png
+  manatees     ../manatee-atlas @ 83f847f     out/public.html
   rices-whale  ../whale-mesh @ 478fb07        atlas/rice/out/index.html
   wildfire     ../wildfire-atlas @ 9a88240    out/index.html, data.json, img/*.png
 Changed for the public copy: "not for circulation" and "private" taken off the draft labels (polar-bear, wildfire); a dated
@@ -29,14 +29,16 @@ Wildfire, Dec 23 2026 (branch wf-audit, after an audit of the live pages): rebui
 commit) with a dated correction; the forecast page and this index corrected with it. replays_pages/build_frags.py holds the wording.
 Way back, Dec 23 2026: polar-bear, manatees and wildfire open with <nav id="back">, and wildfire has a fuller <title>. They are in the copies here, not in
 the atlas repos: put them back after re-copying one.
+Polar bear and manatees, Dec 23 2026 (branch bears-fix, after an audit of the live pages): both rebuilt from branch bears-fix of ../bear-atlas and
+../manatee-atlas with a dated correction each, and this index corrected with them. The manatee copy is now manatee-atlas's out/public.html.
 This module writes the index at /replays/."""
 PAGES = [
     ("right-whale", "Right whale replay, 2010\u20132026",
      "A replay of the public record along the right whale\u2019s route, 2010 to 2026, and a map made from it: where modelled whales meet ships and rope."),
     ("polar-bear", "Polar bear replay, 1979\u20132026",
      "Daily satellite sea ice over the 20 polar bear subpopulations, played forward from 1979."),
-    ("manatees", "Florida manatees: every death on record, 1974\u20132023",
-     "Each dot is a manatee carcass the state recovered, placed where it was found and coloured by what the necropsy found."),
+    ("manatees", "Florida manatees: every carcass on record, 1974\u20132023",
+     "Each dot is a manatee carcass the state recovered, placed where it was found and coloured by the state\u2019s cause of death. Many were never fully necropsied: 58% in 2021."),
     ("rices-whale", "Rice\u2019s whale: ships over the habitat, 2023",
      "Where ships ran through the whales\u2019 100\u2013400 m depth band in 2023, weighted by how likely a strike would be to kill at each ship\u2019s speed and size, with every public sighting on top."),
     ("wildfire", "Wildfire map test",
