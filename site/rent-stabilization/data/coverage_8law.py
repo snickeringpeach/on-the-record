@@ -19,8 +19,9 @@ def I(s):
 def F(x):
     try: return float(x)
     except: return 0.0
-# coverage.py counts residential UNITS, not parcels: reuse its published totals from output_v2.txt
-COV, TOT = 26165, 37703
+# coverage_v2.py counts residential UNITS, not parcels: its totals, from merged_v2.csv
+_v2 = [r for r in csv.DictReader(open("merged_v2.csv")) if r["CAMA_MATCH"] == "Y"]
+COV = sum(int(r["RENTAL_UNITS"] or 0) for r in _v2 if r["CLASS_V2"] == "covered"); TOT = sum(int(r["RENTAL_UNITS"] or 0) for r in _v2)   # read, not typed (Dec 23 2026)
 roll = [r for r in csv.DictReader(open("2025_Property_Tax_Roll_20260910.csv", encoding="utf-8-sig", errors="replace")) if r["LEVY_CODE_1"] == "8LAW"]
 cama = collections.defaultdict(list)
 for r in csv.DictReader(open("CAMA_table(CAMA2).csv", encoding="utf-8-sig", errors="replace")):

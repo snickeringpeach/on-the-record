@@ -14,14 +14,15 @@ ex = collections.Counter()
 for r in rows:
     if r["CLASS_V2"] != "covered": ex[r["CLASS_V2"]] += units(r)
 tot = cov + sum(ex.values())
-print(f"rental units {tot:,}: covered {cov:,} ({cov/tot:.1%}), exempt {sum(ex.values()):,}")
+unk = sum(v for k, v in ex.items() if k.startswith("unknown"))      # owner on HUD's list, address not: neither covered nor exempt
+print(f"rental units {tot:,}: covered {cov:,} ({cov/tot:.1%}), exempt {sum(ex.values()) - unk:,}, not settled {unk:,}")
 for k, v in ex.most_common(): print(f"   {k}: {v:,}")
 
 w = collections.defaultdict(lambda: [0, 0])
 for r in rows:
     wd = wards.ward(r["TAX_MAP"]) if hasattr(wards, "ward") else None
     if wd is None: continue
-    w[wd][0 if r["CLASS_V2"] == "covered" else 1] += units(r)
+    if not r["CLASS_V2"].startswith("unknown"): w[wd][0 if r["CLASS_V2"] == "covered" else 1] += units(r)
 for wd in sorted(w, key=lambda x: int(x)):
     c, e = w[wd]; print(f"ward {wd:>2}: covered {c:>6,} exempt {e:>6,}  exempt share {e/(c+e):.0%}")
 

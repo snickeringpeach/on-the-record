@@ -53,6 +53,7 @@ for w in out: out[w].update(rent_covered=0, rent_exempt=0)
 for r in csv.DictReader(open(P / "rent-coverage/merged_v2.csv")):
     if r["CAMA_MATCH"] != "Y": continue
     w = W.ward(r["TAX_MAP"]); u = int(float(r["RENTAL_UNITS"] or 0))
+    if r["CLASS_V2"].startswith("unknown"): continue          # Dec 23 2026: owner on HUD's list, address not: neither covered nor exempt
     if w: out[w]["rent_covered" if r["CLASS_V2"] == "covered" else "rent_exempt"] += u
 
 # --- crashes 2019-2025 with a point, freeways out (same rules as the hotspot ranking)
