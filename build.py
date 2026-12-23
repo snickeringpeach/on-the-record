@@ -380,7 +380,10 @@ def mast(slug):
 BODYCLASS = {"downtown-ledger": "potr-dl", "inside-the-line": "potr-itl", "bike-crashes": "potr-bk"}
 def fold(slug, old, src_dir=None, body_attr=""):
     src, dst, pre = HERE.parent / (src_dir or slug) / "site", SITE / slug, f"/{slug}/"
-    shutil.copytree(src, dst)
+    # Dec 22 2026: review pages that must not go out. A Dec 14 build published these three (git-ignored in inside-the-line, but so are pages that are meant to be live).
+    # Take a name off this list only on Liam's yes to publish it.
+    held = {"index-branch.html", "upper-bay-sensors"}
+    shutil.copytree(src, dst, ignore=lambda d, names: [x for x in names if x in held])
     photos = HERE.parent / slug / "data" / "photos"
     if slug == "downtown-ledger" and photos.exists():
         shutil.copytree(photos, dst / "photos", dirs_exist_ok=True)

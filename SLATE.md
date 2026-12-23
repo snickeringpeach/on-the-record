@@ -1,6 +1,8 @@
 # Slate: what runs, what's coming, what we have
 As of Oct 1 2026. Everything under **Pieces** is Claude's suggestion **[C]**: the angles, the order and the dates. The numbers are from the files named next to them.
 
+**Dec 22 2026:** a Dec 14 build did publish the three pages below; they were taken down Dec 22 on Liam's yes, and build.py's fold() now leaves them out by name.
+
 **Before any ./deploy (found Dec 8, 2:30am):** fold() copies a sibling's git-ignored files, and this repo doesn't ignore them. inside-the-line ignores its local, not-deployed branch pages (site/index-branch.html, site/replay/upper-bay-sensors/, Dec 8 2:08am and 2:11am), so a plain ./deploy would publish them. Until that chat releases or removes them, publish with a path-limited commit (git add only your own site/ paths, then push as snickeringpeach), as the rent-stabilization rings release did. For the rent pages: ./publish_rent.
 
 ## 1. Release schedule (from civic-writing/substack-posts/pushed.json)
