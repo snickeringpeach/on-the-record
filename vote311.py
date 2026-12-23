@@ -34,6 +34,14 @@ def outcome(status):
     return status if status == "Resolved" or status in CM else "Open"
 
 
+def eastern_day(stamp):
+    """The day in Providence of a UTC stamp in the case file. Until Dec 23 2026 this page cut the UTC string itself, on a `modified`
+    column that pvd_export.py had also moved 4 or 5 hours late: 833 for Feb 25 2026, not 1,013. The Eastern day is 1,013 on that file
+    and on the corrected one: nothing in this group was changed close enough to midnight for the late clock to move its day."""
+    from zoneinfo import ZoneInfo
+    return datetime.datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York")).date().isoformat() if stamp else ""
+
+
 def latest(globpat):
     return sorted((PVD / "data").glob(globpat))[-1]
 
@@ -49,7 +57,7 @@ def count():
         S.append(dict(m=r["opened"][:7], ward=w if (w and place != "city_hall_address") else "none", place=place,
                       type=r["category"].strip() or NOTYPE, out=outcome(r["status"]), status=r["status"],
                       ch=r["channel"].strip() or "(blank)", reason=bool(r["closure_reason"].strip()),
-                      dated=bool(r["closed"].strip()), mod=r["modified"][:10]))
+                      dated=bool(r["closed"].strip()), mod=eastern_day(r["modified"])))
     n = len(S)
     outc = Counter(x["out"] for x in S)
 
@@ -86,7 +94,7 @@ def count():
 
     cm = [x for x in S if x["out"] in CM]
     npc = [x for x in S if x["place"] != "placed" and x["out"] in CM]
-    assert len(npc) == 3398 and sum(1 for x in npc if x["mod"] == "2026-02-25") == 833
+    assert len(npc) == 3398 and sum(1 for x in npc if x["mod"] == "2026-02-25") == 1013
     res = [x for x in S if x["out"] == "Resolved"]
 
     def fifths(name, keep):
@@ -133,7 +141,7 @@ def count():
                             "no_reason": sum(1 for x in npc if not x["reason"]),
                             "no_point": sum(1 for x in npc if x["place"] == "no_point"),
                             "snow": sum(1 for x in npc if x["type"].startswith("Snow Plowing")),
-                            "last_modified_2026_02_25": 833},
+                            "last_modified_2026_02_25": 1013},
         "resolved": {"cases": len(res), "with_resolution_date": sum(1 for x in res if x["dated"])},
         "repeats": {k: int(t7[k]) for k in ("cases", "firsts", "repeats", "same_day_duplicates")},
         "income_fifths": t1, "channel_by_income_fifth": t3i, "channel_by_limited_english_fifth": t3l,
@@ -230,6 +238,9 @@ def render(page, e, SITE, DATELINE, preview=False):
          f'<h1>{C("Providence&#8217;s 311 Vote, Counted")}</h1>',
          f'<p class="deck">Residents filed {N(n)} reports with the City&#8217;s 311 desk in twenty months. This is the tally: what was asked, where, what the City marked done, and what it cancelled.</p>',
          '<p class="byline">By Liam Freaney · from the City of Providence&#8217;s PVD311 case export (APRA request 26-2498), 311.providenceri.gov and the Census Bureau</p>',
+         '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">'
+         + C('Correction, Dec. 23, 2026: This page said 833 of the records closed with no usable location were last changed on Feb. 25, 2026; the number is 1,013. '
+             'The City&#8217;s file already gives that time in UTC, and I had converted it to UTC a second time, which pushed that afternoon&#8217;s changes into Feb. 26.') + '</p>'
          '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">'
          + C('Correction, Dec. 8, 2026: An earlier version of this page said I did not have the records I asked the City for on Oct. 1 about unfinished reports and dropped calls. '
              'The City released one of them, its 311 site&#8217;s web analytics, on Nov. 6 (APRA request 26-2576).') + '</p>',
