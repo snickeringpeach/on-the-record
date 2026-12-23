@@ -17,7 +17,7 @@
 .dk .dk-alt{font:400 15px/22px var(--sans);margin:12px 0 0}
 .dk-emerg{font:600 14px/20px var(--sans);color:var(--record);margin:0 0 20px}
 .dk-top{position:sticky;top:0;z-index:5;background:var(--raised);border:2px solid var(--record);padding:6px 10px;margin:0 0 10px;font:600 14px/18px var(--sans);color:var(--ink)}.dk-top p{margin:0}.dk-top a{color:var(--record);white-space:nowrap}.dk-top span{display:block;font-weight:400;margin-top:2px}
-.dk textarea,.dk input,.dk select,.dk-urgent,.dk-card{scroll-margin-top:100px}
+.dk textarea,.dk input,.dk select,.dk button,.dk a,.dk label,.dk-urgent,.dk-card{scroll-margin-top:var(--dk-top,140px)}
 .dk-urgent{border:2px solid var(--record);background:var(--raised);padding:12px 14px;margin:14px 0 4px}
 .dk-urgent p{font:600 16px/23px var(--sans);color:var(--ink);margin:0 0 8px}
 .dk-urgent.hot p:first-child{color:var(--record)}
@@ -66,6 +66,9 @@
   if(s){if(!shut.parentNode)document.head.appendChild(shut)}else if(shut.parentNode)shut.parentNode.removeChild(shut);
   if(focus){var g=$("dk-what"),t=s==="ask"?$("dq-q"):s==="yes"?$("dq-now"):s==="unsure"?$("dq-like-h"):g&&g.offsetParent?$("dk-top"):$("dk-noform");if(t){t.focus({preventScroll:true});(s?$("dq"):t).scrollIntoView({block:s?"start":"center"})}}
  }
+ // the line over the form is as tall as its words make it (54 px on a desk, 126 at 320 px, more with big text): what the keyboard moves to stops below it, not under it
+ function room(){var b=$("dk-top911");if(b&&b.offsetHeight)document.documentElement.style.setProperty("--dk-top",(b.offsetHeight+12)+"px")}
+ addEventListener("resize",room);addEventListener("DOMContentLoaded",function(){room();if(window.ResizeObserver&&$("dk-top911"))new ResizeObserver(room).observe($("dk-top911"))});
  set("ask");if(!location.hash&&"scrollRestoration" in history)history.scrollRestoration="manual";
  [["yes","yes"],["no",null],["unsure","unsure"],["safe",null],["none",null]].forEach(function(x){$("dq-"+x[0]).addEventListener("click",function(){set(x[1],true)})});
  addEventListener("DOMContentLoaded",function(){if(!location.hash&&document.activeElement===document.body)$("dq-q").focus({preventScroll:true})});
