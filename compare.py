@@ -82,7 +82,7 @@ def render(page, e, SITE, DATELINE):
 
     b = [f'<main><div class="dateline">{DATELINE}</div>', offroll.CORRECTION_BOSTON,
          '<h1>What Colleges and Hospitals Pay on Their Exempt Property, in Providence and in Boston</h1>',
-         f'<p class="deck">For every $1,000 of exempt property on the 2026 tax roll, the {W(P["n"])} Providence colleges and hospitals paid the City {D(P["per"])} in cash in fiscal 2026, the same as a year earlier. Boston&#8217;s {B["n"]} PILOT institutions paid Boston {D(B["per"])} in fiscal 2025, the latest year Boston has published. Boston also credits community programs against what it asks; counted that way, its figure is {D(B["per_cr"])}.</p>',
+         f'<p class="deck">For every $1,000 of exempt property on the 2026 tax roll, the {W(P["n"])} Providence colleges and hospitals paid the City {D(P["per"])} in cash in fiscal 2026, against {D(per25)} a year earlier. Boston&#8217;s {B["n"]} PILOT institutions paid Boston {D(B["per"])} in fiscal 2025. Boston also credits community programs against what it asks; counted that way, its figure is {D(B["per_cr"])}.</p>',
          '<p class="byline">From both cities&#8217; tax rolls, Providence&#8217;s payment agreements and Boston&#8217;s PILOT recap</p>', offroll.YEAR,
          '<div class="big">'
          f'<div><b>{D(P["per"])}</b><span>cash per $1,000 of exempt property, Providence, {P["n"]} institutions, fiscal 2026; {D(per25)} in fiscal 2025</span></div>'
