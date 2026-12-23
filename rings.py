@@ -48,7 +48,7 @@ body.potr-rr{--bg:var(--potr-paper);--ink:var(--potr-ink);--mute:var(--potr-mute
 # Corrections go at the top, dated (site rule). The source page (rent-coverage/rings/site/index.html) carries the corrected text.
 CORRECTION = ('<div class=correction><p><b>Correction, Dec. 23, 2026.</b> <a href="../">The count this page is built on</a> misread the federal list of assisted housing. '
               'The vetoed text would cover 26,030 rental homes, not 26,165, and Ring 1 would hold 27,736, not 27,871. The ward shares and the tax figures move with it: ward 14&#8217;s exempt share is 26%, not 22%; '
-              'no other share on the page moves by more than a point.</p></div>'
+              'no other share on the page moves by more than a point. Ring 3 also said a 6&#8211;7% drop in values would shift $6.5&#8211;7.5M a year onto other taxpayers. That is about what would come off covered parcels&#8217; bills; about $4.6&#8211;5.3M would land on everyone else.</p></div>'
               '<div class=correction><p><b>Correction, Dec. 21, 2026.</b> This page first said Northeast consumer prices rose 33% by 2026, beside '
               'the flat 4%&#8217;s +54% from 2015 to 2026. The 33% is the change from 2014 to 2025. From 2015 to 2026, through November, it is 38% '
               '(<a href="https://data.bls.gov/timeseries/CUUR0100SA0">Bureau of Labor Statistics</a>).</p></div>'

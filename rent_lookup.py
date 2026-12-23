@@ -19,17 +19,19 @@ CODES = {  # CLASS_V2 -> short code shown by the page
 
 # What the page prints for each code; lookup.json carries the same words, so a copied or downloaded answer says it too (Dec 23 2026).
 IFLAW = "Would be exempt, under the vetoed text: "
+MAYBE = "May be exempt, under the vetoed text: "          # the record is a matched name, or the assessor's year
 NONE = " That text is not in force."
 PROG = " That text is not in force. A housing program may still limit the rent here."
 ANSWERS = {
     "C": ["Would be covered, under the vetoed text", "If that text became law, its rent limits would apply to the rented units in this building. It is not in force, and no citywide limit applies today."],
     "OO": [IFLAW + "owner lives here, 1 to 4 units", "13-78(n). The City codes this parcel owner-occupied." + NONE],
-    "SP": [IFLAW + "small landlord’s second building", "13-78(n). Owner holds no more than two parcels and lives in one (matched by name)." + NONE],
-    "NC": [IFLAW + "new construction", "13-78(m). The Assessor dates the building 2022 or later." + NONE],
+    "SP": [MAYBE + "small landlord’s second building", "13-78(n). Owner holds no more than two parcels and lives in one (matched by name)." + NONE],
+    "NC": [MAYBE + "new construction", "13-78(m). The Assessor dates the building 2022 or later. New buildings in a student overlay district would not be exempt; this page does not check for that." + NONE],
     "HUD": [IFLAW + "federally assisted housing", "13-78(j). The building is on HUD’s list of assisted housing." + PROG],
     "HU": ["Unknown: this may be federally assisted housing", "Its owner is on HUD’s list of assisted housing, at a different address, and the records do not settle whether this building is part of it. If it is, the vetoed text would exempt it; if not, it would be covered." + PROG],
     "8L": [IFLAW + "deed-restricted affordable (8 Law)", "13-78(i). Taxed under the state’s affordable-housing rule." + PROG],
     "NM": ["Not screened", "A residential parcel the Assessor’s database doesn’t match, usually a condominium unit. Check the unit count and the vetoed text directly."],
+    "Z": ["Not screened", "The Assessor’s record shows no homes on this parcel, so there is nothing here to apply the vetoed text to. If people rent here, the record is out of date."],
     "X": ["Not counted here", "The City taxes this parcel as commercial, exempt or vacant. Apartments in a mixed-use building aren’t screened."],
 }
 
@@ -47,6 +49,7 @@ def build(src_roll):
         if c:
             code = CODES[c["CLASS_V2"]]          # a class this page does not know stops the build
             u, y, d = c["ResidentialUnits"], c["YearBuilt"], c["SHORT_DESC"]
+            if code == "C" and int(u or 0) == 0: code = "Z"          # a residential levy code, no homes on record
         else:
             code = "8L" if levy == "8LAW" else "X"
             u = y = d = ""
@@ -66,8 +69,9 @@ BODY = """<main>{notice}<div class="dateline">{dateline}</div>
 <li>The 2025 property tax roll (City open data, dataset 6ub4-iebe) for the address and the City&#8217;s owner-occupancy code; the Assessor&#8217;s parcel database for unit count and year built; HUD&#8217;s Multifamily database for federally assisted housing.</li>
 <li>Buildings with federal or state rent subsidies are only partly identified here. If your rent is set by a housing program, treat this answer as unknown.</li>
 <li>Owner-occupied buildings of 1 to 4 units would be exempt (13-78(n)); so would a small landlord&#8217;s second building of 1 to 4 units, matched on owner name, so that test is approximate.</li>
-<li>New construction: buildings the Assessor dates 2022 or later are treated as exempt (13-78(m)), assuming a 2027 effective date. Year built is the database&#8217;s weakest field.</li>
-<li>Not screened: condominiums the parcel database doesn&#8217;t match, apartments in commercial or mixed-use buildings, and state-subsidized buildings other than 8 Law.</li>
+<li>These answers use the City&#8217;s 2025 tax roll. Owners and occupancy change: on the 2026 roll about 1,800 of these parcels switched between owner-occupied and not.</li>
+<li>New construction: buildings the Assessor dates 2022 or later may be exempt (13-78(m)), assuming a 2027 effective date. Year built is the database&#8217;s weakest field.</li>
+<li>Not screened: condominiums the parcel database doesn&#8217;t match, apartments in commercial or mixed-use buildings, state-subsidized buildings other than 8 Law, and parcels with no homes on the Assessor&#8217;s record. Some addresses hold more than one parcel, each with its own answer.</li>
 </ul>
 <p class="cite">This is an estimate for a first look, not a legal determination; the ordinance&#8217;s text and the City decide. <a href="../">The full count</a> &#183; <a href="lookup.json">the data behind this page (JSON)</a>.</p>
 </main>
@@ -81,7 +85,7 @@ BODY = """<main>{notice}<div class="dateline">{dateline}</div>
 (function(){{
 var V={{}};
 function norm(a){{a=(a||"").toUpperCase().replace(/[^0-9A-Z ]/g," ");
- a=a.replace(/\\bSTREET\\b/g,"ST").replace(/\\bAVENUE\\b/g,"AVE").replace(/\\bROAD\\b/g,"RD").replace(/\\bPLACE\\b/g,"PL").replace(/\\bBOULEVARD\\b/g,"BLVD").replace(/\\bDRIVE\\b/g,"DR");
+ a=a.replace(/\\bSTREET\\b/g,"ST").replace(/\\bAVENUE\\b/g,"AVE").replace(/\\bROAD\\b/g,"RD").replace(/\\bPLACE\\b/g,"PL").replace(/\\bBOULEVARD\\b/g,"BLVD").replace(/\\bDRIVE\\b/g,"DR").replace(/\\bCOURT\\b/g,"CT").replace(/\\bLANE\\b/g,"LN").replace(/\\bTERRACE\\b/g,"TER").replace(/\\bSQUARE\\b/g,"SQ").replace(/\\bPARKWAY\\b/g,"PKWY");
  return a.replace(/\\s+/g," ").trim();}}
 var D=null,N=null,q=document.getElementById("q"),out=document.getElementById("out");
 function esc(s){{return String(s).replace(/[&<>"]/g,function(c){{return {{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}}[c]}})}}
@@ -105,7 +109,8 @@ q.addEventListener("input",show);
 
 CORRECTION = ("This page did not say that the ordinance was vetoed on April 17, 2026, and is not in force. It now does, in every answer. It also called five federally assisted "
     "buildings covered: 100 Glasgow St., 10 Vicksburg St., 20 Bissell St., 24 Tecumseh St. and 36 Parkis Ave. The vetoed text would exempt them. It called 245 Washington Ave. exempt; that text would cover it. "
-    "And it called 827 and 885 Admiral St., 8 Evans St. and 63 Burnett St. covered, where the records do not settle it; those now say unknown, as does 99 Stewart St.")
+    "And it called 827 and 885 Admiral St., 8 Evans St. and 63 Burnett St. covered, where the records do not settle it; those now say unknown, as does 99 Stewart St. "
+    "Where the only record is a matched owner name or the Assessor’s construction year, the answer now says may be exempt, not exempt.")
 
 
 def render(page, SITE, DATELINE, src_roll):
