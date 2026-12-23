@@ -5,7 +5,7 @@
   const fmt = n => n.toLocaleString("en-US");
   const $ = id => document.getElementById(id);
 
-  const res = await fetch("data/crashes.json");
+  const res = await fetch("data/crashes.json?v=1223a");
   const { meta, cols, dict } = await res.json();
   const N = meta.n;
 
@@ -136,6 +136,7 @@
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   function when(r) {
     const y = Math.floor(r.date / 10000), m = Math.floor(r.date / 100) % 100, d = r.date % 100;
+    if (!d) return `${MONTHS[m - 1]} ${y}`; // someone died or was badly hurt: the file holds month and year only
     let s = `${MONTHS[m - 1]} ${d}, ${y}`;
     if (r.time >= 0) {
       const h = Math.floor(r.time / 100), mi = r.time % 100;

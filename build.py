@@ -326,6 +326,11 @@ import apartments
 if apartments.RELEASE or os.environ.get("APT_PREVIEW"):
     APZ = apartments.render(page, e, SITE, DATELINE)
 # Bike crashes: built in ../ri-bike-crashes (pipeline/build_from_373.py), folded below.
+# Dec 23 2026: the build stops if that file carries a report number, a day or time on a fatal or serious-injury crash, or a house
+# number, or if ../ri-bike-crashes is older than its check (merge its branch bike-wards into local master).
+import sys; sys.path.insert(0, str(HERE.parent / "ri-bike-crashes" / "pipeline"))
+import check_public
+check_public.check(HERE.parent / "ri-bike-crashes" / "site" / "data" / "crashes.json")
 _bk = json.load(open(HERE.parent / "ri-bike-crashes" / "site" / "data" / "crashes.json"))
 _mo = ["January","February","March","April","May","June","July","August","September","October","November","December"]
 BZ = {"n": _bk["meta"]["n"], "y0": _bk["meta"]["first"][:4],
