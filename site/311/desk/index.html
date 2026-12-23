@@ -80,12 +80,12 @@
   catch(e){LANG=null;return{level:"unsure",categories:[],why:["the check is not available"]}}
  }
  function emlines(){
-  try{return DeskEmergency.lines(EM,LANG)}
+  try{return DeskEmergency.lines(held()?EM:Object.assign({},EM,{denied:null}),LANG)}   // "you wrote that there is no fire ... press" goes once it is pressed
   catch(e){return["If this is an emergency (fire, a gas smell, a downed wire, someone hurt or in danger), call 911 first."]}
  }
  function held(){return EM.level==="emergency"&&cleared!==EMKEY}
  function recheck(){
-  var k;EM=emcheck();k=EM.level+":"+EM.categories.join("+");
+  var k;EM=emcheck();k=EM.level+":"+EM.categories.join("+")+(EM.denied?":denied":"");   // said not to be so, then said to be so: held afresh
   if(k!==EMKEY){EMKEY=k;cleared="";lastTop=["\u0000"]}   // a new finding is held afresh, and the match is drawn again
   urgent();
  }
