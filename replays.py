@@ -31,6 +31,8 @@ Way back, Dec 23 2026: polar-bear, manatees and wildfire open with <nav id="back
 the atlas repos: put them back after re-copying one.
 Polar bear and manatees, Dec 23 2026 (branch bears-fix, after an audit of the live pages): both rebuilt from branch bears-fix of ../bear-atlas and
 ../manatee-atlas with a dated correction each, and this index corrected with them. The manatee copy is now manatee-atlas's out/public.html.
+Wildfire, Dec 23 2026, second time (branch wf-doubles, on wf-audit): fires counted twice taken out of the counts on all three pages, one dated notice each. The
+map page from ../wildfire-atlas branch wf-doubles; the counts from ../plan/cold65/doubles-page/COUNT.json. The frozen test files are as they were.
 This module writes the index at /replays/."""
 PAGES = [
     ("right-whale", "Right whale replay, 2010\u20132026",
