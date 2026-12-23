@@ -217,7 +217,7 @@ def render(page, e, SITE, DATELINE, preview=False):
          # 1-800-640-1595 or 911 for gas (rienergy.com/Contact-Us, riema.ri.gov/resources/power-outage-maps, read Dec 21 2026)
          '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Dec. 21, 2026: For a smell of gas, this page repeated the phone number in the City&#8217;s description of that case type, '
          '(855) 743-1102. Rhode Island Energy <a href="https://riema.ri.gov/resources/power-outage-maps">lists that number for power outages</a>. For gas, leave, then call 911 or 1-800-640-1595.</p>',
-         '<p class="dk-emerg">For an emergency, call 911.</p>',
+         '<p class="dk-emerg">For an emergency, call <a href="tel:911">911</a>. In crisis? <a href="tel:988">Call</a> or <a href="sms:988">text 988</a>.</p>',
          '<noscript><p>This page needs JavaScript. You can still write to PVD311 at '
          f'<a href="mailto:{TO}">{TO}</a> or call 3-1-1.</p></noscript>',
          '<div id="dk-form" style="display:none">',
