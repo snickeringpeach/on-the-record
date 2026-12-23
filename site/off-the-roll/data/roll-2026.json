@@ -338,7 +338,27 @@
   "billed_2026": 13383397,
   "new": 8,
   "new_billed_2026": 340239,
-  "left": 0
+  "left": 0,
+  "new_billed_2025": 532836,
+  "bills_rose": 513,
+  "bills_fell": 76,
+  "same_assessment": 620
+ },
+ "risd_holdings": {
+  "2025": {
+   "parcels": 3,
+   "billed": 252574
+  },
+  "2026": {
+   "parcels": 3,
+   "billed": 252574
+  }
+ },
+ "scheduled_fiscal_2027": {
+  "Brown University": 10385631,
+  "RISD": 636725,
+  "Providence College": 769376,
+  "Johnson & Wales": 636725
  },
  "chartercare": {
   "parcels": 30,
@@ -461,12 +481,32 @@
      "rental2_5_saves": 944
     }
    ]
+  },
+  "colleges_matched_years": {
+   "2025": {
+    "regime": "Colleges and hospitals, after their payments and the state's 27% (modeled)",
+    "forgone": 86319014,
+    "share_of_levy": 0.245,
+    "homestead_saves": 620,
+    "rental2_5_saves": 1505
+   },
+   "2026": {
+    "regime": "Colleges and hospitals, after their payments and the state's 27% (modeled)",
+    "forgone": 88891599,
+    "share_of_levy": 0.252,
+    "homestead_saves": 632,
+    "rental2_5_saves": 1545
+   }
   }
  },
  "building_corporation_exempt": 38499700,
  "eddy_350": {
   "ordinance_payment": 434064,
   "billed_2025": 434064,
-  "billed_2026": 0
+  "billed_2026": 0,
+  "owners_2026": [
+   "CV SOUTH STREET"
+  ],
+  "exempt_over_assessed_2026": 24329195
  }
 }
