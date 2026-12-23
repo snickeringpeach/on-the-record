@@ -753,7 +753,7 @@ def fig_federal():
 
 def fig_clock():
     names = dict(abroad)
-    rows = [(f'Lower 48, {nG} town fires (median)', go_med_min / 60, vi_med, None)]
+    rows = [(f'Lower 48, {nG} town fires (median)', go_med_min / 60, vi_med_g, None)]
     for k in ['CL-LT', 'US-LP', 'US-LA', 'GR-VA', 'AU-WO', 'AU-RS', 'GR-MT', 'CA-JS', 'PT-PG']:
         note = f'GOES: no flag in {la_scans} scans' if k == 'US-LA' else (None if k in goes_ab else 'GOES not run')
         rows.append((names[k], goes_ab.get(k), None if k == 'US-LA' else vi[k], note))
@@ -805,6 +805,10 @@ w_ps, w_mp, w_h1, w_l1, w_u1, w_h2, w_l2, w_u2 = [int(x.replace(',', '')) for x 
 _l20 = [_m(x) for x in one(r'New: "\((\+0\.065), 95% interval (\u22120\.012) to (\+0\.143)\)"')]; assert near_(_l20[0], _dj['loyo']['inFG'][1]) and near_(_l20[0], cs_['no2020']) and _dj['loyo']['inFG'][0] == lo_min_y
 ag_w, ag_g, ag_n, ag_d, ag_dl, ag_dh, ag_zl, ag_zh = one(r'\*\*without Norrbom and Glade\*\* \| \*\*(\d+) / (\d+) of (\d+)\*\* \(frozen 109 / 85\) \| \*\*(-[\d.]+) \[(-[\d.]+), (-[\d.]+)\]\*\* \| \[(-[\d.]+), (-[\d.]+)\]', AGC); assert int(ag_n) == nS
 ag_two = int(one(r'ranking 82 of the 238 .{0,60}?, or (\d+) with the gust over two days', AGC)[0])
+# Dec 23 2026 (x-wf-scar-page): the chart's first row sets GOES beside VIIRS on the same fires, the nG that GOES files could time; vi_med is the median of all nW
+_drop = {d['main_reading_drops'].upper() for d in __import__('csv').DictReader(PLANF('window-doubles/DOUBLES.csv').splitlines()) if d['grade'] == 'PROVED'}
+_v64 = sorted(f['V_minus_disc_h'] for f in json.loads(HEADF('x-spread-goes/goes.json'))['fires'] if f['set'] == 'CATASTROPHE' and f['timed'] and f['id'].upper() not in _drop); assert len(_v64) == nG
+vi_med_g = __import__('statistics').median(_v64); assert f'{vi_med_g:.1f}' == f'{cb["med"][0]:.1f}'
 NEW = dict(vi_med=cb['med'][0], go_med_min=cg['town']['med_min'], go_before=cg['town']['before'], go_blind=cg['town']['share'], go_blind_n=cg['town']['late'], go_blind_of=cg['town']['of'], gc_n=cc['missed'], gc_cl=cc['clear'], tc_missed=cc['town_missed'], tc_clear=cc['town_clear'], tc_cloud=cc['town_cloud'],
     alc_silent=ca_['codes6'], alc_none72=ca_['codes72'], al_silent6=ca_['words6'], al_none72=ca_['words72'], sl_any=ca_['any'], sl_fire=ca_['fire'], sl_f1=ca_['early'][0], sl_n1=ca_['early'][1], sl_f2=ca_['late'][0], sl_n2=ca_['late'][1], sl2_local=ca_['local'], sl2_floc=ca_['local_fire'],
     hc_n=ca_['homes'], hc_med=ca_['homes_min'] / 60, hc_sub1=ca_['homes_hour'], hc_lead=ca_['homes_alert'], hc_first=ca_['homes_first'],
@@ -946,6 +950,7 @@ CORR_F23D = ('<div class="draft"><b>Correction, Dec. 23, 2026.</b> Some fires we
              f'And whether town fires show about twice the detections of other large fires when first seen: the count is the same, but its range now reaches no difference. '
              'Two rows still carry a total for the whole August Complex, from different days: Doe, 392, and Hopkins (Elkhorn in the second list), 871. No report showed more than 881 for the complex, so some loss is still on both rows. No report splits it between them, and both stay in the counts. '
              f'The gust ranking and the Red Flag Warnings were also compared at some wrong start points. For two of the {nS} the fire record held a different fire of the same name; for three more its point was 22 to 142 kilometers from the agencies\' own. At the agencies\' points the warnings held {ag_w} and the ranking {ag_g}, where the record\'s own points give {cs_["warn"]:.0f} and {cs_["gust"]:.0f}; the warning still holds more. '
+             f'The chart of first looks gave {cb["med"][0]:.2f} hours to VIIRS for {nG} town fires. That is the median of all {nW}; the {nG} that GOES files could time have {vi_med_g:.2f}, and the chart now gives that. '
              'The text now gives the new counts. Older notices and the test list keep the numbers they were run with.</div>')
 CORR_M23D = ('<div class="draft"><b>Correction, Dec. 23, 2026.</b> The wildfire row counted some fires twice, once alone and once inside a complex of fires. '
              f'With the doubles out there are {nW} town fires in the West and {nC} in California, not 69 and 44, and {nT} on the list behind the ground-day ranking, not 62. '
