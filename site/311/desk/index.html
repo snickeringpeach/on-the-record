@@ -105,9 +105,18 @@
    b.addEventListener("click",function(){cleared=EMKEY;draw();var h=$("dk-cleared");if(h)h.focus()});u.appendChild(b);
   } else {var h=el("p","hint","You said this is not an emergency."+(chosen?"":" No case type is chosen for you; pick one below."));h.id="dk-cleared";h.tabIndex=-1;u.appendChild(h)}
  }
+ // A broken sidewalk or curb is not a broken water pipe: "broken" is the one word they share. Of 698 sidewalk panel cases in the City's record since March 2025, DPW Highway has 591 and Providence Water 3.
+ // The two lists are pvd311's (build311/reader.py, paving). Any word for water leaves the match alone.
+ var PAVED=/\b(?:sid(?:e ?)?walks?|curb(?:s|ing|stone\w*)?|kerb|concrete|cement|pavement|pavers?|bricks?|walkway)\b/i;
+ var WET=/\b(?:water|pipes?|leak\w*|hydrants?|mains?|gush\w*|spray\w*|spew\w*|flood\w*|flow\w*|geyser|sewer\w*|sewage|drains?|meter)\b/i;
+ function paving(q,top){
+  var s="Sidewalk Panel Request";
+  if(!top.length||top[0].name!=="Broken Water Pipe or Water Leaks"||!PAVED.test(q)||WET.test(q)||!byName(s))return top;
+  return[{name:s,score:top[0].score}].concat(top.filter(function(x){return x.name!==s})).slice(0,3);
+ }
  function suggest(){
   var q=txt.value.trim(), top=[];
-  if(q.split(/\s+/).length>=2){top=DeskMatcher.rank(IDX,q).filter(function(x){return x.score>0}).slice(0,3)}
+  if(q.split(/\s+/).length>=2){top=DeskMatcher.rank(IDX,q).filter(function(x){return x.score>0}).slice(0,3);top=paving(q,top)}
   var names=top.map(function(x){return x.name});
   if(names.join("|")!==lastTop.join("|")){
    lastTop=names;
