@@ -137,6 +137,7 @@ def check_site(site):
     otr = site / "off-the-roll"
     old = {"off-the-roll/index.html": ["34 parcels held by 14", "levied on everyone else", "a quarter from Oct. 1", "RISD&#8217;s parcels carry no", "$19.0M", "about $1 million a year"],
            "off-the-roll/terms/index.html": ["$33.9 million", "$231.6M", "about $1 million a year", "other 65"],
+           "cliffs/index.html": ["$24.9 million", "pays $500,000 a year"],
            "coming-up/index.html": ["ID=16186", "ID=16187", "second back-tax installment", "own schedule, not a date", "about $1 million a year"]}
     for p, texts in old.items():
         t = (site / p).read_text().split("</p>", 1)[1]          # the correction itself may quote what was wrong

@@ -2,11 +2,13 @@
 From ../who-pays/cliffs/EVENTS.md, each line checked against its record before it went on the page.
 Called from build.py: cliffs.render(page, e, SITE, DATELINE). Not published until Liam says deploy.
 Left out on purpose: EVENTS.md's [C] readings (that the stages stack, which stage is 'the real cliff'),
-and its own computed $26.8M mall bill (the page uses RI Current's published $24.9M).
+and its own computed $26.8M mall bill. The full bill is the 2025 roll's: $730.8M at $29.20, $21.3M (Dec 23 2026; it had been
+Rhode Island Current's $24.9M, which no rate on the roll gives).
 Corrected Dec 23 2026 (x-otr-cliffs-2028). The agreements ending in 2028 and 2030 are data/tsa-ends.json, from the Auditor's
 fiscal 2026 report. ends() stops the build if that list and the years typed from the same report in ../untaxed disagree. Do not
 read ../untaxed/data/tsa-terms.csv here: it is the older, fiscal 2025 report, which still has 122 Fountain Street running to 2028."""
 import csv, json, pathlib
+import offroll   # the mall's payment, one figure for the whole site
 U = pathlib.Path(__file__).parent.parent / "untaxed" / "data"
 ENDS = pathlib.Path(__file__).parent / "data" / "tsa-ends.json"
 WORD = dict(enumerate("zero one two three four five six seven eight nine".split()))
@@ -36,7 +38,7 @@ def render(page, e, SITE, DATELINE):
     M = lambda x: f"${x/1e6:,.1f} million" if x >= 1e6 else f"${x:,.0f}"
     # The correction's figures are the ones it was published with, Dec 23 2026: typed, so a later change to the data cannot rewrite it.
     b = ['<main><div class="dateline">PROVIDENCE · OCT. 8, 2026</div>',
-         '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Dec. 23, 2026: This page said four tax-stabilization agreements end in 2028 and twenty end in fiscal 2030. Those years came from the City Internal Auditor&#8217;s tables, which often stop before the agreement itself does. A first version of this correction, posted earlier the same day, repeated the mistake with the Auditor&#8217;s newer report. The page now labels the Auditor&#8217;s years as the Auditor&#8217;s and says where an ordinance differs. One agreement listed here, at 122 Fountain Street, had its final year in 2025, by the Auditor&#8217;s newer report. This page also put the drop in Brown&#8217;s own payment in fiscal 2028; its agreement dates it July 1, 2028, which is fiscal 2029.</p>',
+         '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Dec. 23, 2026: This page said four tax-stabilization agreements end in 2028 and twenty end in fiscal 2030. Those years came from the City Internal Auditor&#8217;s tables, which often stop before the agreement itself does. A first version of this correction, posted earlier the same day, repeated the mistake with the Auditor&#8217;s newer report. The page now labels the Auditor&#8217;s years as the Auditor&#8217;s and says where an ordinance differs. One agreement listed here, at 122 Fountain Street, had its final year in 2025, by the Auditor&#8217;s newer report. This page also put the drop in Brown&#8217;s own payment in fiscal 2028; its agreement dates it July 1, 2028, which is fiscal 2029. And it gave the mall&#8217;s payment as $500,000 a year and its full bill as $24.9 million, from press reports; by the City&#8217;s receipts and tax roll they are about $1.2 million and $21.3 million.</p>',
          '<h1>2028: The Mall Agreement Ends, Every Assessment Resets, and Two Institutional Payments Change</h1>',
          '<p class="deck">The events that change who pays for Providence arrive on dates, not on a smooth curve. This page lists them by stage, starting with the nearest. Each line names its record.</p>',
          '<p class="byline">By Liam Freaney · from the City&#8217;s agreements, the Internal Auditor&#8217;s tax-stabilization report, state law and published reporting</p>',
@@ -44,8 +46,8 @@ def render(page, e, SITE, DATELINE):
          '<div class="tablewrap"><table><tr><th>What</th><th>When</th><th>What it moves</th><th>Record</th></tr>']
     rows = [
         ("Providence Place&#8217;s tax agreement ends", "2028",
-         "The 30-year agreement expires. The mall pays $500,000 a year in City property tax; at fiscal 2026 commercial rates its $730.8 million assessment would bill about $24.9 million. It sold this year for $133 million; the buyer&#8217;s bid did not depend on a new tax deal.",
-         '<a href="https://rhodeislandcurrent.com/2026/04/30/providence-place-in-line-for-a-makeover-under-133m-sale-and-maybe-a-costco/">Rhode Island Current, Apr. 30, 2026</a>'),
+         f"The 30-year agreement expires. The mall pays the City {offroll.MALL_TEXT} under it: $500,000, and a second payment that was $682,562 in June 2026. At the 2025 roll&#8217;s commercial rate, $29.20 per $1,000, its $730.8 million assessment would be billed $21.3 million. It sold this year for $133 million; the buyer&#8217;s bid did not depend on a new tax deal.",
+         '<a href="https://rhodeislandcurrent.com/2026/04/30/providence-place-in-line-for-a-makeover-under-133m-sale-and-maybe-a-costco/">Rhode Island Current, Apr. 30, 2026</a>; City receipts, records request 26-2544; 2025 tax roll'),
         ("Citywide revaluation", "Values as of Dec. 31, 2027; likely first billed in fiscal 2029",
          "Every assessment resets, the mall&#8217;s included. The City contracted Vision Government Solutions for the full revaluation at $2,044,000.",
          '<a href="https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=15735">Board of Contract and Supply, Oct. 5, 2026, item #53977</a>'),
