@@ -28,7 +28,7 @@
   {"address": "Matilda Pines", "lots": "75-297", "page": 75},
   {"address": "381 Wickenden Street", "lots": "18-283", "page": 99},
   {"address": "241 Pocasset Avenue", "lots": "109-202", "page": 101},
-  {"address": "161 Gano Street", "lots": "14-603", "page": 103},
+  {"address": "161 Gano Street", "lots": "14-603", "page": 103, "ordinance_end": 2034, "ordinance": "City Council minutes, Jan 16 2025, section 2.2: tax years 2025-2034"},
   {"address": "80 Smith Street Admin", "lots": "4-262", "page": 135},
   {"address": "5 Exchange Street", "lots": "19-120", "page": 137}
 ]

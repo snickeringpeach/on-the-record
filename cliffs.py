@@ -34,11 +34,12 @@ def render(page, e, SITE, DATELINE):
     col = {r["fy"]: r for r in json.load(open(U / "college-schedule.json"))["rows"]}
     T = json.load(open(ENDS))
     tsa, t30 = ends(T, U / "tsa-terms-fy2026.csv")
+    t30 = [r for r in t30 if r.get("ordinance_end", 2030) == 2030]   # the Auditor's table for 161 Gano is a copy of another; its ordinance governs
     ab = sum(r["abated_2024"] for r in tsa)
     M = lambda x: f"${x/1e6:,.1f} million" if x >= 1e6 else f"${x:,.0f}"
     # The correction's figures are the ones it was published with, Dec 23 2026: typed, so a later change to the data cannot rewrite it.
     b = ['<main><div class="dateline">PROVIDENCE · OCT. 8, 2026</div>',
-         '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Dec. 23, 2026: This page said four tax-stabilization agreements end in 2028, abated $1.9 million in tax year 2024, and twenty end in fiscal 2030. The City Internal Auditor&#8217;s fiscal 2026 report lists five that end in 2028, abated $3.3 million that year (350 Eddy Street and 25 Holden Street were missing here; 122 Fountain Street, listed here, had its final year in 2025), and 22 that end in tax year 2030. This page also put the drop in Brown&#8217;s own payment in fiscal 2028; its agreement dates it July 1, 2028, which is fiscal 2029.</p>',
+         '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Dec. 23, 2026: This page said four tax-stabilization agreements end in 2028, abated $1.9 million in tax year 2024, and twenty end in fiscal 2030. The City Internal Auditor&#8217;s fiscal 2026 report lists five that end in 2028, abated $3.3 million that year (350 Eddy Street and 25 Holden Street were missing here; 122 Fountain Street, listed here, had its final year in 2025), and 22 that end in tax year 2030. One of those, 161 Gano Street, runs through 2034 under its ordinance, so the count here is 21. This page also put the drop in Brown&#8217;s own payment in fiscal 2028; its agreement dates it July 1, 2028, which is fiscal 2029.</p>',
          '<h1>2028: The Mall Agreement Ends, Every Assessment Resets, and Two Institutional Payments Change</h1>',
          '<p class="deck">The events that change who pays for Providence arrive on dates, not on a smooth curve. This page lists them by stage, starting with the nearest. Each line names its record.</p>',
          '<p class="byline">By Liam Freaney · from the City&#8217;s agreements, the Internal Auditor&#8217;s tax-stabilization report, state law and published reporting</p>',
@@ -64,7 +65,7 @@ def render(page, e, SITE, DATELINE):
     for w, t, m, s in rows:
         b.append(f"<tr><td><b>{w}</b></td><td>{t}</td><td>{m}</td><td>{s}</td></tr>")
     b.append("</table></div>")
-    b.append('<p class="cite">Tax-year 2024 dollars for the tax-stabilization agreements, at 2024 rates, before the revaluation. An agreement&#8217;s end year is the last year the Auditor&#8217;s table lists for it, not yet checked against each ordinance. Two of the tables that end in 2030 may be misprinted: 381 Wickenden Street&#8217;s lists 2030 twice, and 161 Gano Street&#8217;s repeats the figures for 241 Pocasset Avenue. When an agreement ends, an owner may seek an extension; each end date is also a date for that request.</p>')
+    b.append('<p class="cite">Tax-year 2024 dollars for the tax-stabilization agreements, at 2024 rates, before the revaluation. An agreement&#8217;s end year is the last year the Auditor&#8217;s table lists for it, with one exception: the table for 161 Gano Street repeats the figures for 241 Pocasset Avenue, and its ordinance, in the City Council&#8217;s minutes of Jan. 16, 2025, runs through tax year 2034. Not every other ordinance has been checked. When an agreement ends, an owner may seek an extension; each end date is also a date for that request.</p>')
     b.append(f"<h2>Later stages</h2><p>Later stages will be added here as each is checked against its records: tax year 2030 ({word(len(t30))} tax-stabilization agreements end), fiscal 2034 (Brown&#8217;s separate agreement ends), the pension plan&#8217;s target year, and the end of the colleges&#8217; agreement after fiscal 2043. Events with no date, such as a storm, a FEMA remap or a change in the barrier&#8217;s certification, will be listed with what sets them off.</p>")
     b.append("</main>")
     out = SITE / "cliffs"; out.mkdir(parents=True, exist_ok=True)
