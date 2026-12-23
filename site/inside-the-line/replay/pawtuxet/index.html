@@ -1,8 +1,7 @@
 <!doctype html>
 <html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>The Pawtuxet, March 2010, press play — Inside the Line</title>
-<link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" media=print onload="this.media='all'"><style>#map{overflow:hidden}</style>
 <style>
 @font-face{font-family:"Source Serif 4";src:url(../../fonts/source-serif-4-latin-opsz-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:"Public Sans";src:url(../../fonts/public-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -34,7 +33,7 @@ table{border-collapse:collapse;width:100%;font:13px/1.35 var(--sans)}td,th{text-
 .storm{font:15px/1.45 var(--sans);background:var(--paper);border:2px solid #B3362C;padding:8px 12px;margin:12px 0}.storm a,.nws a{color:inherit}.nws{font:14px/1.5 var(--sans);background:var(--paper);border:1px solid var(--ink);padding:8px 12px;margin:10px 0}.nws p{margin:0 0 6px}.nws p:last-child{margin:0}.corr{font:13px/1.5 var(--sans);margin:8px 0 12px}.corr summary{cursor:pointer}.corr ul{margin:6px 0;padding-left:20px}.corr li{cursor:auto}
 .storm{padding:6px 10px;margin:8px 0;font-size:14px;line-height:1.35}.lim{font:14px/1.35 var(--sans);margin:8px 0}.lim b{font-weight:700}.lim a{color:inherit}.under-map{margin:22px 0 0}
 @media(max-width:859px){h1{font-size:21px;margin:8px 0 6px}#map{order:-3;height:300px;min-height:0}.grid>.card{display:flex;flex-direction:column}#clock{order:-4;margin-top:0}#lvl{order:-3}#slider{order:-2;height:28px}#maplab{order:-2}.tlwrap{order:-1}}
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&family=Roboto+Mono&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/fold.css"><link rel="canonical" href="https://providenceontherecord.org/inside-the-line/replay/pawtuxet/"><meta property="og:url" content="https://providenceontherecord.org/inside-the-line/replay/pawtuxet/"><meta property="og:title" content="The Pawtuxet, March 2010, press play — Inside the Line"><meta property="og:image" content="https://providenceontherecord.org/icon-512.png"><script defer src="/_vercel/insights/script.js"></script></head><body class="potr-itl"><div class="potr-mast"><a class="name" href="/">Providence, on the record</a><div class="tagline"><a href="https://liamfreaney.com/" rel="author">Liam Freaney</a> · reporting built on the public record</div><nav aria-label="Providence, on the record"><a href="/off-the-roll/">Off the Roll</a><a href="/housing/">Housing</a><a href="/311/">311</a><a href="/downtown-ledger/">Downtown Ledger</a><a href="/inside-the-line/" class="on" aria-current="page">Inside the Line</a><a href="/replays/">Replays</a><a href="/coming-up/">Coming up</a><a href="https://providenceontherecord.substack.com">Reporting</a><a href="/about/">About</a></nav></div>
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&family=Roboto+Mono&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet" media=print onload="this.media='all'"><link rel="stylesheet" href="/fold.css"><link rel="canonical" href="https://providenceontherecord.org/inside-the-line/replay/pawtuxet/"><meta property="og:url" content="https://providenceontherecord.org/inside-the-line/replay/pawtuxet/"><meta property="og:title" content="The Pawtuxet, March 2010, press play — Inside the Line"><meta property="og:image" content="https://providenceontherecord.org/icon-512.png"><script defer src="/_vercel/insights/script.js"></script></head><body class="potr-itl"><div class="potr-mast"><a class="name" href="/">Providence, on the record</a><div class="tagline"><a href="https://liamfreaney.com/" rel="author">Liam Freaney</a> · reporting built on the public record</div><nav aria-label="Providence, on the record"><a href="/off-the-roll/">Off the Roll</a><a href="/housing/">Housing</a><a href="/311/">311</a><a href="/downtown-ledger/">Downtown Ledger</a><a href="/inside-the-line/" class="on" aria-current="page">Inside the Line</a><a href="/replays/">Replays</a><a href="/coming-up/">Coming up</a><a href="https://providenceontherecord.substack.com">Reporting</a><a href="/about/">About</a></nav></div>
 <div class=top><div class=wrap><a href="../../">Inside the Line</a> · The Pawtuxet, March 2010</div></div>
 <div class=wrap>
 <h1>The Pawtuxet, March 2010 — press play</h1>
@@ -46,7 +45,7 @@ table{border-collapse:collapse;width:100%;font:13px/1.35 var(--sans)}td,th{text-
   <div id=kind>Measured clock — gauge 01116500, the highest reading in each hour</div>
   <div id=clock>—</div><div id=lvl>—</div>
   <div style="margin-top:8px"><button class=play id=play>Play</button></div>
-  <input type=range id=slider min=0 max=1 value=0>
+  <input type=range id=slider aria-label="Hour of the flood" min=0 max=1 value=0>
   <label><input type=checkbox id=fema> The mapped 1%-a-year flood zone</label>
   <label><input type=checkbox id=trc> Claims filed, by census tract</label>
   <div class=lab><span class=leg style="background:#2E6E96"></span>wet this hour <span class=leg style="background:#9CC3D8"></span>wet earlier <span class=leg style="background:#C9D6DC"></span>the river <span class=leg style="background:rgba(179,54,44,.35);border-color:#B3362C"></span>1% zone</div>
@@ -68,6 +67,7 @@ table{border-collapse:collapse;width:100%;font:13px/1.35 var(--sans)}td,th{text-
  <div class=card><h3>How sure</h3><div id=sure class=lab></div></div>
 </div>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 (async function(){
 const D=await (await fetch('data.json')).json();
