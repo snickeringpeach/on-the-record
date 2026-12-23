@@ -5,7 +5,7 @@
   const fmt = n => n.toLocaleString("en-US");
   const $ = id => document.getElementById(id);
 
-  const res = await fetch("data/crashes.json?v=1223a");
+  const res = await fetch("data/crashes.json?v=1223c");
   const { meta, cols, dict } = await res.json();
   const N = meta.n;
 
@@ -52,19 +52,20 @@
     const el = $(id);
     for (const y of years) el.add(new Option(String(y), y, false, y === sel));
   }
-  const sevCounts = [0, 0, 0, 0, 0];
-  rows.forEach(r => { if (r.sev >= 0) sevCounts[r.sev]++; });
   const sevpick = $("sevpick");
   for (let s = 4; s >= 0; s--) {
     const lab = document.createElement("label");
-    lab.innerHTML = `<input type="checkbox" value="${s}" checked><span class="dot" style="background:${SEV_COLOR[s]}"></span>${meta.severity_labels[s]}<span class="n">${fmt(sevCounts[s])}</span>`;
+    lab.innerHTML = `<input type="checkbox" value="${s}" checked><span class="dot" style="background:${SEV_COLOR[s]}"></span>${meta.severity_labels[s]}<span class="n" id="sevn${s}"></span>`;
     sevpick.appendChild(lab);
   }
   const townCounts = new Map();
   rows.forEach(r => townCounts.set(r.town, (townCounts.get(r.town) || 0) + 1));
   [...townCounts].filter(([t]) => t).sort((a, b) => b[1] - a[1])
     .forEach(([t, n]) => $("town").add(new Option(`${t} (${fmt(n)})`, t)));
-  if (askTown && townCounts.has(askTown)) { state.town = askTown; $("town").value = askTown; }
+  if (askTown && townCounts.has(askTown)) {
+    state.town = askTown; $("town").value = askTown;
+    $("lede").insertAdjacentHTML("beforeend", ` The map opens on ${askTown}, with <strong>${fmt(townCounts.get(askTown))}</strong> of them.`);
+  }
 
   $("filters").addEventListener("change", e => {
     const t = e.target;
@@ -79,8 +80,8 @@
     render(t.id === "town");
   });
 
-  const pass = r => r.year >= state.y0 && r.year <= state.y1 &&
-    (r.sev < 0 || state.sev.has(r.sev)) && (!state.town || r.town === state.town);
+  const here = r => r.year >= state.y0 && r.year <= state.y1 && (!state.town || r.town === state.town);
+  const pass = r => here(r) && (r.sev < 0 || state.sev.has(r.sev));
 
   // ---- map ----------------------------------------------------------------
   const map = new maplibregl.Map({
@@ -144,7 +145,7 @@
     }
     return s;
   }
-  const COORD = { ridot: "RIDOT's point", tiger: "Where the named streets meet (Census map)" };
+  const COORD = { ridot: "RIDOT's point", corner: "The nearest street corner", tiger: "Where the named streets meet (Census map)" };
   function popup(r, stacked) {
     const sev = r.sev >= 0 ? `<span class="pop-sev"><span class="dot" style="background:${SEV_COLOR[r.sev]}"></span>${meta.severity_labels[r.sev]}</span>` : "Injury not recorded";
     const rowsHtml = [
@@ -154,7 +155,7 @@
       ["Weather", r.weather],
       ["Placed by", COORD[r.coord] || r.coord],
     ].filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
-    const more = stacked > 1 ? `<p class="pop-when" style="margin:8px 0 0">${stacked - 1} more crash${stacked > 2 ? "es" : ""} at this spot. Zoom in to separate them.</p>` : "";
+    const more = stacked > 1 ? `<p class="pop-when" style="margin:8px 0 0">${stacked - 1} more crash${stacked > 2 ? "es" : ""} here. Zoom in; crashes recorded at the very same point stay together.</p>` : "";
     return `<div class="pop"><div class="pop-when">${when(r)}</div><div class="pop-where">${esc(r.place || "Location not written")}<br><span style="font-weight:400">${esc(r.town)}</span></div>${sev}<dl>${rowsHtml}</dl>${more}</div>`;
   }
 
@@ -173,14 +174,16 @@
         `</div><div class="v">${fmt(a[5])}${partial ? `<span class="partial">*</span>` : ""}</div>`);
     }
     $("years-note").textContent = `Bars are split by the worst injury in each crash, fatal first.` +
-      (partialLabel ? ` *${lastYear} runs ${partialLabel}.` : "");
+      (partialLabel ? ` *${lastYear} runs ${partialLabel}.` : "") +
+      // all crash reports the department filed in 26-373, counted Dec 23 2026 (~/Projects/bulletin, top.json ppd_by_year)
+      (!state.town || state.town === "Providence" ? " Providence police filed 3,246 crash reports of every kind in this file for 2025, against 7,418 for 2023. The drop may be missing reports rather than fewer crashes." : "");
   }
 
   // ---- clusters -----------------------------------------------------------
   function drawSites(list) {
     const g = new Map();
     list.forEach(r => {
-      if (!r.place) return;
+      if (!r.place.includes(" & ")) return; // one street alone is a road, not a place
       let s = g.get(r.site);
       if (!s) g.set(r.site, s = { r, n: 0, bad: 0, pts: [] });
       s.n++; if (r.sev >= 3) s.bad++;
@@ -188,7 +191,7 @@
     });
     const top = [...g.values()].filter(s => s.n > 1).sort((a, b) => b.n - a.n || b.bad - a.bad).slice(0, 10);
     const ol = $("sites"); ol.innerHTML = "";
-    if (!top.length) { ol.innerHTML = `<li class="empty">No place has more than one crash within these filters.</li>`; return; }
+    if (!top.length) { ol.innerHTML = `<li class="empty">No corner has more than one crash within these filters.</li>`; return; }
     top.forEach((s, k) => {
       const li = document.createElement("li");
       const bad = s.bad ? `${s.bad} serious or fatal` : "none serious";
@@ -206,6 +209,9 @@
   // ---- render -------------------------------------------------------------
   function render(townChanged) {
     const list = rows.filter(pass);
+    const bySev = [0, 0, 0, 0, 0]; // each box counts its own crashes for the years and town chosen, ticked or not
+    rows.forEach(r => { if (r.sev >= 0 && here(r)) bySev[r.sev]++; });
+    bySev.forEach((n, s) => { $("sevn" + s).textContent = fmt(n); });
     const drawn = list.filter(r => r.lat != null).length;
     $("count").innerHTML = `<strong>${fmt(list.length)}</strong>crash${list.length === 1 ? "" : "es"} shown` +
       (list.length - drawn ? `; ${fmt(list.length - drawn)} could not be placed on the map` : "");

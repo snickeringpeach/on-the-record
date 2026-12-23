@@ -7,7 +7,7 @@
 <meta name="description" content="Every bicycle crash reported to the Rhode Island Department of Transportation since 2015, mapped, with where they cluster and what the record can and cannot tell you.">
 <link rel="preload" href="fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=1223a">
+<link rel="stylesheet" href="style.css?v=1223c">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&family=Roboto+Mono&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/fold.css"><link rel="canonical" href="https://providenceontherecord.org/bike-crashes/"><meta property="og:url" content="https://providenceontherecord.org/bike-crashes/"><meta property="og:title" content="Bicycle crashes in Rhode Island"><meta property="og:image" content="https://providenceontherecord.org/icon-512.png"><script defer src="/_vercel/insights/script.js"></script></head>
 <body class="potr-bk" data-town="Providence"><div class="potr-mast"><a class="name" href="/">Providence, on the record</a><div class="tagline"><a href="https://liamfreaney.com/" rel="author">Liam Freaney</a> · reporting built on the public record</div><nav aria-label="Providence, on the record"><a href="/off-the-roll/">Off the Roll</a><a href="/housing/">Housing</a><a href="/311/">311</a><a href="/downtown-ledger/">Downtown Ledger</a><a href="/inside-the-line/">Inside the Line</a><a href="/replays/">Replays</a><a href="/coming-up/">Coming up</a><a href="https://providenceontherecord.substack.com">Reporting</a><a href="/about/">About</a></nav></div>
 <div id="preview-banner" class="preview" hidden>
@@ -15,7 +15,7 @@
 </div>
 
 <header class="top">
-  <p class="correction">Correction, Dec. 23, 2026: This page&#8217;s data file listed the state&#8217;s report number for every crash, and gave the day and minute of crashes in which someone was killed or seriously hurt. The report numbers are gone, and those crashes now show month and year only.</p>
+  <p class="correction">Correction, Dec. 23, 2026: This page&#8217;s data file listed the state&#8217;s report number for every crash, and gave the day and minute of crashes in which someone was killed or seriously hurt. The report numbers are gone, and those crashes now show month and year only, at the nearest street corner. The page also said an earlier state extract runs 6,000 to 8,000 crashes a year short of this one. It is about 5,500 to 8,200 in 2015 through 2018, about 1,300 in 2019, and 640 to 790 a year from 2020 through 2025. And it ranked whole streets as if each were one place; only corners are ranked now.</p>
   <div class="sign">
     <h1>Bicycle crashes in Rhode Island</h1>
     <p class="sign-sub" id="sign-sub">Every crash reported to the state involving a bicycle</p>
@@ -54,7 +54,7 @@
 
   <section class="block" aria-labelledby="h-sites">
     <h2 id="h-sites">Where they cluster</h2>
-    <p class="note">Crashes grouped by the street and cross street the officer wrote on the report, within the filters above. Tap a place to find it on the map.</p>
+    <p class="note">Crashes grouped by the street and cross street the officer wrote on the report, within the filters above. Reports that name only one street are left out, and spellings vary, so counts are low. These are counts, not risk: the record does not say how many people ride there. Tap a corner to find it on the map.</p>
     <ol id="sites" class="sites"></ol>
   </section>
 
@@ -63,21 +63,23 @@
     <div class="prose">
       <p>These are the crash reports Rhode Island police agencies filed with the Department of Transportation, as RIDOT produced them under the state's public-records law after the General Assembly made crash data public in June 2026. They come from records request 26-373, released October 6, 2026: every reported crash from January 2015 through mid-September 2026, with a count of the bicyclists involved in each. A crash is on this map if that count is one or more.</p>
       <h3>Where the dots are</h3>
-      <p>The map draws each crash at the location RIDOT recorded. For 292 of the 3,016 crashes that location is missing or falls outside Rhode Island; those are counted but not drawn.</p>
-      <h3>Deaths are a floor</h3>
-      <p>Injury severity is coded at the scene and not revised, so someone who dies in the hospital days later can still appear here as a serious injury. Against the federal count of cyclists killed (NHTSA, Fatality Analysis Reporting System), this file matches in 2018, 2019, 2021, 2022 and 2023, records one fatal crash in 2020 where the federal count has two deaths, and two in 2024 where it has five. Read the fatal category as at least this many.</p>
+      <p>The map draws each crash at the location RIDOT recorded, except that a crash in which someone was killed or seriously hurt is drawn at the nearest street corner. For 292 of the 3,016 crashes that location is missing or falls outside Rhode Island; those are counted but not drawn. Of the 292, 68 are in Newport, a third of that city&#8217;s crashes, so its map is thin.</p>
+      <h3>Deaths are a rough floor</h3>
+      <p>Injury severity is coded at the scene and not revised, so someone who dies in the hospital days later can still appear here as a serious injury. Against the federal count of cyclists killed (NHTSA, Fatality Analysis Reporting System), this file matches in 2016 through 2019 and 2021 through 2023. It records one fatal crash in 2015 where the federal count has none, one in 2020 where the federal count has two deaths, and two in 2024 where it has five. Read the fatal category as a rough floor.</p>
       <h3>Two versions of the same file</h3>
-      <p>An earlier RIDOT extract, from records request 26-286, holds none of these bicycle crashes: that request asked for vehicle crashes without pedestrians or cyclists (RIDOT, October 6, 2026). It also runs about 6,000 to 8,000 fewer crashes a year than 26-373. Pedestrian and bicycle crashes account for part of that difference; the rest is not yet accounted for. This map uses 26-373 only.</p>
+      <p>An earlier RIDOT extract, from records request 26-286, holds none of these bicycle crashes: that request asked for vehicle crashes without pedestrians or cyclists (RIDOT, October 6, 2026). It also runs about 5,500 to 8,200 fewer crashes a year than 26-373 in 2015 through 2018, and about 1,300 fewer in 2019; most of that is not yet accounted for. From 2020 through 2025 it runs about 640 to 790 fewer, which matches the pedestrian and bicycle crashes left out. This map uses 26-373 only.</p>
+      <h3>Fewer reports from Providence</h3>
+      <p>Providence police filed 9,607 crash reports of every kind in this file for 2019, 7,418 for 2023 and 3,246 for 2025. Monthly counts more than double from May 2026. Steps like those may be changes in reporting, not in crashes; the file does not say which. Read Providence&#8217;s last bars with that in mind.</p>
       <h3>What it leaves out</h3>
       <p>Only crashes police reported are here. Falls, near misses and collisions no one reported are not. The record has no field for bike lanes or other bicycle facilities, so this map cannot say whether a crash happened in one.</p>
       <h3>What is held back</h3>
-      <p>For the 176 crashes in which someone was killed or seriously hurt, the map and its data file give the month and year, not the day or the time. No crash carries its report number, and house numbers are taken out of the place names.</p>
+      <p>For the 176 crashes in which someone was killed or seriously hurt, the map and its data file give the month and year, not the day or the time, and put the point at the nearest street corner (Census Bureau street map, 2024), not where RIDOT recorded it. No crash carries its report number, and house numbers are taken out of the place names.</p>
       <p class="byline">Built by Liam Freaney from public records. <span id="built"></span></p>
     </div>
   </section>
 </main>
 
 <script src="vendor/maplibre-gl.js"></script>
-<script src="app.js?v=1223a"></script>
+<script src="app.js?v=1223c"></script>
 </body>
 </html>

@@ -34,6 +34,22 @@ out = {w: {"ward": w} for w in range(1, 16)}
 # --- property: assessed, exempt (all regimes), fully exempt (E01) and top fully exempt owners
 roll = list({r["P_ID"]: r for r in csv.DictReader(open(P / "untaxed/data/roll/2025_Property_Tax_Roll_20260910.csv", encoding="utf-8-sig", errors="replace"))}.values())  # dedup by P_ID, as Off the Roll does
 own = collections.defaultdict(collections.Counter); disp = {}; miss = 0
+# Dec 23 2026: fully exempt records with no owner on the 2025 roll are named from the 2026 roll, same plat and lot
+new = {r["tax_map"]: r["owner"].strip() for r in csv.DictReader(open(P / "untaxed/data/roll/2026_Property_Tax_Roll_20261216.csv", encoding="utf-8-sig", errors="replace"))}
+SAME = {}; SHOW = {"SWAN POINT CEMETARY PROPRIETORS OF": "Swan Point Cemetery"}   # one owner under several spellings; the roll's misspelling
+for show, spellings in {
+        "RI School of Design": ("RI SCHOOL OF DESIGN", "RHODE ISLAND SCHOOL OF DESIGN"),
+        "RI Convention Center Authority": ("RI CONVENTION CENTER AUTHORITY", "CONVENTION CENTER AUTHORITY"),
+        "Providence Public Buildings Authority": ("PROVIDENCE PUBLIC BUILDINGS AUTHORITY", "PROVIDENCE PUBLIC BLDG AUTHORITY"),
+        "Providence Housing Authority": ("PROVIDENCE HOUSING AUTHORITY", "HOUSING AUTHORITY OF THE", "HOUSING AUTHORITY", "HOUSING AUTHORITY OF CITY OF PROVIDENCE"),
+        "City of Providence": ("CITY OF PROVIDENCE", "CITY PROVIDENCE", "THE CITY OF PROVIDENCE"),
+        "Women and Infants Hospital": ("WOMEN AND INFANTS HOSPITAL OF RI", "WOMEN AND INFANTS HOSPITAL"),
+        "Church of the Blessed Sacrament": ("CHURCH OF THE BLESSED SACRAMENT", "CHURCH OF THE BLESSED SACREMENT"),
+        "RI Public Transit Authority": ("RI PUBLIC TRANSIT AUTHORITY", "RHODE ISLAND PUBLIC TRANSIT AUTHORITY"),
+        "State of Rhode Island": ("STATE OF RHODE ISLAND", "STATE OF RI", "STATE OF RI DEPARTMENT OF ADMINSTRATION", "STATE OF RHODE ISLAND & PROV PLANTATIONS")}.items():
+    SHOW[spellings[0]] = show
+    SAME.update({x: spellings[0] for x in spellings[1:]})
+blank = [0, 0.0, 0]
 for w in out: out[w].update(assessed=0, exempt=0, full_exempt=0, parcels=0)
 for r in roll:
     w = W.ward(r["TAX_MAP"])
@@ -42,11 +58,15 @@ for r in roll:
     o["assessed"] += a; o["exempt"] += e; o["parcels"] += 1
     if r["LEVY_CODE_1"] == "E01":
         o["full_exempt"] += e
-        name = (r["OWNER_COMPANY"] or f'{r["OWNER_FIRST_NAME"]} {r["OWNER_LAST_NAME"]}').strip() or "(no owner name on the roll)"
-        k = " ".join(name.upper().replace(",", " ").replace(".", " ").split()); disp.setdefault(k, name)
+        name = (r["OWNER_COMPANY"] or f'{r["OWNER_FIRST_NAME"]} {r["OWNER_LAST_NAME"]}').strip()
+        if not name:
+            blank[0] += 1; blank[1] += e; name = new.get(r["TAX_MAP"], ""); blank[2] += not name
+            name = name or "(no owner name on the roll)"
+        k = " ".join(name.upper().replace(",", " ").replace(".", " ").split()); k = SAME.get(k, k); disp.setdefault(k, SHOW.get(k, name))
         own[w][k] += e
 for w in out: out[w]["top_exempt_owners"] = [[disp[n], round(v)] for n, v in own[w].most_common(3)]
 print(f"roll: {len(roll):,} records, {miss} without a ward")
+print(f"fully exempt with no owner on the 2025 roll: {blank[0]} records, ${blank[1]:,.0f}; {blank[2]} of them not named on the 2026 roll either")
 
 # --- rent coverage
 for w in out: out[w].update(rent_covered=0, rent_exempt=0)
@@ -70,8 +90,12 @@ corners = collections.defaultdict(list)
 for r in csv.DictReader(open(P / "bulletin/data/crash-hotspots-373/intersections.csv")):
     try: w = ward_at(float(r["lon"]), float(r["lat"]))
     except ValueError: continue
-    if w: corners[w].append((int(r["within_40m"]), r["location"], int(r["ksi"]), int(r["ped"]), int(r["bike"])))
-for w in out: out[w]["top_corners"] = [list(c) for c in sorted(corners[w], reverse=True)[:3]]
+    if w: corners[w].append((int(r["within_40m"]), r["location"], int(r["ksi"]), int(r["ped"]), int(r["bike"]), float(r["lat"]), float(r["lon"])))
+for w in out:   # Dec 23 2026: a corner within 80 m of a higher one is folded into it, as the city ranking does (same place, another spelling)
+    kept = []
+    for c in sorted(corners[w], reverse=True):
+        if all(CH.meters(c[5], c[6], k[5], k[6]) >= 80 for k in kept): kept.append(c)
+    out[w]["top_corners"] = [list(c[:5]) for c in kept[:3]]
 
 # --- tax sale (counts only)
 lists = collections.defaultdict(set); oo = collections.defaultdict(lambda: collections.defaultdict(set))
