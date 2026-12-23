@@ -179,13 +179,18 @@ def names_check(site):
     print(f"offroll: {len(todo)} pages and 2026 files searched for the private owners on both rolls, none found")
 
 
+# Names the pages print that are no owner withheld on the roll, though a withheld entry holds the same two words: the author, a hospital, and
+# companies and institutions in the auditor's report and Boston's recap. Whole phrases, read by eye Dec 23 2026.
+OURS = ("Liam Freaney", "Roger Williams", "Massachusetts Eye & Ear", "Massachusetts Eye", "Blue Cross", "Blue Shield", "Narragansett Electric")
+
+
 def _plain(f):
     import html, re
     t = f.read_text(errors="ignore")
     if f.suffix == ".html":
         t = t[t.index("<main>"):t.index("</main>")]        # the masthead and byline name the site's author
         t = html.unescape(re.sub(r"<[^>]+>", "\n", t))
-        for ours in ("Liam Freaney",): t = t.replace(ours, "")
+    for ours in OURS: t = re.sub(re.escape(ours), " 0 ", t, flags=re.I)
     return t
 
 
