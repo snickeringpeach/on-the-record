@@ -115,6 +115,10 @@ EDITS = [
     # where the text stands, and whose count
     ("The ordinance as written covers ", "The vetoed ordinance, as written, would cover "),
     ("and exempts 11,633;", "and exempt 11,633;"),
+    ("Providence's ordinance uses a flat 4%", "Providence's vetoed ordinance would use a flat 4%"),
+    ("the fund the ordinance already creates", "the fund the vetoed ordinance would create"),
+    ("into the existing fund (13-86)", "into the fund that text would create (13-86)"),
+    ("The ordinance creates a fund (13-86) but writes no fee", "The vetoed ordinance would create a fund (13-86) but writes no fee"),
     ("the ordinance as written gives notice only", "the vetoed ordinance would give notice only"),
     ("The council's text, which failed and returns in January.", "The council's text: passed in April, vetoed, and expected back in January."),
     ("the CFO's estimate is under 44% covered, Liam's count is 60–65%.",
