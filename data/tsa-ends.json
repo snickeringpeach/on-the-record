@@ -1,0 +1,35 @@
+{
+"source": "City of Providence, Office of the Internal Auditor, report on tax stabilization agreements, fiscal 2026 (tax year 2025). Read from the scan Dec 23 2026. page = the number printed on the exhibit's Fiscal Impact page (add 6 for the PDF page). abated = the Variance column.",
+"url": "https://providenceri.iqm2.com/Citizens/FileOpen.aspx?Type=4&ID=117040&Inline=True",
+"2028": [
+  {"address": "11 Point Street", "holder": "River House Holdings LLC", "lots": "21-454", "page": 21, "abated_2024": 1270422, "abated_2025": 1307722},
+  {"address": "342 Eddy Street", "holder": "Brown University, as the Auditor lists it", "lots": "21-452", "page": 23, "abated_2024": 501083, "abated_2025": 573490},
+  {"address": "350 Eddy Street", "holder": "CV South Street Landing LLC", "lots": "21-430-UP", "page": 25, "abated_2024": 928111, "abated_2025": 1897033},
+  {"address": "25 Holden Street", "holder": "Sharpe Building Associates LLC", "lots": "4-255; 4-256", "page": 27, "abated_2024": 563196, "abated_2025": 288953},
+  {"address": "180 GMC Blvd", "holder": "180 GMC LLC", "lots": "17-650", "page": 89, "abated_2024": 0, "abated_2025": 140830}
+],
+"2030": [
+  {"address": "39 New York Avenue (Real)", "lots": "56-351", "page": 35},
+  {"address": "75 Fountain Street", "lots": "25-236", "page": 37},
+  {"address": "169 Canal Street", "lots": "10-706; 10-707", "page": 41},
+  {"address": "259 Weybosset Street", "lots": "24-423", "page": 43},
+  {"address": "78 Fountain Street", "lots": "25-465", "page": 45},
+  {"address": "335R Prairie Avenue", "lots": "48-1169", "page": 47},
+  {"address": "345 Harris Avenue", "lots": "27-292", "page": 49},
+  {"address": "59 Westminster Street", "lots": "20-8", "page": 51},
+  {"address": "50 Sprague Street", "lots": "30-389; 30-392", "page": 53},
+  {"address": "145 Corliss Street", "lots": "74-375", "page": 55},
+  {"address": "170 Westminster Street", "lots": "20-386", "page": 57},
+  {"address": "185 Westminster Street", "lots": "20-20", "page": 59},
+  {"address": "745 Branch Avenue", "lots": "98-431; 98-432; 98-424; 98-421", "page": 61},
+  {"address": "1290 Westminster Street", "lots": "32-233", "page": 63},
+  {"address": "203 Westminster Street", "lots": "20-409", "page": 65},
+  {"address": "473 Washington Street", "lots": "29-561", "page": 67},
+  {"address": "Matilda Pines", "lots": "75-297", "page": 75},
+  {"address": "381 Wickenden Street", "lots": "18-283", "page": 99},
+  {"address": "241 Pocasset Avenue", "lots": "109-202", "page": 101},
+  {"address": "161 Gano Street", "lots": "14-603", "page": 103},
+  {"address": "80 Smith Street Admin", "lots": "4-262", "page": 135},
+  {"address": "5 Exchange Street", "lots": "19-120", "page": 137}
+]
+}
