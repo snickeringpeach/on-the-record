@@ -19,6 +19,8 @@ Method
   ((B25038_E010 + E011) / E009: "2023 or later" + "2020 to 2022"; the top bucket alone has a ~100% tract-level MOE).
   Ward rate = covered-unit-weighted mean of tract shares, rescaled so the covered-unit-weighted city mean equals 19.6%.
   Move-ins per year into covered units = ward rate × covered units. Dark after N years = 1 - (1 - rate)^N.
+  Low end (Dec 23 2026): the same, with the buildings in ../owner_at_home.csv taken out of the covered count, as if every one of
+  those owners lives there. Rescaled to the same citywide rate.
 Output: data/dark.json
 """
 import csv, json, os, re, sys, urllib.request, collections
@@ -68,11 +70,16 @@ rows = [r for r in csv.DictReader(open(os.path.join(UP, "merged_v2.csv"))) if fl
 units = lambda r: int(float(r["RENTAL_UNITS"]))
 W = collections.defaultdict(lambda: {"covered": 0, "exempt": 0, "cov_w": 0.0, "cov_n": 0, "lep_w": 0.0, "lep_n": 0, "nopt": 0, "notract": 0})
 tract_cov = collections.Counter()
+HOME = {r["TAX_MAP"] for r in csv.DictReader(open(os.path.join(UP, "owner_at_home.csv")))}
+L = collections.defaultdict(lambda: {"covered": 0, "exempt": 0, "cov_w": 0.0, "cov_n": 0, "lep_w": 0.0, "lep_n": 0})
 for r in rows:
     wd = wards.ward(r["TAX_MAP"])
     if wd is None: continue
     u = units(r); cov = r["CLASS_V2"] == "covered"
     if not r["CLASS_V2"].startswith("unknown"): W[wd]["covered" if cov else "exempt"] += u
+    low = cov and r["TAX_MAP"] not in HOME
+    if low: L[wd]["covered"] += u
+    elif not r["CLASS_V2"].startswith("unknown"): L[wd]["exempt"] += u - (r["TAX_MAP"] in HOME)      # the owner's own home is not a rental
     if not cov: continue
     pt = pts.get(r["TAX_MAP"]) or pts.get(r["TAX_MAP"][:8] + "-0000")
     if not pt: W[wd]["nopt"] += u; continue
@@ -80,10 +87,12 @@ for r in rows:
     if not t or t not in B or B[t]["B25038_E009"] <= 0: W[wd]["notract"] += u; continue
     tract_cov[t] += u
     W[wd]["cov_w"] += u * (B[t]["B25038_E010"] + B[t]["B25038_E011"]) / B[t]["B25038_E009"]; W[wd]["cov_n"] += u
+    if low: L[wd]["cov_w"] += u * (B[t]["B25038_E010"] + B[t]["B25038_E011"]) / B[t]["B25038_E009"]; L[wd]["cov_n"] += u
     a = A.get(t)
     if a and a["C16002_E001"] > 0:
         lep = (a["C16002_E004"] + a["C16002_E007"] + a["C16002_E010"] + a["C16002_E013"]) / a["C16002_E001"]
         W[wd]["lep_w"] += u * lep; W[wd]["lep_n"] += u
+        if low: L[wd]["lep_w"] += u * lep; L[wd]["lep_n"] += u
 
 # ---- anchor ----------------------------------------------------------------
 c1 = json.load(open(os.path.join(HERE, "data", "acs_censusreporter.json")))["data"]["16000US4459000"]["B25038"]["estimate"]
@@ -109,6 +118,12 @@ for wd in sorted(W, key=int):
     tot_cov += d["covered"]; tot_in += movers or 0
     print(f"ward {wd:>2}: covered {d['covered']:>6,} exempt {d['exempt']:>6,} rate {rate:.1%} movers/yr {movers:6,.0f} dark3 {1-(1-rate)**3:.0%} LEP {lep:.0%}  unlocated {d['nopt']+d['notract']}")
 out["city"] = {"covered": tot_cov, "movers_per_year": tot_in}
+scale_low = annual / (sum(d["cov_w"] for d in L.values()) / sum(d["cov_n"] for d in L.values()))
+for wd, d in L.items():
+    r_ = d["cov_w"] / d["cov_n"] * scale_low
+    out["wards"][str(wd)]["low"] = {"covered": d["covered"], "exempt": d["exempt"], "rate": r_, "movers_per_year": r_ * d["covered"], "lep_share": d["lep_w"] / d["lep_n"]}
+out["city"]["low"] = {"covered": sum(d["covered"] for d in L.values()), "exempt": sum(d["exempt"] for d in L.values()), "movers_per_year": sum(v["low"]["movers_per_year"] for v in out["wards"].values())}
+print("low end:", out["city"]["low"])
 print(f"city: covered {tot_cov:,}  movers/yr {tot_in:,.0f}")
 
 # ---- ward polygons, projected for an SVG ------------------------------------
