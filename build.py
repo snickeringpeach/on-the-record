@@ -141,7 +141,7 @@ for r in inst:
 b = []
 b.append(f'<main><div class="dateline">{offroll.DATELINE}</div>')
 b.append(offroll.CORRECTION)
-b.append('<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Oct. 1, 2026: An earlier version of this page got six institutions&#8217; payments wrong. It gave Brown&#8217;s fiscal 2025 payment as $7 million, the first-year figure reported in 2023; Brown reports paying $11.1 million. It listed RISD and Johnson &amp; Wales at $625,000 and Providence College at $725,000; the 2023 agreement&#8217;s schedule for fiscal 2025 sets them at $612,000, $612,000 and $739,500. It said no payment from Care New England had been found; Care New England paid $350,000 in 2024. And it gave Providence Place&#8217;s payment as about $500,000 a year; it is about $1 million.</p>')
+b.append('<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Oct. 1, 2026: An earlier version of this page got six institutions&#8217; payments wrong. It gave Brown&#8217;s fiscal 2025 payment as $7 million, the first-year figure reported in 2023; Brown reports paying $11.1 million. It listed RISD and Johnson &amp; Wales at $625,000 and Providence College at $725,000; the 2023 agreement&#8217;s schedule for fiscal 2025 sets them at $612,000, $612,000 and $739,500. It said no payment from Care New England had been found; Care New England paid $350,000 in 2024. And it gave Providence Place&#8217;s payment as about $500,000 a year; it is about $1 million. (The mall&#8217;s figure is replaced by the note of Dec. 23, 2026.)</p>')
 b.append(f'<h1>${T["exempt"]/1e9:.1f} Billion of Providence&#8217;s ${T["assessed"]/1e9:.0f} Billion in Property Is Exempt From Full Taxation</h1>')
 b.append(f'<p class="deck">Colleges, hospitals, government, churches, a shopping mall and 80 owners under tax agreements pay the City less than the full rate. The City billed {money(T["taxes"],1)} in all on the 2025 roll.</p>')
 b.append(offroll.YEAR)
@@ -201,7 +201,7 @@ b.append(f'<p>The City&#8217;s Internal Auditor counts it the same way. Its FY20
 b.append('<div class="tablewrap"><table><tr><th>Owner</th><th>Address</th><th class="n">Billed</th><th class="n">At full rate</th><th class="n">Abated</th></tr>')
 for d in tsa["ledger"][:20]:
     b.append(f'<tr><td>{e(tc(d["owner"]))}</td><td>{e(tc(d["main_address"]))}</td><td class="n">{money(d["billed"])}</td><td class="n">{money(d["full_rate"])}</td><td class="n">{money(d["abated"])}</td></tr>')
-b.append('</table></div><p class="cite">The 20 largest by abatement, each at the address its bill is on. Valley Stream&#8217;s building is in CharterCARE&#8217;s agreement, and the bill for it is at 825 Chalkstone Ave. Full list: <a href="data/tsa-ledger.json">tsa-ledger.json</a>. City of Providence, Office of the Internal Auditor, Report on Tax Stabilization Agreements, Fiscal Year 2025.</p>')
+b.append('</table></div><p class="cite">The 20 largest by abatement, each at the address its bill is on. Valley Stream&#8217;s building is in CharterCARE&#8217;s agreement, and the bill for it is at 825 Chalkstone Ave. Addresses are the tax roll&#8217;s; on <a href="../cliffs/">the 2028 page</a>, 1 Point St. is 11 Point Street and 765 Branch Ave. is 745 Branch Avenue, as the agreements have them. Full list: <a href="data/tsa-ledger.json">tsa-ledger.json</a>. City of Providence, Office of the Internal Auditor, Report on Tax Stabilization Agreements, Fiscal Year 2025.</p>')
 REQ = [("annual_report", "Annual report filed with the City Clerk"), ("parks_fee", "Parks fee paid"),
        ("monitoring_fee", "Monitoring fee paid"), ("first_source", "First Source hiring agreement"),
        ("mbe_wbe", "Minority- and women-owned business participation"), ("apprenticeship", "Apprenticeship requirement")]
@@ -367,7 +367,7 @@ items = [("off-the-roll/", "OFF THE ROLL", f'${T["exempt"]/1e9:.1f} billion of P
          ("inside-the-line/", "INSIDE THE LINE", "Who the hurricane barrier protects",
           "Elevation, parcels, people and jobs behind the Fox Point barrier, and the water on the other side."),
          ("bike-crashes/", "BIKE CRASHES · NEW", f'Police reported {BZ["n"]:,} crashes involving a bicycle in Rhode Island from {BZ["y0"]} to {BZ["last"]}; {BZ["pvd"]:,} were in Providence',
-          "Every one RIDOT produced in records request 26-373, mapped, with where they cluster and what the file leaves out."),
+          f"Every one RIDOT produced in records request 26-373, counted, and all but {_bk['meta']['no_coordinate']} mapped, with where they cluster and what the file leaves out."),
          ("coming-up/", "COMING UP", "What is scheduled, with a source for every date", "Hearings, deadlines, elections and agreements that run out, in Providence and at the State House."),
          ("https://providenceontherecord.substack.com", "REPORTING", "The stories", "Reporting built on the documents, on Substack.")]
 for href, kicker, title, deck in items:
@@ -506,6 +506,10 @@ ab = ['<main><div class="dateline">ABOUT</div><h1>About this site</h1>',
       '<li><a href="../downtown-ledger/">Downtown Ledger</a>: what downtown Providence has, what it does not, and how long the missing take to arrive.</li>',
       '<li><a href="../inside-the-line/">Inside the Line</a>: the Fox Point Hurricane Barrier and what lies on either side of it.</li>',
       '<li><a href="../bike-crashes/">Bike crashes</a>: every crash involving a bicycle that police reported to the state since 2015, statewide, opening on Providence.</li>',
+      '<li><a href="../wards/">By ward</a>: rent coverage, crashes, untaxed property and the tax-sale list, for each of the 15 wards.</li>',
+      '<li><a href="../compared/">Compared</a>: Providence&#8217;s sewer bill, Rhode Island&#8217;s dams and the Fox Point barrier, set against other places.</li>',
+      '<li><a href="../replays/">Replays</a>: wildfires and threatened animals, replayed from public records.</li>',
+      '<li><a href="../coming-up/">Coming up</a>: what is scheduled, with a source for every date.</li>',
       '<li><a href="https://providenceontherecord.substack.com">Reporting</a>: the stories, on Substack.</li></ul>',
       '<h2>Method</h2><p>Every figure on this site comes from a public record, named where it is used. Where a number is a model rather than a record, it is labeled <span class="tag model">MODEL</span>. The data behind each section is published beside it.</p>',
       '<h2>Corrections</h2><p>Corrections go at the top of the page they correct, dated, saying what was wrong and what is right.</p>',

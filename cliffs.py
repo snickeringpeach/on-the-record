@@ -43,6 +43,8 @@ def agreements(listed=LISTED, terms=TERMS, source=SOURCE):
             if "abated_2024" in a and r["abated_tax_year"] == "2024" and abs(a["abated_2024"] - int(r["abated"])) > 1: stop(f"{k}: abated {r['abated']}, the page says {a['abated_2024']}")
     full = {k for k, r in by.items() if r["last_tax_year"] == "2030" and r["last_year_below_full_tax"] == "2029"}
     if full != {"80 Smith Street Admin", "241 Pocasset Avenue", "381 Wickenden Street"}: stop(f"at full tax in 2030: {sorted(full)}")
+    share = [r["schedule"] for r in csv.DictReader(open(source.with_name("ordinance-steps.csv"))) if (r["agreement"], r["tax_year"]) == ("25 Holden Street", "2029")]
+    if share != ["99.9"]: stop(f"25 Holden Street in 2029: {share}, the page says 99.9% of full")
     corrected = {"11 Point Street": "2029", "342 (330) Eddy Street": "2029", "180 GMC Blvd": "2033"}   # as the correction states them
     if any(by[k]["last_tax_year"] != v or by[k]["basis"] != "CONFIRMED" for k, v in corrected.items()): stop("the correction's three years")
     return T
@@ -96,7 +98,7 @@ def render(page, e, SITE, DATELINE):
     b.append('<p class="cite">Abated is the Auditor&#8217;s figure for tax year 2024: the tax at that year&#8217;s full rate, less the tax billed. It is one year&#8217;s figure, not what the City would gain when an agreement ends. The last tax year is the last one an agreement covers; full tax starts the next year. The table names every agreement found to end in 2029 or 2030 that was abated more than $200,000 in tax year 2024. When an agreement ends, an owner may seek an extension; each end date is also a date for that request.</p>')
     b.append('<p class="cite">Where each term is printed, with the date of the City Council meeting that passed the ordinance or received the signed agreement: ' + "; ".join(text_of(a) for a in A.values()) + '. For 1836 Westminster Street the text is the City&#8217;s page for the item; for the other ordinances it is the Council&#8217;s minutes.</p>')
     b.append(f"<h2>Later stages</h2><p>Later stages will be added here as each is checked against its records: tax year 2030, fiscal 2034 (Brown&#8217;s separate agreement ends), the pension plan&#8217;s target year, and the end of the colleges&#8217; agreement after fiscal 2043. "
-             f"At least {word(len(T['2030']))} tax-stabilization agreements have 2030 as their last tax year: {names(printed30)} by their ordinances, {names(signed30)} by their signed agreements, and 55 Cromwell Street, worked out from a 15-year term and the City&#8217;s bills. At 80 Smith Street, 241 Pocasset Avenue and 381 Wickenden Street the tax is already in full that year. "
+             f"At least {word(len(T['2030']))} tax-stabilization agreements have 2030 as their last tax year: {names(printed30)} by their ordinances, {names(signed30)} by their signed agreements, and 55 Cromwell Street, worked out from a 15-year term and the City&#8217;s bills. At 80 Smith Street, 241 Pocasset Avenue and 381 Wickenden Street the tax is already in full in 2030, and at 25 Holden Street it is 99.9% of full in 2029, so the last real step at each comes in the agreement&#8217;s last year, not the year after. "
              "Events with no date, such as a storm, a FEMA remap or a change in the barrier&#8217;s certification, will be listed with what sets them off.</p>")
     b.append("</main>")
     out = SITE / "cliffs"; out.mkdir(parents=True, exist_ok=True)

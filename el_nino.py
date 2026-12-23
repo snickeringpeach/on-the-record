@@ -29,7 +29,7 @@ def render(page, e, SITE, DATELINE):
     for f, _, _ in FIGS:
         for ext in (".png", "_phone.png", ".csv"):
             shutil.copy(F / (f + ext), out / "figs" / (f + ext))
-    b = ['<main><div class="dateline">PROVIDENCE · OCT. 9, 2026</div>',
+    b = ['<main><div class="dateline">PROVIDENCE · UPDATED DEC. 23, 2026</div>',
          '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Dec. 23, 2026: This page said there was no fish survey from 1967 to 1977. There was: winter flounder were counted every year, and what is missing is the winter bottom temperature, for 1965 and 1967 to 1977. The flounder chart left those years out, among them its highest, 362.5 fish a tow in 1968; it now shows them. The NOAA sentence below was given without its date, November 1997. The river chart stopped the Pawtuxet at 2022, before its second-highest peak on record, Dec. 19, 2023, and its colors could be read as winter floods; they mark the year, not the month. The heating oil chart ran the Oct. 5 price across the page as this season&#8217;s; by Dec. 14 it had fallen to $4.73. The winters chart gave its first winter as 1950–51, not 1949–50, and called November–April snowfall the whole season&#8217;s.</p>',
          '<h1>El Niño 2026–27 and Rhode Island</h1>',
          '<p class="deck">A series on El Niño and its effects in Rhode Island, for people and for plants, animals and marine life.</p>',

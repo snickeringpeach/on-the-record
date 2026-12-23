@@ -72,7 +72,7 @@ from compared_coast import S as _COAST_S, section as _coast_section  # B407
 S.update(_COAST_S)
 
 
-CORRECTION = '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Dec. 23, 2026: Several figures on this page were wrong, out of date or not comparable. The Bay Commission&#8217;s cost per household was given as $22,400; that was per billing account, and an account can be a building with several homes. Per Census household, as in the other rows, it is about $10,800 at most. The Outer Banks flood claims, $11,513 per insured unit, were for all of Dare County over 26 years, not for Rodanthe and Buxton; from FEMA&#8217;s current file they are about $11,700. The New York, Philadelphia and DC bills are now the ones in force. Charleston County&#8217;s sales tax passed in November. Baltimore&#8217;s fee is about $193 a property, not $254, which counted a lawsuit settlement and interest. FEMA&#8217;s dam grant table lists $9.23 million for New York, which the page had left blank. The Massachusetts total covers levees and seawalls as well as dams. Portland, Maine, had five wharf awards, not four. Miami Beach&#8217;s plan is $3.7 billion; the page&#8217;s higher figure, $4.74 billion, is not in the source. The Back Bay plan was authorized in January 2025, not December 2024. Outer Banks owners do not pay a fixed half of each sand project, and 21 houses, not 20, have fallen since September 2025. Behind Providence&#8217;s barrier the median flood policy costs $3,894 a year, not $4,120. Smaller fixes are made in the rows for Norfolk, Staten Island, New Jersey, Maine, Miami and Puerto Rico.</p>'
+CORRECTION = '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Dec. 23, 2026: Several figures on this page were wrong, out of date or not comparable. The Bay Commission&#8217;s cost per household was given as $22,400; that was per billing account, and an account can be a building with several homes. Per Census household, as in the other rows, it is about $10,800 at most. The Outer Banks flood claims, $11,513 per insured unit, were for all of Dare County over 26 years, not for Rodanthe and Buxton; from FEMA&#8217;s current file they are about $11,700. The New York, Philadelphia and DC bills are now the ones in force. Charleston County&#8217;s sales tax passed in November. Baltimore&#8217;s fee is about $193 a property, not $254, which counted a lawsuit settlement and interest. FEMA&#8217;s dam grant table lists $9.23 million for New York, which the page had left blank. The Massachusetts total covers levees and seawalls as well as dams. Portland, Maine, had five wharf awards, not four. Miami Beach&#8217;s plan is $3.7 billion; the page&#8217;s higher figure, $4.74 billion, is not in the source. The Back Bay plan was authorized in January 2025, not December 2024. Outer Banks owners do not pay a fixed half of each sand project, and 21 houses, not 20, have fallen since September 2025. Behind Providence&#8217;s barrier the median flood policy costs $3,894 a year, not $4,120. The page also said the Corps runs the whole barrier; the City maintains the dikes, floodwalls and street gates. It counted the Fields Point treatment plant among the coastal-zone parcels; it is in the 500-year zone. Smaller fixes are made in the rows for Norfolk, Staten Island, New Jersey, Maine, Miami and Puerto Rico.</p>'
 
 
 def render(page, e, SITE, DATELINE):
@@ -134,7 +134,7 @@ def render(page, e, SITE, DATELINE):
          "The city, from its own capital program" + c("mb_swmp"),
          "The towns and the county (sand); NCDOT (the road and bridges). The Corps&#8217; 2001 project was never built" + c("dare_proj")),
         ("Who runs it",
-         "The Corps since February 2010: the barrier, river gates and pumps. The city: its street and sewer gates" + c("reed2010"),
+         "The Corps since February 2010: the river gates and pumps. The city: the dikes, floodwalls, and street and sewer gates" + c("reed2010"),
          "The city" + c("mb_swmp"),
          "The towns and county contract the dredges; NCDOT the road" + c("dare_proj")),
         ("Capital cost",
@@ -142,11 +142,11 @@ def render(page, e, SITE, DATELINE):
          "$103 million of stormwater projects completed since 2011 (the city&#8217;s figure)" + c("mb_103") + "; $3.7 billion to build out the 2024 master plan" + c("mb_swmp"),
          "Sand about $306 million (2011&#8211;26; the 2026 round at contract or planned cost); bridges about $407 million; the Pea Island corridor more than $72 million since 2010" + c("dare_proj", "nags2026", "ncdot_rod", "ifp_nc12")),
         ("Yearly cost",
-         "Corps operation and maintenance, FY2026: $6,348,000 ($3,808,800 to the project, $2,539,200 to the district)" + c("corps_wp") + ". The city&#8217;s own line for its gates isn&#8217;t published",
+         "Corps operation and maintenance, FY2026: $6,348,000 ($3,808,800 to the project, $2,539,200 to the district)" + c("corps_wp") + ". The city&#8217;s own line for its part isn&#8217;t published",
          "A stormwater fee of $30.14 a month per 791 square feet of roof and pavement (from October 2023), about $362 a year; $241.1 million of stormwater bonds outstanding (Sept. 2023)" + c("mb_cd", "mb_eru"),
          "Two of the county&#8217;s six occupancy-tax points, $16.3 million in FY2024, to the Beach Nourishment Fund; FEMA reimbursement after storms" + c("dare_fund")),
         ("Who pays",
-         "Congress, through the Corps; the city for its gates. The households behind the barrier pay nothing direct",
+         "Congress, through the Corps; the city for its part. The households behind the barrier pay nothing direct",
          "Every property, in proportion to its impervious area, citywide; passed through to renters",
          "Visitors (the occupancy tax); owners through service districts and property tax; FEMA after each storm; NCDOT for the road. The town&#8217;s own share was about 40 percent of Nags Head&#8217;s 2019 round and 3 percent of its 2022 round" + c("nags2019", "nags2022")),
         ("Protected households",
@@ -158,7 +158,7 @@ def render(page, e, SITE, DATELINE):
          "Capital $2,500 (the city&#8217;s $103 million) to $89,000 (the master plan); yearly, the fee on the property&#8217;s roof and pavement",
          "Sand $18,000 per household, $8,400 per housing unit; bridges $24,000 and $11,000; yearly $968 per household from visitors"),
         ("Outside the line",
-         "75 coastal-zone parcels on 301 acres of lower ground, the Fields Point treatment plant among them. 584 homes and other units insured citywide on May 1, 2026, under 216 federal flood policies; behind the barrier, 329 of those units in zone X, under 42 policies at a median $3,894 a year, one on a primary residence" + c("itl"),
+         "75 coastal-zone parcels on 301 acres of lower ground. The Fields Point treatment plant is outside the line too, in the 500-year zone. 584 homes and other units insured citywide on May 1, 2026, under 216 federal flood policies; behind the barrier, 329 of those units in zone X, under 42 policies at a median $3,894 a year, one on a primary residence" + c("itl"),
          "The mainland waits on the Corps&#8217; Back Bay plan: walls dropped, $2.66 billion of house-lifting and floodproofing, authorized in January 2025" + c("backbay", "wrda24") + ". Median flood premiums are six to nine times as high at the beach ($2,480&#8211;3,080) as in inland Hialeah ($357&#8211;402)" + c("nfip_v2"),
          "Rodanthe and north Buxton: 32 houses have fallen into the sea since 2020, 21 of them since September 2025" + c("nps") + ". Buxton&#8217;s new sand was finished in October 2026" + c("buxton26") + ". The county now buys one at a time ($250,000)" + c("ifp_buxton") + ". Across all of Dare County, median flood premiums ran $493&#8211;669 a year by ZIP code on June 30, 2025, before fees (ZIP codes with 300 or more insured units); claims paid over the 26 years 2000&#8211;2025 come to about $11,700 for each unit insured that day" + c("nfip_v3p", "nfip_v3c")),
     ]
