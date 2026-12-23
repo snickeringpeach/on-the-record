@@ -249,17 +249,9 @@ for d in S["agr"][:20]:
     b.append(f'<tr><td>{e(d["agreement"])}</td><td>{e(tc(d["holder_of_the_billed_lot"]))}</td><td class="n">{money(d["billed"])}</td><td class="n">{money(d["full_rate"])}</td><td class="n">{money(d["difference"])}</td><td class="n">{money(d["difference_2025"])}</td><td>{e(d["last_tax_year_by_ordinance"])}</td></tr>')
 b.append('</table></div><p class="cite">The 20 agreements with the largest difference on the 2026 roll, all lots of an agreement added together. The last tax year is the last one the agreement covers, by its ordinance or by the agreement signed under it; full tax starts the next year. ' + offroll.full_last(S["agr"][:20]) + ' &#8220;Worked out&#8221; means the ordinance sets a length but prints no years. The Internal Auditor&#8217;s tables often stop at other years and are not used for this. '
          'Agreements are named as on <a href="../cliffs/">the 2028 page</a>; on the roll, 11 Point Street is 1 Point St. and 745 Branch Avenue is 765 Branch Ave. 350 Eddy St. leads because the roll shows no bill for it (see above). Every agreement: <a href="data/agreements-2026.csv">agreements-2026.csv</a>. By owner on the 2025 roll: <a href="data/tsa-ledger.json">tsa-ledger.json</a>.</p>')
-REQ = [("annual_report", "Annual report filed with the City Clerk"), ("parks_fee", "Parks fee paid"),
-       ("monitoring_fee", "Monitoring fee paid"), ("first_source", "First Source hiring agreement"),
-       ("mbe_wbe", "Minority- and women-owned business participation"), ("apprenticeship", "Apprenticeship requirement")]
-def cnt(k, v): return sum(1 for r in rep if r["compliance_norm"][k] == v)
+import terms_kept   # the auditor's fiscal 2026 answers beside fiscal 2025 (x-tsa-2026-terms, Dec 23 2026)
 sav = [r["savings_to_date"] for r in rep if r.get("savings_to_date")]
-b.append('<h3 style="font:600 20px/26px var(--serif);margin:28px 0 8px">Who kept the terms</h3>')
-b.append(f'<p>Each agreement comes with conditions: an annual report, fees, hiring rules. In its fiscal 2025 report, the Internal Auditor checked each of the {len(rep)} agreements against its conditions. {cnt("annual_report","no")} owners did not file the required annual report. For most of the hiring conditions, the auditor could not say whether they were met. The report puts the owners&#8217; savings to date at {money(sum(sav))} across the {len(sav)} agreements where it gives a figure.</p>')
-b.append('<div class="tablewrap"><table><tr><th>Condition</th><th class="n">Met</th><th class="n">Not met</th><th class="n">Could not tell</th><th class="n">Not required</th></tr>')
-for k, label in REQ:
-    b.append(f'<tr><td>{label}</td><td class="n">{cnt(k,"yes")}</td><td class="n">{cnt(k,"no")}</td><td class="n">{cnt(k,"unable to determine")+cnt(k,"not given")}</td><td class="n">{cnt(k,"not required")}</td></tr>')
-b.append('</table></div><p class="cite">City of Providence, Office of the Internal Auditor, Report on Tax Stabilization Agreements, FY2025, Exhibit 1, one entry per agreement. &#8220;Could not tell&#8221; includes entries the report left blank. The auditor&#8217;s fiscal 2026 report is a scan, and its answers have not been tallied here. Every agreement, with its answers: <a href="data/tsa-report-fy2025.json">tsa-report-fy2025.json</a>.</p>')
+b.append(terms_kept.render(saved=money(sum(sav)), saved_n=len(sav)))
 b.append(offroll.ZERO)
 
 # B1556: new housing in the regimes - HELD (new_housing_row.RELEASE False); NEWHOUSING_PREVIEW=1 for a local look
@@ -327,6 +319,7 @@ if OFFER_HOUSING_RELEASE or os.environ.get("OFFER_PREVIEW"):
 (SITE / "off-the-roll/index.html").write_text(page("Off the Roll — Providence, on the record",
     "What Providence doesn't tax: exempt property, payments in lieu of taxes and tax stabilization agreements, from the City's 2026 tax roll, with 2025 beside it.",
     "../", "".join(b), "off-the-roll/"))
+terms_kept.copy_data(SITE / "off-the-roll/data")
 for f in ["roll-summary.json", "exempt-groups.json", "institutions.csv", "tsa-ledger.json", "incidence.json", "pilots.json", "state-pilot.json", "tsa-report-fy2025.json", "college-schedule.json"]:
     shutil.copy(U / f, SITE / "off-the-roll/data" / f)
 offroll.write_inst(next(PV.glob("institutions_pvd_*.csv")), SITE / "off-the-roll/data/institutions_pvd_2025.csv")
