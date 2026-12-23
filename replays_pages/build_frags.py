@@ -950,8 +950,11 @@ CORR_F23D = ('<div class="draft"><b>Correction, Dec. 23, 2026.</b> Some fires we
              f'And whether town fires show about twice the detections of other large fires when first seen: the count is the same, but its range now reaches no difference. '
              'Two rows still carry a total for the whole August Complex, from different days: Doe, 392, and Hopkins (Elkhorn in the second list), 871. No report showed more than 881 for the complex, so some loss is still on both rows. No report splits it between them, and both stay in the counts. '
              f'The gust ranking and the Red Flag Warnings were also compared at some wrong start points. For two of the {nS} the fire record held a different fire of the same name; for three more its point was 22 to 142 kilometers from the agencies\' own. At the agencies\' points the warnings held {ag_w} and the ranking {ag_g}, where the record\'s own points give {cs_["warn"]:.0f} and {cs_["gust"]:.0f}; the warning still holds more. '
-             f'The table under the chart of first satellite looks gave {cb["med"][0]:.2f} hours as the median wait for the VIIRS satellites on {nG} town fires. That is the median for all {nW}; for the {nG} that could also be timed on the GOES satellites it is {vi_med_g:.2f}, and the table now gives that. '
              'The text now gives the new counts. Older notices and the test list keep the numbers they were run with.</div>')
+# The burn-scar and first-look update (x-wf-scar-page, x-wf-scar-fix3). The day it goes up is set by plan/cold65/wf-scars/publish.sh, here and in wildfire-atlas src/build_bundle.py; not by hand.
+SCAR_DAY = 'Dec. 24, 2026'
+CORR_F24 = (f'<div class="draft"><b>Correction, {SCAR_DAY}.</b> '
+            f'The table under the chart of first satellite looks gave {cb["med"][0]:.2f} hours as the median wait for the VIIRS satellites on {nG} town fires. That is the median for all {nW}; for the {nG} that could also be timed on the GOES satellites it is {vi_med_g:.2f}, and the table now gives that.</div>')
 CORR_M23D = ('<div class="draft"><b>Correction, Dec. 23, 2026.</b> The wildfire row counted some fires twice, once alone and once inside a complex of fires. '
              f'With the doubles out there are {nW} town fires in the West and {nC} in California, not 69 and 44, and {nT} on the list behind the ground-day ranking, not 62. '
              f'Alerts: none within six hours for {ca_["words6"]} by the words and {ca_["codes6"]} with the codes, not {al_silent6} and {alc_silent}. Sensors: 50 sites on the federal map would have watched {100*sW["CA"]["MAP"]/nC:.0f}% of California\'s, not {100*sen["MAP"][0]:.0f}%; in the West, 350 sites on past starts {w_ps} and on the map {w_mp}, not {sw["STARTS"][1]} and {sw["MAP"][1]}. '
@@ -976,12 +979,15 @@ b = b.replace(old, '<p><a href="../"><b>Open the replay map</b></a> — Californ
 assert BYL in b
 def fold_corr(h):
     """Dec 22 2026 (Liam's yes): a stack of correction notices opens as one dated line at the top; every notice stays, in full, inside it."""
-    ds = re.findall(r'<div class="draft"><b>Correction, Dec\. (\d+), 2026(?:, evening)?\.</b>.*?</div>', h, re.S); assert len(ds) == h.count('<div class="draft">') > 1, ds
-    u = sorted({int(d) for d in ds}); days = ', '.join(map(str, u[:-1])) + (' and ' if len(u) > 1 else '') + str(u[-1])
-    return ('<details class="draft corr"><summary style="cursor:pointer"><b>Corrected Dec. ' + days + f', 2026</b> ({len(ds)} notices). See what changed.</summary>' + h + '</details>')
+    ds = re.findall(r'<div class="draft"><b>Correction, ([A-Z][a-z]+\.?) (\d+), (\d{4})(?:, evening)?\.</b>.*?</div>', h, re.S); assert len(ds) == h.count('<div class="draft">') > 1, ds
+    mon = 'Jan. Feb. March April May June July Aug. Sept. Oct. Nov. Dec.'.split(); by = {}      # by year and month: "Dec. 11 and 23, 2026, and Jan. 4, 2027"
+    for m, d, y in ds: by.setdefault((int(y), mon.index(m)), set()).add(int(d))
+    def days(u): u = [str(x) for x in sorted(u)]; return ', '.join(u[:-1]) + (' and ' if len(u) > 1 else '') + u[-1]
+    parts = [f'{mon[m]} {days(u)}, {y}' for (y, m), u in sorted(by.items())]; when = parts[0] if len(parts) == 1 else ', '.join(parts[:-1]) + ', and ' + parts[-1]
+    return ('<details class="draft corr"><summary style="cursor:pointer"><b>Corrected ' + when + f'</b> ({len(ds)} notices). See what changed.</summary>' + h + '</details>')
 
 
-open(os.path.join(PUB, 'forecast.body.html'), 'w').write('<main>' + STYLE + fold_corr(CORR_F23D + CORR_F23 + CORR_F22E + CORR_F22 + CORR_F21 + CORR_D20 + CORR_FC + CORR) + b + '</main>' + TIPJS)
+open(os.path.join(PUB, 'forecast.body.html'), 'w').write('<main>' + STYLE + fold_corr(CORR_F24 + CORR_F23D + CORR_F23 + CORR_F22E + CORR_F22 + CORR_F21 + CORR_D20 + CORR_FC + CORR) + b + '</main>' + TIPJS)
 import subprocess
 # Dec 22 2026: this checkout's replays.py on this checkout's pages (was origin/main's, whose guard read the main folder's pages and stopped whenever that folder was behind)
 _rp = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'replays.py'); src = open(_rp).read().split('right_whale_guard(__import__')[0]      # the page list only: the guard runs in build.py, on the body written from this
