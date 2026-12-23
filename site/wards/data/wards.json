@@ -55,7 +55,8 @@
   "cameras": [],
   "pop": 13363,
   "adults": 12288,
-  "housing_units": 7232
+  "housing_units": 7232,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
  },
  {
   "ward": 2,
@@ -117,7 +118,8 @@
   ],
   "pop": 13361,
   "adults": 11998,
-  "housing_units": 4572
+  "housing_units": 4572,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
  },
  {
   "ward": 3,
@@ -177,7 +179,8 @@
   ],
   "pop": 13357,
   "adults": 11589,
-  "housing_units": 6114
+  "housing_units": 6114,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
  },
  {
   "ward": 4,
@@ -238,7 +241,8 @@
   ],
   "pop": 12235,
   "adults": 9068,
-  "housing_units": 5146
+  "housing_units": 5146,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
  },
  {
   "ward": 5,
@@ -299,7 +303,8 @@
   ],
   "pop": 12112,
   "adults": 9831,
-  "housing_units": 4489
+  "housing_units": 4489,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
  },
  {
   "ward": 6,
@@ -359,7 +364,8 @@
   ],
   "pop": 12691,
   "adults": 9189,
-  "housing_units": 4647
+  "housing_units": 4647,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
  },
  {
   "ward": 7,
@@ -419,7 +425,8 @@
   ],
   "pop": 13175,
   "adults": 9211,
-  "housing_units": 4605
+  "housing_units": 4605,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
  },
  {
   "ward": 8,
@@ -481,7 +488,8 @@
   ],
   "pop": 12784,
   "adults": 9294,
-  "housing_units": 4554
+  "housing_units": 4554,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
  },
  {
   "ward": 9,
@@ -539,7 +547,8 @@
   "cameras": [],
   "pop": 12178,
   "adults": 8902,
-  "housing_units": 4299
+  "housing_units": 4299,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
  },
  {
   "ward": 10,
@@ -599,7 +608,8 @@
   ],
   "pop": 12271,
   "adults": 9330,
-  "housing_units": 4282
+  "housing_units": 4282,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
  },
  {
   "ward": 11,
@@ -660,7 +670,8 @@
   ],
   "pop": 12184,
   "adults": 8795,
-  "housing_units": 4584
+  "housing_units": 4584,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
  },
  {
   "ward": 12,
@@ -721,7 +732,8 @@
   ],
   "pop": 13328,
   "adults": 10300,
-  "housing_units": 5892
+  "housing_units": 5892,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
  },
  {
   "ward": 13,
@@ -779,7 +791,8 @@
   "cameras": [],
   "pop": 12416,
   "adults": 10547,
-  "housing_units": 6316
+  "housing_units": 6316,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
  },
  {
   "ward": 14,
@@ -840,7 +853,8 @@
   ],
   "pop": 13074,
   "adults": 10757,
-  "housing_units": 4143
+  "housing_units": 4143,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
  },
  {
   "ward": 15,
@@ -898,6 +912,7 @@
   "cameras": [],
   "pop": 12405,
   "adults": 8814,
-  "housing_units": 4382
+  "housing_units": 4382,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
  }
 ]

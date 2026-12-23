@@ -46,7 +46,9 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp
 function show(){
  if(!D)return; var n=norm(q.value);
  if(n.length<3){out.innerHTML='<p class="cite">Start with the house number.</p>';return;}
- var h=[];for(var i=0;i<D.length&&h.length<12;i++)if(N[i].indexOf(n)===0)h.push(D[i]);
+ // the roll leaves the street type off some addresses ("100 Glasgow"): typed with one, they still match
+ var s=n.replace(/ (ST|AVE|RD|PL|BLVD|DR|CT|LN|TER|SQ|PKWY|WAY|CIR)$/,"");
+ var h=[];for(var i=0;i<D.length&&h.length<12;i++)if(N[i].indexOf(n)===0||(s!==n&&(N[i]===s||N[i].indexOf(s+" UNIT ")===0)))h.push(D[i]);
  if(!h.length){out.innerHTML='<p>No match on the 2025 roll. Try the house number and street only, without the unit or apartment number.</p>';return;}
  out.innerHTML=h.map(function(r){var v=V[r[2]]||V.X;var f=[];
   if(r[6])f.push(esc(r[6]));if(r[3])f.push(esc(r[3])+" unit"+(r[3]=="1"?"":"s")+" on the Assessor&#8217;s record");
