@@ -1,6 +1,6 @@
 {
  "source": "2023 Memorandum of Understanding, Exhibit A (Voluntary Payments Schedule), as posted by Brown University: https://www.brown.edu/sites/default/files/2023_MOU_proposed.pdf; Brown 10-year Memorandum of Agreement: https://www.brown.edu/sites/default/files/2023_MOA_amended.pdf",
- "note": "Annual totals as printed in Exhibit A; a few differ from the sum of the four columns by $1 (rounding in the original).",
+ "note": "Annual totals as printed in Exhibit A; a few differ from the sum of the four columns by $1 (rounding in the original). brown_moa is Brown's payment under its own agreement, in the City fiscal year (July 1 to June 30) of its due date: Aug. 1, 2024, then each July 1 from 2025 to 2033 (section II). Corrected Dec. 23, 2026: every brown_moa payment had been one fiscal year early.",
  "escalator": "Years 2-5 2%; years 6-10 2.5%; years 11-15 2.75%; years 16-20 3.0%",
  "rows": [
   {
@@ -10,7 +10,7 @@
    "pc": 725000,
    "risd": 600000,
    "total": 7000000,
-   "brown_moa": 6000000
+   "brown_moa": 0
   },
   {
    "fy": 2025,
@@ -28,7 +28,7 @@
    "pc": 754290,
    "risd": 624240,
    "total": 7282800,
-   "brown_moa": 5000000
+   "brown_moa": 6000000
   },
   {
    "fy": 2027,
@@ -46,7 +46,7 @@
    "pc": 784763,
    "risd": 649459,
    "total": 7577025,
-   "brown_moa": 4000000
+   "brown_moa": 5000000
   },
   {
    "fy": 2029,
@@ -100,7 +100,7 @@
    "pc": 912305,
    "risd": 755011,
    "total": 8808458,
-   "brown_moa": 0
+   "brown_moa": 4000000
   },
   {
    "fy": 2035,
