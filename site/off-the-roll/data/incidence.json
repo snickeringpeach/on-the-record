@@ -1,5 +1,5 @@
 {
-  "levy": 352655566.16000444,
+  "levy": 352655566.16,
   "median_homestead_bill": 3154.2,
   "median_2to5_rental_bill": 7654.5,
   "regimes": [
@@ -12,17 +12,17 @@
     },
     {
       "regime": "Tax stabilization agreements (abated, 2025 roll)",
-      "forgone": 19036958,
-      "share_of_levy": 0.054,
-      "homestead_saves": 162,
-      "rental2_5_saves": 392
+      "forgone": 17768611,
+      "share_of_levy": 0.05,
+      "homestead_saves": 151,
+      "rental2_5_saves": 367
     },
     {
-      "regime": "Providence Place (exempt by Council vote, net of ~$1M)",
-      "forgone": 20339261,
-      "share_of_levy": 0.058,
-      "homestead_saves": 172,
-      "rental2_5_saves": 417
+      "regime": "Providence Place (exempt by Council vote, net of its payment)",
+      "forgone": 20175936,
+      "share_of_levy": 0.057,
+      "homestead_saves": 171,
+      "rental2_5_saves": 414
     },
     {
       "regime": "Churches, charities, private schools, cemeteries, libraries (full rate)",
