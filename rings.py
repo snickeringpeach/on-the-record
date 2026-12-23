@@ -18,7 +18,7 @@ DATE = "DEC. 23, 2026"
 URL = "https://providenceontherecord.org/rent-stabilization/rings/"
 TITLE = "Rent stabilization in rings — Providence, on the record"
 DESC = ("Three versions of Providence rent stabilization, from a full registry to the ordinance as written: who is in, "
-        "who is out, who is in the dark, what each costs to run, and who pays.")
+        "who is out, who is in the dark, what each costs to run, and who pays. None is in force.")
 M = '<span class="tag model">MODEL</span>'        # in the page's HTML
 MJ = "<span class='tag model'>MODEL</span>"       # inside the page's double-quoted JS strings
 COUNCIL = "https://council.providenceri.gov/housinghub/rentalmarketregulation/"
@@ -72,7 +72,7 @@ CORRECTION = ('<div class=correction><p><b>Correction, Dec. 23, 2026.</b> <a hre
 
 BYLINE = ('<p class=byline>By Liam Freaney · from the 2025 property tax roll, the Assessor&#8217;s parcel database, the Census Bureau, '
           'the Bureau of Labor Statistics, Zillow and the ordinance&#8217;s text · a companion to <a href="../">the coverage count</a></p>')
-STANDING = ('<p class=standing><b>Where it stands.</b> The City Council passed the ordinance on April 16, 2026. Mayor Brett Smiley vetoed it '
+STANDING = ('<p class=standing><b>None of the three is in force.</b> The City Council passed the ordinance on April 16, 2026. Mayor Brett Smiley vetoed it '
             'the next day, and on May 15 the Council fell one vote short of overriding him. David Morales, elected mayor in November and '
             'taking office in January, has said he will sign rent stabilization within his first 100 days and have it in place by fall 2027 '
             'or early 2028; council leaders are expected to bring it back in January. Ring 3 below is the vetoed text as written. The January '
@@ -87,7 +87,8 @@ EDITS = [
     ("<title>Rent Stabilization Rings</title>", HEADX),
     # header: dateline, byline, where the ordinance stands
     ("<h1>Rent stabilization in rings</h1>", f"<div class=dateline>PROVIDENCE · {DATE}</div>\n<h1>Rent stabilization in rings</h1>"),
-    ("everyone on the tax roll.</p>\n</header>", f"everyone on the tax roll.</p>\n{BYLINE}\n{CORRECTION}\n{STANDING}\n</header>"),
+    ("everyone on the tax roll.</p>\n</header>", f"everyone on the tax roll.</p>\n{BYLINE}\n{STANDING}\n{CORRECTION}\n</header>"),
+    ("who is in, who is out, who is in the dark, what each costs to run, and who pays.\">", "who is in, who is out, who is in the dark, what each costs to run, and who pays. None is in force.\">"),
     # modeled figures
     ("<p><span class=c>A sketch of the time Ring 1 takes.", f"<p>{M} <span class=c>A sketch of the time Ring 1 takes."),
     ("about 48% of covered units are on rents nobody can check.", f"about 48% of covered units are on rents nobody can check. {M}"),
@@ -112,6 +113,9 @@ EDITS = [
     ("Code: <code>rent-coverage/rings/backtest.py</code>.",
      f"Code and data: {A('fetch_backtest.py')}, {A('fetch_acs_hist.py')}, {A('backtest.py')}, {A('backtest.json')}, {A('tax_series.json')}."),
     # where the text stands, and whose count
+    ("The ordinance as written covers ", "The vetoed ordinance, as written, would cover "),
+    ("and exempts 11,633;", "and exempt 11,633;"),
+    ("the ordinance as written gives notice only", "the vetoed ordinance would give notice only"),
     ("The council's text, which failed and returns in January.", "The council's text: passed in April, vetoed, and expected back in January."),
     ("the CFO's estimate is under 44% covered, Liam's count is 60–65%.",
      "the CFO's estimate is under 44% covered; <a href='../'>this site's count</a> is 60–65%."),

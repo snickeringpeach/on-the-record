@@ -5,6 +5,7 @@ rendered from ../untaxed/data. Design: the approved paper-and-ink system
 (Source Serif 4 / Public Sans / Roboto Mono; record red only where it means something).
 """
 import json, csv, html, shutil, pathlib, datetime, re
+import names_out   # no private unit owner named in the published files
 import moa   # Brown's own agreement; moa.load() stops the build if ../untaxed/data/college-schedule.json disagrees with it
 HERE = pathlib.Path(__file__).parent
 SITE = HERE / "site"
@@ -271,8 +272,8 @@ if OFFER_HOUSING_RELEASE or os.environ.get("OFFER_PREVIEW"):
     "What Providence doesn't tax: exempt property, payments in lieu of taxes and tax stabilization agreements, from the City's 2025 tax roll.",
     "../", "".join(b), "off-the-roll/"))
 for f in ["roll-summary.json", "exempt-groups.json", "institutions.csv", "tsa-ledger.json", "incidence.json", "pilots.json", "state-pilot.json", "tsa-report-fy2025.json", "college-schedule.json"]:
-    shutil.copy(U / f, SITE / "off-the-roll/data" / f)
-shutil.copy(next(PV.glob("institutions_pvd_*.csv")), SITE / "off-the-roll/data/institutions_pvd_2025.csv")
+    (names_out.ledger if f == "tsa-ledger.json" else shutil.copy)(U / f, SITE / "off-the-roll/data" / f)
+names_out.owners(next(PV.glob("institutions_pvd_*.csv")), SITE / "off-the-roll/data/institutions_pvd_2025.csv")
 shutil.copy(PV / "dictionary.json", SITE / "off-the-roll/data/dictionary.json")
 if NEWHOUSING_ON:
     shutil.copy(U / "new-housing.csv", SITE / "off-the-roll/data/new-housing.csv")
@@ -340,8 +341,8 @@ items = [("off-the-roll/", "OFF THE ROLL", f'${T["exempt"]/1e9:.1f} billion of P
           "Colleges, hospitals, government, a mall and 80 owners under tax agreements, set against what they pay the City."),
          ("housing/", "HOUSING · NEW", f'Providence permitted {HZ["doh"]:,} new homes in 2025, or {HZ["census"]:,}, depending on which government count you read',
           f'The State wants {HZ["goal"]:,} over five years. Its count of permits and the Census Bureau&#8217;s disagree by more than two to one.'),
-         ("rent-stabilization/rings/", "RENT STABILIZATION · NEW", "Three versions of Providence&#8217;s rent cap, and who each one leaves in the dark",
-          "A full rent registry, a list of units, or the ordinance as written: who is covered, what each costs to run, who pays, and a backtest of the flat 4 percent since 2015."),
+         ("rent-stabilization/rings/", "RENT STABILIZATION · NEW", "Three versions of a rent cap for Providence, none of them in force, and who each one leaves in the dark",
+          "A full rent registry, a list of units, or the vetoed ordinance as written: who would be covered, what each would cost to run, who would pay, and a backtest of the flat 4 percent since 2015."),
          ("rent-stabilization/", "RENT STABILIZATION", f'The vetoed rent stabilization ordinance would reach roughly {RZ["low"]} to {RZ["high"]} percent of Providence&#8217;s rental homes',
           "It is not in force. Not the fewer than 44 percent the City&#8217;s finance chief told the Council: a parcel-by-parcel count from the City&#8217;s own records."),
          ("cliffs/", "2028 · NEW", "In 2028 the mall&#8217;s tax agreement ends, every assessment resets, and two institutional payments change",
@@ -484,7 +485,7 @@ ab = ['<main><div class="dateline">ABOUT</div><h1>About this site</h1>',
       '<li><a href="../off-the-roll/">Off the Roll</a>: property that comes off the tax roll, and what its owners pay instead.</li>',
       '<li><a href="../housing/">Housing</a>: how many homes Providence permits and builds, by every count the government keeps.</li>',
       '<li><a href="../rent-stabilization/">Rent stabilization</a>: how many of Providence&#8217;s rental homes the vetoed ordinance would cover, counted parcel by parcel.</li>',
-      '<li><a href="../rent-stabilization/rings/">Rent stabilization in rings</a>: three versions of the ordinance, who each leaves in the dark, what each costs to run, and a backtest of the cap.</li>',
+      '<li><a href="../rent-stabilization/rings/">Rent stabilization in rings</a>: three versions of the ordinance, none in force, who each leaves in the dark, what each costs to run, and a backtest of the cap.</li>',
       '<li><a href="../cliffs/">2028</a>: the dated events that change who pays for Providence, starting with 2028.</li>',
       '<li><a href="../el-nino/">El Niño</a>: El Niño 2026–27 and its effects in Rhode Island, for people and for plants, animals and marine life.</li>',
       '<li><a href="../sewer/">Who pays for the sewer</a>: the Narragansett Bay Commission bill, what it pays for, and who can&#8217;t pay it.</li>',
@@ -570,6 +571,7 @@ for _rel, _d in DATASETS.items():
     if 'data-ds="1"' not in _t and "</head>" in _t:
         _f.write_text(_t.replace("</head>", _tag + "</head>", 1)); _n += 1
 import photo_gps
+names_out.check(SITE)
 photo_gps.strip(SITE)      # Dec 22 2026: no GPS position in any published photo
 fold_guard.warn_changed(HERE.resolve(), _watched)
 print(f"dataset markup on {_n} pages")

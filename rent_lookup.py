@@ -26,11 +26,11 @@ ANSWERS = {
     "OO": [IFLAW + "owner lives here, 1 to 4 units", "13-78(n). The City codes this parcel owner-occupied." + NONE],
     "SP": [IFLAW + "small landlord’s second building", "13-78(n). Owner holds no more than two parcels and lives in one (matched by name)." + NONE],
     "NC": [IFLAW + "new construction", "13-78(m). The Assessor dates the building 2022 or later." + NONE],
-    "HUD": [IFLAW + "federally assisted housing", "13-78(j). The building is on HUD’s list of assisted housing." + PROG],
-    "HU": ["Unknown: this may be federally assisted housing", "Its owner is on HUD’s list of assisted housing, at a different address, and the records do not settle whether this building is part of it. If it is, the vetoed text would exempt it; if not, it would be covered." + PROG],
+    "HUD": [IFLAW + "federally assisted housing", "13-78(j). HUD’s list has this building, or its owner’s property with the same number of homes." + PROG],
+    "HU": ["Unknown: this may be federally assisted housing", "Its owner is on HUD’s list of assisted housing, at a different address, and the records do not settle whether this building is part of it. If it is, the vetoed text would exempt it; if not, it would be covered." + PROG + " To find out, ask the owner or manager whether this building has a HUD contract, and check whether your lease names a housing program."],
     "8L": [IFLAW + "deed-restricted affordable (8 Law)", "13-78(i). Taxed under the state’s affordable-housing rule." + PROG],
-    "NM": ["Not screened", "A residential parcel the Assessor’s database doesn’t match, usually a condominium unit. Check the unit count and the vetoed text directly."],
-    "X": ["Not counted here", "The City taxes this parcel as commercial, exempt or vacant. Apartments in a mixed-use building aren’t screened."],
+    "NM": ["Not screened", "A residential parcel the Assessor’s database doesn’t match, usually a condominium unit. Check the unit count and the vetoed text directly." + NONE],
+    "X": ["Not counted here", "The City taxes this parcel as commercial, exempt or vacant. Apartments in a mixed-use building aren’t screened." + NONE],
 }
 
 
@@ -88,7 +88,9 @@ function esc(s){{return String(s).replace(/[&<>"]/g,function(c){{return {{"&":"&
 function show(){{
  if(!D)return; var n=norm(q.value);
  if(n.length<3){{out.innerHTML='<p class="cite">Start with the house number.</p>';return;}}
- var h=[];for(var i=0;i<D.length&&h.length<12;i++)if(N[i].indexOf(n)===0)h.push(D[i]);
+ // the roll leaves the street type off some addresses ("100 Glasgow"): typed with one, they still match
+ var s=n.replace(/ (ST|AVE|RD|PL|BLVD|DR|CT|LN|TER|SQ|PKWY|WAY|CIR)$/,"");
+ var h=[];for(var i=0;i<D.length&&h.length<12;i++)if(N[i].indexOf(n)===0||(s!==n&&(N[i]===s||N[i].indexOf(s+" UNIT ")===0)))h.push(D[i]);
  if(!h.length){{out.innerHTML='<p>No match on the 2025 roll. Try the house number and street only, without the unit or apartment number.</p>';return;}}
  out.innerHTML=h.map(function(r){{var v=V[r[2]]||V.X;var f=[];
   if(r[6])f.push(esc(r[6]));if(r[3])f.push(esc(r[3])+" unit"+(r[3]=="1"?"":"s")+" on the Assessor&#8217;s record");

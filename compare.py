@@ -2,6 +2,7 @@
 Rendered from ../records/products/off-the-roll (pvd and bos, latest version of each).
 Called from build.py: compare.render(page, e, SITE, DATELINE)."""
 import csv, json, shutil, pathlib, re
+import names_out
 
 REC = pathlib.Path(__file__).parent.parent / "records" / "products" / "off-the-roll"
 
@@ -180,7 +181,7 @@ def render(page, e, SITE, DATELINE):
         for x in X: w.writerow(["" if x[c] is None else (round(x[c], 4) if isinstance(x[c], float) else x[c]) for c in cols])
     files = ["compare_pvd_bos.csv"]
     for d in (pv, bv):
-        for p in list(d.glob("institutions_*.csv")) + list(d.glob("pilot_history_*.csv")) + list(d.glob("agreement_schedules_*.csv")): shutil.copy(p, out / "data" / p.name); files.append(p.name)
+        for p in list(d.glob("institutions_*.csv")) + list(d.glob("pilot_history_*.csv")) + list(d.glob("agreement_schedules_*.csv")): (names_out.owners if p.name.startswith("institutions_pvd") else shutil.copy)(p, out / "data" / p.name); files.append(p.name)
     b.append('<h2>Data</h2><p>' + " · ".join(f'<a href="data/{f}">{f}</a>' for f in files) + '</p>'
              '<p class="cite">Sources: City of Providence 2025 tax roll and payment agreements; City of Boston FY2026 Property Assessment file (data.boston.gov) PILOT Recaps, FY2021 through FY2025, and its 2026 agreements with Boston University and Wentworth Institute of Technology; City of Boston PILOT Task Force final report, 2010. '
              f'Built from Off the Roll {pv.name} (Providence) and {bv.name} (Boston). Data licensed CC BY 4.0: credit &#8220;Providence, on the record.&#8221;</p></main>')
