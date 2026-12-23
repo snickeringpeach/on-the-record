@@ -46,7 +46,7 @@ def render(page, e, SITE, DATELINE):
     b.append('<p class="cite">Debt: PUC Order 25601, pp. 6&#8211;7. Capital gap: Division of Public Utilities memo, Nov. 14, 2025. Per-bill figure assumes residential bills carry debt in proportion to revenue.</p>')
 
     b.append('<h2>Phase III</h2>')
-    b.append('<p>Phase III is the last stage of the Commission&#8217;s combined-sewer overflow program: a 2.2-mile tunnel under Pawtucket and Central Falls holding 58.5 million gallons, with interceptors, storage and sewer separation. Its stated cost has about doubled, from $678 million, or $740 million with escalation, in 2014.</p>')
+    b.append('<p>Phase III is the last stage of the Commission&#8217;s combined-sewer overflow program: a 2.2-mile tunnel under Pawtucket and Central Falls holding 58.5 million gallons and, in the 2021 plan, a stub tunnel, an interceptor and sewer separation. Its stated cost has about doubled, from $678 million, or $740 million with escalation, in 2014.</p>')
     b.append('<div class="tablewrap"><table><tr><th>When</th><th class="n">Figure</th><th>What it covers</th><th>Source</th></tr>'
              '<tr><td>Oct. 2014</td><td class="n">$678 million</td><td>Phase III</td><td>NBC affordability presentation, Oct. 23, 2014</td></tr>'
              '<tr><td>2014&#8211;15</td><td class="n">$750 million</td><td>Phase III, before the longer 2038 schedule was chosen</td><td>NBC Phase III re-evaluation</td></tr>'

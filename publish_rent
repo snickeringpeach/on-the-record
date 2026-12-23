@@ -45,6 +45,8 @@ urls = sorted("https://providenceontherecord.org/" + str(f.parent.relative_to(SI
 EOF
 
 git add site/rent-stabilization site/index.html site/about/index.html site/sitemap.xml
+# Dec 23 2026: stops if one of these pages would lose a correction line, or if anything else would go out (check_live.py)
+set -f; python3 check_live.py / about/ 'rent-stabilization/*' ${PAGES:-} --lose ${LOSE:-} || { git reset -q -- site; git checkout -q -- site; git clean -qfd site; echo "nothing was committed or pushed"; exit 1; }; set +f
 if git diff --cached --quiet; then echo "rent pages unchanged"; else git "${ID[@]}" commit -qm "$MSG"; fi
 if [ -z "$(git log --oneline origin/main..HEAD)" ]; then echo "nothing to push"; exit 0; fi
 git log --oneline origin/main..HEAD

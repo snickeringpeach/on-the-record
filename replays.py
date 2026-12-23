@@ -91,9 +91,12 @@ def render(page, e, SITE, DATELINE):
     for slug, title, line in PAGES:
         assert (SITE / "replays" / slug / "index.html").exists(), f"replays: static/replays/{slug}/index.html is missing"
     out = SITE / "replays"; out.mkdir(parents=True, exist_ok=True)
-    (out / "index.html").write_text(page("Replays \u2014 Providence, on the record",
+    index = page("Replays \u2014 Providence, on the record",
         "A replay is the first rung: public records played forward on a map, then a fair test, a forecast with a score, the holes in hours, and sensor experiments run on the replay.",
-        "../", (here / "method.body.html").read_text(), "replays/"))
+        "../", (here / "method.body.html").read_text(), "replays/")
+    late = index.replace('display=swap" rel="stylesheet">', 'display=swap" rel="stylesheet" media=print onload="this.media=\'all\'">', 1)
+    assert late.count("media=print") == 1, "replays: the font line is not as expected"      # Dec 23 2026: the text shows before Google Fonts answers
+    (out / "index.html").write_text(late)
     f = out / "wildfire" / "forecast"; f.mkdir(parents=True, exist_ok=True)
     (f / "index.html").write_text(page("Wildfire: from replay to forecast \u2014 Providence, on the record",
         "A fair test of the federal wildfire map, a forecast of the next few hours with its score, and the hours a fire goes unseen.",

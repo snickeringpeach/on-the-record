@@ -4,6 +4,8 @@
 #  2. build
 #  3. leave out a folded sibling site (downtown-ledger, inside-the-line, bike-crashes) whose repo has uncommitted site/ edits
 #     or (downtown-ledger, which has its own site) commits not yet pushed there — that work isn't released yet
+#     then check_live.py sets what is staged against the site as served, and stops if a page would change and is not named, or would
+#     lose a correction line or a not-a-warning box: PAGES="311/ inside-the-line/" ./deploy "message" (LOSE= where a loss is meant)
 #  4. commit site/, push as snickeringpeach, switch back to lfreaney
 #  5. if this shell can't push (no GitHub credentials, as in the Cowork shell), write a bundle to
 #     ../.deploy/on-the-record.bundle and exit 3; Claude pushes it from the cloud session.
@@ -50,6 +52,11 @@ for pair in downtown-ledger:downtown-ledger:1 inside-the-line:inside-the-line:0 
 done
 
 git add site
+set -f      # a * in PAGES is for check_live.py, not the shell
+if ! python3 check_live.py ${PAGES:-} --lose ${LOSE:-}; then
+  git reset -q -- site; echo "nothing was committed or pushed; site/ is left as built"; exit 1
+fi
+set +f
 git diff --cached --quiet && echo "site unchanged" || git "${ID[@]}" commit -qm "$MSG"
 git log --oneline origin/main..HEAD
 [ -z "$(git log --oneline origin/main..HEAD)" ] && { echo "nothing to push"; exit 0; }

@@ -6,6 +6,7 @@ Read first: `SLATE.md` (what runs, what's coming, what each project is missing).
 ## Commands
 - `./deploy "msg"`: the way to publish. Syncs with GitHub, builds, holds back unreleased downtown-ledger work, commits site/, pushes. From the Cowork shell (no GitHub credentials) it writes ../.deploy/on-the-record.bundle and exits 3; push that bundle from the cloud session. `DRY=1` stops before the push.
 - `./deploy` stops if site/ has uncommitted edits (`DISCARD_SITE=1` if they are only an old build) or if commits are waiting unpublished (it lists them; `PUBLISH=<n>` after reading them). `./publish_rent` does the same. `./sync` is retired.
+- `./deploy` stops at check_live.py if a page would change that is not named, or would lose a correction line or a not-a-warning box. Name pages: `PAGES="311/ inside-the-line/" ./deploy "msg"` (`downtown-ledger/*` for a section; `LOSE="page/"` where a loss is meant). If live is right, fix the source instead.
 - This repository is public. Drafts and PDFs that are not for the public stay untracked (on Liam's Mac a pre-commit hook refuses new files under `drafts/` and `tableau/`; `DRAFTS_OK=1` lets one through).
 - `python3 housing.py`, `python3 compare.py`: the Housing page and Off the Roll's Providence–Boston page.
 
