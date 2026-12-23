@@ -3577,10 +3577,10 @@
   "compliance_norm": {
    "annual_report": "no",
    "parks_fee": "yes",
-   "first_source": "not given",
+   "first_source": "unable to determine",
    "monitoring_fee": "yes",
    "mbe_wbe": "unable to determine",
-   "apprenticeship": "no"
+   "apprenticeship": "unable to determine"
   }
  },
  {
@@ -5669,10 +5669,10 @@
   "compliance_norm": {
    "annual_report": "yes",
    "parks_fee": "not required",
-   "first_source": "not given",
+   "first_source": "yes",
    "monitoring_fee": "not required",
    "mbe_wbe": "yes",
-   "apprenticeship": "not given"
+   "apprenticeship": "unable to determine"
   }
  },
  {

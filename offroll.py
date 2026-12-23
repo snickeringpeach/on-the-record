@@ -98,7 +98,7 @@ CORRECTION = (OPEN +
     'It said CharterCARE&#8217;s back taxes were being paid; no report found says any payment has been made. '
     'It said Brown University Health had no payment scheduled for 2026; its second $750,000 is for fiscal 2026. '
     f'It put every payment under Brown&#8217;s own 10-year agreement one fiscal year early; <a href="{MOA}">by their due dates</a> they run from fiscal 2025 '
-    'through 2034, and still total $46 million.</p>')
+    'through 2034, and still total $46 million. Its fiscal 2025 table of who kept the terms misread four answers: First Source is 21 met and 44 could not tell, not 20 and 45, and apprenticeship is 66 could not tell, not 65 and one not met.</p>')
 CORRECTION_BOSTON = (OPEN + 'This page said RISD was billed no property tax. The roll bills it $102,124 on eight taxable parcels, '
     'listed under a second spelling of its name.</p>')
 CORRECTION_TERMS = (OPEN + 'This page gave Moses Brown School $45.7 million of exempt property. That left out $94.7 million the roll lists under other '
