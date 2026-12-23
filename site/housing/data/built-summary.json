@@ -1,5 +1,5 @@
 {
- "source": "CAMA extract (early-2025 pull) joined to 2025 tax roll and 2009-2019 permits",
+ "source": "CAMA extract (early-2025 pull) joined to 2025 tax roll and 2009-2019 permits; by_regime from the 2026 roll",
  "parcels": 818,
  "units": 2558,
  "student_units": 222,
@@ -97,20 +97,20 @@
    "units": 229
   },
   "full rate": {
-   "parcels": 334,
-   "units": 862
+   "parcels": 324,
+   "units": 867
   },
   "8% affordable-housing law": {
    "parcels": 66,
    "units": 259
   },
   "owner-occupied": {
-   "parcels": 395,
-   "units": 511
+   "parcels": 407,
+   "units": 529
   },
   "tax stabilization agreement": {
-   "parcels": 14,
-   "units": 697
+   "parcels": 12,
+   "units": 674
   }
  },
  "units_by_building_size": {
@@ -128,7 +128,9 @@
    "regime": "tax stabilization agreement",
    "levy_code": "TSA",
    "taxes": 3670.0,
-   "kind": "housing"
+   "kind": "housing",
+   "regime_2026": "tax stabilization agreement",
+   "levy_code_2026": "TSA"
   },
   {
    "address": "450 Brook St",
@@ -138,7 +140,9 @@
    "regime": "exempt",
    "levy_code": "E01",
    "taxes": 0.0,
-   "kind": "student housing"
+   "kind": "student housing",
+   "regime_2026": "exempt",
+   "levy_code_2026": "E01"
   },
   {
    "address": "169 Canal St",
@@ -148,7 +152,9 @@
    "regime": "tax stabilization agreement",
    "levy_code": "TSA",
    "taxes": 360885.64,
-   "kind": "housing"
+   "kind": "housing",
+   "regime_2026": "tax stabilization agreement",
+   "levy_code_2026": "TSA"
   },
   {
    "address": "78 Fountain St",
@@ -158,7 +164,9 @@
    "regime": "tax stabilization agreement",
    "levy_code": "TSA",
    "taxes": 401766.04,
-   "kind": "housing"
+   "kind": "housing",
+   "regime_2026": "tax stabilization agreement",
+   "levy_code_2026": "TSA"
   },
   {
    "address": "257 Thayer St",
@@ -168,7 +176,9 @@
    "regime": "full rate",
    "levy_code": "C01",
    "taxes": 910310.84,
-   "kind": "housing"
+   "kind": "housing",
+   "regime_2026": "full rate",
+   "levy_code_2026": "C01"
   },
   {
    "address": "40 TOCKWOTTEN St",
@@ -178,7 +188,9 @@
    "regime": "full rate",
    "levy_code": "C11",
    "taxes": 389369.88,
-   "kind": "housing"
+   "kind": "housing",
+   "regime_2026": "full rate",
+   "levy_code_2026": "C11"
   },
   {
    "address": "1290 Westminster St",
@@ -188,7 +200,9 @@
    "regime": "tax stabilization agreement",
    "levy_code": "TSA",
    "taxes": 173276.44,
-   "kind": "housing"
+   "kind": "housing",
+   "regime_2026": "tax stabilization agreement",
+   "levy_code_2026": "TSA"
   },
   {
    "address": "466 Fountain St",
@@ -198,7 +212,9 @@
    "regime": "tax stabilization agreement",
    "levy_code": "TSA",
    "taxes": 152426.68,
-   "kind": "housing"
+   "kind": "housing",
+   "regime_2026": "tax stabilization agreement",
+   "levy_code_2026": "TSA"
   },
   {
    "address": "44 Hospital St",
@@ -208,7 +224,9 @@
    "regime": "full rate",
    "levy_code": "C01",
    "taxes": 270961.84,
-   "kind": "housing"
+   "kind": "housing",
+   "regime_2026": "full rate",
+   "levy_code_2026": "C01"
   },
   {
    "address": "93 Cranston St",
@@ -218,7 +236,9 @@
    "regime": "8% affordable-housing law",
    "levy_code": "8LAW",
    "taxes": 49742.4,
-   "kind": "housing"
+   "kind": "housing",
+   "regime_2026": "8% affordable-housing law",
+   "levy_code_2026": "8LAW"
   },
   {
    "address": "423-425 South Main St",
@@ -228,7 +248,9 @@
    "regime": "8% affordable-housing law",
    "levy_code": "8LAW",
    "taxes": 479185.24,
-   "kind": "housing"
+   "kind": "housing",
+   "regime_2026": "8% affordable-housing law",
+   "levy_code_2026": "8LAW"
   },
   {
    "address": "17 Marcello St",
@@ -238,7 +260,9 @@
    "regime": "full rate",
    "levy_code": "C11",
    "taxes": 164952.32,
-   "kind": "housing"
+   "kind": "housing",
+   "regime_2026": "full rate",
+   "levy_code_2026": "C11"
   },
   {
    "address": "21 Euclid Ave",
@@ -248,7 +272,9 @@
    "regime": "full rate",
    "levy_code": "C01",
    "taxes": 222937.28,
-   "kind": "housing"
+   "kind": "housing",
+   "regime_2026": "full rate",
+   "levy_code_2026": "C01"
   },
   {
    "address": "225 Waterman Ave",
@@ -258,7 +284,9 @@
    "regime": "tax stabilization agreement",
    "levy_code": "TSA",
    "taxes": 133642.88,
-   "kind": "housing"
+   "kind": "housing",
+   "regime_2026": "full rate",
+   "levy_code_2026": "C01"
   },
   {
    "address": "391 Public St",
@@ -268,7 +296,9 @@
    "regime": "8% affordable-housing law",
    "levy_code": "8LAW",
    "taxes": 1355.52,
-   "kind": "housing"
+   "kind": "housing",
+   "regime_2026": "8% affordable-housing law",
+   "levy_code_2026": "8LAW"
   }
  ]
 }

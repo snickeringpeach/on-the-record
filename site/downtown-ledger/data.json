@@ -32,7 +32,8 @@
         ]
       }
     },
-    "method_settled": "2026-10-01"
+    "method_settled": "2026-10-01",
+    "correction": "Correction, Dec. 23, 2026: The row on the Providence Place tax agreement gave the mall's full tax bill as $26.8 million. At the City's commercial rate, on its $730.8 million assessment, it is $21.3 million. It also gave the mall's yearly payments as about $500,000 in property tax and roughly $1 million in all; City receipts show about $1.2 million, paid in place of property tax. The row on hospital parking lots dated the hospital master plan's approval to May 2026; it was July 15, 2025. It also gave the hospital district's 41 acres of parking as Brown University Health's alone."
   },
   "nodes": [
     {
@@ -880,11 +881,6 @@
       "url": "https://www.golocalprov.com/business/new-downtown-cvs-to-close",
       "accessed": "2026-09-03"
     },
-    "S4": {
-      "title": "Providence Journal via AOL, Providence Place mall financial trouble (Showcase closed; Apple Cinemas)",
-      "url": "https://www.aol.com/providence-place-mall-financial-trouble-184315974.html",
-      "accessed": "2026-09-03"
-    },
     "S5": {
       "title": "Rhode Island Current, RIPTA board votes to move ahead on new Providence bus hub (Aug 20 2026)",
       "url": "https://rhodeislandcurrent.com/2026/08/20/ripta-board-votes-to-move-ahead-on-new-providence-bus-hub/",
@@ -931,9 +927,9 @@
       "accessed": "2026-10-06"
     },
     "S7h": {
-      "title": "NBC 10 / Boston Globe / Valley Breeze, Oct 22 2026: Costco planned for Smithfield (former Smithfield Peat lot, Routes 116 and 7), per Helena Foulkes and Town Council President John Tassoni Jr.; compiled in quackery-gazette factcheck/2026-12-costco (B2694, read Nov 27)",
-      "url": "https://turnto10.com/",
-      "accessed": "2026-11-27"
+      "title": "Boston Globe, First Costco in Rhode Island planned for Smithfield, 2028 (Oct 22 2026)",
+      "url": "https://www.bostonglobe.com/2026/10/22/metro/first-costco-in-rhode-island-smithfield-2028/",
+      "accessed": "2026-12-23"
     },
     "S7i": {
       "title": "I-195 Redevelopment District, Development Plan",
@@ -1031,9 +1027,9 @@
       "accessed": "2026-09-03"
     },
     "S17": {
-      "title": "Great American Stations, Providence RI (PVD)",
-      "url": "https://www.greatamericanstations.com/stations/providence-ri-pvd/",
-      "accessed": "2026-09-03"
+      "title": "Amtrak, Rhode Island fact sheet, fiscal 2025",
+      "url": "https://www.amtrak.com/content/dam/projects/dotcom/english/public/documents/corporate/statefactsheets/RHODEISLAND25.pdf",
+      "accessed": "2026-12-23"
     },
     "S18": {
       "title": "Point2Homes, Downtown Providence demographics",
@@ -1072,8 +1068,8 @@
     },
     "L2": {
       "title": "Worcester Public Library, locations",
-      "url": "https://mywpl.org/locations-hours",
-      "accessed": "2026-09-03"
+      "url": "https://mywpl.org/about",
+      "accessed": "2026-12-23"
     },
     "L3": {
       "title": "New Haven Free Public Library, Ives Main",
@@ -1276,9 +1272,9 @@
       "accessed": "2026-09-03"
     },
     "R21": {
-      "title": "GoProvidence, AS220 listing",
-      "url": "https://www.goprovidence.com/listing/as220/24218/",
-      "accessed": "2026-09-03"
+      "title": "AS220",
+      "url": "https://as220.org/",
+      "accessed": "2026-12-23"
     },
     "R22": {
       "title": "Yelp, VP Fitness, 10 Dorrance St Suite 200",
@@ -1424,6 +1420,11 @@
       "title": "Cushman & Wakefield, Providence MarketBeat - Office, Q3 2026 (landing page)",
       "url": "https://www.cushmanwakefield.com/en/united-states/insights/us-marketbeats/providence-marketbeats/office",
       "accessed": "2026-12-03"
+    },
+    "H9": {
+      "title": "RentCafe, Lauderdale Lofts, 24 apartments, leasing (read Dec 23 2026)",
+      "url": "https://www.rentcafe.com/apartments/ri/providence/lauderdale-lofts/default.aspx",
+      "accessed": "2026-12-23"
     }
   },
   "items": [
@@ -1663,7 +1664,7 @@
       "status_basis": "research",
       "verified_by_liam": false,
       "flips_on_boundary": null,
-      "where": "Providence Station, 100 Gaspee St, at the State House. Amtrak FY2024: 838,238 boardings and alightings, 14th busiest Amtrak station; over 2 million with MBTA commuter rail. On the line (the Downcity overlay, standing in for the Downtown Improvement District): missing. The station is 214 m outside the line, near (a ten-minute walk or less). Present by the ledger's call, which counts the station in.",
+      "where": "Providence Station, 100 Gaspee St, at the State House. Amtrak counted 797,019 boardings and alightings in fiscal 2025, by its state fact sheet (its station page says 795,254); MBTA commuter rail is not in that number. On the line (the Downcity overlay, standing in for the Downtown Improvement District): missing. The station is 214 m outside the line, near (a ten-minute walk or less). Present by the ledger's call, which counts the station in.",
       "place": null,
       "sources": [
         "S17"
@@ -1773,7 +1774,7 @@
       "status_basis": "research",
       "verified_by_liam": false,
       "flips_on_boundary": null,
-      "where": "Providence Performing Arts Center, 220 Weybosset St; AS220, 115 Empire St (address to confirm on the listing); The VETS, One Avenue of the Arts; Trinity Rep, 201 Washington St.",
+      "where": "Providence Performing Arts Center, 220 Weybosset St; AS220, 115 Empire St; The VETS, One Avenue of the Arts; Trinity Rep, 201 Washington St.",
       "place": null,
       "sources": [
         "R18",
@@ -2218,7 +2219,7 @@
       "status_basis": "research",
       "verified_by_liam": false,
       "flips_on_boundary": null,
-      "where": "877 housing units in 2020 inside the line (Census PL 94-171). Since then, about 141 units have opened inside the line, all in converted older buildings: the Lapham and Trayne buildings at 290 Westminster (52, move-in from September 2020), the Studley at 86 Weybosset (65, 2023, 14 deed-restricted) and the Lauderdale at 136-144 Westminster (24, about 2025; opening month not found). That would put the line near 1,018 units, an estimate. The assessor's file (early-2025 extract) shows no new residential construction inside the line since 2020. Not started: the Superman building at 111 Westminster (308 units, start expected 2027, waiting on a federal loan) and the old Providence Journal building at 203 Westminster (115 units, financing unresolved as of January 2026). The Woolworth (185 Westminster, 16) and Gaspee (204 Westminster, 5) conversions are on record but no completion was found. Just outside the line: Dyer Wharf, 200 Dyer St (214 units, approved, end of 2027 targeted). Context, on other boundaries: 2,096 to 2,831 in earlier downtown cuts, and 3,219 in the City's 'Downtown' neighborhood (2020).",
+      "where": "877 housing units in 2020 inside the line (Census PL 94-171). Since then, about 141 units have opened inside the line, all in converted older buildings: the Lapham and Trayne buildings at 290 Westminster (52, move-in from September 2020), the Studley at 86 Weybosset (65, 2023, 14 deed-restricted) and the Lauderdale at 136-144 Westminster (24; the City marks its conversion permit complete and it is leasing as of December 2026; opening month not found). That would put the line near 1,018 units, an estimate. The assessor's file (early-2025 extract) shows no new residential construction inside the line since 2020. Not started: the Superman building at 111 Westminster (308 units, start expected 2027, waiting on a federal loan) and the old Providence Journal building at 203 Westminster (115 units, financing unresolved as of January 2026). The Woolworth (185 Westminster, 16) and Gaspee (204 Westminster, 5) conversions are on record but no completion was found. Just outside the line: Dyer Wharf, 200 Dyer St (214 units, approved, end of 2027 targeted). Context, on other boundaries: 2,096 to 2,831 in earlier downtown cuts, and 3,219 in the City's 'Downtown' neighborhood (2020).",
       "place": null,
       "sources": [
         "S18",
@@ -2230,7 +2231,8 @@
         "H5",
         "H6",
         "H7",
-        "H8"
+        "H8",
+        "H9"
       ],
       "on_list_because": [
         "peer"
@@ -2456,7 +2458,7 @@
         }
       ],
       "years_out": 1,
-      "years_out_basis": "An estimate [C]: the 2026 date has lapsed; the one dated item left (restrooms) is early 2027 per NBC 10, Nov 24 2026; no completion date from Amtrak.",
+      "years_out_basis": "An estimate: the 2026 date has lapsed; the one dated item left (restrooms) is early 2027 per NBC 10, Nov 24 2026; no completion date from Amtrak.",
       "notes": null,
       "kind": "project",
       "stage": "proposed",
@@ -2469,7 +2471,7 @@
       "status_basis": "research",
       "verified_by_liam": false,
       "flips_on_boundary": null,
-      "where": "The 1996 tax stabilization agreement runs through 2028 (end of fiscal 2027-28). Under it the mall pays about $500,000 a year in property tax and roughly $1 million a year to the city in all; at the fiscal 2027 commercial rate the bill would be $26.8 million on the current $730 million assessment. But the property sold for $133 million, less than a fifth of that assessment, and would be reassessed before its first full bill, so the cliff is smaller than the headline. The sale closed August 20, 2026 with no tax-deal contingency. Paolino says the owners have no immediate plans to seek a new agreement unless a dramatic development proposal warrants one. Brookfield's 2022 proposed 20-year extension at $4.5 million a year never got a council vote.",
+      "where": "The 1996 tax stabilization agreement runs through 2028 (end of fiscal 2027-28). Under it the mall pays the City about $1.2 million a year in place of property tax: $500,000, and a second payment that was $682,562 in June 2026 (City receipts, records request 26-2544). At the full commercial rate, $29.20 per $1,000, the bill on its $730.8 million assessment would be $21.3 million. But the property sold for $133 million, less than a fifth of that assessment, and would be reassessed before its first full bill, so the cliff is smaller than the headline. The sale closed August 20, 2026 with no tax-deal contingency. Paolino says the owners have no immediate plans to seek a new agreement unless a dramatic development proposal warrants one. Brookfield's 2022 proposed 20-year extension at $4.5 million a year never got a council vote.",
       "place": null,
       "sources": [
         "S24",
@@ -2510,7 +2512,8 @@
       "notes": null,
       "kind": "project",
       "stage": "proposed",
-      "_migrated": true
+      "_migrated": true,
+      "correction": "Correction, Dec. 23, 2026: This row gave the mall's full tax bill as $26.8 million. At the City's commercial rate, on its $730.8 million assessment, it is $21.3 million. It also gave the mall's yearly payments as about $500,000 in property tax and roughly $1 million in all; City receipts show about $1.2 million, paid in place of property tax."
     },
     {
       "id": "costco",
@@ -2519,7 +2522,7 @@
       "status_basis": "research",
       "verified_by_liam": false,
       "flips_on_boundary": null,
-      "where": "New owner Joe Paolino Jr. is publicly courting Costco; he has also said Costco does not normally do malls and he does not want to give false hope. Nothing further on the record as of October 6, 2026. Rhode Island is one of three states without a Costco; the nearest is Sharon, MA. Update Dec 3 2026: on Oct 22 2026 Helena Foulkes (Costco board member, Democratic nominee for governor) announced a Costco for Smithfield, on the former Smithfield Peat lot at Routes 116 and 7, which Town Council President John Tassoni Jr. confirmed, targeting 2028. Costco itself had not confirmed it as of Nov 27, and Smithfield's planning director said no application or contact had reached the town (Oct 23). No Costco at Providence Place is on the record.",
+      "where": "Joe Paolino Jr., a new co-owner of the mall with Pyramid Management Group, is publicly courting Costco; he has also said Costco does not normally do malls and he does not want to give false hope. Nothing further on the record as of October 6, 2026. Rhode Island is one of three states without a Costco; the nearest is Sharon, MA. Update Dec 3 2026: on Oct 22 2026 Helena Foulkes (Costco board member, then the Democratic nominee for governor and now governor-elect) announced a Costco for Smithfield, on the former Smithfield Peat lot at Routes 116 and 7, which Town Council President John Tassoni Jr. confirmed, targeting 2028. Costco itself had not confirmed it as of Nov 27, and Smithfield's planning director said no application or contact had reached the town (Oct 23). No Costco at Providence Place is on the record.",
       "place": null,
       "sources": [
         "S7f",
@@ -2557,7 +2560,7 @@
       ],
       "years_out": null,
       "years_out_basis": null,
-      "notes": "Aspirational. No formal talks confirmed. Since Oct 22 the only Costco on the record in Rhode Island is the Smithfield plan. [C] Status left 'proposed' until Liam says whether the row comes off.",
+      "notes": "Aspirational. No formal talks confirmed. Since Oct 22 the only Costco on the record in Rhode Island is the Smithfield plan.",
       "kind": "project",
       "stage": "proposed",
       "_migrated": true
@@ -2604,7 +2607,7 @@
       ],
       "years_out": null,
       "years_out_basis": null,
-      "notes": "Which lot Liam meant by the green parcel is still his to confirm; if it is this one, the row collapses into the RIPTA hub row and one 'what could be built' item is the site of another.",
+      "notes": null,
       "kind": "project",
       "stage": "proposed",
       "_migrated": true
@@ -2616,7 +2619,7 @@
       "status_basis": "research",
       "verified_by_liam": false,
       "flips_on_boundary": null,
-      "where": "Brown University Health holds 4,280 surface spaces including off-site, more than 40 acres of it in the hospital district. The City Plan Commission approved its Institutional Master Plan in May 2026: the main entrance moves to Plain Street, a 500-space garage is built, Plain and Dudley reconnect. While the garage is built, the hospital will park on the Victory Plating site in the Jewelry District. Marathon dropped its separate seven-story garage at 140 Prairie Ave on April 28, 2026 after neighborhood opposition, moving the parking into its 251 Blackstone St building, which was cut from six stories to four; it says 140 Prairie is now for a future residential and parking hybrid. The March 2025 CNU charrette's 2,000-unit proposal on consolidated lots is a proposal, not a plan of record; the approved plan says nothing about housing.",
+      "where": "Brown University Health has 4,280 surface parking spaces, on its campus and off. The hospital district as a whole, every owner counted, has about 41 acres of surface lots, by the Congress for the New Urbanism's estimate. The City Plan Commission approved the hospital's Institutional Master Plan on July 15, 2025: the main entrance moves to Plain Street, a 500-space garage is built, Plain and Dudley reconnect. While the garage is built, the hospital will park on the Victory Plating site in the Jewelry District. Marathon dropped its separate seven-story garage at 140 Prairie Ave on April 28, 2026 after neighborhood opposition, moving the parking into its 251 Blackstone St building, which was cut from six stories to four; it says 140 Prairie is now for a future residential and parking hybrid. The March 2025 CNU charrette's 2,000-unit proposal on consolidated lots is a proposal, not a plan of record; the approved plan says nothing about housing.",
       "place": null,
       "sources": [
         "S14c",
@@ -2661,7 +2664,8 @@
       "notes": "The lots are not being redeveloped; one is being used harder. Lead time on the lots runs downstream of the garage.",
       "kind": "project",
       "stage": "proposed",
-      "_migrated": true
+      "_migrated": true,
+      "correction": "Correction, Dec. 23, 2026: This row dated the hospital master plan's approval to May 2026; it was July 15, 2025. It also gave the hospital district's 41 acres of parking as Brown University Health's alone."
     },
     {
       "id": "kennedy-plaza",
