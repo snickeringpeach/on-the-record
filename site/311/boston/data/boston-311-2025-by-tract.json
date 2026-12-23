@@ -1,0 +1,3583 @@
+{
+"meta": {
+"all": 276093,
+"resident": 118790,
+"placed": 117435,
+"new": 4129,
+"tracts_500": 190
+},
+"tracts": [
+{
+"tract": "080601",
+"residents": 3890,
+"median_income": 21250,
+"renter_households": 555,
+"cases": 408,
+"phone": 175,
+"new_system": 12,
+"types": {
+"Parking enforcement": 66,
+"Potholes": 33,
+"Sidewalk repair": 23,
+"Streetlight outages": 6,
+"Rodents": 10,
+"Litter and dumping": 24,
+"Conditions inside a home": 49
+},
+"income_fifth": 1
+},
+{
+"tract": "060700",
+"residents": 1721,
+"median_income": 23581,
+"renter_households": 777,
+"cases": 53,
+"phone": 40,
+"new_system": 4,
+"types": {
+"Parking enforcement": 1,
+"Potholes": 1,
+"Sidewalk repair": 1,
+"Streetlight outages": 0,
+"Rodents": 2,
+"Litter and dumping": 2,
+"Conditions inside a home": 23
+},
+"income_fifth": 1
+},
+{
+"tract": "061101",
+"residents": 2585,
+"median_income": 27474,
+"renter_households": 1173,
+"cases": 112,
+"phone": 71,
+"new_system": 6,
+"types": {
+"Parking enforcement": 14,
+"Potholes": 0,
+"Sidewalk repair": 2,
+"Streetlight outages": 0,
+"Rodents": 0,
+"Litter and dumping": 12,
+"Conditions inside a home": 55
+},
+"income_fifth": 1
+},
+{
+"tract": "010405",
+"residents": 6924,
+"median_income": 28125,
+"renter_households": 808,
+"cases": 362,
+"phone": 74,
+"new_system": 11,
+"types": {
+"Parking enforcement": 20,
+"Potholes": 31,
+"Sidewalk repair": 35,
+"Streetlight outages": 14,
+"Rodents": 0,
+"Litter and dumping": 38,
+"Conditions inside a home": 30
+},
+"income_fifth": 1
+},
+{
+"tract": "010404",
+"residents": 4676,
+"median_income": 28958,
+"renter_households": 1136,
+"cases": 322,
+"phone": 63,
+"new_system": 6,
+"types": {
+"Parking enforcement": 42,
+"Potholes": 13,
+"Sidewalk repair": 24,
+"Streetlight outages": 11,
+"Rodents": 6,
+"Litter and dumping": 48,
+"Conditions inside a home": 24
+},
+"income_fifth": 1
+},
+{
+"tract": "080401",
+"residents": 3112,
+"median_income": 29375,
+"renter_households": 1312,
+"cases": 930,
+"phone": 218,
+"new_system": 18,
+"types": {
+"Parking enforcement": 99,
+"Potholes": 14,
+"Sidewalk repair": 21,
+"Streetlight outages": 7,
+"Rodents": 4,
+"Litter and dumping": 165,
+"Conditions inside a home": 43
+},
+"income_fifth": 1
+},
+{
+"tract": "082100",
+"residents": 4288,
+"median_income": 29719,
+"renter_households": 1783,
+"cases": 395,
+"phone": 245,
+"new_system": 10,
+"types": {
+"Parking enforcement": 59,
+"Potholes": 10,
+"Sidewalk repair": 10,
+"Streetlight outages": 2,
+"Rodents": 5,
+"Litter and dumping": 47,
+"Conditions inside a home": 72
+},
+"income_fifth": 1
+},
+{
+"tract": "081302",
+"residents": 2440,
+"median_income": 32441,
+"renter_households": 1052,
+"cases": 333,
+"phone": 177,
+"new_system": 14,
+"types": {
+"Parking enforcement": 37,
+"Potholes": 11,
+"Sidewalk repair": 7,
+"Streetlight outages": 2,
+"Rodents": 3,
+"Litter and dumping": 41,
+"Conditions inside a home": 65
+},
+"income_fifth": 1
+},
+{
+"tract": "090100",
+"residents": 5752,
+"median_income": 32451,
+"renter_households": 1694,
+"cases": 665,
+"phone": 314,
+"new_system": 17,
+"types": {
+"Parking enforcement": 70,
+"Potholes": 8,
+"Sidewalk repair": 42,
+"Streetlight outages": 1,
+"Rodents": 15,
+"Litter and dumping": 106,
+"Conditions inside a home": 68
+},
+"income_fifth": 1
+},
+{
+"tract": "081700",
+"residents": 3698,
+"median_income": 33892,
+"renter_households": 1407,
+"cases": 485,
+"phone": 260,
+"new_system": 18,
+"types": {
+"Parking enforcement": 23,
+"Potholes": 14,
+"Sidewalk repair": 25,
+"Streetlight outages": 2,
+"Rodents": 18,
+"Litter and dumping": 40,
+"Conditions inside a home": 81
+},
+"income_fifth": 1
+},
+{
+"tract": "081301",
+"residents": 2730,
+"median_income": 34346,
+"renter_households": 1090,
+"cases": 341,
+"phone": 140,
+"new_system": 10,
+"types": {
+"Parking enforcement": 26,
+"Potholes": 5,
+"Sidewalk repair": 6,
+"Streetlight outages": 4,
+"Rodents": 7,
+"Litter and dumping": 31,
+"Conditions inside a home": 65
+},
+"income_fifth": 1
+},
+{
+"tract": "080801",
+"residents": 4411,
+"median_income": 34773,
+"renter_households": 1042,
+"cases": 234,
+"phone": 127,
+"new_system": 8,
+"types": {
+"Parking enforcement": 59,
+"Potholes": 13,
+"Sidewalk repair": 10,
+"Streetlight outages": 1,
+"Rodents": 9,
+"Litter and dumping": 4,
+"Conditions inside a home": 67
+},
+"income_fifth": 1
+},
+{
+"tract": "100100",
+"residents": 6142,
+"median_income": 35179,
+"renter_households": 1558,
+"cases": 712,
+"phone": 374,
+"new_system": 28,
+"types": {
+"Parking enforcement": 56,
+"Potholes": 25,
+"Sidewalk repair": 30,
+"Streetlight outages": 14,
+"Rodents": 5,
+"Litter and dumping": 64,
+"Conditions inside a home": 90
+},
+"income_fifth": 1
+},
+{
+"tract": "070201",
+"residents": 3871,
+"median_income": 39178,
+"renter_households": 924,
+"cases": 580,
+"phone": 97,
+"new_system": 19,
+"types": {
+"Parking enforcement": 273,
+"Potholes": 44,
+"Sidewalk repair": 32,
+"Streetlight outages": 10,
+"Rodents": 5,
+"Litter and dumping": 48,
+"Conditions inside a home": 15
+},
+"income_fifth": 1
+},
+{
+"tract": "070901",
+"residents": 1173,
+"median_income": 39583,
+"renter_households": 539,
+"cases": 379,
+"phone": 49,
+"new_system": 6,
+"types": {
+"Parking enforcement": 17,
+"Potholes": 3,
+"Sidewalk repair": 7,
+"Streetlight outages": 0,
+"Rodents": 3,
+"Litter and dumping": 42,
+"Conditions inside a home": 7
+},
+"income_fifth": 1
+},
+{
+"tract": "010204",
+"residents": 3173,
+"median_income": 41745,
+"renter_households": 892,
+"cases": 471,
+"phone": 68,
+"new_system": 13,
+"types": {
+"Parking enforcement": 56,
+"Potholes": 15,
+"Sidewalk repair": 6,
+"Streetlight outages": 8,
+"Rodents": 20,
+"Litter and dumping": 30,
+"Conditions inside a home": 19
+},
+"income_fifth": 1
+},
+{
+"tract": "000703",
+"residents": 1535,
+"median_income": 43516,
+"renter_households": 932,
+"cases": 307,
+"phone": 95,
+"new_system": 5,
+"types": {
+"Parking enforcement": 38,
+"Potholes": 6,
+"Sidewalk repair": 2,
+"Streetlight outages": 2,
+"Rodents": 15,
+"Litter and dumping": 55,
+"Conditions inside a home": 56
+},
+"income_fifth": 1
+},
+{
+"tract": "070202",
+"residents": 3991,
+"median_income": 43780,
+"renter_households": 1924,
+"cases": 1244,
+"phone": 188,
+"new_system": 19,
+"types": {
+"Parking enforcement": 710,
+"Potholes": 47,
+"Sidewalk repair": 29,
+"Streetlight outages": 15,
+"Rodents": 6,
+"Litter and dumping": 101,
+"Conditions inside a home": 29
+},
+"income_fifth": 1
+},
+{
+"tract": "081001",
+"residents": 4859,
+"median_income": 44360,
+"renter_households": 2359,
+"cases": 661,
+"phone": 222,
+"new_system": 18,
+"types": {
+"Parking enforcement": 210,
+"Potholes": 50,
+"Sidewalk repair": 31,
+"Streetlight outages": 6,
+"Rodents": 19,
+"Litter and dumping": 42,
+"Conditions inside a home": 61
+},
+"income_fifth": 1
+},
+{
+"tract": "010403",
+"residents": 2496,
+"median_income": 44508,
+"renter_households": 1407,
+"cases": 755,
+"phone": 88,
+"new_system": 11,
+"types": {
+"Parking enforcement": 62,
+"Potholes": 17,
+"Sidewalk repair": 44,
+"Streetlight outages": 15,
+"Rodents": 48,
+"Litter and dumping": 229,
+"Conditions inside a home": 37
+},
+"income_fifth": 1
+},
+{
+"tract": "000603",
+"residents": 1840,
+"median_income": 44688,
+"renter_households": 969,
+"cases": 141,
+"phone": 84,
+"new_system": 12,
+"types": {
+"Parking enforcement": 13,
+"Potholes": 6,
+"Sidewalk repair": 16,
+"Streetlight outages": 0,
+"Rodents": 2,
+"Litter and dumping": 8,
+"Conditions inside a home": 59
+},
+"income_fifth": 1
+},
+{
+"tract": "090200",
+"residents": 2918,
+"median_income": 45575,
+"renter_households": 699,
+"cases": 207,
+"phone": 98,
+"new_system": 8,
+"types": {
+"Parking enforcement": 44,
+"Potholes": 3,
+"Sidewalk repair": 4,
+"Streetlight outages": 5,
+"Rodents": 7,
+"Litter and dumping": 30,
+"Conditions inside a home": 27
+},
+"income_fifth": 1
+},
+{
+"tract": "080300",
+"residents": 2210,
+"median_income": 45962,
+"renter_households": 689,
+"cases": 397,
+"phone": 161,
+"new_system": 11,
+"types": {
+"Parking enforcement": 53,
+"Potholes": 9,
+"Sidewalk repair": 28,
+"Streetlight outages": 4,
+"Rodents": 10,
+"Litter and dumping": 33,
+"Conditions inside a home": 43
+},
+"income_fifth": 1
+},
+{
+"tract": "130406",
+"residents": 5861,
+"median_income": 46033,
+"renter_households": 1776,
+"cases": 312,
+"phone": 141,
+"new_system": 21,
+"types": {
+"Parking enforcement": 34,
+"Potholes": 50,
+"Sidewalk repair": 6,
+"Streetlight outages": 0,
+"Rodents": 3,
+"Litter and dumping": 12,
+"Conditions inside a home": 53
+},
+"income_fifth": 1
+},
+{
+"tract": "070801",
+"residents": 1159,
+"median_income": 46525,
+"renter_households": 490,
+"cases": 375,
+"phone": 44,
+"new_system": 7,
+"types": {
+"Parking enforcement": 14,
+"Potholes": 4,
+"Sidewalk repair": 3,
+"Streetlight outages": 8,
+"Rodents": 4,
+"Litter and dumping": 37,
+"Conditions inside a home": 5
+},
+"income_fifth": 1
+},
+{
+"tract": "081200",
+"residents": 3481,
+"median_income": 48490,
+"renter_households": 1106,
+"cases": 387,
+"phone": 193,
+"new_system": 16,
+"types": {
+"Parking enforcement": 38,
+"Potholes": 18,
+"Sidewalk repair": 8,
+"Streetlight outages": 1,
+"Rodents": 7,
+"Litter and dumping": 27,
+"Conditions inside a home": 121
+},
+"income_fifth": 1
+},
+{
+"tract": "101102",
+"residents": 5471,
+"median_income": 48889,
+"renter_households": 1335,
+"cases": 486,
+"phone": 320,
+"new_system": 28,
+"types": {
+"Parking enforcement": 29,
+"Potholes": 14,
+"Sidewalk repair": 31,
+"Streetlight outages": 9,
+"Rodents": 14,
+"Litter and dumping": 37,
+"Conditions inside a home": 81
+},
+"income_fifth": 1
+},
+{
+"tract": "080500",
+"residents": 3336,
+"median_income": 49375,
+"renter_households": 1356,
+"cases": 399,
+"phone": 143,
+"new_system": 9,
+"types": {
+"Parking enforcement": 23,
+"Potholes": 7,
+"Sidewalk repair": 18,
+"Streetlight outages": 2,
+"Rodents": 5,
+"Litter and dumping": 35,
+"Conditions inside a home": 38
+},
+"income_fifth": 1
+},
+{
+"tract": "101002",
+"residents": 6226,
+"median_income": 50104,
+"renter_households": 1726,
+"cases": 541,
+"phone": 326,
+"new_system": 35,
+"types": {
+"Parking enforcement": 45,
+"Potholes": 43,
+"Sidewalk repair": 20,
+"Streetlight outages": 2,
+"Rodents": 6,
+"Litter and dumping": 50,
+"Conditions inside a home": 92
+},
+"income_fifth": 1
+},
+{
+"tract": "050101",
+"residents": 4891,
+"median_income": 50625,
+"renter_households": 1084,
+"cases": 524,
+"phone": 191,
+"new_system": 14,
+"types": {
+"Parking enforcement": 150,
+"Potholes": 4,
+"Sidewalk repair": 11,
+"Streetlight outages": 5,
+"Rodents": 14,
+"Litter and dumping": 68,
+"Conditions inside a home": 33
+},
+"income_fifth": 1
+},
+{
+"tract": "092400",
+"residents": 5981,
+"median_income": 50758,
+"renter_households": 1710,
+"cases": 827,
+"phone": 444,
+"new_system": 33,
+"types": {
+"Parking enforcement": 99,
+"Potholes": 47,
+"Sidewalk repair": 14,
+"Streetlight outages": 4,
+"Rodents": 13,
+"Litter and dumping": 115,
+"Conditions inside a home": 121
+},
+"income_fifth": 1
+},
+{
+"tract": "091600",
+"residents": 2727,
+"median_income": 51029,
+"renter_households": 795,
+"cases": 436,
+"phone": 119,
+"new_system": 24,
+"types": {
+"Parking enforcement": 124,
+"Potholes": 15,
+"Sidewalk repair": 9,
+"Streetlight outages": 6,
+"Rodents": 10,
+"Litter and dumping": 64,
+"Conditions inside a home": 24
+},
+"income_fifth": 1
+},
+{
+"tract": "000604",
+"residents": 2304,
+"median_income": 51641,
+"renter_households": 992,
+"cases": 419,
+"phone": 101,
+"new_system": 7,
+"types": {
+"Parking enforcement": 41,
+"Potholes": 16,
+"Sidewalk repair": 10,
+"Streetlight outages": 0,
+"Rodents": 11,
+"Litter and dumping": 20,
+"Conditions inside a home": 27
+},
+"income_fifth": 1
+},
+{
+"tract": "090300",
+"residents": 3763,
+"median_income": 55098,
+"renter_households": 844,
+"cases": 555,
+"phone": 228,
+"new_system": 16,
+"types": {
+"Parking enforcement": 83,
+"Potholes": 14,
+"Sidewalk repair": 21,
+"Streetlight outages": 0,
+"Rodents": 17,
+"Litter and dumping": 104,
+"Conditions inside a home": 81
+},
+"income_fifth": 1
+},
+{
+"tract": "010500",
+"residents": 3442,
+"median_income": 56931,
+"renter_households": 1500,
+"cases": 712,
+"phone": 79,
+"new_system": 15,
+"types": {
+"Parking enforcement": 128,
+"Potholes": 73,
+"Sidewalk repair": 18,
+"Streetlight outages": 6,
+"Rodents": 14,
+"Litter and dumping": 77,
+"Conditions inside a home": 13
+},
+"income_fifth": 1
+},
+{
+"tract": "092300",
+"residents": 3816,
+"median_income": 58321,
+"renter_households": 917,
+"cases": 623,
+"phone": 239,
+"new_system": 29,
+"types": {
+"Parking enforcement": 136,
+"Potholes": 11,
+"Sidewalk repair": 25,
+"Streetlight outages": 0,
+"Rodents": 17,
+"Litter and dumping": 106,
+"Conditions inside a home": 36
+},
+"income_fifth": 1
+},
+{
+"tract": "082000",
+"residents": 3331,
+"median_income": 58365,
+"renter_households": 908,
+"cases": 456,
+"phone": 266,
+"new_system": 17,
+"types": {
+"Parking enforcement": 45,
+"Potholes": 16,
+"Sidewalk repair": 11,
+"Streetlight outages": 1,
+"Rodents": 15,
+"Litter and dumping": 56,
+"Conditions inside a home": 56
+},
+"income_fifth": 1
+},
+{
+"tract": "090901",
+"residents": 3062,
+"median_income": 58716,
+"renter_households": 1484,
+"cases": 46,
+"phone": 15,
+"new_system": 3,
+"types": {
+"Parking enforcement": 3,
+"Potholes": 1,
+"Sidewalk repair": 6,
+"Streetlight outages": 2,
+"Rodents": 0,
+"Litter and dumping": 2,
+"Conditions inside a home": 8
+},
+"income_fifth": 2
+},
+{
+"tract": "092000",
+"residents": 5685,
+"median_income": 60090,
+"renter_households": 1097,
+"cases": 514,
+"phone": 254,
+"new_system": 24,
+"types": {
+"Parking enforcement": 67,
+"Potholes": 8,
+"Sidewalk repair": 15,
+"Streetlight outages": 5,
+"Rodents": 8,
+"Litter and dumping": 65,
+"Conditions inside a home": 51
+},
+"income_fifth": 2
+},
+{
+"tract": "090600",
+"residents": 2202,
+"median_income": 64432,
+"renter_households": 564,
+"cases": 392,
+"phone": 149,
+"new_system": 18,
+"types": {
+"Parking enforcement": 89,
+"Potholes": 6,
+"Sidewalk repair": 5,
+"Streetlight outages": 4,
+"Rodents": 8,
+"Litter and dumping": 59,
+"Conditions inside a home": 26
+},
+"income_fifth": 2
+},
+{
+"tract": "091400",
+"residents": 3242,
+"median_income": 65093,
+"renter_households": 590,
+"cases": 398,
+"phone": 160,
+"new_system": 13,
+"types": {
+"Parking enforcement": 16,
+"Potholes": 12,
+"Sidewalk repair": 18,
+"Streetlight outages": 1,
+"Rodents": 6,
+"Litter and dumping": 120,
+"Conditions inside a home": 36
+},
+"income_fifth": 2
+},
+{
+"tract": "092101",
+"residents": 6222,
+"median_income": 66210,
+"renter_households": 1355,
+"cases": 1151,
+"phone": 358,
+"new_system": 61,
+"types": {
+"Parking enforcement": 132,
+"Potholes": 69,
+"Sidewalk repair": 34,
+"Streetlight outages": 14,
+"Rodents": 24,
+"Litter and dumping": 242,
+"Conditions inside a home": 55
+},
+"income_fifth": 2
+},
+{
+"tract": "110201",
+"residents": 2235,
+"median_income": 66607,
+"renter_households": 550,
+"cases": 306,
+"phone": 145,
+"new_system": 6,
+"types": {
+"Parking enforcement": 25,
+"Potholes": 15,
+"Sidewalk repair": 6,
+"Streetlight outages": 8,
+"Rodents": 6,
+"Litter and dumping": 28,
+"Conditions inside a home": 19
+},
+"income_fifth": 2
+},
+{
+"tract": "091500",
+"residents": 3530,
+"median_income": 66875,
+"renter_households": 1022,
+"cases": 644,
+"phone": 226,
+"new_system": 15,
+"types": {
+"Parking enforcement": 103,
+"Potholes": 15,
+"Sidewalk repair": 13,
+"Streetlight outages": 9,
+"Rodents": 16,
+"Litter and dumping": 81,
+"Conditions inside a home": 28
+},
+"income_fifth": 2
+},
+{
+"tract": "050300",
+"residents": 3691,
+"median_income": 67129,
+"renter_households": 1683,
+"cases": 345,
+"phone": 124,
+"new_system": 10,
+"types": {
+"Parking enforcement": 39,
+"Potholes": 2,
+"Sidewalk repair": 4,
+"Streetlight outages": 6,
+"Rodents": 6,
+"Litter and dumping": 51,
+"Conditions inside a home": 35
+},
+"income_fifth": 2
+},
+{
+"tract": "091300",
+"residents": 2933,
+"median_income": 67333,
+"renter_households": 761,
+"cases": 407,
+"phone": 125,
+"new_system": 11,
+"types": {
+"Parking enforcement": 45,
+"Potholes": 12,
+"Sidewalk repair": 24,
+"Streetlight outages": 7,
+"Rodents": 9,
+"Litter and dumping": 55,
+"Conditions inside a home": 34
+},
+"income_fifth": 2
+},
+{
+"tract": "100500",
+"residents": 8246,
+"median_income": 68858,
+"renter_households": 1845,
+"cases": 1178,
+"phone": 426,
+"new_system": 55,
+"types": {
+"Parking enforcement": 194,
+"Potholes": 44,
+"Sidewalk repair": 43,
+"Streetlight outages": 13,
+"Rodents": 19,
+"Litter and dumping": 134,
+"Conditions inside a home": 91
+},
+"income_fifth": 2
+},
+{
+"tract": "140106",
+"residents": 2217,
+"median_income": 69135,
+"renter_households": 926,
+"cases": 113,
+"phone": 51,
+"new_system": 5,
+"types": {
+"Parking enforcement": 25,
+"Potholes": 7,
+"Sidewalk repair": 0,
+"Streetlight outages": 2,
+"Rodents": 2,
+"Litter and dumping": 3,
+"Conditions inside a home": 16
+},
+"income_fifth": 2
+},
+{
+"tract": "110104",
+"residents": 1797,
+"median_income": 69675,
+"renter_households": 389,
+"cases": 262,
+"phone": 100,
+"new_system": 16,
+"types": {
+"Parking enforcement": 54,
+"Potholes": 6,
+"Sidewalk repair": 12,
+"Streetlight outages": 3,
+"Rodents": 1,
+"Litter and dumping": 14,
+"Conditions inside a home": 25
+},
+"income_fifth": 2
+},
+{
+"tract": "000805",
+"residents": 2943,
+"median_income": 70020,
+"renter_households": 1267,
+"cases": 501,
+"phone": 179,
+"new_system": 11,
+"types": {
+"Parking enforcement": 87,
+"Potholes": 4,
+"Sidewalk repair": 10,
+"Streetlight outages": 3,
+"Rodents": 12,
+"Litter and dumping": 52,
+"Conditions inside a home": 56
+},
+"income_fifth": 2
+},
+{
+"tract": "081800",
+"residents": 3556,
+"median_income": 70956,
+"renter_households": 809,
+"cases": 555,
+"phone": 333,
+"new_system": 24,
+"types": {
+"Parking enforcement": 53,
+"Potholes": 27,
+"Sidewalk repair": 21,
+"Streetlight outages": 5,
+"Rodents": 12,
+"Litter and dumping": 57,
+"Conditions inside a home": 105
+},
+"income_fifth": 2
+},
+{
+"tract": "010300",
+"residents": 5317,
+"median_income": 71328,
+"renter_households": 251,
+"cases": 250,
+"phone": 32,
+"new_system": 8,
+"types": {
+"Parking enforcement": 95,
+"Potholes": 19,
+"Sidewalk repair": 15,
+"Streetlight outages": 3,
+"Rodents": 6,
+"Litter and dumping": 6,
+"Conditions inside a home": 6
+},
+"income_fifth": 2
+},
+{
+"tract": "070502",
+"residents": 3613,
+"median_income": 71736,
+"renter_households": 1237,
+"cases": 1269,
+"phone": 148,
+"new_system": 39,
+"types": {
+"Parking enforcement": 146,
+"Potholes": 69,
+"Sidewalk repair": 63,
+"Streetlight outages": 18,
+"Rodents": 27,
+"Litter and dumping": 208,
+"Conditions inside a home": 53
+},
+"income_fifth": 2
+},
+{
+"tract": "081900",
+"residents": 3508,
+"median_income": 71767,
+"renter_households": 1073,
+"cases": 441,
+"phone": 212,
+"new_system": 21,
+"types": {
+"Parking enforcement": 62,
+"Potholes": 9,
+"Sidewalk repair": 10,
+"Streetlight outages": 5,
+"Rodents": 13,
+"Litter and dumping": 59,
+"Conditions inside a home": 40
+},
+"income_fifth": 2
+},
+{
+"tract": "000202",
+"residents": 3668,
+"median_income": 72098,
+"renter_households": 962,
+"cases": 529,
+"phone": 192,
+"new_system": 16,
+"types": {
+"Parking enforcement": 104,
+"Potholes": 22,
+"Sidewalk repair": 19,
+"Streetlight outages": 2,
+"Rodents": 9,
+"Litter and dumping": 36,
+"Conditions inside a home": 34
+},
+"income_fifth": 2
+},
+{
+"tract": "091200",
+"residents": 2945,
+"median_income": 72270,
+"renter_households": 795,
+"cases": 1150,
+"phone": 228,
+"new_system": 17,
+"types": {
+"Parking enforcement": 212,
+"Potholes": 21,
+"Sidewalk repair": 19,
+"Streetlight outages": 4,
+"Rodents": 15,
+"Litter and dumping": 184,
+"Conditions inside a home": 26
+},
+"income_fifth": 2
+},
+{
+"tract": "081500",
+"residents": 2554,
+"median_income": 72365,
+"renter_households": 598,
+"cases": 335,
+"phone": 174,
+"new_system": 14,
+"types": {
+"Parking enforcement": 31,
+"Potholes": 9,
+"Sidewalk repair": 11,
+"Streetlight outages": 3,
+"Rodents": 9,
+"Litter and dumping": 27,
+"Conditions inside a home": 44
+},
+"income_fifth": 2
+},
+{
+"tract": "091800",
+"residents": 3586,
+"median_income": 72597,
+"renter_households": 1051,
+"cases": 341,
+"phone": 172,
+"new_system": 18,
+"types": {
+"Parking enforcement": 46,
+"Potholes": 7,
+"Sidewalk repair": 6,
+"Streetlight outages": 1,
+"Rodents": 7,
+"Litter and dumping": 53,
+"Conditions inside a home": 34
+},
+"income_fifth": 2
+},
+{
+"tract": "090400",
+"residents": 3624,
+"median_income": 73263,
+"renter_households": 868,
+"cases": 620,
+"phone": 304,
+"new_system": 15,
+"types": {
+"Parking enforcement": 51,
+"Potholes": 29,
+"Sidewalk repair": 15,
+"Streetlight outages": 7,
+"Rodents": 21,
+"Litter and dumping": 124,
+"Conditions inside a home": 59
+},
+"income_fifth": 2
+},
+{
+"tract": "080100",
+"residents": 2775,
+"median_income": 73400,
+"renter_households": 533,
+"cases": 961,
+"phone": 286,
+"new_system": 56,
+"types": {
+"Parking enforcement": 128,
+"Potholes": 51,
+"Sidewalk repair": 16,
+"Streetlight outages": 5,
+"Rodents": 6,
+"Litter and dumping": 173,
+"Conditions inside a home": 33
+},
+"income_fifth": 2
+},
+{
+"tract": "050400",
+"residents": 2174,
+"median_income": 74023,
+"renter_households": 756,
+"cases": 435,
+"phone": 126,
+"new_system": 6,
+"types": {
+"Parking enforcement": 88,
+"Potholes": 7,
+"Sidewalk repair": 13,
+"Streetlight outages": 3,
+"Rodents": 11,
+"Litter and dumping": 76,
+"Conditions inside a home": 21
+},
+"income_fifth": 2
+},
+{
+"tract": "051101",
+"residents": 6224,
+"median_income": 74390,
+"renter_households": 1578,
+"cases": 801,
+"phone": 353,
+"new_system": 27,
+"types": {
+"Parking enforcement": 170,
+"Potholes": 37,
+"Sidewalk repair": 25,
+"Streetlight outages": 23,
+"Rodents": 14,
+"Litter and dumping": 45,
+"Conditions inside a home": 57
+},
+"income_fifth": 2
+},
+{
+"tract": "091700",
+"residents": 3477,
+"median_income": 74892,
+"renter_households": 657,
+"cases": 434,
+"phone": 170,
+"new_system": 21,
+"types": {
+"Parking enforcement": 72,
+"Potholes": 4,
+"Sidewalk repair": 5,
+"Streetlight outages": 11,
+"Rodents": 2,
+"Litter and dumping": 65,
+"Conditions inside a home": 40
+},
+"income_fifth": 2
+},
+{
+"tract": "000704",
+"residents": 4314,
+"median_income": 74948,
+"renter_households": 2029,
+"cases": 574,
+"phone": 116,
+"new_system": 15,
+"types": {
+"Parking enforcement": 75,
+"Potholes": 7,
+"Sidewalk repair": 22,
+"Streetlight outages": 3,
+"Rodents": 10,
+"Litter and dumping": 156,
+"Conditions inside a home": 62
+},
+"income_fifth": 2
+},
+{
+"tract": "080900",
+"residents": 3288,
+"median_income": 74964,
+"renter_households": 1439,
+"cases": 539,
+"phone": 205,
+"new_system": 16,
+"types": {
+"Parking enforcement": 91,
+"Potholes": 6,
+"Sidewalk repair": 7,
+"Streetlight outages": 4,
+"Rodents": 11,
+"Litter and dumping": 47,
+"Conditions inside a home": 81
+},
+"income_fifth": 2
+},
+{
+"tract": "000502",
+"residents": 6159,
+"median_income": 75536,
+"renter_households": 1438,
+"cases": 493,
+"phone": 105,
+"new_system": 17,
+"types": {
+"Parking enforcement": 107,
+"Potholes": 62,
+"Sidewalk repair": 29,
+"Streetlight outages": 0,
+"Rodents": 10,
+"Litter and dumping": 41,
+"Conditions inside a home": 32
+},
+"income_fifth": 2
+},
+{
+"tract": "000401",
+"residents": 4716,
+"median_income": 77716,
+"renter_households": 2467,
+"cases": 550,
+"phone": 208,
+"new_system": 20,
+"types": {
+"Parking enforcement": 82,
+"Potholes": 23,
+"Sidewalk repair": 22,
+"Streetlight outages": 5,
+"Rodents": 9,
+"Litter and dumping": 35,
+"Conditions inside a home": 43
+},
+"income_fifth": 2
+},
+{
+"tract": "010205",
+"residents": 3857,
+"median_income": 78008,
+"renter_households": 2410,
+"cases": 378,
+"phone": 89,
+"new_system": 9,
+"types": {
+"Parking enforcement": 67,
+"Potholes": 11,
+"Sidewalk repair": 21,
+"Streetlight outages": 2,
+"Rodents": 10,
+"Litter and dumping": 41,
+"Conditions inside a home": 27
+},
+"income_fifth": 2
+},
+{
+"tract": "000506",
+"residents": 2467,
+"median_income": 78221,
+"renter_households": 1108,
+"cases": 316,
+"phone": 111,
+"new_system": 17,
+"types": {
+"Parking enforcement": 53,
+"Potholes": 21,
+"Sidewalk repair": 14,
+"Streetlight outages": 1,
+"Rodents": 8,
+"Litter and dumping": 40,
+"Conditions inside a home": 29
+},
+"income_fifth": 2
+},
+{
+"tract": "100800",
+"residents": 5738,
+"median_income": 78533,
+"renter_households": 1570,
+"cases": 743,
+"phone": 329,
+"new_system": 54,
+"types": {
+"Parking enforcement": 80,
+"Potholes": 52,
+"Sidewalk repair": 35,
+"Streetlight outages": 12,
+"Rodents": 16,
+"Litter and dumping": 57,
+"Conditions inside a home": 53
+},
+"income_fifth": 2
+},
+{
+"tract": "070402",
+"residents": 3191,
+"median_income": 78625,
+"renter_households": 1785,
+"cases": 597,
+"phone": 51,
+"new_system": 11,
+"types": {
+"Parking enforcement": 196,
+"Potholes": 69,
+"Sidewalk repair": 30,
+"Streetlight outages": 4,
+"Rodents": 1,
+"Litter and dumping": 93,
+"Conditions inside a home": 19
+},
+"income_fifth": 2
+},
+{
+"tract": "050600",
+"residents": 2508,
+"median_income": 79981,
+"renter_households": 697,
+"cases": 363,
+"phone": 93,
+"new_system": 5,
+"types": {
+"Parking enforcement": 27,
+"Potholes": 10,
+"Sidewalk repair": 4,
+"Streetlight outages": 4,
+"Rodents": 10,
+"Litter and dumping": 94,
+"Conditions inside a home": 14
+},
+"income_fifth": 2
+},
+{
+"tract": "140300",
+"residents": 6856,
+"median_income": 80245,
+"renter_households": 1819,
+"cases": 956,
+"phone": 477,
+"new_system": 35,
+"types": {
+"Parking enforcement": 120,
+"Potholes": 61,
+"Sidewalk repair": 23,
+"Streetlight outages": 9,
+"Rodents": 5,
+"Litter and dumping": 64,
+"Conditions inside a home": 79
+},
+"income_fifth": 2
+},
+{
+"tract": "100200",
+"residents": 3322,
+"median_income": 81004,
+"renter_households": 569,
+"cases": 304,
+"phone": 217,
+"new_system": 19,
+"types": {
+"Parking enforcement": 17,
+"Potholes": 14,
+"Sidewalk repair": 9,
+"Streetlight outages": 4,
+"Rodents": 10,
+"Litter and dumping": 31,
+"Conditions inside a home": 40
+},
+"income_fifth": 2
+},
+{
+"tract": "081400",
+"residents": 3600,
+"median_income": 81447,
+"renter_households": 974,
+"cases": 799,
+"phone": 276,
+"new_system": 25,
+"types": {
+"Parking enforcement": 114,
+"Potholes": 35,
+"Sidewalk repair": 40,
+"Streetlight outages": 11,
+"Rodents": 25,
+"Litter and dumping": 55,
+"Conditions inside a home": 61
+},
+"income_fifth": 2
+},
+{
+"tract": "010104",
+"residents": 4636,
+"median_income": 81875,
+"renter_households": 1260,
+"cases": 1002,
+"phone": 111,
+"new_system": 17,
+"types": {
+"Parking enforcement": 103,
+"Potholes": 51,
+"Sidewalk repair": 71,
+"Streetlight outages": 51,
+"Rodents": 25,
+"Litter and dumping": 167,
+"Conditions inside a home": 40
+},
+"income_fifth": 3
+},
+{
+"tract": "010206",
+"residents": 2121,
+"median_income": 81875,
+"renter_households": 1195,
+"cases": 437,
+"phone": 56,
+"new_system": 15,
+"types": {
+"Parking enforcement": 110,
+"Potholes": 60,
+"Sidewalk repair": 16,
+"Streetlight outages": 5,
+"Rodents": 7,
+"Litter and dumping": 29,
+"Conditions inside a home": 19
+},
+"income_fifth": 3
+},
+{
+"tract": "091900",
+"residents": 4857,
+"median_income": 81932,
+"renter_households": 976,
+"cases": 542,
+"phone": 267,
+"new_system": 22,
+"types": {
+"Parking enforcement": 62,
+"Potholes": 11,
+"Sidewalk repair": 39,
+"Streetlight outages": 3,
+"Rodents": 13,
+"Litter and dumping": 68,
+"Conditions inside a home": 69
+},
+"income_fifth": 3
+},
+{
+"tract": "100300",
+"residents": 3943,
+"median_income": 82176,
+"renter_households": 666,
+"cases": 370,
+"phone": 214,
+"new_system": 13,
+"types": {
+"Parking enforcement": 36,
+"Potholes": 11,
+"Sidewalk repair": 15,
+"Streetlight outages": 4,
+"Rodents": 9,
+"Litter and dumping": 27,
+"Conditions inside a home": 32
+},
+"income_fifth": 3
+},
+{
+"tract": "010408",
+"residents": 1330,
+"median_income": 83417,
+"renter_households": 771,
+"cases": 139,
+"phone": 38,
+"new_system": 2,
+"types": {
+"Parking enforcement": 15,
+"Potholes": 21,
+"Sidewalk repair": 1,
+"Streetlight outages": 2,
+"Rodents": 2,
+"Litter and dumping": 12,
+"Conditions inside a home": 15
+},
+"income_fifth": 3
+},
+{
+"tract": "070103",
+"residents": 656,
+"median_income": 83750,
+"renter_households": 231,
+"cases": 55,
+"phone": 12,
+"new_system": 2,
+"types": {
+"Parking enforcement": 16,
+"Potholes": 4,
+"Sidewalk repair": 6,
+"Streetlight outages": 2,
+"Rodents": 0,
+"Litter and dumping": 4,
+"Conditions inside a home": 1
+},
+"income_fifth": 3
+},
+{
+"tract": "050700",
+"residents": 4180,
+"median_income": 83803,
+"renter_households": 1278,
+"cases": 844,
+"phone": 179,
+"new_system": 14,
+"types": {
+"Parking enforcement": 189,
+"Potholes": 7,
+"Sidewalk repair": 10,
+"Streetlight outages": 3,
+"Rodents": 14,
+"Litter and dumping": 139,
+"Conditions inside a home": 19
+},
+"income_fifth": 3
+},
+{
+"tract": "000505",
+"residents": 1758,
+"median_income": 84417,
+"renter_households": 897,
+"cases": 235,
+"phone": 60,
+"new_system": 5,
+"types": {
+"Parking enforcement": 28,
+"Potholes": 18,
+"Sidewalk repair": 16,
+"Streetlight outages": 1,
+"Rodents": 7,
+"Litter and dumping": 17,
+"Conditions inside a home": 30
+},
+"income_fifth": 3
+},
+{
+"tract": "101001",
+"residents": 6809,
+"median_income": 84583,
+"renter_households": 1089,
+"cases": 775,
+"phone": 440,
+"new_system": 39,
+"types": {
+"Parking enforcement": 60,
+"Potholes": 32,
+"Sidewalk repair": 60,
+"Streetlight outages": 1,
+"Rodents": 13,
+"Litter and dumping": 82,
+"Conditions inside a home": 51
+},
+"income_fifth": 3
+},
+{
+"tract": "040200",
+"residents": 1670,
+"median_income": 85438,
+"renter_households": 310,
+"cases": 220,
+"phone": 49,
+"new_system": 19,
+"types": {
+"Parking enforcement": 23,
+"Potholes": 5,
+"Sidewalk repair": 8,
+"Streetlight outages": 24,
+"Rodents": 20,
+"Litter and dumping": 21,
+"Conditions inside a home": 10
+},
+"income_fifth": 3
+},
+{
+"tract": "081101",
+"residents": 1643,
+"median_income": 85531,
+"renter_households": 791,
+"cases": 166,
+"phone": 58,
+"new_system": 5,
+"types": {
+"Parking enforcement": 14,
+"Potholes": 23,
+"Sidewalk repair": 5,
+"Streetlight outages": 5,
+"Rodents": 5,
+"Litter and dumping": 27,
+"Conditions inside a home": 7
+},
+"income_fifth": 3
+},
+{
+"tract": "000102",
+"residents": 3428,
+"median_income": 86875,
+"renter_households": 1356,
+"cases": 1038,
+"phone": 144,
+"new_system": 26,
+"types": {
+"Parking enforcement": 433,
+"Potholes": 43,
+"Sidewalk repair": 31,
+"Streetlight outages": 7,
+"Rodents": 11,
+"Litter and dumping": 68,
+"Conditions inside a home": 40
+},
+"income_fifth": 3
+},
+{
+"tract": "140105",
+"residents": 3746,
+"median_income": 89676,
+"renter_households": 454,
+"cases": 360,
+"phone": 210,
+"new_system": 20,
+"types": {
+"Parking enforcement": 13,
+"Potholes": 29,
+"Sidewalk repair": 18,
+"Streetlight outages": 1,
+"Rodents": 1,
+"Litter and dumping": 15,
+"Conditions inside a home": 13
+},
+"income_fifth": 3
+},
+{
+"tract": "000806",
+"residents": 2235,
+"median_income": 90139,
+"renter_households": 694,
+"cases": 220,
+"phone": 34,
+"new_system": 8,
+"types": {
+"Parking enforcement": 54,
+"Potholes": 22,
+"Sidewalk repair": 5,
+"Streetlight outages": 6,
+"Rodents": 3,
+"Litter and dumping": 8,
+"Conditions inside a home": 3
+},
+"income_fifth": 3
+},
+{
+"tract": "000503",
+"residents": 1981,
+"median_income": 91047,
+"renter_households": 1035,
+"cases": 262,
+"phone": 81,
+"new_system": 12,
+"types": {
+"Parking enforcement": 28,
+"Potholes": 8,
+"Sidewalk repair": 6,
+"Streetlight outages": 0,
+"Rodents": 6,
+"Litter and dumping": 68,
+"Conditions inside a home": 54
+},
+"income_fifth": 3
+},
+{
+"tract": "110106",
+"residents": 1590,
+"median_income": 92083,
+"renter_households": 400,
+"cases": 215,
+"phone": 76,
+"new_system": 10,
+"types": {
+"Parking enforcement": 38,
+"Potholes": 1,
+"Sidewalk repair": 13,
+"Streetlight outages": 3,
+"Rodents": 7,
+"Litter and dumping": 18,
+"Conditions inside a home": 12
+},
+"income_fifth": 3
+},
+{
+"tract": "101101",
+"residents": 4407,
+"median_income": 93750,
+"renter_households": 695,
+"cases": 471,
+"phone": 285,
+"new_system": 23,
+"types": {
+"Parking enforcement": 51,
+"Potholes": 18,
+"Sidewalk repair": 22,
+"Streetlight outages": 8,
+"Rodents": 6,
+"Litter and dumping": 35,
+"Conditions inside a home": 54
+},
+"income_fifth": 3
+},
+{
+"tract": "130404",
+"residents": 2675,
+"median_income": 95795,
+"renter_households": 602,
+"cases": 366,
+"phone": 198,
+"new_system": 18,
+"types": {
+"Parking enforcement": 24,
+"Potholes": 26,
+"Sidewalk repair": 9,
+"Streetlight outages": 0,
+"Rodents": 5,
+"Litter and dumping": 21,
+"Conditions inside a home": 22
+},
+"income_fifth": 3
+},
+{
+"tract": "030100",
+"residents": 1749,
+"median_income": 95956,
+"renter_households": 948,
+"cases": 673,
+"phone": 121,
+"new_system": 8,
+"types": {
+"Parking enforcement": 115,
+"Potholes": 14,
+"Sidewalk repair": 14,
+"Streetlight outages": 20,
+"Rodents": 20,
+"Litter and dumping": 92,
+"Conditions inside a home": 20
+},
+"income_fifth": 3
+},
+{
+"tract": "000804",
+"residents": 3383,
+"median_income": 98239,
+"renter_households": 879,
+"cases": 963,
+"phone": 232,
+"new_system": 24,
+"types": {
+"Parking enforcement": 264,
+"Potholes": 35,
+"Sidewalk repair": 30,
+"Streetlight outages": 4,
+"Rodents": 13,
+"Litter and dumping": 109,
+"Conditions inside a home": 47
+},
+"income_fifth": 3
+},
+{
+"tract": "070802",
+"residents": 2235,
+"median_income": 98250,
+"renter_households": 1011,
+"cases": 900,
+"phone": 98,
+"new_system": 24,
+"types": {
+"Parking enforcement": 134,
+"Potholes": 39,
+"Sidewalk repair": 30,
+"Streetlight outages": 11,
+"Rodents": 20,
+"Litter and dumping": 99,
+"Conditions inside a home": 16
+},
+"income_fifth": 3
+},
+{
+"tract": "000701",
+"residents": 4314,
+"median_income": 99679,
+"renter_households": 1883,
+"cases": 370,
+"phone": 134,
+"new_system": 8,
+"types": {
+"Parking enforcement": 35,
+"Potholes": 37,
+"Sidewalk repair": 21,
+"Streetlight outages": 1,
+"Rodents": 10,
+"Litter and dumping": 22,
+"Conditions inside a home": 54
+},
+"income_fifth": 3
+},
+{
+"tract": "050200",
+"residents": 5609,
+"median_income": 100636,
+"renter_households": 1237,
+"cases": 872,
+"phone": 186,
+"new_system": 24,
+"types": {
+"Parking enforcement": 203,
+"Potholes": 18,
+"Sidewalk repair": 19,
+"Streetlight outages": 8,
+"Rodents": 14,
+"Litter and dumping": 182,
+"Conditions inside a home": 32
+},
+"income_fifth": 3
+},
+{
+"tract": "071101",
+"residents": 4360,
+"median_income": 101204,
+"renter_households": 1412,
+"cases": 2785,
+"phone": 330,
+"new_system": 56,
+"types": {
+"Parking enforcement": 166,
+"Potholes": 80,
+"Sidewalk repair": 59,
+"Streetlight outages": 17,
+"Rodents": 28,
+"Litter and dumping": 501,
+"Conditions inside a home": 132
+},
+"income_fifth": 3
+},
+{
+"tract": "050500",
+"residents": 1893,
+"median_income": 103571,
+"renter_households": 665,
+"cases": 435,
+"phone": 63,
+"new_system": 6,
+"types": {
+"Parking enforcement": 30,
+"Potholes": 8,
+"Sidewalk repair": 4,
+"Streetlight outages": 3,
+"Rodents": 28,
+"Litter and dumping": 48,
+"Conditions inside a home": 10
+},
+"income_fifth": 3
+},
+{
+"tract": "091001",
+"residents": 3521,
+"median_income": 103676,
+"renter_households": 1107,
+"cases": 669,
+"phone": 186,
+"new_system": 26,
+"types": {
+"Parking enforcement": 93,
+"Potholes": 27,
+"Sidewalk repair": 30,
+"Streetlight outages": 5,
+"Rodents": 10,
+"Litter and dumping": 31,
+"Conditions inside a home": 38
+},
+"income_fifth": 3
+},
+{
+"tract": "040801",
+"residents": 3872,
+"median_income": 105580,
+"renter_households": 1264,
+"cases": 305,
+"phone": 82,
+"new_system": 18,
+"types": {
+"Parking enforcement": 52,
+"Potholes": 48,
+"Sidewalk repair": 7,
+"Streetlight outages": 8,
+"Rodents": 3,
+"Litter and dumping": 35,
+"Conditions inside a home": 45
+},
+"income_fifth": 3
+},
+{
+"tract": "120201",
+"residents": 4256,
+"median_income": 105701,
+"renter_households": 1622,
+"cases": 929,
+"phone": 253,
+"new_system": 34,
+"types": {
+"Parking enforcement": 132,
+"Potholes": 31,
+"Sidewalk repair": 47,
+"Streetlight outages": 3,
+"Rodents": 9,
+"Litter and dumping": 63,
+"Conditions inside a home": 67
+},
+"income_fifth": 3
+},
+{
+"tract": "000601",
+"residents": 3717,
+"median_income": 106573,
+"renter_households": 1183,
+"cases": 681,
+"phone": 145,
+"new_system": 14,
+"types": {
+"Parking enforcement": 174,
+"Potholes": 31,
+"Sidewalk repair": 28,
+"Streetlight outages": 5,
+"Rodents": 18,
+"Litter and dumping": 41,
+"Conditions inside a home": 26
+},
+"income_fifth": 3
+},
+{
+"tract": "140107",
+"residents": 3063,
+"median_income": 107000,
+"renter_households": 293,
+"cases": 311,
+"phone": 155,
+"new_system": 13,
+"types": {
+"Parking enforcement": 27,
+"Potholes": 11,
+"Sidewalk repair": 6,
+"Streetlight outages": 2,
+"Rodents": 3,
+"Litter and dumping": 13,
+"Conditions inside a home": 14
+},
+"income_fifth": 3
+},
+{
+"tract": "000402",
+"residents": 3669,
+"median_income": 108235,
+"renter_households": 1072,
+"cases": 685,
+"phone": 203,
+"new_system": 15,
+"types": {
+"Parking enforcement": 146,
+"Potholes": 34,
+"Sidewalk repair": 19,
+"Streetlight outages": 5,
+"Rodents": 20,
+"Litter and dumping": 29,
+"Conditions inside a home": 23
+},
+"income_fifth": 3
+},
+{
+"tract": "130402",
+"residents": 5400,
+"median_income": 108547,
+"renter_households": 674,
+"cases": 691,
+"phone": 346,
+"new_system": 31,
+"types": {
+"Parking enforcement": 52,
+"Potholes": 40,
+"Sidewalk repair": 28,
+"Streetlight outages": 6,
+"Rodents": 36,
+"Litter and dumping": 43,
+"Conditions inside a home": 28
+},
+"income_fifth": 3
+},
+{
+"tract": "140202",
+"residents": 5970,
+"median_income": 109539,
+"renter_households": 819,
+"cases": 714,
+"phone": 384,
+"new_system": 44,
+"types": {
+"Parking enforcement": 59,
+"Potholes": 10,
+"Sidewalk repair": 22,
+"Streetlight outages": 8,
+"Rodents": 34,
+"Litter and dumping": 27,
+"Conditions inside a home": 39
+},
+"income_fifth": 3
+},
+{
+"tract": "051000",
+"residents": 4928,
+"median_income": 110344,
+"renter_households": 1336,
+"cases": 820,
+"phone": 280,
+"new_system": 44,
+"types": {
+"Parking enforcement": 295,
+"Potholes": 25,
+"Sidewalk repair": 20,
+"Streetlight outages": 10,
+"Rodents": 17,
+"Litter and dumping": 39,
+"Conditions inside a home": 18
+},
+"income_fifth": 3
+},
+{
+"tract": "140400",
+"residents": 8378,
+"median_income": 110794,
+"renter_households": 864,
+"cases": 849,
+"phone": 557,
+"new_system": 37,
+"types": {
+"Parking enforcement": 39,
+"Potholes": 42,
+"Sidewalk repair": 28,
+"Streetlight outages": 4,
+"Rodents": 14,
+"Litter and dumping": 59,
+"Conditions inside a home": 57
+},
+"income_fifth": 3
+},
+{
+"tract": "110401",
+"residents": 3600,
+"median_income": 110904,
+"renter_households": 544,
+"cases": 573,
+"phone": 260,
+"new_system": 27,
+"types": {
+"Parking enforcement": 83,
+"Potholes": 26,
+"Sidewalk repair": 26,
+"Streetlight outages": 2,
+"Rodents": 18,
+"Litter and dumping": 20,
+"Conditions inside a home": 16
+},
+"income_fifth": 3
+},
+{
+"tract": "071201",
+"residents": 4254,
+"median_income": 112222,
+"renter_households": 1277,
+"cases": 1287,
+"phone": 109,
+"new_system": 34,
+"types": {
+"Parking enforcement": 446,
+"Potholes": 82,
+"Sidewalk repair": 27,
+"Streetlight outages": 10,
+"Rodents": 8,
+"Litter and dumping": 142,
+"Conditions inside a home": 25
+},
+"income_fifth": 3
+},
+{
+"tract": "140201",
+"residents": 2676,
+"median_income": 112656,
+"renter_households": 655,
+"cases": 297,
+"phone": 149,
+"new_system": 11,
+"types": {
+"Parking enforcement": 37,
+"Potholes": 18,
+"Sidewalk repair": 10,
+"Streetlight outages": 1,
+"Rodents": 4,
+"Litter and dumping": 16,
+"Conditions inside a home": 15
+},
+"income_fifth": 4
+},
+{
+"tract": "020200",
+"residents": 3258,
+"median_income": 113618,
+"renter_households": 1698,
+"cases": 1785,
+"phone": 180,
+"new_system": 34,
+"types": {
+"Parking enforcement": 220,
+"Potholes": 40,
+"Sidewalk repair": 58,
+"Streetlight outages": 36,
+"Rodents": 39,
+"Litter and dumping": 155,
+"Conditions inside a home": 37
+},
+"income_fifth": 4
+},
+{
+"tract": "030400",
+"residents": 3937,
+"median_income": 115221,
+"renter_households": 1878,
+"cases": 1005,
+"phone": 199,
+"new_system": 40,
+"types": {
+"Parking enforcement": 182,
+"Potholes": 35,
+"Sidewalk repair": 50,
+"Streetlight outages": 26,
+"Rodents": 24,
+"Litter and dumping": 151,
+"Conditions inside a home": 53
+},
+"income_fifth": 4
+},
+{
+"tract": "100900",
+"residents": 4925,
+"median_income": 116250,
+"renter_households": 548,
+"cases": 549,
+"phone": 305,
+"new_system": 36,
+"types": {
+"Parking enforcement": 27,
+"Potholes": 46,
+"Sidewalk repair": 33,
+"Streetlight outages": 11,
+"Rodents": 12,
+"Litter and dumping": 36,
+"Conditions inside a home": 32
+},
+"income_fifth": 4
+},
+{
+"tract": "092200",
+"residents": 4006,
+"median_income": 116818,
+"renter_households": 518,
+"cases": 641,
+"phone": 270,
+"new_system": 38,
+"types": {
+"Parking enforcement": 44,
+"Potholes": 11,
+"Sidewalk repair": 35,
+"Streetlight outages": 21,
+"Rodents": 7,
+"Litter and dumping": 116,
+"Conditions inside a home": 52
+},
+"income_fifth": 4
+},
+{
+"tract": "110301",
+"residents": 2654,
+"median_income": 116858,
+"renter_households": 263,
+"cases": 431,
+"phone": 164,
+"new_system": 23,
+"types": {
+"Parking enforcement": 84,
+"Potholes": 27,
+"Sidewalk repair": 15,
+"Streetlight outages": 3,
+"Rodents": 7,
+"Litter and dumping": 29,
+"Conditions inside a home": 14
+},
+"income_fifth": 4
+},
+{
+"tract": "100601",
+"residents": 5938,
+"median_income": 116907,
+"renter_households": 1301,
+"cases": 728,
+"phone": 272,
+"new_system": 25,
+"types": {
+"Parking enforcement": 143,
+"Potholes": 56,
+"Sidewalk repair": 25,
+"Streetlight outages": 8,
+"Rodents": 17,
+"Litter and dumping": 22,
+"Conditions inside a home": 36
+},
+"income_fifth": 4
+},
+{
+"tract": "050901",
+"residents": 3869,
+"median_income": 118167,
+"renter_households": 955,
+"cases": 566,
+"phone": 175,
+"new_system": 14,
+"types": {
+"Parking enforcement": 158,
+"Potholes": 32,
+"Sidewalk repair": 19,
+"Streetlight outages": 13,
+"Rodents": 14,
+"Litter and dumping": 66,
+"Conditions inside a home": 18
+},
+"income_fifth": 4
+},
+{
+"tract": "010600",
+"residents": 3294,
+"median_income": 118710,
+"renter_households": 1594,
+"cases": 1133,
+"phone": 145,
+"new_system": 19,
+"types": {
+"Parking enforcement": 125,
+"Potholes": 151,
+"Sidewalk repair": 52,
+"Streetlight outages": 5,
+"Rodents": 8,
+"Litter and dumping": 106,
+"Conditions inside a home": 30
+},
+"income_fifth": 4
+},
+{
+"tract": "030200",
+"residents": 1533,
+"median_income": 118750,
+"renter_households": 857,
+"cases": 470,
+"phone": 90,
+"new_system": 17,
+"types": {
+"Parking enforcement": 97,
+"Potholes": 22,
+"Sidewalk repair": 4,
+"Streetlight outages": 9,
+"Rodents": 9,
+"Litter and dumping": 78,
+"Conditions inside a home": 16
+},
+"income_fifth": 4
+},
+{
+"tract": "081102",
+"residents": 2849,
+"median_income": 120092,
+"renter_households": 733,
+"cases": 405,
+"phone": 145,
+"new_system": 11,
+"types": {
+"Parking enforcement": 33,
+"Potholes": 36,
+"Sidewalk repair": 29,
+"Streetlight outages": 4,
+"Rodents": 21,
+"Litter and dumping": 35,
+"Conditions inside a home": 45
+},
+"income_fifth": 4
+},
+{
+"tract": "090700",
+"residents": 4746,
+"median_income": 121053,
+"renter_households": 1110,
+"cases": 1194,
+"phone": 289,
+"new_system": 42,
+"types": {
+"Parking enforcement": 225,
+"Potholes": 62,
+"Sidewalk repair": 27,
+"Streetlight outages": 30,
+"Rodents": 19,
+"Litter and dumping": 122,
+"Conditions inside a home": 47
+},
+"income_fifth": 4
+},
+{
+"tract": "100700",
+"residents": 4470,
+"median_income": 121122,
+"renter_households": 740,
+"cases": 616,
+"phone": 223,
+"new_system": 22,
+"types": {
+"Parking enforcement": 118,
+"Potholes": 39,
+"Sidewalk repair": 27,
+"Streetlight outages": 10,
+"Rodents": 12,
+"Litter and dumping": 38,
+"Conditions inside a home": 10
+},
+"income_fifth": 4
+},
+{
+"tract": "070302",
+"residents": 1623,
+"median_income": 121917,
+"renter_households": 655,
+"cases": 771,
+"phone": 117,
+"new_system": 42,
+"types": {
+"Parking enforcement": 134,
+"Potholes": 39,
+"Sidewalk repair": 44,
+"Streetlight outages": 33,
+"Rodents": 48,
+"Litter and dumping": 102,
+"Conditions inside a home": 27
+},
+"income_fifth": 4
+},
+{
+"tract": "100400",
+"residents": 4896,
+"median_income": 122347,
+"renter_households": 1065,
+"cases": 706,
+"phone": 306,
+"new_system": 28,
+"types": {
+"Parking enforcement": 73,
+"Potholes": 25,
+"Sidewalk repair": 43,
+"Streetlight outages": 5,
+"Rodents": 13,
+"Litter and dumping": 117,
+"Conditions inside a home": 56
+},
+"income_fifth": 4
+},
+{
+"tract": "070102",
+"residents": 3346,
+"median_income": 123454,
+"renter_households": 870,
+"cases": 555,
+"phone": 92,
+"new_system": 21,
+"types": {
+"Parking enforcement": 141,
+"Potholes": 83,
+"Sidewalk repair": 30,
+"Streetlight outages": 21,
+"Rodents": 3,
+"Litter and dumping": 42,
+"Conditions inside a home": 6
+},
+"income_fifth": 4
+},
+{
+"tract": "000201",
+"residents": 4407,
+"median_income": 123525,
+"renter_households": 1289,
+"cases": 622,
+"phone": 198,
+"new_system": 26,
+"types": {
+"Parking enforcement": 112,
+"Potholes": 26,
+"Sidewalk repair": 17,
+"Streetlight outages": 2,
+"Rodents": 11,
+"Litter and dumping": 31,
+"Conditions inside a home": 20
+},
+"income_fifth": 4
+},
+{
+"tract": "030500",
+"residents": 2217,
+"median_income": 126786,
+"renter_households": 790,
+"cases": 517,
+"phone": 97,
+"new_system": 13,
+"types": {
+"Parking enforcement": 60,
+"Potholes": 16,
+"Sidewalk repair": 20,
+"Streetlight outages": 18,
+"Rodents": 19,
+"Litter and dumping": 91,
+"Conditions inside a home": 11
+},
+"income_fifth": 4
+},
+{
+"tract": "110502",
+"residents": 4124,
+"median_income": 127788,
+"renter_households": 729,
+"cases": 761,
+"phone": 193,
+"new_system": 22,
+"types": {
+"Parking enforcement": 246,
+"Potholes": 29,
+"Sidewalk repair": 37,
+"Streetlight outages": 3,
+"Rodents": 16,
+"Litter and dumping": 49,
+"Conditions inside a home": 22
+},
+"income_fifth": 4
+},
+{
+"tract": "061201",
+"residents": 1845,
+"median_income": 128125,
+"renter_households": 441,
+"cases": 513,
+"phone": 122,
+"new_system": 16,
+"types": {
+"Parking enforcement": 133,
+"Potholes": 14,
+"Sidewalk repair": 13,
+"Streetlight outages": 5,
+"Rodents": 9,
+"Litter and dumping": 56,
+"Conditions inside a home": 13
+},
+"income_fifth": 4
+},
+{
+"tract": "070700",
+"residents": 2632,
+"median_income": 128570,
+"renter_households": 969,
+"cases": 767,
+"phone": 107,
+"new_system": 27,
+"types": {
+"Parking enforcement": 113,
+"Potholes": 60,
+"Sidewalk repair": 42,
+"Streetlight outages": 7,
+"Rodents": 18,
+"Litter and dumping": 72,
+"Conditions inside a home": 29
+},
+"income_fifth": 4
+},
+{
+"tract": "120301",
+"residents": 4873,
+"median_income": 129440,
+"renter_households": 1291,
+"cases": 1050,
+"phone": 297,
+"new_system": 44,
+"types": {
+"Parking enforcement": 137,
+"Potholes": 31,
+"Sidewalk repair": 22,
+"Streetlight outages": 14,
+"Rodents": 15,
+"Litter and dumping": 123,
+"Conditions inside a home": 53
+},
+"income_fifth": 4
+},
+{
+"tract": "140102",
+"residents": 5203,
+"median_income": 130498,
+"renter_households": 366,
+"cases": 562,
+"phone": 322,
+"new_system": 36,
+"types": {
+"Parking enforcement": 21,
+"Potholes": 26,
+"Sidewalk repair": 23,
+"Streetlight outages": 3,
+"Rodents": 10,
+"Litter and dumping": 28,
+"Conditions inside a home": 29
+},
+"income_fifth": 4
+},
+{
+"tract": "120104",
+"residents": 2414,
+"median_income": 131591,
+"renter_households": 591,
+"cases": 498,
+"phone": 140,
+"new_system": 13,
+"types": {
+"Parking enforcement": 39,
+"Potholes": 22,
+"Sidewalk repair": 15,
+"Streetlight outages": 3,
+"Rodents": 5,
+"Litter and dumping": 33,
+"Conditions inside a home": 29
+},
+"income_fifth": 4
+},
+{
+"tract": "061000",
+"residents": 2348,
+"median_income": 131923,
+"renter_households": 591,
+"cases": 420,
+"phone": 102,
+"new_system": 11,
+"types": {
+"Parking enforcement": 183,
+"Potholes": 4,
+"Sidewalk repair": 8,
+"Streetlight outages": 1,
+"Rodents": 12,
+"Litter and dumping": 15,
+"Conditions inside a home": 46
+},
+"income_fifth": 4
+},
+{
+"tract": "110403",
+"residents": 4969,
+"median_income": 132069,
+"renter_households": 498,
+"cases": 663,
+"phone": 282,
+"new_system": 15,
+"types": {
+"Parking enforcement": 132,
+"Potholes": 32,
+"Sidewalk repair": 26,
+"Streetlight outages": 1,
+"Rodents": 12,
+"Litter and dumping": 23,
+"Conditions inside a home": 24
+},
+"income_fifth": 4
+},
+{
+"tract": "000301",
+"residents": 2711,
+"median_income": 132900,
+"renter_households": 711,
+"cases": 402,
+"phone": 129,
+"new_system": 15,
+"types": {
+"Parking enforcement": 72,
+"Potholes": 12,
+"Sidewalk repair": 26,
+"Streetlight outages": 0,
+"Rodents": 16,
+"Litter and dumping": 29,
+"Conditions inside a home": 11
+},
+"income_fifth": 4
+},
+{
+"tract": "091100",
+"residents": 4688,
+"median_income": 133200,
+"renter_households": 1100,
+"cases": 726,
+"phone": 244,
+"new_system": 36,
+"types": {
+"Parking enforcement": 163,
+"Potholes": 32,
+"Sidewalk repair": 21,
+"Streetlight outages": 8,
+"Rodents": 7,
+"Litter and dumping": 48,
+"Conditions inside a home": 26
+},
+"income_fifth": 4
+},
+{
+"tract": "020301",
+"residents": 2518,
+"median_income": 133333,
+"renter_households": 1122,
+"cases": 218,
+"phone": 35,
+"new_system": 22,
+"types": {
+"Parking enforcement": 61,
+"Potholes": 32,
+"Sidewalk repair": 7,
+"Streetlight outages": 6,
+"Rodents": 2,
+"Litter and dumping": 11,
+"Conditions inside a home": 10
+},
+"income_fifth": 4
+},
+{
+"tract": "000302",
+"residents": 3210,
+"median_income": 135188,
+"renter_households": 712,
+"cases": 502,
+"phone": 167,
+"new_system": 23,
+"types": {
+"Parking enforcement": 99,
+"Potholes": 20,
+"Sidewalk repair": 16,
+"Streetlight outages": 7,
+"Rodents": 6,
+"Litter and dumping": 13,
+"Conditions inside a home": 14
+},
+"income_fifth": 4
+},
+{
+"tract": "010801",
+"residents": 2467,
+"median_income": 135375,
+"renter_households": 935,
+"cases": 675,
+"phone": 118,
+"new_system": 25,
+"types": {
+"Parking enforcement": 103,
+"Potholes": 25,
+"Sidewalk repair": 28,
+"Streetlight outages": 32,
+"Rodents": 32,
+"Litter and dumping": 54,
+"Conditions inside a home": 12
+},
+"income_fifth": 4
+},
+{
+"tract": "110607",
+"residents": 5070,
+"median_income": 135481,
+"renter_households": 811,
+"cases": 857,
+"phone": 293,
+"new_system": 47,
+"types": {
+"Parking enforcement": 102,
+"Potholes": 43,
+"Sidewalk repair": 49,
+"Streetlight outages": 4,
+"Rodents": 15,
+"Litter and dumping": 40,
+"Conditions inside a home": 10
+},
+"income_fifth": 4
+},
+{
+"tract": "020302",
+"residents": 1148,
+"median_income": 136944,
+"renter_households": 412,
+"cases": 337,
+"phone": 56,
+"new_system": 11,
+"types": {
+"Parking enforcement": 59,
+"Potholes": 9,
+"Sidewalk repair": 34,
+"Streetlight outages": 13,
+"Rodents": 14,
+"Litter and dumping": 53,
+"Conditions inside a home": 12
+},
+"income_fifth": 4
+},
+{
+"tract": "030301",
+"residents": 1466,
+"median_income": 137190,
+"renter_households": 182,
+"cases": 209,
+"phone": 22,
+"new_system": 25,
+"types": {
+"Parking enforcement": 120,
+"Potholes": 10,
+"Sidewalk repair": 7,
+"Streetlight outages": 8,
+"Rodents": 2,
+"Litter and dumping": 6,
+"Conditions inside a home": 0
+},
+"income_fifth": 4
+},
+{
+"tract": "110501",
+"residents": 3352,
+"median_income": 138125,
+"renter_households": 387,
+"cases": 572,
+"phone": 141,
+"new_system": 22,
+"types": {
+"Parking enforcement": 115,
+"Potholes": 24,
+"Sidewalk repair": 45,
+"Streetlight outages": 9,
+"Rodents": 20,
+"Litter and dumping": 21,
+"Conditions inside a home": 11
+},
+"income_fifth": 4
+},
+{
+"tract": "130101",
+"residents": 5841,
+"median_income": 141642,
+"renter_households": 948,
+"cases": 745,
+"phone": 292,
+"new_system": 26,
+"types": {
+"Parking enforcement": 38,
+"Potholes": 50,
+"Sidewalk repair": 43,
+"Streetlight outages": 6,
+"Rodents": 32,
+"Litter and dumping": 38,
+"Conditions inside a home": 21
+},
+"income_fifth": 4
+},
+{
+"tract": "040600",
+"residents": 4064,
+"median_income": 142941,
+"renter_households": 1191,
+"cases": 785,
+"phone": 174,
+"new_system": 36,
+"types": {
+"Parking enforcement": 217,
+"Potholes": 72,
+"Sidewalk repair": 47,
+"Streetlight outages": 10,
+"Rodents": 9,
+"Litter and dumping": 57,
+"Conditions inside a home": 15
+},
+"income_fifth": 4
+},
+{
+"tract": "100603",
+"residents": 2375,
+"median_income": 144177,
+"renter_households": 369,
+"cases": 379,
+"phone": 106,
+"new_system": 16,
+"types": {
+"Parking enforcement": 69,
+"Potholes": 25,
+"Sidewalk repair": 8,
+"Streetlight outages": 2,
+"Rodents": 14,
+"Litter and dumping": 32,
+"Conditions inside a home": 15
+},
+"income_fifth": 4
+},
+{
+"tract": "020305",
+"residents": 4290,
+"median_income": 144591,
+"renter_households": 1895,
+"cases": 237,
+"phone": 41,
+"new_system": 13,
+"types": {
+"Parking enforcement": 63,
+"Potholes": 23,
+"Sidewalk repair": 6,
+"Streetlight outages": 5,
+"Rodents": 2,
+"Litter and dumping": 12,
+"Conditions inside a home": 7
+},
+"income_fifth": 5
+},
+{
+"tract": "110105",
+"residents": 2630,
+"median_income": 145647,
+"renter_households": 834,
+"cases": 653,
+"phone": 128,
+"new_system": 14,
+"types": {
+"Parking enforcement": 82,
+"Potholes": 24,
+"Sidewalk repair": 40,
+"Streetlight outages": 3,
+"Rodents": 4,
+"Litter and dumping": 34,
+"Conditions inside a home": 21
+},
+"income_fifth": 5
+},
+{
+"tract": "030302",
+"residents": 2408,
+"median_income": 148542,
+"renter_households": 1185,
+"cases": 1137,
+"phone": 242,
+"new_system": 62,
+"types": {
+"Parking enforcement": 256,
+"Potholes": 68,
+"Sidewalk repair": 95,
+"Streetlight outages": 16,
+"Rodents": 10,
+"Litter and dumping": 76,
+"Conditions inside a home": 44
+},
+"income_fifth": 5
+},
+{
+"tract": "051200",
+"residents": 3328,
+"median_income": 149543,
+"renter_households": 1320,
+"cases": 671,
+"phone": 162,
+"new_system": 5,
+"types": {
+"Parking enforcement": 194,
+"Potholes": 8,
+"Sidewalk repair": 18,
+"Streetlight outages": 6,
+"Rodents": 19,
+"Litter and dumping": 88,
+"Conditions inside a home": 25
+},
+"income_fifth": 5
+},
+{
+"tract": "130200",
+"residents": 4581,
+"median_income": 151089,
+"renter_households": 497,
+"cases": 702,
+"phone": 280,
+"new_system": 36,
+"types": {
+"Parking enforcement": 78,
+"Potholes": 26,
+"Sidewalk repair": 47,
+"Streetlight outages": 4,
+"Rodents": 25,
+"Litter and dumping": 17,
+"Conditions inside a home": 13
+},
+"income_fifth": 5
+},
+{
+"tract": "010701",
+"residents": 2580,
+"median_income": 151190,
+"renter_households": 969,
+"cases": 1193,
+"phone": 195,
+"new_system": 22,
+"types": {
+"Parking enforcement": 184,
+"Potholes": 76,
+"Sidewalk repair": 40,
+"Streetlight outages": 39,
+"Rodents": 32,
+"Litter and dumping": 175,
+"Conditions inside a home": 23
+},
+"income_fifth": 5
+},
+{
+"tract": "120600",
+"residents": 2402,
+"median_income": 152727,
+"renter_households": 632,
+"cases": 536,
+"phone": 188,
+"new_system": 15,
+"types": {
+"Parking enforcement": 130,
+"Potholes": 9,
+"Sidewalk repair": 20,
+"Streetlight outages": 11,
+"Rodents": 11,
+"Litter and dumping": 25,
+"Conditions inside a home": 24
+},
+"income_fifth": 5
+},
+{
+"tract": "020304",
+"residents": 1441,
+"median_income": 153547,
+"renter_households": 737,
+"cases": 238,
+"phone": 66,
+"new_system": 11,
+"types": {
+"Parking enforcement": 42,
+"Potholes": 11,
+"Sidewalk repair": 8,
+"Streetlight outages": 7,
+"Rodents": 6,
+"Litter and dumping": 25,
+"Conditions inside a home": 15
+},
+"income_fifth": 5
+},
+{
+"tract": "010802",
+"residents": 2868,
+"median_income": 153618,
+"renter_households": 1022,
+"cases": 983,
+"phone": 112,
+"new_system": 16,
+"types": {
+"Parking enforcement": 55,
+"Potholes": 123,
+"Sidewalk repair": 30,
+"Streetlight outages": 28,
+"Rodents": 36,
+"Litter and dumping": 98,
+"Conditions inside a home": 22
+},
+"income_fifth": 5
+},
+{
+"tract": "110601",
+"residents": 2937,
+"median_income": 159397,
+"renter_households": 465,
+"cases": 416,
+"phone": 162,
+"new_system": 18,
+"types": {
+"Parking enforcement": 41,
+"Potholes": 23,
+"Sidewalk repair": 23,
+"Streetlight outages": 2,
+"Rodents": 18,
+"Litter and dumping": 20,
+"Conditions inside a home": 5
+},
+"income_fifth": 5
+},
+{
+"tract": "060301",
+"residents": 3698,
+"median_income": 161750,
+"renter_households": 990,
+"cases": 639,
+"phone": 203,
+"new_system": 27,
+"types": {
+"Parking enforcement": 223,
+"Potholes": 18,
+"Sidewalk repair": 36,
+"Streetlight outages": 5,
+"Rodents": 23,
+"Litter and dumping": 25,
+"Conditions inside a home": 16
+},
+"income_fifth": 5
+},
+{
+"tract": "120700",
+"residents": 2050,
+"median_income": 161818,
+"renter_households": 438,
+"cases": 333,
+"phone": 117,
+"new_system": 18,
+"types": {
+"Parking enforcement": 49,
+"Potholes": 7,
+"Sidewalk repair": 15,
+"Streetlight outages": 1,
+"Rodents": 12,
+"Litter and dumping": 38,
+"Conditions inside a home": 23
+},
+"income_fifth": 5
+},
+{
+"tract": "070902",
+"residents": 2347,
+"median_income": 164289,
+"renter_households": 574,
+"cases": 1496,
+"phone": 163,
+"new_system": 25,
+"types": {
+"Parking enforcement": 117,
+"Potholes": 61,
+"Sidewalk repair": 60,
+"Streetlight outages": 23,
+"Rodents": 19,
+"Litter and dumping": 241,
+"Conditions inside a home": 24
+},
+"income_fifth": 5
+},
+{
+"tract": "000101",
+"residents": 1588,
+"median_income": 165469,
+"renter_households": 424,
+"cases": 352,
+"phone": 83,
+"new_system": 5,
+"types": {
+"Parking enforcement": 33,
+"Potholes": 24,
+"Sidewalk repair": 5,
+"Streetlight outages": 2,
+"Rodents": 11,
+"Litter and dumping": 16,
+"Conditions inside a home": 46
+},
+"income_fifth": 5
+},
+{
+"tract": "040401",
+"residents": 2882,
+"median_income": 168883,
+"renter_households": 669,
+"cases": 542,
+"phone": 111,
+"new_system": 24,
+"types": {
+"Parking enforcement": 67,
+"Potholes": 44,
+"Sidewalk repair": 36,
+"Streetlight outages": 28,
+"Rodents": 10,
+"Litter and dumping": 63,
+"Conditions inside a home": 17
+},
+"income_fifth": 5
+},
+{
+"tract": "060101",
+"residents": 3628,
+"median_income": 170054,
+"renter_households": 890,
+"cases": 565,
+"phone": 160,
+"new_system": 24,
+"types": {
+"Parking enforcement": 233,
+"Potholes": 7,
+"Sidewalk repair": 16,
+"Streetlight outages": 2,
+"Rodents": 20,
+"Litter and dumping": 35,
+"Conditions inside a home": 18
+},
+"income_fifth": 5
+},
+{
+"tract": "061204",
+"residents": 864,
+"median_income": 171365,
+"renter_households": 412,
+"cases": 212,
+"phone": 48,
+"new_system": 10,
+"types": {
+"Parking enforcement": 53,
+"Potholes": 5,
+"Sidewalk repair": 6,
+"Streetlight outages": 4,
+"Rodents": 4,
+"Litter and dumping": 17,
+"Conditions inside a home": 1
+},
+"income_fifth": 5
+},
+{
+"tract": "060603",
+"residents": 2082,
+"median_income": 176198,
+"renter_households": 1127,
+"cases": 830,
+"phone": 51,
+"new_system": 11,
+"types": {
+"Parking enforcement": 726,
+"Potholes": 7,
+"Sidewalk repair": 1,
+"Streetlight outages": 6,
+"Rodents": 0,
+"Litter and dumping": 2,
+"Conditions inside a home": 4
+},
+"income_fifth": 5
+},
+{
+"tract": "060800",
+"residents": 4423,
+"median_income": 177739,
+"renter_households": 1282,
+"cases": 1120,
+"phone": 338,
+"new_system": 17,
+"types": {
+"Parking enforcement": 214,
+"Potholes": 21,
+"Sidewalk repair": 34,
+"Streetlight outages": 8,
+"Rodents": 86,
+"Litter and dumping": 122,
+"Conditions inside a home": 46
+},
+"income_fifth": 5
+},
+{
+"tract": "120400",
+"residents": 6931,
+"median_income": 179289,
+"renter_households": 1020,
+"cases": 1288,
+"phone": 397,
+"new_system": 56,
+"types": {
+"Parking enforcement": 193,
+"Potholes": 56,
+"Sidewalk repair": 54,
+"Streetlight outages": 14,
+"Rodents": 21,
+"Litter and dumping": 59,
+"Conditions inside a home": 43
+},
+"income_fifth": 5
+},
+{
+"tract": "060200",
+"residents": 2246,
+"median_income": 182667,
+"renter_households": 520,
+"cases": 490,
+"phone": 123,
+"new_system": 9,
+"types": {
+"Parking enforcement": 264,
+"Potholes": 4,
+"Sidewalk repair": 14,
+"Streetlight outages": 1,
+"Rodents": 15,
+"Litter and dumping": 21,
+"Conditions inside a home": 18
+},
+"income_fifth": 5
+},
+{
+"tract": "060604",
+"residents": 3252,
+"median_income": 183313,
+"renter_households": 1562,
+"cases": 484,
+"phone": 78,
+"new_system": 18,
+"types": {
+"Parking enforcement": 185,
+"Potholes": 29,
+"Sidewalk repair": 11,
+"Streetlight outages": 14,
+"Rodents": 6,
+"Litter and dumping": 35,
+"Conditions inside a home": 6
+},
+"income_fifth": 5
+},
+{
+"tract": "120500",
+"residents": 2427,
+"median_income": 185667,
+"renter_households": 558,
+"cases": 439,
+"phone": 169,
+"new_system": 11,
+"types": {
+"Parking enforcement": 28,
+"Potholes": 15,
+"Sidewalk repair": 15,
+"Streetlight outages": 4,
+"Rodents": 25,
+"Litter and dumping": 60,
+"Conditions inside a home": 32
+},
+"income_fifth": 5
+},
+{
+"tract": "130300",
+"residents": 4211,
+"median_income": 187121,
+"renter_households": 267,
+"cases": 818,
+"phone": 325,
+"new_system": 32,
+"types": {
+"Parking enforcement": 84,
+"Potholes": 22,
+"Sidewalk repair": 34,
+"Streetlight outages": 3,
+"Rodents": 21,
+"Litter and dumping": 39,
+"Conditions inside a home": 5
+},
+"income_fifth": 5
+},
+{
+"tract": "060601",
+"residents": 1846,
+"median_income": 190833,
+"renter_households": 706,
+"cases": 328,
+"phone": 52,
+"new_system": 12,
+"types": {
+"Parking enforcement": 105,
+"Potholes": 10,
+"Sidewalk repair": 12,
+"Streetlight outages": 4,
+"Rodents": 6,
+"Litter and dumping": 32,
+"Conditions inside a home": 8
+},
+"income_fifth": 5
+},
+{
+"tract": "070301",
+"residents": 2452,
+"median_income": 191346,
+"renter_households": 601,
+"cases": 939,
+"phone": 125,
+"new_system": 26,
+"types": {
+"Parking enforcement": 166,
+"Potholes": 32,
+"Sidewalk repair": 44,
+"Streetlight outages": 17,
+"Rodents": 32,
+"Litter and dumping": 154,
+"Conditions inside a home": 17
+},
+"income_fifth": 5
+},
+{
+"tract": "010702",
+"residents": 2261,
+"median_income": 191406,
+"renter_households": 624,
+"cases": 1292,
+"phone": 237,
+"new_system": 46,
+"types": {
+"Parking enforcement": 152,
+"Potholes": 153,
+"Sidewalk repair": 77,
+"Streetlight outages": 46,
+"Rodents": 17,
+"Litter and dumping": 136,
+"Conditions inside a home": 19
+},
+"income_fifth": 5
+},
+{
+"tract": "060501",
+"residents": 4393,
+"median_income": 191469,
+"renter_households": 777,
+"cases": 1039,
+"phone": 195,
+"new_system": 22,
+"types": {
+"Parking enforcement": 485,
+"Potholes": 9,
+"Sidewalk repair": 33,
+"Streetlight outages": 11,
+"Rodents": 24,
+"Litter and dumping": 75,
+"Conditions inside a home": 21
+},
+"income_fifth": 5
+},
+{
+"tract": "120105",
+"residents": 2354,
+"median_income": 198250,
+"renter_households": 122,
+"cases": 449,
+"phone": 181,
+"new_system": 20,
+"types": {
+"Parking enforcement": 53,
+"Potholes": 48,
+"Sidewalk repair": 27,
+"Streetlight outages": 4,
+"Rodents": 7,
+"Litter and dumping": 17,
+"Conditions inside a home": 2
+},
+"income_fifth": 5
+},
+{
+"tract": "040100",
+"residents": 2717,
+"median_income": 202167,
+"renter_households": 518,
+"cases": 627,
+"phone": 181,
+"new_system": 47,
+"types": {
+"Parking enforcement": 89,
+"Potholes": 32,
+"Sidewalk repair": 23,
+"Streetlight outages": 76,
+"Rodents": 6,
+"Litter and dumping": 97,
+"Conditions inside a home": 7
+},
+"income_fifth": 5
+},
+{
+"tract": "060400",
+"residents": 5695,
+"median_income": 207368,
+"renter_households": 1213,
+"cases": 1151,
+"phone": 295,
+"new_system": 23,
+"types": {
+"Parking enforcement": 459,
+"Potholes": 20,
+"Sidewalk repair": 31,
+"Streetlight outages": 4,
+"Rodents": 21,
+"Litter and dumping": 64,
+"Conditions inside a home": 44
+},
+"income_fifth": 5
+},
+{
+"tract": "040300",
+"residents": 4827,
+"median_income": 208319,
+"renter_households": 800,
+"cases": 754,
+"phone": 233,
+"new_system": 46,
+"types": {
+"Parking enforcement": 189,
+"Potholes": 25,
+"Sidewalk repair": 31,
+"Streetlight outages": 18,
+"Rodents": 18,
+"Litter and dumping": 41,
+"Conditions inside a home": 32
+},
+"income_fifth": 5
+},
+{
+"tract": "070501",
+"residents": 2095,
+"median_income": 225000,
+"renter_households": 443,
+"cases": 1271,
+"phone": 109,
+"new_system": 47,
+"types": {
+"Parking enforcement": 340,
+"Potholes": 67,
+"Sidewalk repair": 59,
+"Streetlight outages": 22,
+"Rodents": 27,
+"Litter and dumping": 141,
+"Conditions inside a home": 6
+},
+"income_fifth": 5
+},
+{
+"tract": "020101",
+"residents": 3620,
+"median_income": 230543,
+"renter_households": 897,
+"cases": 1387,
+"phone": 257,
+"new_system": 52,
+"types": {
+"Parking enforcement": 201,
+"Potholes": 88,
+"Sidewalk repair": 105,
+"Streetlight outages": 75,
+"Rodents": 42,
+"Litter and dumping": 138,
+"Conditions inside a home": 30
+},
+"income_fifth": 5
+},
+{
+"tract": "070104",
+"residents": 2491,
+"median_income": 235950,
+"renter_households": 562,
+"cases": 1193,
+"phone": 182,
+"new_system": 37,
+"types": {
+"Parking enforcement": 309,
+"Potholes": 139,
+"Sidewalk repair": 43,
+"Streetlight outages": 39,
+"Rodents": 9,
+"Litter and dumping": 91,
+"Conditions inside a home": 6
+},
+"income_fifth": 5
+},
+{
+"tract": "070600",
+"residents": 2256,
+"median_income": 243229,
+"renter_households": 372,
+"cases": 1039,
+"phone": 128,
+"new_system": 17,
+"types": {
+"Parking enforcement": 107,
+"Potholes": 26,
+"Sidewalk repair": 54,
+"Streetlight outages": 7,
+"Rodents": 32,
+"Litter and dumping": 251,
+"Conditions inside a home": 9
+},
+"income_fifth": 5
+},
+{
+"tract": "061203",
+"residents": 2338,
+"median_income": 250001,
+"renter_households": 526,
+"cases": 596,
+"phone": 69,
+"new_system": 14,
+"types": {
+"Parking enforcement": 111,
+"Potholes": 22,
+"Sidewalk repair": 19,
+"Streetlight outages": 9,
+"Rodents": 6,
+"Litter and dumping": 180,
+"Conditions inside a home": 7
+},
+"income_fifth": 5
+},
+{
+"tract": "120103",
+"residents": 1754,
+"median_income": 250001,
+"renter_households": 216,
+"cases": 392,
+"phone": 130,
+"new_system": 17,
+"types": {
+"Parking enforcement": 45,
+"Potholes": 25,
+"Sidewalk repair": 50,
+"Streetlight outages": 6,
+"Rodents": 3,
+"Litter and dumping": 31,
+"Conditions inside a home": 8
+},
+"income_fifth": 5
+}
+]
+}

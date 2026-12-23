@@ -95,6 +95,7 @@ def render(page, e, SITE, DATELINE, preview=False):
                  f'<td class="n">{1000*sum(r["cases"] for r in g)/pop:.0f}</td><td class="n">{1000*sum(r["litter"] for r in g)/pop:.1f}</td>'
                  f'<td class="n">{st.median(r["phone_share"] for r in g):.0%}</td></tr>')
     b.append('</table></div><p class="cite">Source: Analyze Boston, 311 Service Requests (new system); 2020 census tracts (TIGERweb); American Community Survey 5-year estimates, 2020&#8211;2024. Litter = Litter &amp; Debris, Illegal Dumping or Disposal, Overflowing Trash, Park Litter &amp; Debris. Rates count residents only, so tracts with many visitors and commuters run high.</p>')
+    b.append('<p><a href="boston/">Where Boston files 311</a>: the full 2025 file by census tract, income and type of case. The table above counts only Boston&#8217;s newer system, which has been taking over from the old one in stages, so its rates are lower.</p>')
     b.append('<p>A count of reports per resident measures reporting, not need. '
              + C('Providence&#8217;s version, from the City&#8217;s own case export, is on the vote page, under <a href="vote/#how">How it came in</a>.') + '</p>')
 
