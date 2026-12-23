@@ -5,6 +5,7 @@ rendered from ../untaxed/data. Design: the approved paper-and-ink system
 (Source Serif 4 / Public Sans / Roboto Mono; record red only where it means something).
 """
 import json, csv, html, shutil, pathlib, datetime, re
+import moa   # Brown's own agreement; moa.load() stops the build if ../untaxed/data/college-schedule.json disagrees with it
 HERE = pathlib.Path(__file__).parent
 SITE = HERE / "site"
 U = HERE.parent / "untaxed" / "data"
@@ -137,6 +138,7 @@ for r in inst:
 # ---------------------------------------------------------------- untaxed page
 b = []
 b.append(f'<main><div class="dateline">{DATELINE}</div>')
+b.append('<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Dec. 23, 2026: The year-by-year table on this page, and its data file, put every payment under Brown&#8217;s own 10-year agreement one fiscal year early: $6 million in fiscal 2024 and 2025, $5 million in 2026 and 2027, $4 million in 2028 through 2033. <a href="https://www.brown.edu/sites/default/files/2023_MOA_amended.pdf">The agreement</a>, section II, makes the first payment due Aug. 1, 2024, and the others each July 1 from 2025 to 2033. The City&#8217;s fiscal year starts July 1, so the payments are $6 million in fiscal 2025 and 2026, $5 million in 2027 and 2028, and $4 million in 2029 through 2034. Brown reports paying $6 million under it in <a href="https://www.brown.edu/sites/default/files/2025-11/brown-community-contributions-fy25_fnl_0.pdf">fiscal 2025</a> and again in <a href="https://www.brown.edu/sites/default/files/brown-providence/OCE_FY26_Community_Benefits_Report_MP-4691.pdf">fiscal 2026</a>. The $46 million total and the four colleges&#8217; joint payments have not changed.</p>')
 b.append('<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Oct. 1, 2026: An earlier version of this page got six institutions&#8217; payments wrong. It gave Brown&#8217;s fiscal 2025 payment as $7 million, the first-year figure reported in 2023; Brown reports paying $11.1 million. It listed RISD and Johnson &amp; Wales at $625,000 and Providence College at $725,000; the 2023 agreement&#8217;s schedule for fiscal 2025 sets them at $612,000, $612,000 and $739,500. It said no payment from Care New England had been found; Care New England paid $350,000 in 2024. And it gave Providence Place&#8217;s payment as about $500,000 a year; it is about $1 million.</p>')
 b.append(f'<h1>${T["exempt"]/1e9:.1f} Billion of Providence&#8217;s ${T["assessed"]/1e9:.0f} Billion in Property Is Exempt From Full Taxation</h1>')
 b.append(f'<p class="deck">Colleges, hospitals, government, churches, a shopping mall and 80 owners under tax agreements pay the City less than the full rate. The rest of the city&#8217;s taxpayers carry the {money(T["taxes"],1)} levy.</p>')
@@ -177,7 +179,7 @@ for r in inst:
 b.append('</table></div>')
 b.append('<p class="cite">Payments: Brown, $11.1 million in direct voluntary payments in fiscal 2025, from Brown&#8217;s Community Contributions to the City of Providence report (Brown Daily Herald, Dec. 2025). RISD, Providence College and Johnson &amp; Wales, fiscal 2025 payments as scheduled in Exhibit A of the 2023 agreement. Brown University Health, agreement signed Nov. 15, 2024: $750,000 in 2024 and in 2025, with no payment scheduled for 2026, City of Providence and Boston Globe, Oct. 1, 2024. Care New England, $350,000 in 2024 under an agreement with one year left, Boston Globe, Oct. 1, 2024. Providence Place, about $1 million a year under its agreement, Boston Globe, Apr. 30 and Aug. 20, 2026. RISD&#8217;s parcels carry no owner name on the roll and are matched by RISD&#8217;s mailing address, 2 College St. Exempt value and parcels from Off the Roll&#8217;s owner-level file, <a href="data/institutions_pvd_2025.csv">institutions_pvd_2025.csv</a>, which also covers every other organization on the roll.</p>')
 b.append('<p>Brown pays under two agreements. The first, a 20-year agreement signed in 2023 with RISD, Providence College and Johnson &amp; Wales, sets each college&#8217;s payment for every year through fiscal 2043. It rises 2 percent a year in years two through five, 2.5 percent in years six through ten, 2.75 percent in years eleven through fifteen and 3 percent in the last five. The second, Brown&#8217;s alone, runs 10 years: $6 million in each of the first two years, $5 million in each of the next two and $4 million in each of the last six. Brown can earn credits against it for development that adds to the tax rolls or for property returned to them.</p>')
-cs = json.load(open(U / "college-schedule.json"))
+cs = moa.load()
 D = lambda v: f"${v:,}"
 trs = "".join(f'<tr><td>{r["fy"]}</td><td class="n">{D(r["brown"])}</td><td class="n">{D(r["brown_moa"]) if r["brown_moa"] else "–"}</td><td class="n">{D(r["risd"])}</td><td class="n">{D(r["pc"])}</td><td class="n">{D(r["jwu"])}</td></tr>' for r in cs["rows"])
 CT = cs["totals"]
@@ -423,6 +425,7 @@ def cu_item(when, title, why, conf, src, desk=None):
             + (f'<p>{e(why)}</p>' if why else "")
             + f'<div class="cite">{dk}{tag} <a href="{e(src)}">{e(host(src))}</a></div></div></article>')
 c = ['<main><div class="dateline">PROVIDENCE · AS OF ' + datetime.date.fromisoformat(cu["as_of"]).strftime("%b. %-d, %Y").upper() + '</div>',
+     '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Dec. 23, 2026: This page gave Brown&#8217;s payments to the City for fiscal 2028 as $9,493,343. They are $10,493,343: $5,493,343 under <a href="https://www.brown.edu/sites/default/files/2023_MOU_proposed.pdf">the four colleges&#8217; 2023 memorandum</a>, Exhibit A, and $5 million under <a href="https://www.brown.edu/sites/default/files/2023_MOA_amended.pdf">Brown&#8217;s own agreement</a>, section II, due July 1, 2027. The page had counted the $4 million payment that is due a year later, July 1, 2028.</p>',
      '<h1>Coming up</h1><p class="deck">What is scheduled in Providence and at the State House through March, and further out, with the source for each date.</p>',
      '<p class="cite">Confirmed: a source states the date. Likely: a statute or a past pattern sets it. Dates move; each links to where it comes from.</p>']
 cur = ""
@@ -432,7 +435,7 @@ for it in sorted(cu["items"], key=lambda x: x["d"]):
         c.append(f'<h2>{m}</h2>'); cur = m
     c.append(cu_item(it["when"], it["title"], it["why"], it["conf"], it["src"], it["desk"]))
 # further out: from Off the Roll's own documents and the Downtown Ledger's projects
-cs = json.load(open(U / "college-schedule.json"))
+cs = moa.load()
 fy28 = next(r for r in cs["rows"] if r["fy"] == 2028)
 MOU = "https://www.brown.edu/sites/default/files/2023_MOU_proposed.pdf"
 far = [

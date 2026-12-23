@@ -11,10 +11,7 @@ U = pathlib.Path(__file__).parent.parent / "untaxed" / "data"
 ENDS = pathlib.Path(__file__).parent / "data" / "tsa-ends.json"
 WORD = dict(enumerate("zero one two three four five six seven eight nine".split()))
 word = lambda n: WORD.get(n, str(n))
-# Brown's own agreement (2023 MOA, section II): the date each payment is due. A July 1 payment falls in the fiscal year that starts that day.
-MOA = {"2024-08-01": 6e6, "2025-07-01": 6e6, "2026-07-01": 5e6, "2027-07-01": 5e6, "2028-07-01": 4e6, "2029-07-01": 4e6,
-       "2030-07-01": 4e6, "2031-07-01": 4e6, "2032-07-01": 4e6, "2033-07-01": 4e6}
-assert sum(MOA.values()) == 46e6
+from moa import DUE as MOA   # Brown's own agreement: the date each payment is due
 
 def ends(page_list, terms_csv):
     """The page's agreements for 2028 and 2030 must be the ones whose last tax year in the Auditor's report is 2028 or 2030, by lot."""
