@@ -2,13 +2,16 @@
 Called from build.py: housing.render(page, e, SITE, DATELINE).
 Section name and slug ("Housing", /housing/) are placeholders pending Liam's call.
 """
-import json, csv, shutil, pathlib
+import json, csv, shutil, pathlib, sys
 
 H = pathlib.Path(__file__).parent.parent / "housing" / "data"
 FILES = ["statewide.json", "two-counts-by-town.csv", "census-permits-ri.csv", "state-survey-permits.csv", "permits-new-housing-2009-2019.csv",
          "built-since-2010.csv", "built-summary.json", "pace-2030.csv", "pace-2030-merged.csv"]
 
+sys.path.insert(0, str(H.parent)); import public_text      # ../housing/public_text.py: no private name or telephone number in the files copied below
+
 def render(page, e, SITE, DATELINE):
+    public_text.check(H)
     st = json.load(open(H / "statewide.json"))
     bs = json.load(open(H / "built-summary.json"))
     towns = {t["town"]: t for t in st["towns"]}
@@ -116,7 +119,7 @@ def render(page, e, SITE, DATELINE):
         cy = pv["census"].get(str(y), {}).get("total"); sy = stv(y) if 2018 <= y <= 2025 else None
         b.append(f'<tr><td>{y}</td><td class="n">{N(cy) if cy is not None else "–"}</td><td class="n">{N(sy) if sy is not None else "–"}</td><td class="n">{N(city[str(y)]) if str(y) in city else "–"}</td><td class="n">{N(built[str(y)]["units"]) if str(y) in built else "–"}</td></tr>')
     b.append('</table></div>')
-    b.append('<p class="cite">To the Census: Building Permits Survey, Providence, units authorized. To the State: HousingWorks RI Housing Fact Books 2019&#8211;2024 (each reports the year before; the State&#8217;s survey was run by HousingWorks RI until the Department of Housing took it over), not counting accessory dwelling units, for 2024 the Department of Housing&#8217;s 2024 report, Figure 2.3, and for 2025 the Executive Office of Housing&#8217;s 2025 report, Figure 2.1. City permit records: Department of Inspections and Standards permits, 2009&#8211;2019 (data.providenceri.gov), building permits for new housing; homes counted from each permit&#8217;s class and description, renewals and foundation-only permits not counted, a project filed on several lots counted once. Every permit, with how its homes were counted: <a href="data/permits-new-housing-2009-2019.csv">permits-new-housing-2009-2019.csv</a>. Built: see below. The City stopped publishing permits after 2019.</p>')
+    b.append('<p class="cite">To the Census: Building Permits Survey, Providence, units authorized. To the State: HousingWorks RI Housing Fact Books 2019&#8211;2024 (each reports the year before; the State&#8217;s survey was run by HousingWorks RI until the Department of Housing took it over), not counting accessory dwelling units, for 2024 the Department of Housing&#8217;s 2024 report, Figure 2.3, and for 2025 the Executive Office of Housing&#8217;s 2025 report, Figure 2.1. City permit records: Department of Inspections and Standards permits, 2009&#8211;2019 (data.providenceri.gov), building permits for new housing; homes counted from each permit&#8217;s class and description, renewals and foundation-only permits not counted, a project filed on several lots counted once. Every permit, with how its homes were counted: <a href="data/permits-new-housing-2009-2019.csv">permits-new-housing-2009-2019.csv</a>; names and telephone numbers in the descriptions are left out, marked [...]. Built: see below. The City stopped publishing permits after 2019.</p>')
     b.append(f'<p>More than half of the statewide difference between the two surveys is Providence, though less of it in 2025 than before. Over the eight years the State&#8217;s count runs {N(gap_all)} homes above the Census count for Rhode Island as a whole; {N(gap_pv)} of those, {gap_pv/gap_all:.0%}, are in Providence.</p>')
     b.append('<div class="tablewrap"><table><tr><th>Year</th><th class="n">Rhode Island, Census</th><th class="n">Rhode Island, State</th><th class="n">Towns where the two agree</th><th class="n">Providence&#8217;s share of the gap</th></tr>')
     for y, v in BY.items():
@@ -135,7 +138,7 @@ def render(page, e, SITE, DATELINE):
         reg = "student housing, exempt" if x["kind"] == "student housing" else x["regime"]
         b.append(f'<tr><td>{e(x["address"])}</td><td class="n">{x["year_built"]}</td><td class="n">{x["units"]}</td><td>{e(reg)}</td></tr>')
     b.append('</table></div>')
-    b.append('<p class="cite">City of Providence assessor&#8217;s parcel extract, provided Sept. 10, 2026, from data pulled early in 2025; joined by parcel to the 2025 tax roll. The assessor&#8217;s office cautions that year built is the least reliable field it keeps. A building converted to apartments keeps its original year and does not appear here, and a parcel renumbered after its permit was issued may not match. Every parcel: <a href="data/built-since-2010.csv">built-since-2010.csv</a>. Tax agreements: <a href="../off-the-roll/">Off the Roll</a>.</p>')
+    b.append('<p class="cite">City of Providence assessor&#8217;s parcel extract, provided Sept. 10, 2026, from data pulled early in 2025; joined by parcel to the 2025 tax roll. The assessor&#8217;s office cautions that year built is the least reliable field it keeps. A building converted to apartments keeps its original year and does not appear here, and a parcel renumbered after its permit was issued may not match. Every parcel: <a href="data/built-since-2010.csv">built-since-2010.csv</a>. Owners who are private individuals are left out of this file. Tax agreements: <a href="../off-the-roll/">Off the Roll</a>.</p>')
 
     b.append('<h2>Asked and answered</h2><ul class="open">'
              '<li>Which count the State will use to judge the Housing 2030 goals. The Executive Office of Housing, Oct. 5, 2026: &#8220;EOH will use housing permit data collected directly from municipalities to measure progress toward the 15,000-unit Housing 2030 goal.&#8221;</li>'
@@ -155,4 +158,5 @@ def render(page, e, SITE, DATELINE):
         "../", "".join(b), "housing/"))
     for f in FILES:
         shutil.copy(H / f, SITE / "housing/data" / f)
+    public_text.check(SITE / "housing/data")
     return dict(goal=pv["goal_2026_2030"], doh=p25["total"], census=c25["total"])

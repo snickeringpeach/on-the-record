@@ -72,7 +72,7 @@ for r in rows:
     wd = wards.ward(r["TAX_MAP"])
     if wd is None: continue
     u = units(r); cov = r["CLASS_V2"] == "covered"
-    W[wd]["covered" if cov else "exempt"] += u
+    if not r["CLASS_V2"].startswith("unknown"): W[wd]["covered" if cov else "exempt"] += u
     if not cov: continue
     pt = pts.get(r["TAX_MAP"]) or pts.get(r["TAX_MAP"][:8] + "-0000")
     if not pt: W[wd]["nopt"] += u; continue

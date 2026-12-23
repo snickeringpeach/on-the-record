@@ -14,7 +14,7 @@ SRC = RC / "rings" / "site" / "index.html"
 CODE = [RC / "rings" / n for n in ("rings.py", "tax_side.py", "dark.py", "fetch_backtest.py", "fetch_acs_hist.py", "backtest.py")] \
     + [RC / "exemption_distribution.py"]
 DATA = [RC / "rings" / "data" / n for n in ("backtest.json", "tax_series.json", "dark.json", "exemption_curve.json", "acs_censusreporter.json")]
-DATE = "DEC. 21, 2026"
+DATE = "DEC. 23, 2026"
 URL = "https://providenceontherecord.org/rent-stabilization/rings/"
 TITLE = "Rent stabilization in rings — Providence, on the record"
 DESC = ("Three versions of Providence rent stabilization, from a full registry to the ordinance as written: who is in, "
@@ -46,7 +46,10 @@ body.potr-rr{--bg:var(--potr-paper);--ink:var(--potr-ink);--mute:var(--potr-mute
 </style>"""
 
 # Corrections go at the top, dated (site rule). The source page (rent-coverage/rings/site/index.html) carries the corrected text.
-CORRECTION = ('<div class=correction><p><b>Correction, Dec. 21, 2026.</b> This page first said Northeast consumer prices rose 33% by 2026, beside '
+CORRECTION = ('<div class=correction><p><b>Correction, Dec. 23, 2026.</b> <a href="../">The count this page is built on</a> misread the federal list of assisted housing. '
+              'The vetoed text would cover 26,030 rental homes, not 26,165, and Ring 1 would hold 27,736, not 27,871. The ward shares and the tax figures move with it: ward 14&#8217;s exempt share is 26%, not 22%; '
+              'no other share on the page moves by more than a point.</p></div>'
+              '<div class=correction><p><b>Correction, Dec. 21, 2026.</b> This page first said Northeast consumer prices rose 33% by 2026, beside '
               'the flat 4%&#8217;s +54% from 2015 to 2026. The 33% is the change from 2014 to 2025. From 2015 to 2026, through November, it is 38% '
               '(<a href="https://data.bls.gov/timeseries/CUUR0100SA0">Bureau of Labor Statistics</a>).</p></div>'
               '<div class=correction><p><b>Corrections, Dec. 8, 2026.</b> This page first said:</p><ul>'
@@ -93,9 +96,9 @@ EDITS = [
     ("<h3>Backtest: what each rule would have allowed, 2015–2027</h3>", f"<h3>Backtest: what each rule would have allowed, 2015–2027 {M}</h3>"),
     ("<h2>The dials</h2>", f"<h2>The dials {M}</h2>"),
     ('plus a one-time registry build.",', f'plus a one-time registry build. {MJ}",'),
-    # Ring 1's cost was priced on the 26,165 covered as written, before the p90 line brought in 1,706 more (Nov 4);
-    # the dials' Reset to Ring 1 prices 27,871. Same per-unit fees, Ring 1's own count:
-    ("<span class=big>$3.4–9.0M</span>a year, at", "<span class=big>$3.6–9.6M</span>a year for its 27,871 units, at"),
+    # Ring 1's cost was priced on the units covered as written, before the p90 line brought in 1,706 more (Nov 4);
+    # the dials' Reset to Ring 1 prices 27,736 (27,871 before the Dec 23 2026 recount). Same per-unit fees, Ring 1's own count:
+    ("<span class=big>$3.4–9.0M</span>a year, at", "<span class=big>$3.6–9.5M</span>a year for its 27,736 units, at"),
     ('Where they are: the ward map below.",', f'Where they are: the ward map below. {MJ}",'),
     ('St. Paul ran five staff for $635,527 in 2022.",', f'St. Paul budgeted $635,527 for five staff in 2022. {MJ}",'),
     ('"+C("That\'s an upper bound if enforcement is weak.")}', f'"+C("That\'s an upper bound if enforcement is weak.")+" {MJ}"}}'),
