@@ -56,7 +56,9 @@
   "pop": 13363,
   "adults": 12288,
   "housing_units": 7232,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
+  "rent_covered_low": 2573,
+  "rent_exempt_high": 543,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. It is not in force"
  },
  {
   "ward": 2,
@@ -119,7 +121,9 @@
   "pop": 13361,
   "adults": 11998,
   "housing_units": 4572,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
+  "rent_covered_low": 1133,
+  "rent_exempt_high": 363,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. It is not in force"
  },
  {
   "ward": 3,
@@ -180,7 +184,9 @@
   "pop": 13357,
   "adults": 11589,
   "housing_units": 6114,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
+  "rent_covered_low": 1362,
+  "rent_exempt_high": 1015,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. It is not in force"
  },
  {
   "ward": 4,
@@ -242,7 +248,9 @@
   "pop": 12235,
   "adults": 9068,
   "housing_units": 5146,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
+  "rent_covered_low": 1026,
+  "rent_exempt_high": 1102,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. It is not in force"
  },
  {
   "ward": 5,
@@ -304,7 +312,9 @@
   "pop": 12112,
   "adults": 9831,
   "housing_units": 4489,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
+  "rent_covered_low": 686,
+  "rent_exempt_high": 635,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. It is not in force"
  },
  {
   "ward": 6,
@@ -365,7 +375,9 @@
   "pop": 12691,
   "adults": 9189,
   "housing_units": 4647,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
+  "rent_covered_low": 970,
+  "rent_exempt_high": 1117,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. It is not in force"
  },
  {
   "ward": 7,
@@ -426,7 +438,9 @@
   "pop": 13175,
   "adults": 9211,
   "housing_units": 4605,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
+  "rent_covered_low": 627,
+  "rent_exempt_high": 1073,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. It is not in force"
  },
  {
   "ward": 8,
@@ -489,7 +503,9 @@
   "pop": 12784,
   "adults": 9294,
   "housing_units": 4554,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
+  "rent_covered_low": 721,
+  "rent_exempt_high": 1325,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. It is not in force"
  },
  {
   "ward": 9,
@@ -548,7 +564,9 @@
   "pop": 12178,
   "adults": 8902,
   "housing_units": 4299,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
+  "rent_covered_low": 896,
+  "rent_exempt_high": 1212,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. It is not in force"
  },
  {
   "ward": 10,
@@ -609,7 +627,9 @@
   "pop": 12271,
   "adults": 9330,
   "housing_units": 4282,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
+  "rent_covered_low": 711,
+  "rent_exempt_high": 1006,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. It is not in force"
  },
  {
   "ward": 11,
@@ -671,7 +691,9 @@
   "pop": 12184,
   "adults": 8795,
   "housing_units": 4584,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
+  "rent_covered_low": 681,
+  "rent_exempt_high": 739,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. It is not in force"
  },
  {
   "ward": 12,
@@ -733,7 +755,9 @@
   "pop": 13328,
   "adults": 10300,
   "housing_units": 5892,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
+  "rent_covered_low": 1866,
+  "rent_exempt_high": 1309,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. It is not in force"
  },
  {
   "ward": 13,
@@ -792,7 +816,9 @@
   "pop": 12416,
   "adults": 10547,
   "housing_units": 6316,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
+  "rent_covered_low": 2235,
+  "rent_exempt_high": 1187,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. It is not in force"
  },
  {
   "ward": 14,
@@ -854,7 +880,9 @@
   "pop": 13074,
   "adults": 10757,
   "housing_units": 4143,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
+  "rent_covered_low": 1123,
+  "rent_exempt_high": 742,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. It is not in force"
  },
  {
   "ward": 15,
@@ -913,6 +941,8 @@
   "pop": 12405,
   "adults": 8814,
   "housing_units": 4382,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force"
+  "rent_covered_low": 1049,
+  "rent_exempt_high": 1252,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. It is not in force"
  }
 ]
