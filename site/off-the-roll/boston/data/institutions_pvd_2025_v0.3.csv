@@ -3,10 +3,10 @@ pvd:brown,Brown University,university,173,1871494800,0,0,30,57474000,1525878.2,F
 pvd:gov-state,State of Rhode Island,government,338,1852122300,0,0,0,0,0.0,,,,,,,0,0,0
 pvd:buh,Brown University Health,hospital,150,1055394800,0,0,2,4818600,140703.12,FY2025,,,750000,,,0,0,0
 pvd:gov-city,City of Providence,government,389,954010043,0,0,14,19446500,509570.84,,,,,,,0,0,0
-pvd:providence-place,Providence Place,business_entity,1,730796600,0,0,0,0,0.0,approx.,,,1000000,,,0,0,0
+pvd:providence-place,Providence Place,business_entity,1,730796600,0,0,0,0,0.0,FY2025,,,1163325,,,0,0,0
 pvd:pc,Providence College,university,62,575472600,0,0,1,327300,4778.6,FY2025,,,739500,,,0,0,0
 pvd:jwu,Johnson & Wales,university,52,421504400,0,0,0,0,0.0,FY2025,,,612000,,,0,0,0
-pvd:risd,RISD,university,44,411035100,0,0,0,0,0.0,FY2025,,,612000,,,0,0,0
+pvd:risd,RISD,university,44,411035100,0,0,8,3497400,102124.08,FY2025,,,612000,,,0,0,0
 pvd:cne,Care New England,hospital,28,385579800,0,0,0,0,0.0,2024,,,350000,,,0,0,0
 pvd:gov-pha,Providence Housing Authority,government,139,281035500,0,0,0,0,0.0,,,,,,,0,0,0
 pvd:gov-us,United States,government,18,257406100,0,0,1,1000700,25535.92,,,,,,,0,0,0

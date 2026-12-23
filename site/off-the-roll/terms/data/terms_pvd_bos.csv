@@ -1,7 +1,7 @@
 city,institution,owner_type,exempt_value_on_roll,commercial_rate_per_1000,tax_at_full_rate,quarter_of_tax,city_value_basis,city_asked,paid_cash,credited,payment_year,city_pct_met,roll_match_incomplete
 Providence,Brown University,university,1871494800,29.2,54647648,13661912,,,11100000,,FY2025,,
 Providence,Brown University Health,hospital,1055394800,29.2,30817528,7704382,,,750000,,FY2025,,
-Providence,Providence Place,business_entity,730796600,29.2,21339261,5334815,,,1000000,,approx.,,
+Providence,Providence Place,business_entity,730796600,29.2,21339261,5334815,,,1163325,,FY2025,,
 Providence,Providence College,university,575472600,29.2,16803800,4200950,,,739500,,FY2025,,
 Providence,Johnson & Wales,university,421504400,29.2,12307928,3076982,,,612000,,FY2025,,
 Providence,RISD,university,411035100,29.2,12002225,3000556,,,612000,,FY2025,,

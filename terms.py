@@ -20,6 +20,7 @@ Providence nonprofits over Boston's $15M line that have no agreement; (3) sortin
 agreements by tax at full rate. Everything else is the record as the two cities publish it.
 """
 import csv, json, pathlib, re, gzip, sys, html
+import offroll
 
 HERE = pathlib.Path(__file__).parent
 SITE = HERE / "site"
@@ -60,7 +61,7 @@ def load():
     pr = roll["full_rate"]["commercial_per_1000"]
     br = boston_rate()
     pv, bv = latest("pvd"), latest("bos")
-    P = list(csv.DictReader(open(next(pv.glob("institutions_pvd_*.csv")))))
+    P = offroll.inst_rows(next(pv.glob("institutions_pvd_*.csv")))
     B = list(csv.DictReader(open(next(bv.glob("institutions_bos_*.csv")))))
 
     # Providence: the owners with a payment agreement.
@@ -74,26 +75,8 @@ def load():
                         year=r["agreement_fiscal_year"], nonprofit=r["owner_type"] in ("university", "hospital")))
     pvd.sort(key=lambda x: -x["exempt"])
 
-    # Providence: nonprofits over Boston's line with no agreement. Named by hand from the roll's owner strings;
-    # the owner typing in the product is a heuristic, so this list is the ones that can be classified by name.
-    NAMES = {"PROVIDENCE PUBLIC LIBRARY": ("Providence Public Library", "library"),
-             "NE YEARLY MEETING OF FRIENDS": ("New England Yearly Meeting of Friends (Moses Brown School)", "school"),
-             "WHEELER SCHOOL": ("Wheeler School", "school"),
-             "MEETING STREET": ("Meeting Street", "school"),
-             "TIMES 2 INCORPORATED": ("Times2 STEM Academy", "charter school"),
-             "PROVIDENCE BOYS CLUB": ("Boys & Girls Clubs of Providence", "youth"),
-             }
-    PCHC = ("PROVIDENCE COMMUNITY HEALTH CENTERS INC", "THE PROVIDENCE COMM HEALTH CENTERS, INC")
-    others, pchc = [], 0.0
-    for r in P:
-        nm = r["name"].strip().upper()
-        if nm in PCHC: pchc += num(r["exempt_value"]) or 0; continue
-        if nm in NAMES:
-            ex = num(r["exempt_value"]) or 0
-            others.append(dict(name=NAMES[nm][0], kind=NAMES[nm][1], exempt=ex, ask=SHARE * ex * pr / 1000, note=""))
-    if pchc > THRESHOLD:
-        others.append(dict(name="Providence Community Health Centers", kind="health center", exempt=pchc, ask=SHARE * pchc * pr / 1000,
-                           note="two spellings on the roll, combined here; it pays $150,000 a year under a stabilization agreement on another parcel (Beaman and Smith Mill)"))
+    # Providence: nonprofits over Boston's line with no agreement, every spelling on the roll joined by hand: ../untaxed/no_agreement.py.
+    others = [dict(name=o["name"], kind=o["kind"], exempt=o["exempt_value"], ask=SHARE * o["exempt_value"] * pr / 1000, note=o["note"]) for o in offroll.others()]
     others = [o for o in others if o["exempt"] > THRESHOLD]
     others.sort(key=lambda x: -x["exempt"])
 
@@ -125,11 +108,11 @@ def load():
                         abated=ab, report=r["annual_report"], note="; ".join(note), unconfirmed=False))
     tsa.append(dict(owner="McInnis USA Inc", address="39 New York Avenue (Tangible), CC-15", ordinance="2016-8 No. 99",
                     assessed=31_733_578, full=1_113_849, billed=16_311, abated=1_113_849 - 16_311, report="",
-                    note="UNCONFIRMED. Listed in the report's index with no exhibit page; these figures are what the printed Table 1 totals leave over once the other 65 are subtracted (within $33 on assessed value). Not yet confirmed by the Internal Auditor.",
+                    note="UNCONFIRMED. Listed in the report's index with no exhibit page; these figures are what the printed Table 1 totals leave over once the other 66 are subtracted (within $33 on assessed value). It is a second line of CC-15, not a 67th agreement. Not yet confirmed by the Internal Auditor.",
                     unconfirmed=True))
     tsa.sort(key=lambda x: -(x["full"] or 0))
-    audit = json.load(open(U / "tsa-ledger.json"))["city_audit_fy2025"]
-    return dict(pr=pr, br=br, pvd=pvd, others=others, bos=bos, tsa=tsa, audit=audit, pv=pv, bv=bv)
+    led = json.load(open(U / "tsa-ledger.json")); audit = led["city_audit_fy2025"]
+    return dict(pr=pr, br=br, pvd=pvd, others=others, bos=bos, tsa=tsa, audit=audit, led=led, pv=pv, bv=bv)
 
 
 M = lambda v: "&#8212;" if v is None else (f"${v/1e9:.2f}B" if abs(v) >= 1e9 else f"${v/1e6:.1f}M" if abs(v) >= 1e6 else f"${round(v, -3):,.0f}" if abs(v) >= 1e4 else f"${v:,.0f}")
@@ -137,7 +120,7 @@ pct = lambda v: "&#8212;" if v is None else f"{v:.0%}"
 
 
 def body(D, DATELINE):
-    pvd, bos, others, tsa, au = D["pvd"], D["bos"], D["others"], D["tsa"], D["audit"]
+    pvd, bos, others, tsa, au, au26 = D["pvd"], D["bos"], D["others"], D["tsa"], D["audit"], D["led"]["city_audit_fy2026"]
     six = [x for x in pvd if x["nonprofit"]]
     mall = [x for x in pvd if not x["nonprofit"]]
     S = lambda xs, k: sum(x[k] for x in xs)
@@ -145,10 +128,10 @@ def body(D, DATELINE):
     b_ex, b_asked, b_roll, b_cash, b_cr = S(bos, "exempt"), S(bos, "asked"), S(bos, "roll_ask"), S(bos, "cash"), S(bos, "credit")
     brown = next(x for x in six if x["name"] == "Brown University")
     rest = [x for x in six if x is not brown]
-    b = [f'<main><div class="dateline">{DATELINE}</div>',
+    b = [f'<main><div class="dateline">{DATELINE}</div>', offroll.CORRECTION_TERMS,
          '<h1>Asked and Paid: Providence&#8217;s Agreements on Boston&#8217;s Terms</h1>',
          f'<p class="deck">Boston asks its colleges and hospitals for a quarter of the tax their exempt property would owe. Asked that way, on the 2025 roll at Providence&#8217;s commercial rate, Providence&#8217;s six paying colleges and hospitals would be asked {M(p_ask)} a year. Under their agreements they paid {M(p_paid)}, {pct(p_paid/p_ask)} of it. Boston asked its 38 institutions {M(b_asked)} in fiscal 2025 and was paid {M(b_cash)} in cash, {pct(b_cash/b_asked)}; the rest was met in credited community programs or not at all.</p>',
-         '<p class="byline">From both cities&#8217; tax rolls, Providence&#8217;s payment agreements and the City Internal Auditor&#8217;s FY2025 report, and Boston&#8217;s FY25 PILOT recap</p>',
+         '<p class="byline">From both cities&#8217; tax rolls, Providence&#8217;s payment agreements and the City Internal Auditor&#8217;s FY2025 report, and Boston&#8217;s FY25 PILOT recap</p>', offroll.YEAR,
          '<div class="big">'
          f'<div><b>{M(p_ask)}</b><span>what Boston&#8217;s formula would ask of Providence&#8217;s six, a year</span></div>'
          f'<div><b>{M(p_paid)}</b><span>what the six paid the City in fiscal 2025, {pct(p_paid/p_ask)} of that ask</span></div>'
@@ -164,7 +147,7 @@ def body(D, DATELINE):
     for x in mall:
         b.append(f'<tr style="color:var(--muted)"><td>{e(x["name"])} <small>(not a nonprofit; exempt by Council vote)</small></td><td class="n">{M(x["exempt"])}</td><td class="n">{M(x["full"])}</td><td class="n">{M(x["ask"])}</td><td class="n">{M(x["paid"])} <small>({e(x["year"])})</small></td><td class="n">{pct(x["paid"]/x["ask"])}</td></tr>')
     b.append('</table></div>')
-    b.append('<p class="cite">Payments: Brown, $11.1 million in direct voluntary payments in fiscal 2025 (Brown&#8217;s Community Contributions report; Brown Daily Herald, Dec. 2025). RISD, Providence College and Johnson &amp; Wales, the fiscal 2025 payments scheduled in Exhibit A of the 2023 agreement. Brown University Health, $750,000 under the agreement signed Nov. 15, 2024. Care New England, $350,000 in 2024, the latest on record (Boston Globe, Oct. 1, 2024). Providence Place, about $1 million a year under its agreement (Boston Globe, Apr. 30 and Aug. 20, 2026); the mall is shown because it has an agreement, not because Boston&#8217;s program would reach it. '
+    b.append('<p class="cite">Payments: Brown, $11.1 million in direct voluntary payments in fiscal 2025 (Brown&#8217;s Community Contributions report; Brown Daily Herald, Dec. 2025); it reports $11.2 million for fiscal 2026 (Dec. 1, 2026). RISD, Providence College and Johnson &amp; Wales, the fiscal 2025 payments scheduled in Exhibit A of the 2023 agreement. Brown University Health, $750,000 under the agreement signed Nov. 15, 2024. Care New England, $350,000 in 2024, the latest on record (Boston Globe, Oct. 1, 2024). ' + offroll.MALL_CITE + '. The mall is shown because it has an agreement, not because Boston&#8217;s program would reach it. '
              'The State separately paid Providence $37.3 million in fiscal 2025 for the tax its colleges and hospitals do not pay; that is not in this table, and Massachusetts makes no such payment to Boston.</p>')
 
     if others:
@@ -188,7 +171,7 @@ def body(D, DATELINE):
              f'On the roll, the formula would ask {M(b_roll)} against the City&#8217;s {M(b_asked)}; in cash the 38 paid {M(b_cash)}, {pct(b_cash/b_roll)} of the roll figure. Boston&#8217;s roll is fiscal 2026&#8217;s and values property as of Jan. 1, 2025; the recap is fiscal 2025&#8217;s.</p>')
 
     b.append('<h2>Providence&#8217;s stabilization agreements: asked and billed</h2>'
-             f'<p>A tax stabilization agreement fixes a developer&#8217;s bill below the full rate for a set term. The City Internal Auditor&#8217;s FY2025 report lists {au["agreements"]} agreements covering {M(au["assessed"])} of property, billed {M(au["billed"])} against {M(au["full_rate"])} at the full rate, {M(au["abated"])} abated in one year, at the 2024 rates ($35.10 commercial) before the 2025 revaluation. Those printed totals are the record. The rows below are the report&#8217;s exhibit pages, one per agreement, which add to within 0.1% of the printed bill; one agreement in the report&#8217;s index has no exhibit page and is carried as unconfirmed.</p>'
+             f'<p>A tax stabilization agreement fixes a developer&#8217;s bill below the full rate for a set term. The City Internal Auditor&#8217;s FY2025 report lists {au["agreements"]} agreements covering {M(au["assessed"])} of property, billed {M(au["billed"])} against {M(au["full_rate"])} at the full rate, {M(au["abated"])} abated in one year, at the 2024 rates ($35.10 commercial) before the 2025 revaluation. The auditor&#8217;s fiscal 2026 report is out; for tax year 2025 it has {au26["agreements"]} agreements billed {M(au26["billed"])} against {M(au26["full_rate"])}, {M(au26["abated"])} abated. The table below is still the fiscal 2025 report&#8217;s, and that report&#8217;s printed totals are the record. The rows below are the report&#8217;s exhibit pages, one per agreement, which add to within 0.1% of the printed bill; one agreement in the report&#8217;s index has no exhibit page and is carried as unconfirmed.</p>'
              '<div class="tablewrap"><table><tr><th>Agreement</th><th class="n">Assessed (2024)</th><th class="n">Tax at full rate</th><th class="n">Billed</th><th class="n">Abated</th><th>Annual report filed</th></tr>')
     for t in tsa:
         st = ' style="background:var(--record-soft)"' if t["unconfirmed"] else ''
@@ -200,7 +183,7 @@ def body(D, DATELINE):
              f'<tr><td><b>Printed Table 1 totals, {au["agreements"]} agreements</b></td><td class="n"><b>{M(au["assessed"])}</b></td><td class="n"><b>{M(au["full_rate"])}</b></td><td class="n"><b>{M(au["billed"])}</b></td><td class="n"><b>{M(au["abated"])}</b></td><td></td></tr></table></div>')
     b.append('<p class="cite">City of Providence Internal Auditor, Tax Stabilization Agreements report, FY2025 (August 2025): Table 1 and the exhibit page for each agreement, tax year 2024. &#8220;Annual report filed&#8221; is the report&#8217;s own compliance answer. '
              'Prospect CharterCare&#8217;s page prints no full-rate column, so its full-rate tax is computed at $35.10 on its printed assessment; 126 Adelaide Avenue&#8217;s assessment cell is blank and is implied from its bill. '
-             'The 2025 roll, after revaluation, carries 137 parcels under these agreements billed $14.9 million against $33.9 million at the new $29.20 rate (<a href="../">Off the Roll</a>).</p>')
+             'The 2025 roll, after revaluation, carries 137 parcels under these agreements billed ' + f'${D["led"]["billed"]/1e6:.1f} million against ${D["led"]["full_rate"]/1e6:.1f} million' + ' at the new $29.20 rate, with two buildings the roll lists twice counted once (<a href="../">Off the Roll</a>).</p>')
 
     b.append('<h2>How the two cities ask</h2>'
              '<p>Boston&#8217;s 2010 PILOT Task Force set the terms its recap still reports against: every educational, medical and cultural nonprofit holding more than $15 million in property is asked for a quarter of what the property would owe if taxed, the share of the City budget the Task Force tied to police, fire, snow removal and other basic services; generally up to half of the ask can be met with community programs the City credits; the City sets the value basis and publishes the ask, the cash, the credit and the share met every year. '
@@ -213,7 +196,7 @@ def body(D, DATELINE):
     b.append('<h2>Not yet on the record</h2><ul class="open">'
              '<li>The CC-15 &#8220;39 New York Avenue (Tangible)&#8221; agreement: confirmation from the Internal Auditor of its assessment, bill and full-rate tax.</li>'
              '<li>Which parcels make up each institution&#8217;s value basis. On Nov. 6, 2026 the City pointed to its online PILOT property list, filterable by institution; it is not yet matched to the roll here.</li>'
-             '<li>Brown University Health&#8217;s payment for 2026 (none is scheduled), Care New England&#8217;s renewal, and whether CharterCare&#8217;s hospitals, now nonprofit, have a payment agreement.</li></ul>')
+             '<li>Brown University Health&#8217;s payments after fiscal 2026 (none is scheduled), Care New England&#8217;s renewal, and whether CharterCare&#8217;s hospitals, now nonprofit, have a payment agreement.</li></ul>')
     return b, dict(six=six, others=others, bos=bos, tsa=tsa, p_ask=p_ask, p_paid=p_paid, b_asked=b_asked, b_roll=b_roll, b_cash=b_cash, b_cr=b_cr)
 
 

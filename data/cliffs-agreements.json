@@ -1,0 +1,28 @@
+{
+"years": "Every year on /cliffs/ comes from data/tsa-ordinance-terms.csv, a copy of ../untaxed/ordinance-years/ordinance-terms.csv without its notes. Each text below was opened again Dec 23 2026 (x-otr-cliffs-final). passed = the Council meeting whose minutes print the text, or, for a signed agreement, the meeting that received it.",
+"dollars": "City of Providence, Office of the Internal Auditor, report on tax stabilization agreements, fiscal 2026. Read from the scan Dec 23 2026. page = the number printed on the exhibit's Fiscal Impact page (add 6 for the PDF page). abated_2024 = the Variance column, tax year 2024. Nothing else on the page comes from this report but 122 Fountain Street's final year, in the correction.",
+"url": "https://providenceri.iqm2.com/Citizens/FileOpen.aspx?Type=4&ID=117040&Inline=True",
+"2028": [
+  {"agreement": "1290 Westminster Street", "basis": "CONFIRMED", "name": "1290 Westminster Street", "passed": "2019-03-07", "where": "section 2.2", "page": 63, "abated_2024": 115326},
+  {"agreement": "1836 Westminster Street", "basis": "CONFIRMED", "name": "1836 Westminster Street", "passed": "2024-06-20", "where": "section 2.2", "page": 95, "abated_2024": 0, "url": "https://providenceri.iqm2.com/Citizens/Detail_LegiFile.aspx?ID=44782"},
+  {"agreement": "225 Weybosset Street", "basis": "WORKED OUT", "name": "225 Weybosset Street", "passed": "2017-01-19", "where": "sections 2, 4 and 5"},
+  {"agreement": "8 Hewitt Street", "basis": "CONFLICT", "name": "8 Hewitt Street", "passed": "2022-07-07", "where": "sections 2.1 and 2.2"}
+],
+"2029": [
+  {"agreement": "11 Point Street", "basis": "CONFIRMED", "name": "11 Point Street", "passed": "2015-12-17", "where": "Exhibit A", "page": 21, "abated_2024": 1270422},
+  {"agreement": "350 Eddy Street", "basis": "CONFIRMED", "name": "350 Eddy Street", "passed": "2014-06-19", "where": "Exhibit A", "page": 25, "abated_2024": 928111, "amended": "2015-07-16"},
+  {"agreement": "342 (330) Eddy Street", "basis": "CONFIRMED", "name": "330 Eddy Street", "passed": "2015-12-17", "where": "Exhibit A", "page": 23, "abated_2024": 501083},
+  {"agreement": "25 Holden Street", "basis": "WORKED OUT", "name": "25 Holden Street", "passed": "2014-06-23", "where": "sections 2, 4 and 5", "page": 27, "abated_2024": 563196}
+],
+"2030": [
+  {"agreement": "80 Smith Street Admin", "basis": "SIGNED", "name": "80 Smith Street", "passed": "2022-03-17", "where": "section 2.2", "page": 135, "abated_2024": 795104, "url": "https://providenceri.iqm2.com/Citizens/FileOpen.aspx?Type=4&ID=82219&Inline=True"},
+  {"agreement": "745 Branch Avenue", "basis": "CONFIRMED", "name": "745 Branch Avenue", "passed": "2018-11-15", "where": "section 2.2", "page": 61, "abated_2024": 422606},
+  {"agreement": "145 Corliss Street", "basis": "CONFIRMED", "name": "145 Corliss Street", "passed": "2018-11-15", "where": "section 2.2", "page": 55, "abated_2024": 240701},
+  {"agreement": "5 Exchange Street", "basis": "SIGNED", "name": "5 Exchange Street", "passed": "2022-03-17", "where": "section 2.2", "page": 137, "abated_2024": 207766, "url": "https://providenceri.iqm2.com/Citizens/FileOpen.aspx?Type=4&ID=82222&Inline=True"},
+  {"agreement": "473 Washington Street", "basis": "CONFIRMED", "name": "473 Washington Street", "passed": "2019-12-05", "where": "section 2.2"},
+  {"agreement": "241 Pocasset Avenue", "basis": "CONFIRMED", "name": "241 Pocasset Avenue", "passed": "2025-01-16", "where": "section 2.2"},
+  {"agreement": "381 Wickenden Street", "basis": "CONFIRMED", "name": "381 Wickenden Street", "passed": "2025-01-16", "where": "section 2.2"},
+  {"agreement": "70-72 Royal Little Drive", "basis": "CONFIRMED", "name": "70-72 Royal Little Drive", "passed": "2026-02-19", "where": "section 2.2"},
+  {"agreement": "55 Cromwell Street", "basis": "WORKED OUT", "name": "55 Cromwell Street", "passed": "2015-09-03", "where": "sections 2, 4 and 5"}
+]
+}

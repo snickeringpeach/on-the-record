@@ -15,25 +15,29 @@
       "parcels": 20140,
       "assessed": 11209938200.0,
       "exempt": 406958287.0,
-      "taxes": 87321013.92000008
+      "taxes": 87321013.92000008,
+      "parcels_with_exemption": 4363
     },
     "fully exempt": {
       "parcels": 2488,
       "assessed": 10583895743.0,
       "exempt": 10583895743.0,
-      "taxes": 0.0
+      "taxes": 0.0,
+      "parcels_with_exemption": 2488
     },
     "8% affordable-housing law": {
       "parcels": 639,
       "assessed": 1167052500.0,
       "exempt": 741065841.1900003,
-      "taxes": 12449539.079999989
+      "taxes": 12449539.079999989,
+      "parcels_with_exemption": 639
     },
     "tax stabilization agreement": {
       "parcels": 137,
       "assessed": 1160868400.0,
       "exempt": 770132978.33,
-      "taxes": 14860396.640000002
+      "taxes": 14860396.640000002,
+      "parcels_with_exemption": 135
     }
   },
   "exempt_by_class": {

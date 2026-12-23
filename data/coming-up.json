@@ -1,31 +1,22 @@
 {
- "as_of": "2026-12-21",
- "note": "Built from sourced research on Sept 30 2026, refreshed Oct 3, Oct 5, Oct 8, Oct 10, Oct 17, Oct 19, Oct 26, Nov 2, Nov 9, Nov 16, Nov 23, Nov 30, Dec 7, Dec 14 and Dec 21, and the site's own records. Confirmed means a source states the date; likely means a statute or past pattern sets it.",
+ "as_of": "2026-12-23",
+ "note": "Built from sourced research on Sept 30 2026, refreshed Oct 3, Oct 5, Oct 8, Oct 10, Oct 17, Oct 19, Oct 26, Nov 2, Nov 9, Nov 16, Nov 23, Nov 30, Dec 7, Dec 14, Dec 21 and Dec 23, and the site's own records. Confirmed means a source states the date; likely means a statute, a past pattern or an agency's own expectation sets it.",
  "items": [
   {
    "d": "2026-12-23",
    "when": "Dec 23, 1 PM",
    "desk": "pvd",
    "title": "Board of Licenses meets",
-   "why": "Listed on IQM2; agenda not posted as of Dec 21.",
+   "why": "Agenda posted on IQM2.",
    "conf": "C",
    "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16269"
-  },
-  {
-   "d": "2026-12-24",
-   "when": "Dec 24, 4:30 PM",
-   "desk": "pvd",
-   "title": "Board of Licenses meets",
-   "why": "Listed on IQM2; agenda not posted as of Dec 21.",
-   "conf": "C",
-   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16186"
   },
   {
    "d": "2026-12-28",
    "when": "Dec 28, 2 PM",
    "desk": "pvd",
    "title": "Board of Contract and Supply meets",
-   "why": "Listed on IQM2; agenda not posted as of Dec 21.",
+   "why": "Listed on IQM2; agenda not posted as of Dec 23.",
    "conf": "C",
    "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=15741"
   },
@@ -39,65 +30,101 @@
    "src": "https://www.golocalprov.com/news/providence-fiscal-crisis-audit-delayed"
   },
   {
-   "d": "2026-12-31",
-   "when": "Dec 31, 4:30 PM",
-   "desk": "pvd",
-   "title": "Board of Licenses meets",
-   "why": "Listed on IQM2; agenda not posted as of Dec 21.",
-   "conf": "C",
-   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16187"
-  },
-  {
-   "d": "2027-01-01",
-   "when": "About Jan 1, then quarterly",
-   "desk": "pvd",
-   "title": "CharterCARE's second back-tax installment to the City",
-   "why": "The first of 17 quarterly payments ($218,937) was due Oct 1, toward about $3.7 million of the $10.29 million Prospect owed for 2024 and 2025. Whether it was paid has not been reported.",
-   "conf": "L",
-   "src": "https://www.golocalprov.com/news/providence-and-np-poised-to-lose-11-million-in-back-taxes-due-to-chartercare-deal"
-  },
-  {
    "d": "2027-01-01",
    "when": "Jan 1",
    "desk": "state",
-   "title": "State minimum wage rises to $17; income-tax surcharge on millionaires begins",
+   "title": "State minimum wage rises to $17",
    "why": "",
    "conf": "C",
    "src": "https://dlt.ri.gov/regulation-and-safety/labor-standards/minimum-wage"
   },
   {
+   "d": "2027-01-01",
+   "when": "Jan 1",
+   "desk": "state",
+   "title": "Income-tax surcharge on income over $1 million begins",
+   "why": "1 percent for 2027, 2 percent for 2028 and 3 percent from 2029.",
+   "conf": "C",
+   "src": "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-07/2026_summary_of_legislative_changes.pdf"
+  },
+  {
    "d": "2027-01-04",
    "when": "Jan 4",
    "desk": "pvd",
-   "title": "New mayor sworn in; new council elects a president",
+   "title": "New mayor sworn in",
    "why": "First Monday of January, by past practice.",
    "conf": "L",
    "src": "https://turnto10.com/news/local/gallery/brett-smiley-to-take-over-as-providences-39th-mayor-city-of-providence-rhode-island-jan-2-2023"
   },
   {
+   "d": "2027-01-04",
+   "when": "Jan 4, noon",
+   "desk": "pvd",
+   "title": "New City Council holds its organizational meeting",
+   "why": "Listed on IQM2.",
+   "conf": "C",
+   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16273"
+  },
+  {
+   "d": "2027-01-05",
+   "when": "Jan 5, noon",
+   "desk": "state",
+   "title": "Governor inaugurated",
+   "why": "On the south steps of the State House.",
+   "conf": "C",
+   "src": "https://www.newsfromthestates.com/article/foulkes-transition-team-releases-inauguration-plans-mum-possibility-private-gala"
+  },
+  {
    "d": "2027-01-05",
    "when": "Jan 5",
    "desk": "state",
-   "title": "Governor inaugurated; General Assembly convenes",
-   "why": "",
+   "title": "General Assembly convenes",
+   "why": "The state constitution sets the first Tuesday of January.",
    "conf": "L",
-   "src": "https://en.wikipedia.org/wiki/2026_Rhode_Island_gubernatorial_election"
+   "src": "https://rilegislature.gov/riconstitution/Constitution/C06.aspx"
+  },
+  {
+   "d": "2027-01-06",
+   "when": "Jan 6, 1 PM",
+   "desk": "pvd",
+   "title": "Board of Licenses meets",
+   "why": "Listed on IQM2; agenda not posted as of Dec 23.",
+   "conf": "C",
+   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16272"
   },
   {
    "d": "2027-01-07",
    "when": "Jan 7, 4:30 PM",
    "desk": "pvd",
    "title": "Board of Licenses meets",
-   "why": "Listed on IQM2; agenda not posted as of Dec 21.",
+   "why": "Listed on IQM2; agenda not posted as of Dec 23.",
    "conf": "C",
    "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16150"
+  },
+  {
+   "d": "2027-01-11",
+   "when": "Jan 11, 2 PM",
+   "desk": "pvd",
+   "title": "Board of Contract and Supply meets",
+   "why": "Listed on IQM2; agenda not posted as of Dec 23.",
+   "conf": "C",
+   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16219"
+  },
+  {
+   "d": "2027-01-14",
+   "when": "Jan 14, 4:30 PM",
+   "desk": "pvd",
+   "title": "Board of Licenses meets",
+   "why": "Listed on IQM2; agenda not posted as of Dec 23.",
+   "conf": "C",
+   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16075"
   },
   {
    "d": "2027-01-24",
    "when": "Jan 24",
    "desk": "pvd",
    "title": "Third-quarter property tax due",
-   "why": "The first tax deadline under the new mayor.",
+   "why": "The City gives a grace period through Jan 31. The first tax deadline under the new mayor.",
    "conf": "C",
    "src": "https://www.providenceri.gov/finance/tax-collector/"
   },
