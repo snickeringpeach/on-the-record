@@ -5,6 +5,7 @@ rendered from ../untaxed/data. Design: the approved paper-and-ink system
 (Source Serif 4 / Public Sans / Roboto Mono; record red only where it means something).
 """
 import json, csv, html, shutil, pathlib, datetime, re
+import offroll   # Off the Roll and Coming up: the Dec 23 2026 corrections and the checks that keep them
 import moa   # Brown's own agreement; moa.load() stops the build if ../untaxed/data/college-schedule.json disagrees with it
 HERE = pathlib.Path(__file__).parent
 SITE = HERE / "site"
@@ -125,7 +126,8 @@ T = roll["totals"]; R = roll["by_regime"]
 # that builds Boston. ../untaxed stays as a cross-check: the build stops if the two disagree.
 REC = HERE.parent / "records" / "products" / "off-the-roll"
 PV = sorted((REC / "pvd").glob("v*"), key=lambda p: [int(x) for x in p.name[1:].split(".")])[-1]
-prod = {r["owner_uid"]: r for r in csv.DictReader(open(next(PV.glob("institutions_pvd_*.csv"))))}
+offroll.check(roll, tsa, inst, inc)
+prod = {r["owner_uid"]: r for r in offroll.inst_rows(next(PV.glob("institutions_pvd_*.csv")))}
 UID = {"Brown University": "pvd:brown", "RISD": "pvd:risd", "Providence College": "pvd:pc", "Johnson & Wales": "pvd:jwu",
        "Brown University Health": "pvd:buh", "Care New England": "pvd:cne", "Providence Place": "pvd:providence-place"}
 for r in inst:
@@ -137,32 +139,33 @@ for r in inst:
 
 # ---------------------------------------------------------------- untaxed page
 b = []
-b.append(f'<main><div class="dateline">{DATELINE}</div>')
-b.append('<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Dec. 23, 2026: The year-by-year table on this page, and its data file, put every payment under Brown&#8217;s own 10-year agreement one fiscal year early: $6 million in fiscal 2024 and 2025, $5 million in 2026 and 2027, $4 million in 2028 through 2033. <a href="https://www.brown.edu/sites/default/files/2023_MOA_amended.pdf">The agreement</a>, section II, makes the first payment due Aug. 1, 2024, and the others each July 1 from 2025 to 2033. The City&#8217;s fiscal year starts July 1, so the payments are $6 million in fiscal 2025 and 2026, $5 million in 2027 and 2028, and $4 million in 2029 through 2034. Brown reports paying $6 million under it in <a href="https://www.brown.edu/sites/default/files/2025-11/brown-community-contributions-fy25_fnl_0.pdf">fiscal 2025</a> and again in <a href="https://www.brown.edu/sites/default/files/brown-providence/OCE_FY26_Community_Benefits_Report_MP-4691.pdf">fiscal 2026</a>. The $46 million total and the four colleges&#8217; joint payments have not changed.</p>')
+b.append(f'<main><div class="dateline">{offroll.DATELINE}</div>')
+b.append(offroll.CORRECTION)
 b.append('<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Oct. 1, 2026: An earlier version of this page got six institutions&#8217; payments wrong. It gave Brown&#8217;s fiscal 2025 payment as $7 million, the first-year figure reported in 2023; Brown reports paying $11.1 million. It listed RISD and Johnson &amp; Wales at $625,000 and Providence College at $725,000; the 2023 agreement&#8217;s schedule for fiscal 2025 sets them at $612,000, $612,000 and $739,500. It said no payment from Care New England had been found; Care New England paid $350,000 in 2024. And it gave Providence Place&#8217;s payment as about $500,000 a year; it is about $1 million.</p>')
 b.append(f'<h1>${T["exempt"]/1e9:.1f} Billion of Providence&#8217;s ${T["assessed"]/1e9:.0f} Billion in Property Is Exempt From Full Taxation</h1>')
-b.append(f'<p class="deck">Colleges, hospitals, government, churches, a shopping mall and 80 owners under tax agreements pay the City less than the full rate. The rest of the city&#8217;s taxpayers carry the {money(T["taxes"],1)} levy.</p>')
+b.append(f'<p class="deck">Colleges, hospitals, government, churches, a shopping mall and 80 owners under tax agreements pay the City less than the full rate. The City billed {money(T["taxes"],1)} in all on the 2025 roll.</p>')
+b.append(offroll.YEAR)
 b.append('<p class="byline">By <a href="https://liamfreaney.com/" rel="author">Liam Freaney</a> · Off the Roll · from the City&#8217;s 2025 tax roll</p>')
 b.append('<div class="big">'
          f'<div><b>{T["exempt"]/T["assessed"]:.0%}</b><span>of assessed value exempt</span></div>'
          f'<div><b>{money(R["fully exempt"]["exempt"],1)}</b><span>fully exempt, {R["fully exempt"]["parcels"]:,} parcels</span></div>'
-         f'<div><b>{money(tsa["abated"],1)}</b><span>abated under tax stabilization agreements, one year</span></div>'
-         f'<div><b>{money(T["taxes"],1)}</b><span>levied on everyone else</span></div></div>')
+         f'<div><b>{money(tsa["abated"],1)}</b><span>less than the full commercial rate under tax stabilization agreements, one year</span></div>'
+         f'<div><b>{money(T["taxes"],1)}</b><span>billed on the whole roll</span></div></div>')
 
 b.append('<h2>Four ways property comes off the roll</h2>')
-b.append('<p>The City&#8217;s 2025 roll lists every parcel with its assessed value, the part exempt from tax and the tax billed. Each reduced parcel falls under one of four regimes.</p>')
+b.append('<p>The City&#8217;s 2025 roll lists every parcel with its assessed value, the part exempt from tax and the tax billed. Nearly every reduced parcel falls under one of four regimes.</p>')
 rows = [("Fully exempt: schools, hospitals, government, churches, charities", R["fully exempt"]),
         ("Tax stabilization agreements (RIGL 44-3-9)", R["tax stabilization agreement"]),
         ("8% affordable-housing law (RIGL 44-5-13.11)", R["8% affordable-housing law"]),
-        ("Homestead exemption, owner-occupied homes", R["homestead exemption"])]
+        (f'Owner-occupied homes, taxed at a lower rate; {R["homestead exemption"]["parcels_with_exemption"]:,} also have an exemption', R["homestead exemption"])]
 b.append('<div class="tablewrap"><table><tr><th>Regime</th><th class="n">Parcels</th><th class="n">Exempt value</th><th class="n">Tax billed</th></tr>')
 for name, x in rows:
     b.append(f'<tr><td>{e(name)}</td><td class="n">{x["parcels"]:,}</td><td class="n">{money(x["exempt"])}</td><td class="n">{money(x["taxes"])}</td></tr>')
 b.append(f'<tr class="total"><td>Whole city</td><td class="n">{T["parcels"]:,}</td><td class="n">{money(T["exempt"])}</td><td class="n">{money(T["taxes"])}</td></tr></table></div>')
-b.append(f'<p class="cite">City of Providence 2025 Property Tax Roll (data.providenceri.gov), {T["parcels"]:,} parcels after removing duplicate rows. Full rate read from the roll: commercial ${roll["full_rate"]["commercial_per_1000"]:.2f}, residential ${roll["full_rate"]["residential_per_1000"]:.2f} per $1,000.</p>')
+b.append(f'<p class="cite">City of Providence 2025 Property Tax Roll (data.providenceri.gov), {T["parcels"]:,} parcels after removing duplicate rows. Full rate read from the roll: commercial ${roll["full_rate"]["commercial_per_1000"]:.2f}, residential ${roll["full_rate"]["residential_per_1000"]:.2f} per $1,000. The roll lists two buildings under agreements, at 350 Eddy St. and 225 Weybosset St., twice; the exempt values here are the roll&#8217;s own and include the repeats. Another 144 parcels, with $5.9 million exempt, fall outside the four.</p>')
 
 b.append('<h2>Who holds the fully exempt property</h2>')
-b.append(f'<p>Of the {money(groups["total_exempt"])} that pays nothing, {money(groups["government"])} belongs to the City, the State, the federal government, public authorities and the railroad, none of which the City can tax. The other {money(groups["private"])} is private. At the full commercial rate it would owe {money(groups["private_full_rate_tax"])} a year.</p>')
+b.append(f'<p>Of the {money(groups["total_exempt"])} that is fully exempt, {money(groups["government"])} is held by public bodies, a port operator and railroads. The other {money(groups["private"])} is private. At the full commercial rate it would owe {money(groups["private_full_rate_tax"])} a year.</p>')
 b.append('<div class="tablewrap"><table><tr><th>Holder</th><th class="n">Parcels</th><th class="n">Exempt value</th><th class="n">At full rate</th></tr>')
 for k, g in groups["groups"].items():
     b.append(f'<tr><td>{e(k[0].upper()+k[1:])}</td><td class="n">{g["parcels"]:,}</td><td class="n">{money(g["exempt"])}</td><td class="n">{money(g["full_rate_tax"])}</td></tr>')
@@ -177,7 +180,7 @@ for r in inst:
     if r["pilot_year"] == "approx.": ptxt = "~" + ptxt
     b.append(f'<tr><td>{e(r["institution"])}</td><td class="n">{money(r["exempt_value"])}</td><td class="n">{money(full)}</td><td class="n">{ptxt}</td><td class="n">{r["share_paid"]}</td></tr>')
 b.append('</table></div>')
-b.append('<p class="cite">Payments: Brown, $11.1 million in direct voluntary payments in fiscal 2025, from Brown&#8217;s Community Contributions to the City of Providence report (Brown Daily Herald, Dec. 2025). RISD, Providence College and Johnson &amp; Wales, fiscal 2025 payments as scheduled in Exhibit A of the 2023 agreement. Brown University Health, agreement signed Nov. 15, 2024: $750,000 in 2024 and in 2025, with no payment scheduled for 2026, City of Providence and Boston Globe, Oct. 1, 2024. Care New England, $350,000 in 2024 under an agreement with one year left, Boston Globe, Oct. 1, 2024. Providence Place, about $1 million a year under its agreement, Boston Globe, Apr. 30 and Aug. 20, 2026. RISD&#8217;s parcels carry no owner name on the roll and are matched by RISD&#8217;s mailing address, 2 College St. Exempt value and parcels from Off the Roll&#8217;s owner-level file, <a href="data/institutions_pvd_2025.csv">institutions_pvd_2025.csv</a>, which also covers every other organization on the roll.</p>')
+b.append(f'<p class="cite">Payments: Brown, $11.1 million in direct voluntary payments in fiscal 2025, from Brown&#8217;s Community Contributions to the City of Providence report (Brown Daily Herald, Dec. 2025); for fiscal 2026 <a href="https://www.brown.edu/news/2026-12-01/community-contributions-providence-fiscal-year-2026">Brown reports $11.2 million</a>. RISD, Providence College and Johnson &amp; Wales, fiscal 2025 payments as scheduled in Exhibit A of the 2023 agreement. Brown University Health, agreement signed Nov. 15, 2024: $750,000 in fiscal 2025 and in fiscal 2026, with no payment scheduled after that, City of Providence and Boston Globe, Oct. 1, 2024. Care New England, $350,000 in 2024 under an agreement with one year left, Boston Globe, Oct. 1, 2024. {offroll.MALL_CITE}. Most of RISD&#8217;s exempt parcels carry no owner name on the roll and are matched by RISD&#8217;s mailing address, 2 College St. Exempt value and parcels from Off the Roll&#8217;s owner-level file, <a href="data/institutions_pvd_2025.csv">institutions_pvd_2025.csv</a>, which also covers every other organization on the roll.</p>')
 b.append('<p>Brown pays under two agreements. The first, a 20-year agreement signed in 2023 with RISD, Providence College and Johnson &amp; Wales, sets each college&#8217;s payment for every year through fiscal 2043. It rises 2 percent a year in years two through five, 2.5 percent in years six through ten, 2.75 percent in years eleven through fifteen and 3 percent in the last five. The second, Brown&#8217;s alone, runs 10 years: $6 million in each of the first two years, $5 million in each of the next two and $4 million in each of the last six. Brown can earn credits against it for development that adds to the tax rolls or for property returned to them.</p>')
 cs = moa.load()
 D = lambda v: f"${v:,}"
@@ -185,20 +188,20 @@ trs = "".join(f'<tr><td>{r["fy"]}</td><td class="n">{D(r["brown"])}</td><td clas
 CT = cs["totals"]
 b.append('<details><summary>Every year, fiscal 2024 to 2043</summary><div class="tablewrap"><table><tr><th>Fiscal year</th><th class="n">Brown, joint</th><th class="n">Brown, own</th><th class="n">RISD</th><th class="n">PC</th><th class="n">J&amp;W</th></tr>'
          + trs + f'<tr class="total"><td>Total</td><td class="n">{D(CT["brown"])}</td><td class="n">{D(CT["brown_moa"])}</td><td class="n">{D(CT["risd"])}</td><td class="n">{D(CT["pc"])}</td><td class="n">{D(CT["jwu"])}</td></tr></table></div>'
-         '<p class="cite">2023 Memorandum of Understanding, Exhibit A, and Brown&#8217;s 2023 Memorandum of Agreement, both as posted by Brown University. Full schedule: <a href="data/college-schedule.json">college-schedule.json</a>.</p></details>')
-b.append('<p>Providence Place was sold out of receivership on Aug. 20, 2026, to Pyramid Management Group and Paolino Properties for $133 million, less than a fifth of its $730.8 million assessment on the 2025 roll. Its agreement with the City expires in 2028.</p>')
+         '<p class="cite">2023 Memorandum of Understanding, Exhibit A, and Brown&#8217;s 2023 Memorandum of Agreement, both as posted by Brown University. Exhibit A prints Brown&#8217;s total as $128,667,789, a dollar less than its yearly payments add to. Full schedule: <a href="data/college-schedule.json">college-schedule.json</a>.</p></details>')
+b.append('<p>Providence Place was sold out of receivership on Aug. 20, 2026, to Pyramid Management Group and Paolino Properties for $133 million, less than a fifth of its $730.8 million assessment on the 2025 roll. Its agreement with the City expires in 2028. At the full commercial rate on that assessment its bill would be $21.3 million a year; it pays the City ' + offroll.MALL_TEXT + '.</p>')
 b.append('<p class="cite">Brown University, Sept. 5 and Oct. 5, 2023; Boston Globe, Apr. 30 and Aug. 20, 2026.</p>')
-b.append(f'<p>The State also pays Providence for part of what it loses on college and hospital property. The law sets the reimbursement at up to 27 percent of the tax the property would have paid. Providence reported {money(sp["reported_base"])} in such tax. The State paid the City {money(sp["fy2025_payment"])} in fiscal 2025, and the enacted budget for fiscal 2026 gives {money(sp["fy2026_enacted"])}. This is State aid to the City. It is not money from the institutions, and it does not change what they pay.</p>')
-b.append('<p class="cite">House Fiscal Advisory Staff, Local Aid, 2025 edition, Appendix VII; FY 2026 Budget as Enacted: State Aid to Local Governments. RIGL 45-13-5.1. Full figures: <a href="data/state-pilot.json">state-pilot.json</a>.</p>')
+b.append(f'<p>The State also pays Providence part of the tax that college and hospital property would owe if it were taxed. The law sets the reimbursement at up to 27 percent of the tax the property would have paid. Providence reported {money(sp["reported_base"])} in such tax. The State paid the City {money(sp["fy2025_payment"])} in fiscal 2025, and the enacted budget gives {money(sp["fy2026_enacted"])} for fiscal 2026 and {money(sp["fy2027_enacted"])} for fiscal 2027. This is State aid to the City. It is not money from the institutions, and it does not change what they pay.</p>')
+b.append('<p class="cite">House Fiscal Advisory Staff, Local Aid, 2025 edition, Appendix VII; FY 2026 Budget as Enacted: State Aid to Local Governments; Senate Fiscal Office, <a href="https://rilegislature.gov/sfiscal/Budget%20Analyses/FY2027%20Enacted%20Ed%20and%20Muni%20Aid%20Report.pdf">FY2027 Enacted Education and Municipal Aid</a>. RIGL 45-13-5.1. Full figures: <a href="data/state-pilot.json">state-pilot.json</a>.</p>')
 
 b.append('<h2>Tax stabilization agreements</h2>')
-b.append(f'<p>A tax stabilization agreement fixes a developer&#8217;s tax bill below the full rate for a set term, in exchange for building. The 2025 roll carries {tsa["parcels"]} parcels under these agreements, held by {tsa["owners"]} owners. They were billed {money(tsa["billed"])}; at the full rate they would owe {money(tsa["full_rate"])}. The difference is {money(tsa["abated"])} in one year.</p>')
-a = tsa["city_audit_fy2025"]
-b.append(f'<p>The City&#8217;s Internal Auditor counts it the same way. Its FY2025 report lists {a["agreements"]} agreements billed {money(a["billed"])} against {money(a["full_rate"])} at full rate: {money(a["abated"])} abated, at the rates before the 2025 revaluation.</p>')
+b.append(f'<p>A tax stabilization agreement fixes a developer&#8217;s tax bill below the full rate for a set term, in exchange for building. The 2025 roll carries {tsa["parcels"]} parcels under these agreements, held by {tsa["owners"]} owners. They were billed {money(tsa["billed"])}; at the full commercial rate they would be billed {money(tsa["full_rate"])}. The difference is {money(tsa["abated"])} in one year.</p>')
+a, a26 = tsa["city_audit_fy2025"], tsa["city_audit_fy2026"]
+b.append(f'<p>The City&#8217;s Internal Auditor counts it the same way. Its FY2025 report lists {a["agreements"]} agreements billed {money(a["billed"])} against {money(a["full_rate"])} at full rate: {money(a["abated"])} abated, at the rates before the 2025 revaluation. Its fiscal 2026 report, for the same tax year as this roll, has {a26["agreements"]} agreements billed {money(a26["billed"])} against {money(a26["full_rate"])}: {money(a26["abated"])} abated.</p>')
 b.append('<div class="tablewrap"><table><tr><th>Owner</th><th>Address</th><th class="n">Billed</th><th class="n">At full rate</th><th class="n">Abated</th></tr>')
 for d in tsa["ledger"][:20]:
-    b.append(f'<tr><td>{e(tc(d["owner"]))}</td><td>{e(tc(d["addresses"][0]))}</td><td class="n">{money(d["billed"])}</td><td class="n">{money(d["full_rate"])}</td><td class="n">{money(d["abated"])}</td></tr>')
-b.append('</table></div><p class="cite">The 20 largest by abatement. Full list: <a href="data/tsa-ledger.json">tsa-ledger.json</a>. City of Providence, Office of the Internal Auditor, Report on Tax Stabilization Agreements, Fiscal Year 2025.</p>')
+    b.append(f'<tr><td>{e(tc(d["owner"]))}</td><td>{e(tc(d["main_address"]))}</td><td class="n">{money(d["billed"])}</td><td class="n">{money(d["full_rate"])}</td><td class="n">{money(d["abated"])}</td></tr>')
+b.append('</table></div><p class="cite">The 20 largest by abatement, each at the address its bill is on. Valley Stream&#8217;s building is in CharterCARE&#8217;s agreement, and the bill for it is at 825 Chalkstone Ave. Full list: <a href="data/tsa-ledger.json">tsa-ledger.json</a>. City of Providence, Office of the Internal Auditor, Report on Tax Stabilization Agreements, Fiscal Year 2025.</p>')
 REQ = [("annual_report", "Annual report filed with the City Clerk"), ("parks_fee", "Parks fee paid"),
        ("monitoring_fee", "Monitoring fee paid"), ("first_source", "First Source hiring agreement"),
        ("mbe_wbe", "Minority- and women-owned business participation"), ("apprenticeship", "Apprenticeship requirement")]
@@ -209,9 +212,8 @@ b.append(f'<p>Each agreement comes with conditions: an annual report, fees, hiri
 b.append('<div class="tablewrap"><table><tr><th>Condition</th><th class="n">Met</th><th class="n">Not met</th><th class="n">Could not tell</th><th class="n">Not required</th></tr>')
 for k, label in REQ:
     b.append(f'<tr><td>{label}</td><td class="n">{cnt(k,"yes")}</td><td class="n">{cnt(k,"no")}</td><td class="n">{cnt(k,"unable to determine")+cnt(k,"not given")}</td><td class="n">{cnt(k,"not required")}</td></tr>')
-ZERO = ('<p>On the 2025 roll, 34 parcels held by 14 owners carry the stabilization-agreement code and are billed $0. Thirteen are condominium units at 225 Weybosset St., which the auditor lists as one agreement, held by HM Ventures Group 8 LLC and billed $77,488 for 2024. By the 2025 roll the building had been split into units with new owners, and none of them is billed. Eighteen belong to Roger Williams General Hospital and Prospect CharterCare SJHSRI, covered by the City&#8217;s 2014 CharterCARE agreement, for which the auditor&#8217;s report lists no bills. Sharpe Building Associates was billed $787,718 under its agreement for 2024, according to the auditor, and shows $0 at 35 Holden St. Two owners on the list, Valley Stream Property LLC at 50 Convent St. and 45 Parade Street LLC, do not appear among the auditor&#8217;s 66 agreements at all.</p>')
-b.append('</table></div><p class="cite">City of Providence, Office of the Internal Auditor, Report on Tax Stabilization Agreements, FY2025, Exhibit 1, one entry per agreement. &#8220;Could not tell&#8221; includes entries the report left blank. Every agreement, with its answers: <a href="data/tsa-report-fy2025.json">tsa-report-fy2025.json</a>.</p>')
-b.append(ZERO)
+b.append('</table></div><p class="cite">City of Providence, Office of the Internal Auditor, Report on Tax Stabilization Agreements, FY2025, Exhibit 1, one entry per agreement. &#8220;Could not tell&#8221; includes entries the report left blank. The auditor&#8217;s fiscal 2026 answers have not been tallied here. Every agreement, with its answers: <a href="data/tsa-report-fy2025.json">tsa-report-fy2025.json</a>.</p>')
+b.append(offroll.ZERO)
 
 # B1556: new housing in the regimes - HELD (new_housing_row.RELEASE False); NEWHOUSING_PREVIEW=1 for a local look
 import os, new_housing_row
@@ -219,7 +221,7 @@ NEWHOUSING_ON = new_housing_row.RELEASE or bool(os.environ.get("NEWHOUSING_PREVI
 if NEWHOUSING_ON:
     b.append(new_housing_row.render())
 b.append('<h2>Who carries it</h2>')
-b.append(f'<p><span class="tag model">MODEL</span> The City sets its budget first and its tax rates second, so revenue not collected from one parcel is collected from the others. Holding the {money(inc["levy"])} levy fixed, this is what each regime means for the median owner-occupied home, billed ${inc["median_homestead_bill"]:,.0f}, and the median two-to-five-family building a landlord rents out, billed ${inc["median_2to5_rental_bill"]:,.0f}.</p>')
+b.append(f'<p><span class="tag model">MODEL</span> The City sets its budget first and its tax rates second, so revenue not collected from one parcel is collected from the others. Holding the {money(inc["levy"])} levy fixed, this is what each regime means for the median owner-occupied single-family home or condo, billed ${inc["median_homestead_bill"]:,.0f}, and the median two-to-five-family building a landlord rents out, billed ${inc["median_2to5_rental_bill"]:,.0f}.</p>')
 b.append('<div class="tablewrap"><table><tr><th>If this were collected</th><th class="n">Share of levy</th><th class="n">Homeowner</th><th class="n">2–5 family rental</th></tr>')
 for r in inc["regimes"]:
     b.append(f'<tr><td>{e(r["regime"])}</td><td class="n">{r["share_of_levy"]:.1%}</td><td class="n">−${r["homestead_saves"]:,}</td><td class="n">−${r["rental2_5_saves"]:,}</td></tr>')
@@ -230,10 +232,9 @@ b.append('<h2>Next to Boston</h2><p>Boston publishes what each of its colleges a
          '<a href="terms/">Asked and paid</a>: Providence&#8217;s agreements on Boston&#8217;s terms, institution by institution, and the City&#8217;s 66 tax stabilization agreements.</p>')
 b.append('<h2>Not yet on the record</h2><ul class="open">'
          '<li>Whether Care New England&#8217;s agreement was renewed after 2025, and for how much.</li>'
-         '<li>What Brown University Health pays in 2026, a year its agreement schedules no payment.</li>'
+         '<li>What Brown University Health pays after fiscal 2026, when its agreement schedules nothing.</li>'
          '<li>What Providence Place&#8217;s new owners will pay after the agreement expires in 2028, and the mall&#8217;s next assessment.</li>'
-         '<li>Whether Roger Williams Medical Center&#8217;s new nonprofit owner, Centurion, has agreed to a payment in lieu of taxes. The hospital was billed $2.42 million on the 2025 roll under its 2014 agreement; as a nonprofit it owes no property tax. Its back taxes are being paid at $218,937 a quarter from Oct. 1, 2026, about $3.7 million of the $10.29 million owed for 2024 and 2025.</li>'
-         '<li>Why the 34 parcels above are billed $0, and whether the two owners missing from the auditor&#8217;s list hold agreements at all. These are questions for the Tax Assessor.</li></ul>')
+         + offroll.OPEN_CHARTERCARE + '</ul>')
 b.append('<h2>Data</h2><p>Every table above is built from these files: '
          '<a href="data/roll-summary.json">roll-summary.json</a> · <a href="data/exempt-groups.json">exempt-groups.json</a> · '
          '<a href="data/institutions.csv">institutions.csv</a> · <a href="data/tsa-ledger.json">tsa-ledger.json</a> · '
@@ -272,7 +273,7 @@ if OFFER_HOUSING_RELEASE or os.environ.get("OFFER_PREVIEW"):
     "../", "".join(b), "off-the-roll/"))
 for f in ["roll-summary.json", "exempt-groups.json", "institutions.csv", "tsa-ledger.json", "incidence.json", "pilots.json", "state-pilot.json", "tsa-report-fy2025.json", "college-schedule.json"]:
     shutil.copy(U / f, SITE / "off-the-roll/data" / f)
-shutil.copy(next(PV.glob("institutions_pvd_*.csv")), SITE / "off-the-roll/data/institutions_pvd_2025.csv")
+offroll.write_inst(next(PV.glob("institutions_pvd_*.csv")), SITE / "off-the-roll/data/institutions_pvd_2025.csv")
 shutil.copy(PV / "dictionary.json", SITE / "off-the-roll/data/dictionary.json")
 if NEWHOUSING_ON:
     shutil.copy(U / "new-housing.csv", SITE / "off-the-roll/data/new-housing.csv")
@@ -283,9 +284,9 @@ HZ = housing.render(page, e, SITE, DATELINE)
 
 # ---------------------------------------------------------------- Providence and Boston
 import compare
-CZ = compare.render(page, e, SITE, DATELINE)
+CZ = compare.render(page, e, SITE, offroll.DATELINE)
 import terms
-terms.render(page, e, SITE, DATELINE)
+terms.render(page, e, SITE, offroll.DATELINE)
 import front_door
 FZ = front_door.render(page, e, SITE, DATELINE)
 # The 311 vote, counted (Dec 7 2026): /311/vote/, from data/311-vote.json. python3 vote311.py count refreshes it.
@@ -413,7 +414,7 @@ rings.render(SITE, mast, FONTS)
 
 # ---------------------------------------------------------------- coming up
 cu = json.load(open(HERE / "data" / "coming-up.json"))
-CONF = {"C": "Confirmed", "L": "Likely"}
+CONF = {"C": "Confirmed", "L": "Likely", "E": "Estimate"}
 DESKW = {"pvd": "Providence", "state": "State", "econ": "Economy"}
 def host(u):
     from urllib.parse import urlparse
@@ -425,9 +426,9 @@ def cu_item(when, title, why, conf, src, desk=None):
             + (f'<p>{e(why)}</p>' if why else "")
             + f'<div class="cite">{dk}{tag} <a href="{e(src)}">{e(host(src))}</a></div></div></article>')
 c = ['<main><div class="dateline">PROVIDENCE · AS OF ' + datetime.date.fromisoformat(cu["as_of"]).strftime("%b. %-d, %Y").upper() + '</div>',
-     '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Dec. 23, 2026: This page gave Brown&#8217;s payments to the City for fiscal 2028 as $9,493,343. They are $10,493,343: $5,493,343 under <a href="https://www.brown.edu/sites/default/files/2023_MOU_proposed.pdf">the four colleges&#8217; 2023 memorandum</a>, Exhibit A, and $5 million under <a href="https://www.brown.edu/sites/default/files/2023_MOA_amended.pdf">Brown&#8217;s own agreement</a>, section II, due July 1, 2027. The page had counted the $4 million payment that is due a year later, July 1, 2028.</p>',
+     offroll.CORRECTION_COMING,
      '<h1>Coming up</h1><p class="deck">What is scheduled in Providence and at the State House through March, and further out, with the source for each date.</p>',
-     '<p class="cite">Confirmed: a source states the date. Likely: a statute or a past pattern sets it. Dates move; each links to where it comes from.</p>']
+     '<p class="cite">Confirmed: a source states the date. Likely: a statute, a past pattern or an agency&#8217;s own expectation sets it. Estimate: this site&#8217;s own. Dates move; each links to where it comes from.</p>']
 cur = ""
 for it in sorted(cu["items"], key=lambda x: x["d"]):
     m = datetime.date.fromisoformat(it["d"]).strftime("%B %Y")
@@ -444,16 +445,19 @@ far = [
     ("2027-09-30", "Sept 30, 2027", "Colleges report their community contributions for fiscal 2027",
      "Required each year by Sept 30 under the 2023 agreement.", "C", MOU),
     ("2028-01-01", "By 2028", "Brown University Health's next payment agreement",
-     "Its three-year agreement schedules no payment for 2026, and the hospital group agreed to negotiate a new one to start by 2028.", "C",
+     "Its agreement pays $750,000 in fiscal 2025 and in fiscal 2026 and schedules nothing after that. The hospital group agreed to negotiate a new one to start by 2028.", "C",
      "https://www.bostonglobe.com/2024/10/01/metro/providence-lifespan-pilot-voluntary-tax-payments/"),
     ("2028-06-30", "2028", "Providence Place's tax agreement expires",
-     "The mall pays about $1 million a year under it. It sold in August for $133 million against a $730.8 million assessment.", "C",
+     f"The mall pays the City {offroll.MALL_TEXT} under it. It sold in August for $133 million against a $730.8 million assessment.", "C",
      "https://www.bostonglobe.com/2026/08/20/metro/providence-place-mall-paolino-properties-pyramid-owners/"),
 ]
 try:
     dl = json.load(open(HERE.parent / "downtown-ledger" / "data" / "downtown.json"))
     for it in dl["items"]:
         if it.get("kind") == "project" and it.get("years_out") is not None and it.get("sources") and it["id"] != "mall-tax-cliff":
+            if it["id"] in offroll.FAR:      # this site's own estimates, worded by hand
+                if offroll.FAR[it["id"]]: far.append(offroll.FAR[it["id"]])
+                continue
             y = datetime.date.today().year + it["years_out"]
             basis = (it.get("years_out_basis") or "").lower()
             est = "estimate" in basis
@@ -461,9 +465,9 @@ try:
             src = dl["sources"].get(it["sources"][0], {}).get("url")
             if src:
                 far.append((f"{y}-12-31", str(y), it["name"],
-                            "An estimate from the agency's own schedule, not a date it has stated. Details on the Downtown Ledger." if est
+                            "This site's estimate; no agency has stated a date. Details on the Downtown Ledger." if est
                             else ("The year the agency has stated; not yet confirmed." if unver else "The year the agency has stated."),
-                            "L" if (est or unver) else "C", src))
+                            "E" if est else "L" if unver else "C", src))
 except FileNotFoundError:
     pass
 c.append('<h2>Further out</h2>')
@@ -473,6 +477,7 @@ c.append('</main>')
 (SITE / "coming-up").mkdir(exist_ok=True)
 (SITE / "coming-up/index.html").write_text(page("Coming up — Providence, on the record",
     "What is scheduled in Providence and at the State House, with the source for each date.", "../", "".join(c), "coming-up/"))
+offroll.check_site(SITE)
 
 # ---------------------------------------------------------------- about, sitemap, robots
 ab = ['<main><div class="dateline">ABOUT</div><h1>About this site</h1>',

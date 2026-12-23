@@ -2,6 +2,7 @@
 Rendered from ../records/products/off-the-roll (pvd and bos, latest version of each).
 Called from build.py: compare.render(page, e, SITE, DATELINE)."""
 import csv, json, shutil, pathlib, re
+import offroll
 
 REC = pathlib.Path(__file__).parent.parent / "records" / "products" / "off-the-roll"
 
@@ -20,7 +21,7 @@ def num(x):
 def rows():
     out = []
     pv = latest("pvd")
-    for r in csv.DictReader(open(next(pv.glob("institutions_pvd_*.csv")))):
+    for r in offroll.inst_rows(next(pv.glob("institutions_pvd_*.csv"))):
         if r["owner_type"] not in ("university", "hospital") or not num(r["agreement_cash"]): continue
         out.append(dict(city="Providence", name=r["name"], type=r["owner_type"], exempt=num(r["exempt_value"]),
                         cash=num(r["agreement_cash"]), credit=None, basis=None, requested=None, pct=None,
@@ -71,10 +72,10 @@ def render(page, e, SITE, DATELINE):
     skipped = [x for x in X if x["per"] is None]
     big4 = [x for x in ranked if x["name"] in ("Boston University", "Harvard University", "Massachusetts General Hospital", "Northeastern University")]
 
-    b = [f'<main><div class="dateline">{DATELINE}</div>',
+    b = [f'<main><div class="dateline">{DATELINE}</div>', offroll.CORRECTION_BOSTON,
          '<h1>What Colleges and Hospitals Pay on Their Exempt Property, in Providence and in Boston</h1>',
          f'<p class="deck">For every $1,000 of exempt property on the tax roll, the {W(P["n"])} Providence colleges and hospitals paid the City {D(P["per"])} in cash in fiscal 2025. Boston&#8217;s {B["n"]} PILOT institutions paid Boston {D(B["per"])}. Boston also credits community programs against what it asks; counted that way, its figure is {D(B["per_cr"])}.</p>',
-         '<p class="byline">From both cities&#8217; tax rolls, Providence&#8217;s payment agreements and Boston&#8217;s PILOT recap</p>',
+         '<p class="byline">From both cities&#8217; tax rolls, Providence&#8217;s payment agreements and Boston&#8217;s PILOT recap</p>', offroll.YEAR,
          '<div class="big">'
          f'<div><b>{D(P["per"])}</b><span>cash per $1,000 of exempt property, Providence, {P["n"]} institutions</span></div>'
          f'<div><b>{D(B["per"])}</b><span>cash per $1,000 of exempt property, Boston, {B["n"]} institutions</span></div>'
@@ -100,7 +101,7 @@ def render(page, e, SITE, DATELINE):
     b.append('<p class="cite">Providence rows are shaded. Exempt property is the assessed value of fully exempt parcels the roll lists under the institution&#8217;s name. '
              'Cash is what the institution paid the City in fiscal 2025 (July 2024 through June 2025) under its agreement or, in Boston, the PILOT program. '
              'Boston&#8217;s &#8220;% met&#8221; is the City&#8217;s own measure, cash plus credit against what it asked. '
-             'The last column is ordinary property tax on parcels the institution owns that are not exempt; it is not part of the payment. '
+             'The last column is ordinary property tax on parcels the institution owns that are not exempt; it is not part of the payment. For fiscal 2026 Brown reports paying $11.2 million (Brown University, Dec. 1, 2026). '
              + "".join(f'{e(x["name"])}&#8217;s payment is the latest on record, for fiscal {x["year"]}. ' for x in ranked if x["city"] == "Providence" and x["year"] != "FY2025")
              + (f'Not ranked, because the roll under their names holds less than half the property Boston&#8217;s recap counts for them: {", ".join(e(x["name"]) for x in skipped)}. ' if skipped else "")
              + '</p>')
@@ -129,7 +130,7 @@ def render(page, e, SITE, DATELINE):
                  f'Six museums left the table in FY2024, when the City moved them to what its recap calls &#8220;an alternative system&#8221; of reporting community benefits, so the earlier years count more institutions.</p>')
         b.append(f'<p>The valuation behind the asks has barely moved. For {len(frozen)} of the {len(full)} institutions listed in all five years, the City&#8217;s value basis is the same to the dollar in FY{years[0]} and FY{years[-1]}: '
                  + ", ".join(f'{e(i)} at {M(full[i][years[-1]]["value_basis"])}' for i in ex)
-                 + f'. Their asks rose about {g:.1%} a year all the same. The recaps do not say what year&#8217;s values the basis comes from.</p>')
+                 + f'. Their asks rose about {g:.1%} a year all the same. The City says the basis is the institutions&#8217; fiscal 2011 values, set through the PILOT Task Force (City Records Co-op, answer to public records request R-2026-1799, Nov. 6, 2026).</p>')
 
     sf = next(bv.glob("agreement_schedules_bos_*.csv"), None)
     if sf:
@@ -167,7 +168,7 @@ def render(page, e, SITE, DATELINE):
              '<li>Harvard&#8217;s figures are for its Boston property only, mostly in Allston. What it pays Cambridge is not here.</li>'
              '<li>Providence&#8217;s rows are the six colleges and hospitals that pay the City. Other exempt owners, and Providence Place, are on <a href="../">Off the Roll</a>.</li></ul>')
     b.append('<h2>Not yet on the record</h2><ul class="open">'
-             '<li>How Boston sets each institution&#8217;s value basis: which parcels it counts, whether it leaves out student housing, and which year&#8217;s values it uses.</li>'
+             '<li>How Boston sets each institution&#8217;s value basis: which parcels it counts, and whether it leaves out student housing.</li>'
              + (f'<li>The parcels behind the Boston institutions not ranked above.</li>' if skipped else '')
              + '<li>Three Boston owners are matched by address and history rather than by name: Franciscan Children&#8217;s, listed as &#8220;Joseph P Kennedy Jr,&#8221; its original name; Joslin, listed as &#8220;Diabetes Foundation Inc&#8221;; and part of MCPHS, listed as &#8220;Massachusetts College of.&#8221;</li></ul>')
 
@@ -180,7 +181,7 @@ def render(page, e, SITE, DATELINE):
         for x in X: w.writerow(["" if x[c] is None else (round(x[c], 4) if isinstance(x[c], float) else x[c]) for c in cols])
     files = ["compare_pvd_bos.csv"]
     for d in (pv, bv):
-        for p in list(d.glob("institutions_*.csv")) + list(d.glob("pilot_history_*.csv")) + list(d.glob("agreement_schedules_*.csv")): shutil.copy(p, out / "data" / p.name); files.append(p.name)
+        for p in list(d.glob("institutions_*.csv")) + list(d.glob("pilot_history_*.csv")) + list(d.glob("agreement_schedules_*.csv")): (offroll.write_inst if p.name.startswith("institutions_pvd") else shutil.copy)(p, out / "data" / p.name); files.append(p.name)
     b.append('<h2>Data</h2><p>' + " · ".join(f'<a href="data/{f}">{f}</a>' for f in files) + '</p>'
              '<p class="cite">Sources: City of Providence 2025 tax roll and payment agreements; City of Boston FY2026 Property Assessment file (data.boston.gov) PILOT Recaps, FY2021 through FY2025, and its 2026 agreements with Boston University and Wentworth Institute of Technology; City of Boston PILOT Task Force final report, 2010. '
              f'Built from Off the Roll {pv.name} (Providence) and {bv.name} (Boston). Data licensed CC BY 4.0: credit &#8220;Providence, on the record.&#8221;</p></main>')
