@@ -1,0 +1,3 @@
+# Files a sibling project git-ignores or has not committed that may go out for the first time. See fold_guard.py.
+# Only on Liam's yes. One exact path a line, starting site/; no folders, no wildcards. This file is public, so the line is too.
+# What is already on the site needs no line here. Delete a line once its page is live.

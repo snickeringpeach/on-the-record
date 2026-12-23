@@ -240,6 +240,14 @@ b.append('<h2>Data</h2><p>Every table above is built from these files: '
          f'Every organization on the roll, with its exempt, agreement and taxed property and what it pays: <a href="data/institutions_pvd_2025.csv">institutions_pvd_2025.csv</a> ({e(PV.name)}), '
          '<a href="data/dictionary.json">dictionary.json</a>. Free to use with credit to Providence, on the record (CC BY 4.0). Archived with a DOI: <a href="https://doi.org/10.6084/m9.figshare.35270620">doi:10.6084/m9.figshare.35270620</a>.</p></main>')
 
+# The sections folded in from sibling projects, below: slug, old address, source folder if not the slug, body attributes.
+FOLDS = [("downtown-ledger", "https://downtownledger.com"),
+         ("inside-the-line", "https://insidetheline.org"),
+         ("bike-crashes", None, "ri-bike-crashes", 'data-town="Providence"')]
+# Dec 22 2026: stop here, before site/ is cleared, if a sibling's unreleased page would go out (fold_guard.py)
+import fold_guard
+_watched = fold_guard.check(HERE.resolve(), [s for a in FOLDS for s in fold_guard.sources(HERE.resolve(), a[0], *a[2:3])])
+
 if SITE.exists(): shutil.rmtree(SITE)
 (SITE / "off-the-roll/data").mkdir(parents=True, exist_ok=True)
 # static/ is copied verbatim into site/ (offer PDFs live in static/offers; site/ is rebuilt from scratch each time)
@@ -379,14 +387,9 @@ def mast(slug):
             f'<nav aria-label="Providence, on the record">{links}<a href="https://providenceontherecord.substack.com">Reporting</a><a href="/about/">About</a></nav></div>')
 BODYCLASS = {"downtown-ledger": "potr-dl", "inside-the-line": "potr-itl", "bike-crashes": "potr-bk"}
 def fold(slug, old, src_dir=None, body_attr=""):
-    src, dst, pre = HERE.parent / (src_dir or slug) / "site", SITE / slug, f"/{slug}/"
-    # Dec 22 2026: review pages that must not go out. A Dec 14 build published these three (git-ignored in inside-the-line, but so are pages that are meant to be live).
-    # Take a name off this list only on Liam's yes to publish it.
-    held = {"index-branch.html", "upper-bay-sensors"}
-    shutil.copytree(src, dst, ignore=lambda d, names: [x for x in names if x in held])
-    photos = HERE.parent / slug / "data" / "photos"
-    if slug == "downtown-ledger" and photos.exists():
-        shutil.copytree(photos, dst / "photos", dirs_exist_ok=True)
+    dst, pre = SITE / slug, f"/{slug}/"
+    for src, to in fold_guard.sources(HERE.resolve(), slug, src_dir):      # held names stay out: fold_guard.HELD
+        shutil.copytree(src, SITE / to, ignore=fold_guard.skip_held, dirs_exist_ok=True)
     n = 0
     for f in dst.rglob("*"):
         # never rewrite third-party code: in maplibre-gl.js "/" is an operator, not a link
@@ -400,9 +403,7 @@ def fold(slug, old, src_dir=None, body_attr=""):
             t = re.sub(r"<body([^>]*)>", lambda m: f'<body class="{BODYCLASS[slug]}"{m.group(1)}>' + mast(slug), t, count=1)
         f.write_text(t)
     print(f"folded {slug}: {sum(1 for _ in dst.rglob('*.html'))} pages, {n} links re-pointed")
-fold("downtown-ledger", "https://downtownledger.com")
-fold("inside-the-line", "https://insidetheline.org")
-fold("bike-crashes", None, src_dir="ri-bike-crashes", body_attr='data-town="Providence"')
+for _args in FOLDS: fold(*_args)
 # Rent stabilization in rings: ../rent-coverage/rings/site under the masthead at /rent-stabilization/rings/ (rings.py)
 import rings
 rings.render(SITE, mast, FONTS)
@@ -565,4 +566,5 @@ for _rel, _d in DATASETS.items():
     _t = _f.read_text()
     if 'data-ds="1"' not in _t and "</head>" in _t:
         _f.write_text(_t.replace("</head>", _tag + "</head>", 1)); _n += 1
+fold_guard.warn_changed(HERE.resolve(), _watched)
 print(f"dataset markup on {_n} pages")
