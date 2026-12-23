@@ -10,12 +10,16 @@ B = lambda x: f"${x/1e9:.1f} billion" if x >= 1e9 else f"${x/1e6:,.0f} million"
 def render(page, e, SITE, DATELINE):
     D = json.load(open(WD / "wards.json"))
     b = [f'<main><div class="dateline">{DATELINE}</div>']
+    import rent
+    b = [b[0].replace(DATELINE, 'PROVIDENCE · UPDATED DEC. 23, 2026')]
+    b.append(rent.CORR % 'This page did not say that the rent stabilization ordinance was vetoed on April 17, 2026, and is not in force. Its rent figures also misread the federal list of assisted housing: '
+             'the covered count changes in wards 3, 4, 8, 9, 10, 11 and 14, most of all in ward 14, which is 1,692 homes, not 1,798. Four parcels the records do not settle are counted as neither.')
     b.append('<h1>Providence, Ward by Ward</h1>')
-    b.append('<p class="deck">The records on this site, cut along the 15 City Council wards: who the rent stabilization ordinance reaches, where the crashes are, how much property pays no tax, and which homes are on the tax-sale list.</p>')
+    b.append('<p class="deck">The records on this site, cut along the 15 City Council wards: who the vetoed rent stabilization ordinance would reach, where the crashes are, how much property pays no tax, and which homes are on the tax-sale list.</p>')
     b.append('<p class="byline">From the City&#8217;s 2025 property tax roll and GIS ward lines, RIDOT crash records (request 26-373), the Tax Collector&#8217;s tax-sale lists and the City&#8217;s school-zone camera list</p>')
     b.append('<p class="jump">' + " ".join(f'<a href="#ward-{o["ward"]}">{o["ward"]}</a>' for o in D) + '</p>')
     b.append('<h2>All 15 wards</h2>')
-    b.append('<div class="tablewrap"><table><tr><th>Ward</th><th class="n">Rental units covered</th><th class="n">Covered share</th>'
+    b.append('<div class="tablewrap"><table><tr><th>Ward</th><th class="n">Rental units the vetoed ordinance would cover</th><th class="n">Covered share</th>'
              '<th class="n">Crashes 2019&#8211;25</th><th class="n">Killed or seriously hurt</th><th class="n">Pedestrian</th><th class="n">Bicycle</th>'
              '<th class="n">Property fully exempt</th><th class="n">On 2026 tax-sale list</th></tr>')
     for o in D:
@@ -27,7 +31,7 @@ def render(page, e, SITE, DATELINE):
     for o in D:
         w = o["ward"]; rc, rx = o["rent_covered"], o["rent_exempt"]
         b.append(f'<h2 id="ward-{w}">Ward {w}</h2><ul>')
-        b.append(f'<li><b>Rent stabilization.</b> The final text covers {N(rc)} of the ward&#8217;s {N(rc+rx)} rental units, {rc/(rc+rx):.0%}. <a href="../rent-stabilization/">How it was counted</a>.</li>')
+        b.append(f'<li><b>Rent stabilization.</b> The vetoed ordinance, which is not in force, would cover {N(rc)} of the ward&#8217;s {N(rc+rx)} rental units, {rc/(rc+rx):.0%}. <a href="../rent-stabilization/">How it was counted</a>.</li>')
         c = "; ".join(f'{x[1].title().replace(" @ ", " at ")} ({N(x[0])})' for x in o["top_corners"])
         b.append(f'<li><b>Crashes.</b> Police reported {N(o["crashes"])} crashes off the highways from 2019 through 2025: {N(o["ksi"])} killed or seriously hurt someone, {N(o["ped"])} involved a pedestrian, {N(o["bike"])} a bicycle. Busiest corners, by crashes within 40 meters: {c}.</li>')
         own = "; ".join(f'{n} ({B(v)})' for n, v in o["top_exempt_owners"])
