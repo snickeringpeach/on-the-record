@@ -63,16 +63,22 @@ STYLE = """<style>
 .dq h3{font:700 21px/27px var(--sans);color:var(--record);margin:0 0 8px}.dq h3 span{font-size:16px;line-height:22px}
 .dq button,.dq .call{display:block;width:100%;box-sizing:border-box;font:700 20px/25px var(--sans);padding:12px 14px;margin:0 0 10px;border:2px solid var(--ink);border-radius:2px;background:var(--raised);color:var(--ink);cursor:pointer;text-align:center;text-decoration:none}
 .dq button span,.dq .call span{font-size:15px;line-height:20px}.dq .call,.dq #dq-yes{background:var(--record);border-color:var(--record);color:#fff}.dq .call.b{background:var(--raised);color:var(--record);font-size:17px;line-height:22px}
+#dq-ask{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}#dq-yes{grid-column:1/-1}
+.dq-top{position:sticky;bottom:0;z-index:4;display:flex;gap:10px;background:var(--raised);padding:0 0 10px}.dq-top a{flex:1 1 0;min-width:0;box-sizing:border-box;font:700 17px/21px var(--sans);padding:4px 6px;border:2px solid var(--record);border-radius:2px;color:var(--record);text-align:center;text-decoration:none}.dq-top a:hover{color:var(--ink)}.dq-top span{display:block;font-size:14px;line-height:18px;font-weight:400}.dk p a{overflow-wrap:anywhere}
+@media (max-width:479px){.dq h2{font-size:22px;line-height:26px;margin-bottom:12px}.dq h2 span{font-size:18px;line-height:23px}}
+@media (min-width:480px){#dq-ask{grid-template-columns:repeat(3,1fr)}#dq-yes{grid-column:auto}}
 .dq button:focus-visible,.dq a:focus-visible{outline:3px solid var(--harbor);outline-offset:2px}
 .dq .two{display:flex;gap:10px}.dq p,.dq ul{font:400 16px/23px var(--sans);margin:0 0 10px}.dq ul{padding-left:20px}.dq [hidden]{display:none!important}.dq .dk-emerg{font:600 15px/22px var(--sans);margin:0 0 10px}
 </style>"""
 
 # Before any box (Dec 23 2026): the same question for everyone, before a word is read. pvd311's build311/page/first.py has the same words and numbers. The word check stays as the second net.
+# 911 and 988 stand right under the question, above the answers (x-pvd311-first-screen, Dec 23 2026): on a short, narrow or zoomed screen no number was in view until an answer was pressed. Sticky to the bottom, so with very big text, when the question alone fills the screen, they are still on it.
 # Without script the question, 911, 988 and the gas and power lines are all still here, and only the three answers are not.
 # x-otr-desk-danger-cold (Dec 23 2026): the 911 / 988 line also stays where the live page has it, right above the box; an answer scrolls the question's box to the top, so the call buttons are on a short screen; a reload or a return starts at the question, not at a restored scroll with the form hidden.
 E = lambda en, es: f'{en}<span lang="es">{es}</span>'
 ASK = ('<section class="dq" id="dq" aria-labelledby="dq-q">'
     f'<h2 id="dq-q" tabindex="-1">{E("Is anyone hurt or in danger right now?", "¿Hay alguien herido o en peligro ahora mismo?")}</h2>'
+    f'<div class="dq-top" id="dq-top"><a href="tel:911">{E("Call 911", "Llamar al 911")}</a><a href="tel:988">Call 988<span>Crisis</span></a></div>'
     f'<div id="dq-ask" hidden><button type="button" id="dq-yes">{E("Yes", "Sí")}</button><button type="button" id="dq-no">{E("No", "No")}</button><button type="button" id="dq-unsure">{E("Not sure", "No sé")}</button></div>'
     f'<div id="dq-calls"><h3 id="dq-now" tabindex="-1">{E("If so, or if you are not sure, call 911 now", "Si es así, o si no está seguro, llame al 911 ahora")}</h3>'
     f'<div id="dq-like" hidden><h3 id="dq-like-h" tabindex="-1">{E("If it is like one of these, call 911", "Si es algo así, llame al 911")}</h3><ul>'
@@ -95,7 +101,7 @@ ASK_SCRIPT = r"""<script>
  shut.textContent="#dk-gated{display:none}";
  // state: "ask", "yes", "unsure", or null once it is answered. Nothing is remembered: every load asks again. After a yes only "Everyone is safe now" goes on.
  function set(s,focus){
-  $("dq-q").hidden=$("dq-ask").hidden=s!=="ask";if(s==="yes"||s==="unsure")$("dq-q").hidden=false;
+  $("dq-q").hidden=$("dq-top").hidden=$("dq-ask").hidden=s!=="ask";if(s==="yes"||s==="unsure")$("dq-q").hidden=false;
   $("dq-calls").hidden=s!=="yes"&&s!=="unsure";$("dq-now").hidden=$("dq-safe").hidden=s!=="yes";$("dq-like").hidden=$("dq-none").hidden=s!=="unsure";
   if(s==="yes")$("dq-now").firstChild.nodeValue="Call 911 now",$("dq-now").lastChild.textContent="Llame al 911 ahora";
   if(s){if(!shut.parentNode)document.head.appendChild(shut)}else if(shut.parentNode)shut.parentNode.removeChild(shut);
