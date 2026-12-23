@@ -353,7 +353,7 @@ items = [("off-the-roll/", "OFF THE ROLL", f'${T["exempt"]/1e9:.1f} billion of P
           "The events that change who pays for Providence, by stage and date, each with its record."),
          ("el-nino/", "EL NIÑO · NEW", "El Niño 2026–27 and Rhode Island",
           "Providence winters, river peaks, winter flounder in the bay and heating oil, from the public record. A series to come."),
-         ("sewer/", "WHO PAYS · NEW", "Every Providence home pays the Bay Commission $309.87 a year per apartment before using any water",
+         ("sewer/", "WHO PAYS · NEW", "Providence houses of up to six units pay the Bay Commission $309.87 a year per apartment before using any water",
           "Principal and interest take 41 percent of what the Commission raises. Its sewer-overflow project, which includes a 2.2-mile tunnel, is now put at $1.4 billion. There is no discount for households that can&#8217;t pay."),
          ("wards/", "BY WARD · NEW", f'Rent stabilization would reach {WZ["hi"]} percent of rental units in Ward {WZ["hi_ward"]} and {WZ["lo"]} percent in Ward {WZ["lo_ward"]}',
           "Rent coverage, crashes, untaxed property and the tax-sale list, for each of the 15 City Council wards."),

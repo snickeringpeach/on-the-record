@@ -82,6 +82,10 @@ site,name,peak_date,water_year,peak_cfs,roni_djf,class
 01116500,Pawtuxet River at Cranston,2020-04-15,2020,1810.0,0.14,neutral
 01116500,Pawtuxet River at Cranston,2021-09-02,2021,1960.0,-1.32,nina
 01116500,Pawtuxet River at Cranston,2022-09-06,2022,1590.0,-1.18,nina
+01116500,Pawtuxet River at Cranston,2023-07-17,2023,2330.0,-0.86,nina
+01116500,Pawtuxet River at Cranston,2023-12-19,2024,5770.0,1.13,nino
+01116500,Pawtuxet River at Cranston,2024-12-12,2025,1640.0,-1.1,nina
+01116500,Pawtuxet River at Cranston,2026-09-13,2026,1630.0,-0.91,nina
 01114500,Woonasquatucket River at Centerdale,1936-03-00,1936,1000.0,,
 01114500,Woonasquatucket River at Centerdale,1942-03-22,1942,414.0,,
 01114500,Woonasquatucket River at Centerdale,1942-12-30,1943,370.0,,
@@ -228,3 +232,4 @@ site,name,peak_date,water_year,peak_cfs,roni_djf,class
 01114000,Moshassuck River at Providence,2023-07-04,2023,1470.0,-0.86,nina
 01114000,Moshassuck River at Providence,2024-03-23,2024,2200.0,1.13,nino
 01114000,Moshassuck River at Providence,2024-12-11,2025,760.0,-1.1,nina
+01114000,Moshassuck River at Providence,2026-07-21,2026,788.0,-0.91,nina
