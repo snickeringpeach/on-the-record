@@ -3,7 +3,7 @@ Reads ../wards/wards.json (build_wards.py). Draft by Claude, Oct 6 2026.
 Corrected Dec 23 2026 (x-bike-wards-fix; plan/cold65/audit-bike-wards/AUDIT.md).
 Tax-sale figures are counts only; owner names never appear. Nothing from council staff or the Sept 17 call.
 """
-import json, pathlib, shutil
+import csv, json, pathlib, shutil, sys
 WD = pathlib.Path(__file__).parent.parent / "wards"
 N = lambda x: f"{x:,}"
 B = lambda x: f"${x/1e9:.1f} billion" if x >= 1e9 else f"${x/1e6:,.0f} million"
@@ -11,7 +11,8 @@ B = lambda x: f"${x/1e9:.1f} billion" if x >= 1e9 else f"${x/1e6:,.0f} million"
 # One dated note for the page. Its figures are typed: they are the ones it was published with.
 CORRECTION = ('<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Dec. 23, 2026: '
     'This page did not say that the rent stabilization ordinance was vetoed on April 17, 2026, and is not in force. '
-    'Its rent figures also misread the federal list of assisted housing: the covered count changes in wards 3, 4, 8, 9, 10, 11 and 14, most of all in Ward 14, which is 1,692 homes, not 1,798. Four parcels the records do not settle are counted as neither. '
+    'Its rent figures were the most the vetoed text could cover, printed as if they were the count, and the mistake was this site&#8217;s. They are ranges now. The low end is what the text would cover if every owner whose tax bill goes to a building of one to four homes lives there; the text exempts those buildings, whatever tax rate the City bills. '
+    'The rent figures also misread the federal list of assisted housing, most of all in Ward 14, where the top of the range is 1,692 homes, not 1,798. '
     'In wards 3, 6, 8, 11 and 15 it listed one corner twice, under two names; the corners are now folded together. '
     'It gave no owner for $730 million in exempt property. The owners are named now: RISD, which was missing, is among the three largest in Ward 2. Owners the roll spells more than one way are added together. It also said 311 reports could not yet be placed; this site has counted them by ward since Dec. 7.</p>')
 
@@ -19,6 +20,18 @@ def render(page, e, SITE, DATELINE):
     D = json.load(open(WD / "wards.json"))
     if any(n.startswith("(no owner") for o in D for n, _ in o["top_exempt_owners"]):
         raise SystemExit("../wards/wards.json is from before Dec 23 2026 (unnamed owners, corners listed twice): merge its branch bike-wards into local master")
+    # the low end of the rent count (Dec 23 2026): owners whose tax bill goes to the building live there; each one's own home is then no rental
+    RC = WD.parent / "rent-coverage"; sys.path.insert(0, str(RC)); import wards as W
+    home = {r["TAX_MAP"] for r in csv.DictReader(open(RC / "owner_at_home.csv"))}
+    for o in D: o.update(rent_covered_low=0, rent_exempt_high=0)
+    at = {o["ward"]: o for o in D}; top = dict.fromkeys(at, 0)
+    for r in csv.DictReader(open(RC / "merged_v2.csv")):
+        w = W.ward(r["TAX_MAP"])
+        if r["CAMA_MATCH"] != "Y" or r["CLASS_V2"].startswith("unknown") or not w: continue
+        n, h = int(float(r["RENTAL_UNITS"] or 0)), r["TAX_MAP"] in home; c = r["CLASS_V2"] == "covered"; top[w] += n * c
+        at[w]["rent_covered_low" if c and not h else "rent_exempt_high"] += n - h
+    if any(top[w] != at[w]["rent_covered"] for w in at): raise SystemExit("../wards/wards.json and ../rent-coverage/merged_v2.csv disagree on the covered count")
+    SH = lambda o: (100 * o["rent_covered_low"] / (o["rent_covered_low"] + o["rent_exempt_high"]), 100 * o["rent_covered"] / (o["rent_covered"] + o["rent_exempt"]))
     b = ['<main><div class="dateline">PROVIDENCE · UPDATED DEC. 23, 2026</div>', CORRECTION]
     b.append('<h1>Providence, Ward by Ward</h1>')
     b.append('<p class="deck">The records on this site, cut along the 15 City Council wards: who the vetoed rent stabilization ordinance would reach, where the crashes are, how much property is exempt from the property tax, and how many parcels are on the tax-sale list.</p>')
@@ -30,7 +43,7 @@ def render(page, e, SITE, DATELINE):
              '<th class="n">Property fully exempt</th><th class="n">On 2026 tax-sale list</th></tr>')
     for o in D:
         rc, rx = o["rent_covered"], o["rent_exempt"]
-        b.append(f'<tr><td><a href="#ward-{o["ward"]}">{o["ward"]}</a></td><td class="n">{N(rc)}</td><td class="n">{rc/(rc+rx):.0%}</td>'
+        b.append(f'<tr><td><a href="#ward-{o["ward"]}">{o["ward"]}</a></td><td class="n">{N(o["rent_covered_low"])}&#8211;{N(rc)}</td><td class="n">{SH(o)[0]:.0f}&#8211;{SH(o)[1]:.0f}%</td>'
                  f'<td class="n">{N(o["crashes"])}</td><td class="n">{N(o["ksi"])}</td><td class="n">{N(o["ped"])}</td><td class="n">{N(o["bike"])}</td>'
                  f'<td class="n">{o["full_exempt"]/o["assessed"]:.0%}</td><td class="n">{N(o["tax_sale_2026"])}</td></tr>')
     b.append('</table></div>')
@@ -41,7 +54,7 @@ def render(page, e, SITE, DATELINE):
     for o in D:
         w = o["ward"]; rc, rx = o["rent_covered"], o["rent_exempt"]
         b.append(f'<h2 id="ward-{w}">Ward {w}</h2><ul>')
-        b.append(f'<li><b>Rent stabilization.</b> The vetoed ordinance, which is not in force, would cover {N(rc)} of the ward&#8217;s {N(rc+rx)} rental units, {rc/(rc+rx):.0%}. <a href="../rent-stabilization/">How it was counted</a>.</li>')
+        b.append(f'<li><b>Rent stabilization.</b> The vetoed ordinance, which is not in force, would cover between {N(o["rent_covered_low"])} and {N(rc)} of the ward&#8217;s rental units, {SH(o)[0]:.0f} to {SH(o)[1]:.0f} percent, depending on how many owners live in their buildings. <a href="../rent-stabilization/">How it was counted</a>.</li>')
         c = "; ".join(f'{x[1].title().replace(" @ ", " at ")} ({N(x[0])})' for x in o["top_corners"])
         b.append(f'<li><b>Crashes.</b> Police reported {N(o["crashes"])} crashes off the highways from 2019 through 2025: {N(o["ksi"])} killed or seriously hurt someone, {N(o["ped"])} involved a pedestrian, {N(o["bike"])} a bicycle. Corners with the most crashes within 40 meters: {c}.</li>')
         own = "; ".join(f'{n} ({B(v)})' for n, v in o["top_exempt_owners"])
@@ -52,7 +65,7 @@ def render(page, e, SITE, DATELINE):
     b.append('<h2>How it was counted</h2><ul>'
              '<li>Wards are the City Council wards drawn in 2022. Parcels take the ward the City&#8217;s GIS server assigns them (layer Parcels_with_Ward_and_Zoning); crash points and cameras take the ward whose line, from the City&#8217;s 2022 ward layer simplified to about 8 meters, they fall inside. Both read Oct. 6, 2026.</li>'
              '<li>Property: the 2025 tax roll, one record per property ID; 48 of 44,062 have no ward. Fully exempt means the roll&#8217;s E01 levy code. It counts property whose owners make payments to the City instead of taxes, Providence Place among them. Owner names as the roll prints them, with different spellings of one public body or institution added together. 132 fully exempt records, $730 million in all, carry no owner on the 2025 roll; they are named here from the 2026 roll. That newer roll moves the exempt share most in Ward 5, from 16 percent to 23, and by about 2 points or less in any other ward.</li>'
-             '<li>Rent: covered shares leave out buildings under the State&#8217;s 8 Law, which are affordable housing and exempt. With them the citywide share is 60 to 65 percent, not 69.</li>'
+             '<li>Rent: the high end takes the City&#8217;s owner-occupied tax rate as the test of where an owner lives. The low end counts as exempt every building of one to four homes whose owner, a person, has the tax bill mailed there. Citywide that is 55 to 69 percent. The shares leave out buildings under the State&#8217;s 8 Law, which are affordable housing and exempt; with them the citywide share is 46 to 65 percent, most likely 50 to 60.</li>'
              '<li>Crashes: every crash in RIDOT&#8217;s extract for request 26-373 with a point inside Providence, 2019 through 2025, leaving out interstates, expressways and their ramps. 942 crashes without a point and 202 just outside the simplified lines are not placed. Corners come from the 300 street pairs police named most, each counted by the crashes within 40 meters whatever name the report gave; a corner within 80 meters of a higher one is folded into it. In Ward 14 only five corners are in that pool, so a busier one may be missing.</li>'
              '<li>Tax sale: the Tax Collector&#8217;s published lists for the 2024, 2025 and 2026 sales, joined to the roll by plat and lot. Owner-occupied means an owner-occupied levy code. No names are published here.</li>'
              '<li>Cameras: the City&#8217;s 2022 list of 20 school-zone camera sites, 12 placed by address and 8 by the crashes recorded at the listed streets. 311 reports are not on this page. They are counted by ward, from the case export the City released, on <a href="../311/vote/">Providence&#8217;s 311 vote, counted</a>.</li></ul>')
@@ -60,9 +73,10 @@ def render(page, e, SITE, DATELINE):
     out = SITE / "wards"; (out / "data").mkdir(parents=True, exist_ok=True)
     for f in ("wards.json", "build_wards.py", "ward_polys.txt"): shutil.copy(WD / f, out / "data" / f)
     # the downloaded rent counts say it too
-    (out / "data" / "wards.json").write_text(json.dumps([dict(o, rent_note="rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do; it is not in force") for o in D], indent=1))
+    (out / "data" / "wards.json").write_text(json.dumps([dict(o, rent_note="rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. It is not in force") for o in D], indent=1))
     (out / "index.html").write_text(page("Providence, ward by ward — Providence, on the record",
         "Rent coverage, crashes, untaxed property and the tax-sale list for each of Providence's 15 City Council wards.", "../", "".join(b), "wards/"))
     sh = sorted(D, key=lambda o: o["rent_covered"] / (o["rent_covered"] + o["rent_exempt"]))
-    pc = lambda o: round(100 * o["rent_covered"] / (o["rent_covered"] + o["rent_exempt"]))
+    pc = lambda o: f"{SH(o)[0]:.0f} to {SH(o)[1]:.0f}"
+    assert sh[0] is min(D, key=lambda o: SH(o)[0]) and sh[-1] is max(D, key=lambda o: SH(o)[0])          # first and last at both ends of the range
     return {"hi_ward": sh[-1]["ward"], "hi": pc(sh[-1]), "lo_ward": sh[0]["ward"], "lo": pc(sh[0])}

@@ -348,7 +348,7 @@ items = [("off-the-roll/", "OFF THE ROLL", f'${T["exempt"]/1e9:.1f} billion of P
           f'The State wants {HZ["goal"]:,} over five years. Its count of permits and the Census Bureau&#8217;s disagree by more than two to one.'),
          ("rent-stabilization/rings/", "RENT STABILIZATION · NEW", "Three versions of a rent cap for Providence, none of them in force, and who each one leaves in the dark",
           "A full rent registry, a list of units, or the vetoed ordinance as written: who would be covered, what each would cost to run, who would pay, and a backtest of the flat 4 percent since 2015."),
-         ("rent-stabilization/", "RENT STABILIZATION", f'The vetoed rent stabilization ordinance would reach roughly {RZ["low"]} to {RZ["high"]} percent of Providence&#8217;s rental homes',
+         ("rent-stabilization/", "RENT STABILIZATION", f'The vetoed rent stabilization ordinance would reach {RZ["low"]} to {RZ["high"]} percent of Providence&#8217;s rental homes, most likely 50 to 60',
           "It is not in force. The City&#8217;s finance chief told the Council fewer than 44 percent, a figure that counts buildings, not rental homes. This is a parcel-by-parcel count from the City&#8217;s own records."),
          ("cliffs/", "2028 · NEW", "In 2028 the mall&#8217;s tax agreement ends, every assessment resets, and two institutional payments change",
           "The events that change who pays for Providence, by stage and date, each with its record."),

@@ -9,6 +9,7 @@ RC = pathlib.Path(__file__).parent.parent / "rent-coverage"
 
 CODES = {  # CLASS_V2 -> short code shown by the page
     "covered": "C",
+    "owner may live there": "OL",          # covered by the tax code, but the owner's bill comes to the building: ../rent-coverage/owner_at_home.csv
     "exempt 13-78(n) owner-occupied 1-4": "OO",
     "exempt 13-78(n) second property": "SP",
     "exempt 13-78(m) built 2022+": "NC",
@@ -24,6 +25,7 @@ NONE = " That text is not in force."
 PROG = " That text is not in force. A housing program may still limit the rent here."
 ANSWERS = {
     "C": ["Would be covered, under the vetoed text", "If that text became law, its rent limits would apply to the rented units in this building. It is not in force, and no citywide limit applies today."],
+    "OL": ["May be exempt: exempt under the vetoed text if the owner lives there", "13-78(n), 1 to 4 units. The City does not tax this address as owner-occupied, but it mails the owner’s tax bill here. If the owner lives here at least 185 days a year, that text would exempt it; if not, it would be covered." + NONE],
     "OO": [IFLAW + "owner lives here, 1 to 4 units", "13-78(n). The City codes this parcel owner-occupied." + NONE],
     "SP": [MAYBE + "small landlord’s second building", "13-78(n). Owner holds no more than two parcels and lives in one (matched by name)." + NONE],
     "NC": [MAYBE + "new construction", "13-78(m). The Assessor dates the building 2022 or later. New buildings in a student overlay district would not be exempt; this page does not check for that." + NONE],
@@ -38,6 +40,7 @@ ANSWERS = {
 
 def build(src_roll):
     cov = {r["TAX_MAP"]: r for r in csv.DictReader(open(RC / "merged_v2.csv", newline=""))}
+    home = {r["TAX_MAP"] for r in csv.DictReader(open(RC / "owner_at_home.csv")) if r["CLASS_V2"] == "covered"}
     rows, seen = [], set()
     for r in csv.DictReader(open(src_roll, newline="", encoding="utf-8-sig", errors="replace")):
         a = (r.get("FORMATED_ADDRESS") or "").strip()
@@ -48,6 +51,7 @@ def build(src_roll):
         c = cov.get(tm)
         if c:
             code = CODES[c["CLASS_V2"]]          # a class this page does not know stops the build
+            if tm in home: assert code == "C"; code = CODES["owner may live there"]
             u, y, d = c["ResidentialUnits"], c["YearBuilt"], c["SHORT_DESC"]
             if code == "C" and int(u or 0) == 0: code = "Z"          # a residential levy code, no homes on record
         else:
@@ -61,14 +65,15 @@ def build(src_roll):
 BODY = """<main>{notice}<div class="dateline">{dateline}</div>
 {correction}
 <h1>Would My Building Be Covered?</h1>
-<p class="deck">Type a Providence street address. The answer applies the text the mayor vetoed to the City&#8217;s own records for that parcel. It is the same count behind the finding that the ordinance would reach roughly 60 to 65 percent of the city&#8217;s rental homes.</p>
+<p class="deck">Type a Providence street address. The answer applies the text the mayor vetoed to the City&#8217;s own records for that parcel. It is the same count behind the finding that the ordinance would reach {low} to {high} percent of the city&#8217;s rental homes, most likely 50 to 60. Where the records cannot say whether the owner lives in the building, neither does the answer.</p>
 <form class="lk" onsubmit="return false"><input id="q" type="search" autocomplete="off" placeholder="e.g. 120 Broad St" aria-label="Street address"></form>
 <div id="out" aria-live="polite"><p class="cite">Loading the City&#8217;s records&#8230;</p></div>
 <h2>What the answer rests on</h2>
 <ul>
 <li>The 2025 property tax roll (City open data, dataset 6ub4-iebe) for the address and the City&#8217;s owner-occupancy code; the Assessor&#8217;s parcel database for unit count and year built; HUD&#8217;s Multifamily database for federally assisted housing.</li>
 <li>Buildings with federal or state rent subsidies are only partly identified here. If your rent is set by a housing program, treat this answer as unknown.</li>
-<li>Owner-occupied buildings of 1 to 4 units would be exempt (13-78(n)); so would a small landlord&#8217;s second building of 1 to 4 units, matched on owner name, so that test is approximate.</li>
+<li>A building of 1 to 4 units would be exempt when the owner lives there (13-78(n)). The City&#8217;s records show which tax rate it bills and where it mails the bill, not who lives there. Taxed as owner-occupied, the answer is would be exempt. Not taxed that way, but with the owner&#8217;s bill mailed to the building, it is may be exempt.</li>
+<li>Also exempt would be a small landlord&#8217;s second building of 1 to 4 units, matched on owner name, so that test is approximate.</li>
 <li>These answers use the City&#8217;s 2025 tax roll. Owners and occupancy change: on the 2026 roll about 1,900 of these parcels switched between owner-occupied and not.</li>
 <li>New construction: buildings the Assessor dates 2022 or later may be exempt (13-78(m)), assuming a 2027 effective date. Year built is the database&#8217;s weakest field.</li>
 <li>Not screened: condominiums the parcel database doesn&#8217;t match, apartments in commercial or mixed-use buildings, state-subsidized buildings other than 8 Law, and parcels with no homes on the Assessor&#8217;s record. Some addresses hold more than one parcel, each with its own answer.</li>
@@ -109,20 +114,21 @@ q.addEventListener("input",show);
 </script>"""
 
 
-CORRECTION = ("This page did not say that the ordinance was vetoed on April 17, 2026, and is not in force. It now does, in every answer. It also called five federally assisted "
+CORRECTION = ("This page answered would be covered for 5,033 small buildings where it could not know, and the mistake was this site’s. The vetoed text exempts a building of one to four homes when the owner lives there. The City does not tax these as owner-occupied, but it mails the owner’s bill to the building. They now answer may be exempt. "
+    "This page also did not say that the ordinance was vetoed on April 17, 2026, and is not in force. It now does, in every answer. It also called five federally assisted "
     "buildings covered: 100 Glasgow St., 10 Vicksburg St., 20 Bissell St., 24 Tecumseh St. and 36 Parkis Ave. The vetoed text would exempt them. It called 245 Washington Ave. exempt; that text would cover it. "
     "And it called 827 and 885 Admiral St., 8 Evans St. and 63 Burnett St. covered, where the records do not settle it; those now say unknown, as does 99 Stewart St. "
     "Where the only record is a matched owner name or the Assessor’s construction year, the answer now says may be exempt, not exempt.")
 
 
-def render(page, SITE, DATELINE, src_roll):
+def render(page, SITE, DATELINE, src_roll, low, high):
     import rent
-    rows = build(src_roll)
+    rows = build(src_roll); n = len({r[1] for r in rows if r[2] == "OL"}); assert n == 5033, n          # the correction names it
     out = SITE / "rent-stabilization" / "lookup"
     out.mkdir(parents=True, exist_ok=True)
     (out / "lookup.json").write_text(json.dumps({"notice": "The ordinance is not in force: passed in April 2026, vetoed April 17, override failed May 15. Every answer is what the vetoed text would do.",
         "columns": ["address", "plat-lot", "answer code", "units", "year built", "levy code", "building type"], "answers": ANSWERS, "rows": rows}, separators=(",", ":"), ensure_ascii=False))
     (out / "index.html").write_text(page("Would my building be covered? Rent stabilization lookup — Providence, on the record",
         "Type a Providence address: would the vetoed rent stabilization ordinance have reached it? It is not in force. From the City's own records.",
-        "../../", BODY.format(dateline=DATELINE, notice=rent.NOTICE, correction=rent.CORR % CORRECTION), "rent-stabilization/lookup/"))
+        "../../", BODY.format(low=low, high=high, dateline=DATELINE, notice=rent.NOTICE, correction=rent.CORR % CORRECTION), "rent-stabilization/lookup/"))
     return len(rows)

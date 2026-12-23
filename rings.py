@@ -3,17 +3,17 @@
 Source: ../rent-coverage/rings/site/index.html, built there by build_site.sh (RINGS.md has the method; the same page
 went to reviewers privately in November). This module copies it in, puts it under the site's masthead, dates and
 bylines it, says where the ordinance stands, labels the modeled figures MODEL, and publishes the code and data beside
-it. Every edit is an exact-match replacement that must hit exactly once: if the source page changes, the build stops
+it. The figures that rest on the count of covered homes are ranges (Dec 23 2026; ../rent-coverage/rings/low_end.py). Every edit is an exact-match replacement that must hit exactly once: if the source page changes, the build stops
 here instead of shipping a half-edited page. Called from build.py after the folds.
 Published Dec 8 2026 on Liam's word ("publish rent stabilization on providence on the record").
 """
-import pathlib, shutil
+import json, pathlib, shutil
 
 RC = pathlib.Path(__file__).parent.parent / "rent-coverage"
 SRC = RC / "rings" / "site" / "index.html"
-CODE = [RC / "rings" / n for n in ("rings.py", "tax_side.py", "dark.py", "fetch_backtest.py", "fetch_acs_hist.py", "backtest.py")] \
-    + [RC / "exemption_distribution.py"]
-DATA = [RC / "rings" / "data" / n for n in ("backtest.json", "tax_series.json", "dark.json", "exemption_curve.json", "acs_censusreporter.json")]
+CODE = [RC / "rings" / n for n in ("rings.py", "tax_side.py", "dark.py", "fetch_backtest.py", "fetch_acs_hist.py", "backtest.py", "low_end.py")] \
+    + [RC / "exemption_distribution.py", RC / "owner_at_home.py"]
+DATA = [RC / "rings" / "data" / n for n in ("backtest.json", "tax_series.json", "dark.json", "exemption_curve.json", "low_end.json", "acs_censusreporter.json")]
 DATE = "DEC. 23, 2026"
 URL = "https://providenceontherecord.org/rent-stabilization/rings/"
 TITLE = "Rent stabilization in rings — Providence, on the record"
@@ -46,9 +46,11 @@ body.potr-rr{--bg:var(--potr-paper);--ink:var(--potr-ink);--mute:var(--potr-mute
 </style>"""
 
 # Corrections go at the top, dated (site rule). The source page (rent-coverage/rings/site/index.html) carries the corrected text.
-CORRECTION = ('<div class=correction><p><b>Correction, Dec. 23, 2026.</b> <a href="../">The count this page is built on</a> misread the federal list of assisted housing. '
-              'The vetoed text would cover 26,030 rental homes, not 26,165, and Ring 1 would hold 27,736, not 27,871. The ward shares and the tax figures move with it: ward 14&#8217;s exempt share is 26%, not 22%; '
-              'no other share on the page moves by more than a point. Ring 3 also said a 6&#8211;7% drop in values would shift $6.5&#8211;7.5M a year onto other taxpayers. That is about what would come off covered parcels&#8217; bills; about $4.6&#8211;5.3M would land on everyone else.</p></div>'
+CORRECTION = ('<div class=correction><p><b>Correction, Dec. 23, 2026.</b> This page gave one number for the homes the vetoed text would cover, 26,030. That is the most it could cover, and the mistake was this site&#8217;s. '
+              'The text exempts a building of up to four homes when the owner lives there, whatever tax rate the City bills. <a href="../">The count</a> used the tax rate. In 5,033 buildings the City does not tax as owner-occupied, the owner&#8217;s bill goes to the building, and the records do not say who lives there. '
+              'If all of those owners do, the text would cover 17,659. So every figure here that rests on the count is now a range: Ring 1 would hold 19,699 to 27,736 homes and cost $2.6 to $9.5 million a year, not $3.6 to $9.5 million; 3,500 to 5,100 households a year would move into covered homes, not 5,100; '
+              'and 20 to 30% of the levy sits on covered parcels, not 30%. The backtest of the cap does not move.</p>'
+              '<p style="margin-top:6px">The count also misread the federal list of assisted housing (this page first said 26,165 homes, and 27,871 in Ring 1). And Ring 3 said a 6&#8211;7% drop in values would shift $6.5&#8211;7.5M a year onto other taxpayers; it is about $3.5&#8211;5.3M.</p></div>'
               '<div class=correction><p><b>Correction, Dec. 21, 2026.</b> This page first said Northeast consumer prices rose 33% by 2026, beside '
               'the flat 4%&#8217;s +54% from 2015 to 2026. The 33% is the change from 2014 to 2025. From 2015 to 2026, through November, it is 38% '
               '(<a href="https://data.bls.gov/timeseries/CUUR0100SA0">Bureau of Labor Statistics</a>).</p></div>'
@@ -97,9 +99,6 @@ EDITS = [
     ("<h3>Backtest: what each rule would have allowed, 2015–2027</h3>", f"<h3>Backtest: what each rule would have allowed, 2015–2027 {M}</h3>"),
     ("<h2>The dials</h2>", f"<h2>The dials {M}</h2>"),
     ('plus a one-time registry build.",', f'plus a one-time registry build. {MJ}",'),
-    # Ring 1's cost was priced on the units covered as written, before the p90 line brought in 1,706 more (Nov 4);
-    # the dials' Reset to Ring 1 prices 27,736 (27,871 before the Dec 23 2026 recount). Same per-unit fees, Ring 1's own count:
-    ("<span class=big>$3.4–9.0M</span>a year, at", "<span class=big>$3.6–9.5M</span>a year for its 27,736 units, at"),
     ('Where they are: the ward map below.",', f'Where they are: the ward map below. {MJ}",'),
     ('St. Paul ran five staff for $635,527 in 2022.",', f'St. Paul budgeted $635,527 for five staff in 2022. {MJ}",'),
     ('"+C("That\'s an upper bound if enforcement is weak.")}', f'"+C("That\'s an upper bound if enforcement is weak.")+" {MJ}"}}'),
@@ -113,16 +112,15 @@ EDITS = [
     ("Code: <code>rent-coverage/rings/backtest.py</code>.",
      f"Code and data: {A('fetch_backtest.py')}, {A('fetch_acs_hist.py')}, {A('backtest.py')}, {A('backtest.json')}, {A('tax_series.json')}."),
     # where the text stands, and whose count
-    ("The ordinance as written covers ", "The vetoed ordinance, as written, would cover "),
-    ("and exempts 11,633;", "and exempt 11,633;"),
+    ("The ordinance as written covers between ", "The vetoed ordinance, as written, would cover between "),
     ("Providence's ordinance uses a flat 4%", "Providence's vetoed ordinance would use a flat 4%"),
     ("the fund the ordinance already creates", "the fund the vetoed ordinance would create"),
     ("into the existing fund (13-86)", "into the fund that text would create (13-86)"),
     ("The ordinance creates a fund (13-86) but writes no fee", "The vetoed ordinance would create a fund (13-86) but writes no fee"),
     ("the ordinance as written gives notice only", "the vetoed ordinance would give notice only"),
     ("The council's text, which failed and returns in January.", "The council's text: passed in April, vetoed, and expected back in January."),
-    ("the CFO's estimate is under 44% covered, Liam's count is 60–65%.",
-     "the CFO's estimate is under 44% covered; <a href='../'>this site's count</a> is 60–65%."),
+    ("the CFO's estimate is under 44% covered, Liam's count is 46 to 65%, most likely 50 to 60.",
+     "the CFO's estimate is under 44% covered; <a href='../'>this site's count</a> is 46 to 65%, most likely 50 to 60."),
     ("Just cause for ending a tenancy, flagged for a legal read on state preemption.",
      "Just cause for ending a tenancy, subject to a legal read on whether state law allows it."),
     ('C("Flagged: landlord-tenant law is state law (34-18), whether Providence can add just cause under home rule is untested, '
@@ -138,8 +136,18 @@ EDITS = [
 ]
 
 
+def check(t):
+    """The typed figures against the arithmetic (low_end.json); a moved count stops the build."""
+    d = json.loads((RC / "rings" / "data" / "low_end.json").read_text()); h, l = d["high"], d["low"]; n = lambda x: f"{x:,.0f}"; k = lambda x: f"{round(x, -2):,.0f}"; m = lambda x: f"{x / 1e6:.1f}"
+    want = [f"already lists up to {n(h['units'])} covered units, on {n(h['parcels'])} parcels ({n(l['units'])} on {n(l['parcels'])},", f"about {k(l['movers_per_year'])} to {k(h['movers_per_year'])} households a year move",
+            f"<b>{k(l['movers_per_year'])} to {k(h['movers_per_year'])} households a year</b>", f"{k(l['dark_3yr'])} to {k(h['dark_3yr'])} within three years", f"between {n(l['units'])} and {n(h['units'])} rental units",
+            f"{n(l['ring1_units'])}–{n(h['ring1_units'])}</span>", f"${m(l['ring1_cost'][0])}–{m(h['ring1_cost'][1])}M</span>", f"plus {n(h['ring1_added'])} to {n(l['ring1_added'])} units", f"{l['levy_share']*100:.1f} to {h['levy_share']*100:.1f}% of the levy",
+            f"${m(l['onto_6_7'][0])}–{m(h['onto_6_7'][1])}M a year shifts", f"${l['assessed']/1e9:.2f}B, ${m(l['taxes'])}M and {l['levy_share']*100:.1f}%", f"${m(l['off_1pct'])}M to ${m(h['off_1pct'])}M off"]
+    for w in want: assert w in t, f"rings.py: the page does not say {w!r}"
+
+
 def render(SITE, mast, fonts):
-    t = SRC.read_text()
+    t = SRC.read_text(); check(t)
     for old, new in EDITS:
         if old == new:
             continue
