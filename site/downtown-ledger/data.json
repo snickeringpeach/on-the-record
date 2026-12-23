@@ -4,7 +4,7 @@
     "site_name": "Downtown Ledger",
     "tagline": "What downtown Providence has, what it does not, and how long the missing take to grow.",
     "observer": "Liam",
-    "disclosure": "Every row in the ledger is on it because a peer downtown has the thing or the city itself has proposed it, never because the author thinks a downtown ought to. Every judgment about a walk is one person's estimate of what a typical pedestrian would do, recorded the same way each time, with a reason on every no.",
+    "disclosure": "Every row in the ledger is on it because a peer downtown has the thing or the city itself has proposed it, never because the author thinks a downtown ought to. Every judgment about a walk is one person's estimate of what a typical pedestrian would do, recorded the same way each time. Two of the noes still lack a reason, and say so.",
     "copy_note": "Name settled Sept 3 2026: Downtown Ledger (downtownledger.com). tagline, disclosure, the about page and all interface wording are Claude's, written from Liam's settled positions of Sept 1-2 2026; every reason and membership call is Liam's own wording. Provisional points were placed by Claude and are unverified.",
     "peers": {
       "providence": {
@@ -33,7 +33,7 @@
       }
     },
     "method_settled": "2026-10-01",
-    "correction": "Correction, Dec. 23, 2026: The row on the Providence Place tax agreement gave the mall's full tax bill as $26.8 million. At the City's commercial rate, on its $730.8 million assessment, it is $21.3 million. It also gave the mall's yearly payments as about $500,000 in property tax and roughly $1 million in all; City receipts show about $1.2 million, paid in place of property tax. The row on hospital parking lots dated the hospital master plan's approval to May 2026; it was July 15, 2025. It also gave the hospital district's 41 acres of parking as Brown University Health's alone."
+    "correction": "Correction, Dec. 23, 2026: The row on the Providence Place tax agreement gave the mall's full tax bill as $26.8 million. At the City's commercial rate, on its $730.8 million assessment, it is $21.3 million. It also gave the mall's yearly payments as about $500,000 in property tax and roughly $1 million in all; City receipts show about $1.2 million, paid in place of property tax. The row on hospital parking lots dated the hospital master plan's approval to May 2026; it was July 15, 2025. It also gave the hospital district's 41 acres of parking as Brown University Health's alone. The list of what's coming marked the 2028 end of the mall's agreement as an estimate; the agreement sets it. And every page said each walk marked no has a reason; two do not yet."
   },
   "nodes": [
     {
@@ -464,7 +464,7 @@
           "caption": null
         }
       ],
-      "notes": "Sept 4 2026 frontage walk, both faces of Dorrance from Aloft (Clifford/Dyer) to City Hall (Washington), plus the return leg and the lots south of Garrahy. Every ground-floor bay photographed in order. Findings: one confirmed storefront vacancy (12 Dorrance block, west side, between Metro by T-Mobile and BankNewport, papered, Prime Retail Space For Lease 401-585-8005, G logotype); a carrier cluster (two Total Wireless, Cricket, Metro by T-Mobile within ~200 ft); three bank halls with full ground floors and no other doors (Union Trust/Federal Reserve plaque, BayCoast at 74-78, TD at Westminster corner); four surface lots plus the Narragansett Hotel Garage valet mouth; Garrahy and JWU Yena Center as blank institutional frontage; Aloft corner with curtained glass and a sidewalk that ends at the porte-cochere; 75 Dorrance occupied by DHS Child Support and Village Green Virtual (active, non-retail, reads vacant from across the street). Aloft front elevation not shot.",
+      "notes": "Sept 4 2026 frontage walk, both faces of Dorrance from Aloft (Clifford/Dyer) to City Hall (Washington), plus the return leg and the lots south of Garrahy. Every ground-floor bay photographed in order. Findings: one confirmed storefront vacancy (12 Dorrance block, west side, between Metro by T-Mobile and BankNewport, papered, Prime Retail Space For Lease a leasing agent's number, G logotype); a carrier cluster (two Total Wireless, Cricket, Metro by T-Mobile within ~200 ft); three bank halls with full ground floors and no other doors (Union Trust/Federal Reserve plaque, BayCoast at 74-78, TD at Westminster corner); four surface lots plus the Narragansett Hotel Garage valet mouth; Garrahy and JWU Yena Center as blank institutional frontage; Aloft corner with curtained glass and a sidewalk that ends at the porte-cochere; 75 Dorrance occupied by DHS Child Support and Village Green Virtual (active, non-retail, reads vacant from across the street). Aloft front elevation not shot.",
       "straight_m": 523
     }
   ],
@@ -2508,7 +2508,7 @@
         }
       ],
       "years_out": 2,
-      "years_out_basis": "The agreement expires in 2028; that is the clock. Whether it is a cliff depends on the reassessment. An estimate.",
+      "years_out_basis": "Set by the agreement, which expires in 2028; that is the clock. Whether it is a cliff depends on the reassessment.",
       "notes": null,
       "kind": "project",
       "stage": "proposed",
