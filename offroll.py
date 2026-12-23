@@ -14,6 +14,12 @@ _d = _dt.date.fromisoformat(MOVED)
 MOVED_TEXT = f"{_d:%b}. {_d.day}, {_d.year}".replace("May.", "May")
 DATELINE = f"PROVIDENCE · UPDATED {MOVED_TEXT.upper()}"
 OPEN = '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Dec. 23, 2026: '
+OPEN_MOVED = OPEN.replace("Dec. 23, 2026", f'<time datetime="{MOVED}">{MOVED_TEXT}</time>')      # the corrections that go up with the move
+assert MOVED_TEXT in OPEN_MOVED and "<time" in OPEN_MOVED
+def _no_corrections(t):
+    """A page without its correction notes, which may quote what was wrong."""
+    import re
+    return re.sub(re.escape(OPEN.split("Correction, ")[0]) + "Correction, .*?</p>", "", t, flags=re.S)
 LAW8 = "http://webserver.rilegislature.gov/Statutes/TITLE44/44-5/44-5-13.11.htm"
 _UP = '<p class="cite" style="border-left:3px solid var(--ink);padding-left:10px">'
 _MOVE = f'Update, <time datetime="{MOVED}">{MOVED_TEXT}</time>: This page moved today from the City&#8217;s 2025 tax roll to its 2026 roll. The 2025 figures are kept beside the new ones. '
@@ -31,12 +37,12 @@ def correction_sort(s, g):
     m = lambda x: f"${x/1e9:.2f} billion"
     d, was, now = s["fully_exempt"]["sides"], s["model"]["2025_as_published"]["regimes"][3], s["model"]["2025"]["regimes"][3]
     assert round(g["private"] / 1e7) != round(d["private"]["exempt_2025"] / 1e7)
-    return (OPEN + f'On the 2025 roll this page counted {m(g["private"])} of fully exempt property as private, because it sorted owners by words in their names. Sorted by a hand-checked list, the same roll has '
+    return (OPEN_MOVED + f'On the 2025 roll this page counted {m(g["private"])} of fully exempt property as private, because it sorted owners by words in their names. Sorted by a hand-checked list, the same roll has '
             f'{m(d["private"]["exempt_2025"])} private, {m(d["public"]["exempt_2025"])} public and {m(d["neither"]["exempt_2025"])} on neither side. '
             f'For the same reason the model&#8217;s row for churches, charities and private schools was −${was["homestead_saves"]:,} for the homeowner and −${was["rental2_5_saves"]:,} for the rental; it is −${now["homestead_saves"]:,} and −${now["rental2_5_saves"]:,}.</p>')
 
 
-CORRECTION_PAID = (OPEN + 'This page said the six colleges and hospitals &#8220;paid&#8221; their fiscal 2025 total. Part of it was the payments scheduled for RISD, Providence College and Johnson &amp; Wales, '
+CORRECTION_PAID = (OPEN_MOVED + 'This page said the six colleges and hospitals &#8220;paid&#8221; their fiscal 2025 total. Part of it was the payments scheduled for RISD, Providence College and Johnson &amp; Wales, '
                    'and $350,000 was Care New England&#8217;s payment of 2024, the last one found. It now says &#8220;paid or were scheduled to pay.&#8221;</p>')
 
 
@@ -242,19 +248,18 @@ def _plain(f):
 
 def check_site(site):
     """After the pages are written: none of the corrected statements is back, and no withheld owner's name is in a published file."""
-    import re
     otr = site / "off-the-roll"
     for p in ("index.html", "boston/index.html", "terms/index.html"):       # x-otr-roll-2026-list, Dec 23 2026: the cold read's list stays done
         t = (otr / p).read_text(); body = t[t.index("<main>"):]
         if body.index("moved today from the City&#8217;s 2025 tax roll to its 2026 roll") > body.index("Correction, "): stop(f"off-the-roll/{p}: the notice of the move is not first")
         for x in ("mistake in the roll", "colleges and hospitals paid the City", "what the six paid the City", "agreements they paid $"):
-            if x in re.sub(re.escape(OPEN) + ".*?</p>", "", body, flags=re.S): stop(f"off-the-roll/{p} says again: {x}")
+            if x in _no_corrections(body): stop(f"off-the-roll/{p} says again: {x}")
     old = {"off-the-roll/index.html": ["34 parcels held by 14", "levied on everyone else", "a quarter from Oct. 1", "RISD&#8217;s parcels carry no", "$19.0M", "about $1 million a year"],
            "off-the-roll/terms/index.html": ["$33.9 million", "$231.6M", "about $1 million a year", "other 65"],
            "cliffs/index.html": ["$24.9 million", "pays $500,000 a year"],
            "coming-up/index.html": ["ID=16186", "ID=16187", "second back-tax installment", "own schedule, not a date", "about $1 million a year"]}
     for p, texts in old.items():
-        t = re.sub(re.escape(OPEN) + ".*?</p>", "", (site / p).read_text(), flags=re.S)          # a correction itself may quote what was wrong
+        t = _no_corrections((site / p).read_text())          # a correction itself may quote what was wrong
         for s in texts:
             if s in t: stop(f"{p} says again: {s}")
     names_check(site)
