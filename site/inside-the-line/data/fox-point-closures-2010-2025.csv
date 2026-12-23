@@ -12,8 +12,8 @@ year,sheet_year,row_no,type,date,closed,opened,hours_closed,pumps_run,n_pumps,pu
 2010,2010,11,FC,2010-09-08,07:30,09:55,2.42,,0,,6.67,6.58,29.72,24,,2010 sheet has no type column; numbered operation read as FC
 2010,2010,12,FC,2010-09-09,08:24,11:24,3.0,,0,,6.9,6.34,29.67,24,,2010 sheet has no type column; numbered operation read as FC
 2010,2010,13,FC,2010-09-10,09:01,11:59,2.97,,0,,6.65,6.02,29.75,23,,2010 sheet has no type column; numbered operation read as FC
-2010,2010,14,FC,2010-10-07,07:00,10:50,3.83,3 4,2,,7.17,6.7,29.7,163,Ran pumps 3 and 4,2010 sheet has no type column; numbered operation read as FC
-2010,2010,15,FC,2010-11-05,06:25,10:32,4.12,,1,,7.14,6.64,29.32,133,Ran Pump 3,2010 sheet has no type column; numbered operation read as FC
+2010,2010,14,FC,2010-10-07,07:00,10:50,3.83,3 4,2,,7.17,6.7,29.7,163,Ran pumps 3 and 4,2010 sheet has no type column; numbered operation read as FC | sheet prints Wed; this date was a Thursday; date kept as printed
+2010,2010,15,FC,2010-11-05,06:25,10:32,4.12,3,1,,7.14,6.64,29.32,133,Ran Pump 3,2010 sheet has no type column; numbered operation read as FC
 2011,2011,,T,2011-03-10,,,,1 3 4,3,,,,,,"Pump testing day, Pump 2 would not start. Pump 5 offline for rehab.",
 2011,2011,,T,2011-03-16,,,,2,1,,,,,,Pump 2 fixed and ran for 10 min,
 2011,2011,1,FC,2011-04-17,06:53,10:25,3.53,2 4,2,,7.11,6.73,29.44,917,,2011 sheet marks only T and W; numbered storm row read as FC
@@ -27,7 +27,7 @@ year,sheet_year,row_no,type,date,closed,opened,hours_closed,pumps_run,n_pumps,pu
 2011,2011,,T,2011-08-08,,,,1,1,,,,,,Testing of pump #1 only,
 2011,2011,,T,2011-08-23,14:30,15:26,0.93,5,1,,,,,,Testing of Pump #5 start of 6 hr test after rehab,
 2011,2011,6,FC,2011-08-28,05:50,11:12,5.37,2 3,2,,8.39,6.06,,,Hurricane Irene,2011 sheet marks only T and W; numbered storm row read as FC
-2011,2011,,T,2011-08-28,08:40,12:44,4.07,5,1,,,,,,Testing of Pump #5 resume 6 hr test for rehab,date out of sequence on the sheet
+2011,2011,,T,2011-08-28,08:40,12:44,4.07,5,1,,,,,,Testing of Pump #5 resume 6 hr test for rehab,"date out of sequence on the sheet | sheet prints Fri; this date was a Sunday; probably October 28, 2011; date kept as printed"
 2011,2011,7,FC,2011-08-28,18:50,20:48,1.97,3,1,,6.52,5.83,,,Hurricane Irene 2nd tide,2011 sheet marks only T and W; numbered storm row read as FC
 2011,2011,,W,2011-09-10,,,,,,,,,,,Waterfire,
 2011,2011,,W,2011-09-16,,,,,,,,,,,Waterfire,
@@ -39,8 +39,8 @@ year,sheet_year,row_no,type,date,closed,opened,hours_closed,pumps_run,n_pumps,pu
 2011,2011,,W,2011-10-08,,,,,,,,,,,Waterfire,
 2011,2011,12,FC,2011-10-26,07:30,10:03,2.55,2,1,,6.64,6.51,29.95,210,,2011 sheet marks only T and W; numbered storm row read as FC
 2011,2011,13,FC,2011-10-27,07:43,11:30,3.78,3,1,,7.1,6.49,29.62,207,,2011 sheet marks only T and W; numbered storm row read as FC
-2012,2012,,T,2012-02-07,,,,4 5,2,,,,,,"Periodic test, ran pumps 4 and 5 for 10 min","2 pump marks packed together; pump numbers not readable, pump numbers taken from the remark"
-2012,2012,,T,2012-02-08,,,,2,1,,,,,15,"Periodic test, ran pump 2 for 10 min",
+2012,2012,,T,2012-02-07,,,,4 5,2,,,,,,"Periodic test, ran pumps 4 and 5 for 10 min",
+2012,2012,,T,2012-02-08,,,,2,1,,,,,,"Periodic test, ran pump 2 for 10 min",
 2012,2012,1,FC,2012-04-06,20:01,22:56,2.92,5,1,,6.72,6.56,29.91,44,,
 2012,2012,2,FC,2012-04-07,20:05,22:35,2.5,4,1,,6.95,6.5,29.98,42,,
 2012,2012,3,FC,2012-04-08,21:16,00:41,3.42,4,1,,6.74,6.58,29.63,37,,
@@ -54,35 +54,35 @@ year,sheet_year,row_no,type,date,closed,opened,hours_closed,pumps_run,n_pumps,pu
 2012,2012,9,FC,2012-06-05,20:54,00:15,3.35,2,1,,7.2,6.57,29.91,107,Gates opened at 00:15 on 06 June,
 2012,2012,,W,2012-06-09,14:39,01:55,11.27,,,,,,,,Waterfire,
 2012,2012,,T,2012-06-30,,,,1,1,,,,,,6-hr test of newly overhauled Pump #1,
-2012,2012,,T,2012-07-19,,,,2 4 5,3,,,,,,"Periodic test, ran pumps 2, 4 & 5 for 20 min","3 pump marks packed together; pump numbers not readable, pump numbers taken from the remark"
+2012,2012,,T,2012-07-19,,,,2 4 5,3,,,,,,"Periodic test, ran pumps 2, 4 & 5 for 20 min",
 2012,2012,,W,2012-09-15,20:00,01:00,5.0,,,,,,,24,Waterfire,
-2012,2012,,T,2012-09-19,,,,2 4 5,3,,,,,15,"Periodic test, ran pumps 2, 4 & 5 for 10 min","3 pump marks packed together; pump numbers not readable, pump numbers taken from the remark"
+2012,2012,,T,2012-09-19,,,,2 4 5,3,,,,,,"Periodic test, ran pumps 2, 4 & 5 for 10 min",
 2012,2012,,W,2012-09-20,14:15,22:00,7.75,,,,1.35,3.03,,53,Waterfire,
-2012,2012,,W,2012-09-29,20:58,01:44,4.77,,,,5.1,,,,Waterfire,
+2012,2012,,W,2012-09-29,20:58,01:44,4.77,,,,,5.1,,,Waterfire,
 2012,2012,,W,2012-10-06,12:15,01:45,13.5,,,,,,,,Waterfire,
 2012,2012,10,FC,2012-10-19,10:31,12:42,2.18,2 4,2,,6.78,6.57,,,,
-2012,2012,11,FC,2012-10-29,05:10,22:10,17.0,,2,,9.47,5.93,29.5,325,HURRICANE SANDY,"2 pump marks packed together; pump numbers not readable, count only"
+2012,2012,11,FC,2012-10-29,05:10,22:10,17.0,4 5,2,,9.47,5.93,29.5,325,HURRICANE SANDY,
 2012,2012,12,FC,2012-10-30,06:52,10:52,4.0,5,1,,6.66,6.42,,,,
-2012,2012,13,FC,2012-12-21,12:27,15:45,3.3,,2,,6.92,5.87,,,,"2 pump marks packed together; pump numbers not readable, count only"
-2012,2012,14,FC,2012-12-27,04:50,10:40,5.83,,2,,7.24,6.27,29.4,220,,"2 pump marks packed together; pump numbers not readable, count only"
-2012,2012,,T,2012-12-28,,,,,3,,,,,,Pump Testing w/ Contractor Rep.,"3 pump marks packed together; pump numbers not readable, count only"
+2012,2012,13,FC,2012-12-21,12:27,15:45,3.3,4 5,2,,6.92,5.87,,,,
+2012,2012,14,FC,2012-12-27,04:50,10:40,5.83,4 5,2,,7.24,6.27,29.4,220,,
+2012,2012,,T,2012-12-28,,,,1 2 5,3,,,,,,Pump Testing w/ Contractor Rep.,
 2013,2013,1,FC,2013-01-12,08:30,10:35,2.08,4,1,,6.8,6.6,,,Confirm the pump used,
 2013,2013,,T,2013-01-14,,,,5,1,,,,,,,
 2013,2013,,T,2013-01-25,,,,4,1,,,,,,,
 2013,2013,,T,2013-02-07,,,,2 5,2,,,,,,,
-2013,2013,,T,2013-03-07,,,,,4,,,,,,Test run four river pumps,"4 pump marks packed together; pump numbers not readable, count only"
-2013,2013,,T,2013-04-16,,,,1 2 3 4 5,5,,,,,,Test run four river pumps,"five packed marks read in order as pumps 1-5 | remark says 4 pump(s), X marks [1, 2, 3, 4, 5]"
+2013,2013,,T,2013-03-07,,,,1 2 4 5,4,,,,,,Test run four river pumps,
+2013,2013,,T,2013-04-16,,,,1 2 3 4 5,5,,,,,,Test run four river pumps,"remark says 4 pump(s), X marks [1, 2, 3, 4, 5]"
 2013,2013,,T,2013-05-08,,,,4,1,,,,,,,
 2013,2013,2,FC,2013-07-22,20:11,22:53,2.7,4,1,,6.84,6.8,,,,
 2013,2013,3,FC,2013-07-23,20:42,23:00,2.3,,0,,6.87,6.8,,,No river pumps operated,
 2013,2013,4,FC,2013-07-24,09:35,10:54,1.32,,0,,6.85,6.85,,,No river pumps operated,
 2013,2013,,W,2013-09-28,15:30,24:00,8.5,,,,,,,,Waterfire Event,
 2013,2013,,W,2013-11-09,13:30,23:00,9.5,,,,,,,,Waterfire Event Veterans Day,
-2014,2014,,T,2014-05-28,,,,1 2 4 5,4,,,,,,"Test run four river pumps, Pump 3 being rehabbed.",five packed marks read in order as pumps 1-5
+2014,2014,,T,2014-05-28,,,,1 2 4 5,4,,,,,,"Test run four river pumps, Pump 3 being rehabbed.",
 2014,2014,,T,2014-06-04,,,,1 5,2,,,,,,Test run two river pumps,
 2014,2014,,W,2014-07-12,18:55,23:54,4.98,,,,,,,,,
 2014,2014,,W,2014-08-09,17:58,21:32,3.57,,,,,,,,,
-2014,2014,,FC,2014-08-13,09:15,12:40,3.42,,2,,7.19,6.78,29.78,1720,,"2 pump marks packed together; pump numbers not readable, count only"
+2014,2014,,FC,2014-08-13,09:15,12:40,3.42,4 5,2,,7.19,6.78,29.78,1720,,
 2014,2014,,W,2014-09-04,17:25,01:00,7.58,,,,,,,,,
 2014,2014,,FC,2014-09-11,10:00,11:58,1.97,,0,,6.86,6.88,29.9,14,No pumps,
 2014,2014,,W,2014-09-19,17:26,01:20,7.9,,,,,,,,,
@@ -95,7 +95,7 @@ year,sheet_year,row_no,type,date,closed,opened,hours_closed,pumps_run,n_pumps,pu
 2015,2015,5,T,2015-06-08,,,,1 3 4 5,4,,,,,,Pumps run to load test 2nd replaced service line,
 2015,2015,6,W,2015-06-13,20:00,02:00,6.0,,,,,,,,Waterfire,
 2015,2015,7,FC,2015-08-29,19:30,22:35,3.08,4,1,,6.19,6.0,,,Lower criteria to keep waterfire from flooding,
-2015,2015,8,W,2015-09-26,21:00,01:00,4.0,,,,,,,100,"Waterfire, closed 9pm, openned 0100 on Sun",
+2015,2015,8,W,2015-09-26,21:00,01:00,4.0,,,,,,,,"Waterfire, closed 9pm, openned 0100 on Sun",
 2015,2015,9,FC,2015-09-30,08:56,13:30,4.57,4 5,2,,7.69,6.4,,,,
 2015,2015,10,W,2015-10-03,13:00,24:00,11.0,,,,,,,,Waterfire,
 2015,2015,11,FC,2015-10-28,08:45,11:06,2.35,3,1,,6.75,6.73,,,Closed in case of additional surge,
@@ -160,7 +160,7 @@ year,sheet_year,row_no,type,date,closed,opened,hours_closed,pumps_run,n_pumps,pu
 2019,2019,9,W,2019-10-05,14:30,01:00,10.5,,,,,,,,Waterfire Event,
 2019,2019,10,FC,2019-10-27,07:25,09:47,2.37,2,1,,7.01,6.8,,,ran 1 pump,
 2019,2019,11,W,2019-11-02,13:00,01:00,12.0,,,,,,,,Waterfire Event,
-2020,2020,1,T,2020-03-10,,,,1 2 3 4 5,5,,,,,,"Pump Testing, ran all 5 pumps",five packed marks read in order as pumps 1-5
+2020,2020,1,T,2020-03-10,,,,1 2 3 4 5,5,,,,,,"Pump Testing, ran all 5 pumps",
 2020,2020,2,FC,2020-03-13,11:30,13:20,1.83,4,1,,6.62,6.6,,,ran 1 pump,
 2020,2020,3,FC,2020-04-07,19:52,22:39,2.78,3,1,,7.1,6.7,,,ran 1 pump,
 2020,2020,4,FC,2020-04-08,20:36,23:39,3.05,2,1,,7.13,6.7,,,ran 1 pump,
@@ -174,14 +174,14 @@ year,sheet_year,row_no,type,date,closed,opened,hours_closed,pumps_run,n_pumps,pu
 2021,2021,4,FC,2021-03-28,20:05,22:26,2.35,2,1,,6.85,6.8,,,ran 1 pump,
 2021,2021,5,FC,2021-08-22,07:46,09:20,1.57,2,1,,6.7,6.51,,,ran 1 pump,
 2021,2021,6,FC,2021-12-06,08:38,11:57,3.32,3,1,,6.9,6.77,,,ran 1 pump,
-2022,2022,3,FC,2022-01-02,06:00,08:00,2.0,1,1,1:06:12/06:54,7.33,6.71,,,,
-2022,2022,2,FC,2022-01-17,05:30,09:00,3.5,1,1,1:06:25/08:40,8.09,6.76,,,,
-2022,2022,1,FC,2022-12-23,04:00,11:45,7.75,3 4,2,3:07:45/09:45; 4:05:15/07:00,9.38,6.4,,,,
-2023,2023,1,T,2023-01-23,,,,3 4 5,3,,6.76,6.84,,,Transformers Test,Closed column marked X; no times on sheet
-2023,2023,3,T,2023-02-06,,,,,2,,4.37,4.56,,,Transformers Test,"Closed column marked X; no times on sheet | 2 pump marks packed together; pump numbers not readable, count only | date out of sequence on the sheet"
+2022,2022,3,FC,2022-01-02,06:00,08:00,2.0,2,1,2:06:12/06:54,7.33,6.71,,,,
+2022,2022,2,FC,2022-01-17,05:30,09:00,3.5,2,1,2:06:25/08:40,8.09,6.76,,,,
+2022,2022,1,FC,2022-12-23,04:00,11:45,7.75,4 5,2,4:07:45/09:45; 5:05:15/07:00,9.38,6.4,,,,
+2023,2023,1,T,2023-01-23,,,,3 4 5,3,,6.76,6.84,,,Transformers Test,Open column marked X; no times on sheet
+2023,2023,3,T,2023-02-06,,,,1 2,2,,4.37,4.56,,,Transformers Test,Open column marked X; no times on sheet | date out of sequence on the sheet
 2023,2023,2,W,2023-06-03,,,,,,,6.19,5.65,,,,Closed column marked X; no times on sheet
 2023,2023,4,FC,2023-12-11,,,,,,,6.31,6.73,,,,Closed column marked X; no times on sheet
-2023,2023,5,FC,2023-12-18,,,,,3,,9.37,7.14,,,,"Closed column marked X; no times on sheet | 3 pump marks packed together; pump numbers not readable, count only"
+2023,2023,5,FC,2023-12-18,,,,1 2 3,3,,9.37,7.14,,,,Closed column marked X; no times on sheet
 2024,2024,1,FC,2024-01-10,04:20,10:05,5.75,3 4 5,3,,8.44,7.28,,,,
 2024,2024,2,FC,2024-01-13,06:50,12:10,5.33,1 2 3 4 5,5,,8.49,6.92,,,,
 2024,2024,3,FC,2024-03-10,07:04,11:15,4.18,4,1,,7.78,6.84,,1413,1413 CFS,
