@@ -76,7 +76,7 @@ def render(page, e, SITE, DATELINE):
     b = [f'<main>{NOTICE}<div class="dateline">{DATELINE}</div>']
     b.append(CORR % (f'This page said the vetoed text would cover {N(cov)} rental homes, 69 percent, and roughly 60 to 65 percent once affordable buildings taxed under the state&#8217;s 8 Law are counted. '
         f'Those figures are the top of the range, not the middle, and the mistake was this site&#8217;s. The text exempts a building of one to four homes when the owner lives there, whatever tax rate the City bills. This page used the tax rate. '
-        f'It counted as covered {N(hh)} homes in {N(hb)} buildings that the City does not tax as owner-occupied but where it mails the owner&#8217;s bill to the building. If every one of those owners lives there, the text would cover {N(cov_lo)}. '
+        f'It counted as covered {N(hh)} homes in {N(hb)} buildings that the City does not tax as owner-occupied but where it mails the owner&#8217;s bill to the building. If every one of those owners lives there, the text would cover {N(cov_lo)}. The corrected figure is a range, {P(q_lo)} to {P(p_hi)} percent, most likely 50 to 60. '
         'The page also did not say at first that the ordinance was vetoed on April 17, 2026, and is not in force, and it misread the federal list of assisted housing: its first count was 26,165.'))
     b.append(f'<h1>The Vetoed Rent Stabilization Ordinance Would Reach {P(q_lo)} to {P(p_hi)} Percent of Providence&#8217;s Rental Homes, Most Likely 50 to 60</h1>')
     b.append('<p class="deck">The City&#8217;s chief financial officer told the Council fewer than 44 percent; the City&#8217;s worksheet, released in November, shows that figure is buildings with two or more homes as a share of all residential buildings, not rental homes. The Council&#8217;s consultant assumed 60 percent. This is a count, parcel by parcel, from the City&#8217;s own property records, against the final text of the ordinance, which the mayor vetoed.</p>')
@@ -102,7 +102,7 @@ def render(page, e, SITE, DATELINE):
              f'With them, the covered share runs from {q_lo:.1%} to {q_hi:.1%} if every one of those owners lives there, and from {p_lo:.1%} to {p_hi:.1%} if none does. The estimate in between comes to {min(E1["pct_with_8law"][0], E2["pct_with_8law"][0]):.0f} to {max(E1["pct_with_8law"][1], E2["pct_with_8law"][1]):.0f} percent. The true number of 8 Law apartments has been requested from the Assessor; until it arrives, read the figure as {P(q_lo)} to {P(p_hi)} percent, most likely 50 to 60.</p>')
     cell = lambda c, t: f'<td class="n">{N(c)} ({c/t:.1%})</td>'
     low = lambda k: cls[k] - gone[k]                              # one home fewer in each: the owner's own
-    b.append(f'<div class="tablewrap"><table><tr><th>Rental units, if of the owners of those {N(hb)} buildings</th><th class="n">none lives there</th><th class="n">all do</th></tr>')
+    b.append(f'<div class="tablewrap"><table><tr><th>Rental units</th><th class="n">If none of those owners lives there</th><th class="n">If all do</th></tr>')
     b.append(f'<tr><td>Would be covered</td>{cell(cov, tot)}{cell(cov_lo, tot_lo)}</tr>')
     for k, lab in LABEL.items():
         b.append(f'<tr><td>Would be exempt: {lab}</td>{cell(cls[k], tot)}{cell(low(k), tot_lo)}</tr>')
