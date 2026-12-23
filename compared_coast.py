@@ -58,7 +58,7 @@ def section(c):
         ("Hampton, N.H.",
          "Town seawalls and drainage; state seawalls on Route 1A",
          "Route 1A: $20.3 million federal" + c("nh_1a") + "; Hampton: $2.7 million seawall, $4.1 million drainage" + c("hampton"),
-         "The town; the federal highway program. FEMA public assistance to Hampton $380,565" + c("fema_4771"),
+         "The town; the federal highway program. FEMA public assistance to Hampton $391,217" + c("fema_4771"),
          "&#8212;",
          "Homeowners: the state requested no FEMA household aid" + c("nh_hsem") + "; 6 of about 40 eligible homes applied to be raised" + c("hampton")),
         ("New York Harbor",
@@ -76,7 +76,7 @@ def section(c):
         ("Annapolis and Baltimore",
          "Annapolis: a barrier and pump station at City Dock. Baltimore: a stormwater fee",
          "City Dock about $90 million" + c("ann_banner") + ", at least $47.8 million federal" + c("ann_fema") + "; Baltimore fees collected $42.3 million (FY2024)" + c("bal_mde"),
-         "Annapolis: federal grants, and a garage handed to a private operator for $25 million up front" + c("ann_p3") + ". Baltimore: by impervious area; worship and school buildings $12 per unit" + c("bal_reg"),
+         "Annapolis: federal grants, and a garage handed to a private operator for $25 million up front" + c("ann_p3") + ". Baltimore: by impervious area; religious groups' worship and school buildings $12 per unit" + c("bal_reg"),
          "Baltimore about $193 a year per property subject to the fee (219,335)" + c("bal_mde"),
          "City Dock businesses carried the flood and construction losses" + c("ann_banner")),
         ("Norfolk, Va.",
@@ -101,5 +101,5 @@ def section(c):
     for r in rows:
         b.append("<tr>" + "".join(f'<td>{x}</td>' for x in r) + "</tr>")
     b.append('</table></div>')
-    b.append('<p class="cite">Per unit is our arithmetic, and the unit changes by row because the records count different things: residents protected (Manhattan&#8217;s East Side; Charleston&#8217;s peninsula, about a quarter of the city&#8217;s 136,000 people), homes bought (New York State, New Jersey), feet of beach, properties billed. A dash means no count is in hand yet. The 1960s barriers at New Bedford and Stamford stay off this page with Providence&#8217;s own barrier row.</p>')
+    b.append('<p class="cite">Per unit is our arithmetic, and the unit changes by row because the records count different things: residents protected (Manhattan&#8217;s East Side; Charleston&#8217;s peninsula, about a quarter of the city&#8217;s 136,000 people), homes bought (New York State, New Jersey), feet of beach, properties billed. A dash means no count is in hand yet. The 1960s barriers at New Bedford and Stamford are not compared here.</p>')
     return b

@@ -14,7 +14,7 @@ CORRECTION = ('<p class="cite" style="border-left:3px solid var(--record);paddin
     'Its rent figures were the most the vetoed text could cover, printed as if they were the count, and the mistake was this site&#8217;s. They are ranges now. The low end is what the text would cover if every owner whose tax bill goes to a building of one to four homes lives there; the text exempts those buildings, whatever tax rate the City bills. '
     'The rent figures also misread the federal list of assisted housing, most of all in Ward 14, where the top of the range is 1,692 homes, not 1,798. '
     'In wards 3, 6, 8, 11 and 15 it listed one corner twice, under two names; the corners are now folded together. '
-    'It gave no owner for $730 million in exempt property. The owners are named now: RISD, which was missing, is among the three largest in Ward 2. Owners the roll spells more than one way are added together. It also said 311 reports could not yet be placed; this site has counted them by ward since Dec. 7.</p>')
+    'It gave no owner for $730 million in exempt property. The owners are named now: RISD, which was missing, is among the three largest in Ward 2. Owners the roll spells more than one way are added together. That puts the Narragansett Bay Commission, on the roll under two names, third in Ward 10, where this page had the City. It also said 311 reports could not yet be placed; this site has counted them by ward since Dec. 7.</p>')
 
 def render(page, e, SITE, DATELINE):
     D = json.load(open(WD / "wards.json"))

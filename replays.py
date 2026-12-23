@@ -40,7 +40,7 @@ PAGES = [
     ("polar-bear", "Polar bear replay, 1979\u20132026",
      "Daily satellite sea ice over the 20 polar bear subpopulations, played forward from 1979."),
     ("manatees", "Florida manatees: every carcass on record, 1974\u20132023",
-     "Each dot is a manatee carcass the state recovered, placed where it was found and coloured by the state\u2019s cause of death. Many were never fully necropsied: 58% in 2021."),
+     "Each dot is a manatee carcass the state recorded, placed where it was found and coloured by the state\u2019s cause of death. Many were never fully necropsied: 58% in 2021."),
     ("rices-whale", "Rice\u2019s whale: ships over the habitat, 2023",
      "Where ships ran through the whales\u2019 100\u2013400 m depth band in 2023, weighted by how likely a strike would be to kill at each ship\u2019s speed and size, with every public sighting on top."),
     ("wildfire", "Wildfire map test",

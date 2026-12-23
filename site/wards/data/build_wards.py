@@ -46,6 +46,7 @@ for show, spellings in {
         "Women and Infants Hospital": ("WOMEN AND INFANTS HOSPITAL OF RI", "WOMEN AND INFANTS HOSPITAL"),
         "Church of the Blessed Sacrament": ("CHURCH OF THE BLESSED SACRAMENT", "CHURCH OF THE BLESSED SACREMENT"),
         "RI Public Transit Authority": ("RI PUBLIC TRANSIT AUTHORITY", "RHODE ISLAND PUBLIC TRANSIT AUTHORITY"),
+        "Narragansett Bay Commission": ("NARRAGANSETT BAY COMMISSION", "NARRAGANSETT BAY WATER QUALITY MGT DIST COM"),
         "State of Rhode Island": ("STATE OF RHODE ISLAND", "STATE OF RI", "STATE OF RI DEPARTMENT OF ADMINSTRATION", "STATE OF RHODE ISLAND & PROV PLANTATIONS")}.items():
     SHOW[spellings[0]] = show
     SAME.update({x: spellings[0] for x in spellings[1:]})
