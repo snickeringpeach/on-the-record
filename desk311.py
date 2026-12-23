@@ -55,7 +55,51 @@ STYLE = """<style>
 .dk-note{font:500 13px/19px var(--sans);color:var(--record);margin:8px 0 0}
 .dk details summary{font:600 14px/20px var(--sans)}
 .cmark{background:#fff1b8}
+.dq{border:2px solid var(--record);background:var(--raised);padding:16px 16px 6px;margin:0 0 26px}
+.dq span[lang=es]{display:block;font-weight:400}.dq li span[lang=es],.dq p span[lang=es]{display:inline}
+.dq h2{font:600 26px/31px var(--serif);margin:0 0 14px;padding:0;border:0}.dq h2 span{font-size:19px;line-height:25px;margin-top:4px}.dq h2:focus,.dq h3:focus{outline:none}
+.dq h3{font:700 21px/27px var(--sans);color:var(--record);margin:0 0 8px}.dq h3 span{font-size:16px;line-height:22px}
+.dq button,.dq .call{display:block;width:100%;box-sizing:border-box;font:700 20px/25px var(--sans);padding:12px 14px;margin:0 0 10px;border:2px solid var(--ink);border-radius:2px;background:var(--raised);color:var(--ink);cursor:pointer;text-align:center;text-decoration:none}
+.dq button span,.dq .call span{font-size:15px;line-height:20px}.dq .call,.dq #dq-yes{background:var(--record);border-color:var(--record);color:#fff}.dq .call.b{background:var(--raised);color:var(--record);font-size:17px;line-height:22px}
+.dq button:focus-visible,.dq a:focus-visible{outline:3px solid var(--harbor);outline-offset:2px}
+.dq .two{display:flex;gap:10px}.dq p,.dq ul{font:400 16px/23px var(--sans);margin:0 0 10px}.dq ul{padding-left:20px}.dq [hidden]{display:none!important}.dq .dk-emerg{font:600 15px/22px var(--sans);margin:0 0 10px}
 </style>"""
+
+# Before any box (Dec 23 2026): the same question for everyone, before a word is read. pvd311's build311/page/first.py has the same words and numbers. The word check stays as the second net.
+# Without script the question, 911, 988 and the gas and power lines are all still here, and only the three answers are not.
+E = lambda en, es: f'{en}<span lang="es">{es}</span>'
+ASK = ('<section class="dq" id="dq" aria-labelledby="dq-q">'
+    f'<h2 id="dq-q" tabindex="-1">{E("Is anyone hurt or in danger right now?", "¿Hay alguien herido o en peligro ahora mismo?")}</h2>'
+    f'<div id="dq-ask" hidden><button type="button" id="dq-yes">{E("Yes", "Sí")}</button><button type="button" id="dq-no">{E("No", "No")}</button><button type="button" id="dq-unsure">{E("Not sure", "No sé")}</button></div>'
+    f'<div id="dq-calls"><h3 id="dq-now" tabindex="-1">{E("If so, or if you are not sure, call 911 now", "Si es así, o si no está seguro, llame al 911 ahora")}</h3>'
+    f'<div id="dq-like" hidden><h3 id="dq-like-h" tabindex="-1">{E("If it is like one of these, call 911", "Si es algo así, llame al 911")}</h3><ul>'
+    + "".join(f'<li><b>{a}</b> <span lang="es">/ {b}</span></li>' for a, b in (("A smell of gas", "Olor a gas"), ("An alarm sounding", "Una alarma que suena"), ("A wire down", "Un cable caído"), ("Someone who may hurt themselves", "Alguien que puede hacerse daño"), ("A child alone", "Un niño solo")))
+    + '</ul></div>'
+    '<p><b>Tell 911, not us. Nobody here can send help.</b> <span lang="es">Dígaselo al 911, no a nosotros. Aquí nadie puede enviar ayuda.</span></p>'
+    f'<a class="call" href="tel:911">{E("Call 911", "Llamar al 911")}</a><div class="two"><a class="call b" href="tel:988">{E("Call 988", "Llamar al 988")}</a><a class="call b" href="sms:988">{E("Text 988", "Texto al 988")}</a></div>'
+    '<p>988 is for a crisis, any hour. <span lang="es">El 988 es para una crisis, a toda hora: oprima el 2, o envíe AYUDA por texto.</span></p>'
+    '<p>After 911, Rhode Island Energy <span lang="es">/ Después del 911</span>: gas, <a href="tel:+18006401595">1-800-640-1595</a>; a wire down <span lang="es">/ un cable caído</span>, <a href="tel:+18557431101">1-855-743-1101</a>.</p>'
+    f'<button type="button" id="dq-safe" hidden>{E("Everyone is safe now", "Todos están a salvo")}</button><button type="button" id="dq-none" hidden>{E("No, nothing like these", "No, nada de eso")}</button></div>'
+    '<p class="dk-emerg">For an emergency, call <a href="tel:911">911</a>. In crisis? <a href="tel:988">Call</a> or <a href="sms:988">text 988</a>.</p></section>')
+ASK_SCRIPT = r"""<script>
+(function(){
+ "use strict";
+ var $=function(id){return document.getElementById(id)}, shut=document.createElement("style");
+ shut.textContent="#dk-gated{display:none}";
+ // state: "ask", "yes", "unsure", or null once it is answered. Nothing is remembered: every load asks again. After a yes only "Everyone is safe now" goes on.
+ function set(s,focus){
+  $("dq-q").hidden=$("dq-ask").hidden=s!=="ask";if(s==="yes"||s==="unsure")$("dq-q").hidden=false;
+  $("dq-calls").hidden=s!=="yes"&&s!=="unsure";$("dq-now").hidden=$("dq-safe").hidden=s!=="yes";$("dq-like").hidden=$("dq-none").hidden=s!=="unsure";
+  if(s==="yes")$("dq-now").firstChild.nodeValue="Call 911 now",$("dq-now").lastChild.textContent="Llame al 911 ahora";
+  if(s){if(!shut.parentNode)document.head.appendChild(shut)}else if(shut.parentNode)shut.parentNode.removeChild(shut);
+  if(focus){var g=$("dk-what"),t=s==="ask"?$("dq-q"):s==="yes"?$("dq-now"):s==="unsure"?$("dq-like-h"):g&&g.offsetParent?$("dk-top"):$("dk-noform");if(t)t.focus({preventScroll:!!s});if(!s&&t)t.scrollIntoView({block:"center"})}
+ }
+ set("ask");
+ [["yes","yes"],["no",null],["unsure","unsure"],["safe",null],["none",null]].forEach(function(x){$("dq-"+x[0]).addEventListener("click",function(){set(x[1],true)})});
+ addEventListener("DOMContentLoaded",function(){if(!location.hash&&document.activeElement===document.body)$("dq-q").focus({preventScroll:true})});
+ addEventListener("pageshow",function(e){if(e.persisted)set("ask",true)});
+})();
+</script>"""
 
 SCRIPT = r"""<script>
 (function(){
@@ -200,7 +244,7 @@ SCRIPT = r"""<script>
     mailbox();
    },function(){b.textContent="Use where I am";$("dk-locfail").style.display=""},{enableHighAccuracy:true,timeout:15000});
   });
-  $("dk-form").style.display="";draw();
+  $("dk-form").style.display="";$("dk-noform").style.display="none";draw();
  }
  if(window.DESK_DATA)start(window.DESK_DATA);
  else fetch("data/desk.json").then(function(r){return r.json()}).then(start);
@@ -217,7 +261,7 @@ def render(page, e, SITE, DATELINE, preview=False):
     C = (lambda s: f'<span class="cmark">{s}</span>') if preview else (lambda s: s)
     ch = d["channel"]; wp = d["web_place"]
     em, phn, web = ch["Email"], ch["Phone"], ch["Web"]
-    b = [STYLE, '<main class="dk"><div class="dateline">PROVIDENCE · DEC. 8, 2026</div>',
+    b = [STYLE, '<main class="dk">', ASK, ASK_SCRIPT, '<div class="dateline">PROVIDENCE · DEC. 8, 2026</div>',
          f'<h1>{C("Write to Providence&#8217;s 311 in a Sentence")}</h1>',
          '<p class="deck">Say what&#8217;s wrong the way you&#8217;d tell a neighbor. This page shows which City team handles reports like yours and what became of them, '
          'lets you offer to fix it, and writes the email to PVD311 for you to send, or opens the City&#8217;s own form with the case type already chosen.</p>',
@@ -226,10 +270,11 @@ def render(page, e, SITE, DATELINE, preview=False):
          # 1-800-640-1595 or 911 for gas (rienergy.com/Contact-Us, riema.ri.gov/resources/power-outage-maps, read Dec 21 2026)
          '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Dec. 21, 2026: For a smell of gas, this page repeated the phone number in the City&#8217;s description of that case type, '
          '(855) 743-1102. Rhode Island Energy <a href="https://riema.ri.gov/resources/power-outage-maps">lists that number for power outages</a>. For gas, leave, then call 911 or 1-800-640-1595.</p>',
-         '<p class="dk-emerg">For an emergency, call <a href="tel:911">911</a>. In crisis? <a href="tel:988">Call</a> or <a href="sms:988">text 988</a>.</p>',
          '<noscript><p>This page needs JavaScript. You can still write to PVD311 at '
          f'<a href="mailto:{TO}">{TO}</a> or call 3-1-1.</p></noscript>',
-         '<div id="dk-form" style="display:none">',
+         '<div id="dk-gated">',
+         f'<p id="dk-noform" tabindex="-1">The form is opening. If it doesn&#8217;t, write to PVD311 at <a href="mailto:{TO}">{TO}</a> or call 3-1-1.</p>',
+         '<div id="dk-form" style="display:none"><h2 id="dk-top" tabindex="-1" style="outline:none">Write it here</h2>',
          '<label class="f" for="dk-what">What&#8217;s wrong?</label>',
          '<textarea id="dk-what" maxlength="2000" placeholder="Example: a pole broke off and a piece of metal is sticking out of the road."></textarea>',
          '<p class="hint">The match works in English.</p>',
@@ -263,7 +308,7 @@ def render(page, e, SITE, DATELINE, preview=False):
          + C('No account needed. You give the place on its map or by address and type a code from an image. It takes no photo, and what you wrote here doesn&#8217;t carry over.') + '</p>',
          '<p class="dk-note" id="dk-long" style="display:none">This is long for an email opened from a page. If it comes out cut off, use Copy the text and paste it into an email.</p>',
          '<div class="dk-mail" id="dk-mail"></div></div>',
-         '</div>']
+         '</div></div>']
 
     b.append('<h2>Why email</h2>')
     b.append(f'<p>The City lists <a href="mailto:{TO}">{TO}</a> on its <a href="{HOME}">homepage</a> for anyone having trouble with the PVD311 site. '
@@ -280,6 +325,7 @@ def render(page, e, SITE, DATELINE, preview=False):
     b.append('<p class="cite">Source: Providence 311 User Guide, version 2.2 (Oct. 5, 2026), &#8220;Case Processes and Workflow&#8221; and &#8220;Updates 2025-2026&#8221;; released by the City of Providence on Nov. 13, 2026.</p>')
 
     b.append(f'<h2>{C("What this page does and doesn&#8217;t do")}</h2><ul class="open">'
+             '<li>It asks everyone the same question first, before it reads anything: is anyone hurt or in danger. Your answer isn&#8217;t kept or sent.</li>'
              '<li>Before the match, the page reads your words for signs of an emergency (fire, gas, a downed wire, someone hurt) and shows 911 first. It is a word list, with no AI model, and it misses things. If you think it is an emergency, call 911.</li>'
              '<li>It doesn&#8217;t file anything. You send the email, from your own account, or file on the City&#8217;s form yourself, and the City decides what to do with it.</li>'
              '<li>Nothing you type leaves this page except in that email; the link to the City&#8217;s form carries only the case type. The site counts visits to its pages; it doesn&#8217;t read or keep what you type here.</li>'
