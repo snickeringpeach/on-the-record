@@ -33,6 +33,8 @@ Polar bear and manatees, Dec 23 2026 (branch bears-fix, after an audit of the li
 ../manatee-atlas with a dated correction each, and this index corrected with them. The manatee copy is now manatee-atlas's out/public.html.
 Wildfire, Dec 23 2026, second time (branch wf-doubles, on wf-audit): fires counted twice taken out of the counts on all three pages, one dated notice each. The
 map page from ../wildfire-atlas branch wf-doubles; the counts from ../plan/cold65/doubles-page/COUNT.json. The frozen test files are as they were.
+Dec 24 2026 (branch phone-fix): polar-bear and right-whale have one phone line at the end of their <style> (12px text, 40px buttons), here and not in the
+atlas repos: put it back after re-copying one. Share tags are written on the copies in site/ by share(), below.
 This module writes the index at /replays/."""
 PAGES = [
     ("right-whale", "Right whale replay, 2010\u20132026",
@@ -46,6 +48,26 @@ PAGES = [
     ("wildfire", "Wildfire map test",
      "California: the federal burn-probability map, what has burned since it was made, and what the high-rated land holds. With tests of how fires spread from one satellite look to the next, on 782 fires in the lower 48, 140 in Alaska and 1,415 in Canada, and the day's weather; the lower-48 levels were corrected on Dec. 10, 2026, and the page again on Dec. 23, 2026."),
 ]
+
+
+# the index on a phone (Dec 24 2026): the status table keeps readable columns and scrolls sideways, as it already says
+PHONE = "@media (max-width:560px){.st{font-size:12px}.tablewrap.scrolls td:nth-child(n+2){min-width:210px}}"
+
+
+def share(out):
+    """Dec 24 2026: what a shared link to a replay shows - the page's own title, this index's sentence about it, the site's icon. Written on
+    the copies in site/, only where a page has none. Wildfire is left to its own source."""
+    import html
+    for slug, _, text in PAGES:
+        if slug == "wildfire": continue
+        for f in (out / slug / "index.html", out / slug / "viewer" / "index.html"):
+            if not f.exists(): continue
+            t = f.read_text(); e = lambda s: html.escape(html.unescape(s), quote=True)
+            if "og:title" in t: continue
+            title = t.split("<title>", 1)[1].split("</title>", 1)[0]; url = f"https://providenceontherecord.org/replays/{f.parent.relative_to(out).as_posix()}/"
+            tags = (f'<meta name="description" content="{e(text)}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(text)}">'
+                    f'<meta property="og:url" content="{url}"><meta property="og:image" content="https://providenceontherecord.org/icon-512.png"><meta name="twitter:card" content="summary">')
+            assert t.count("</title>") >= 1; f.write_text(t.replace("</title>", "</title>" + tags, 1))
 
 
 def right_whale_guard(root):
@@ -93,10 +115,11 @@ def render(page, e, SITE, DATELINE):
     out = SITE / "replays"; out.mkdir(parents=True, exist_ok=True)
     index = page("Replays \u2014 Providence, on the record",
         "A replay is the first rung: public records played forward on a map, then a fair test, a forecast with a score, the holes in hours, and sensor experiments run on the replay.",
-        "../", (here / "method.body.html").read_text(), "replays/")
+        "../", (here / "method.body.html").read_text().replace("</style>", PHONE + "</style>", 1), "replays/")
     late = index.replace('rel="stylesheet" media="print" onload=', 'rel="stylesheet" media=print onload=', 1)      # build.py's HEAD is late already; same bytes as served
     assert late.count("media=print") == 1, "replays: the font line is not as expected"      # Dec 23 2026: the text shows before Google Fonts answers
     (out / "index.html").write_text(late)
+    share(out)
     f = out / "wildfire" / "forecast"; f.mkdir(parents=True, exist_ok=True)
     (f / "index.html").write_text(page("Wildfire: from replay to forecast \u2014 Providence, on the record",
         "A fair test of the federal wildfire map, a forecast of the next few hours with its score, and the hours a fire goes unseen.",
