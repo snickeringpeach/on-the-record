@@ -4,13 +4,21 @@ projects. Static build: site/index.html (home) and site/off-the-roll/ (Off the R
 rendered from ../untaxed/data. Design: the approved paper-and-ink system
 (Source Serif 4 / Public Sans / Roboto Mono; record red only where it means something).
 """
-import json, csv, html, shutil, pathlib, datetime, re
+import json, csv, html, shutil, pathlib, datetime, re, os
 import offroll   # Off the Roll and Coming up: the Dec 23 2026 corrections and the checks that keep them
 import moa   # Brown's own agreement; moa.load() stops the build if ../untaxed/data/college-schedule.json disagrees with it
 HERE = pathlib.Path(__file__).parent
 SITE = HERE / "site"
 U = HERE.parent / "untaxed" / "data"
 DATELINE = "PROVIDENCE · UPDATED OCT. 1, 2026"
+# branch site-five (Dec 24 2026). One variable sets the page colour everywhere, the folded sections included: the cream of the approved
+# paper-and-ink look, or white ("#ffffff"). PAPER=#ffffff python3 build.py for a look; change the default here to keep it.
+PAPER = os.environ.get("PAPER", "#f7f5f0")
+# SITE_FIVE_PREVIEW=1 python3 build.py: a look at home with Claude's wording marked, and with the [LIAM: ...] blanks still open. Without it the
+# build stops while a blank is open, so ./deploy cannot publish one.
+PREVIEW5 = bool(os.environ.get("SITE_FIVE_PREVIEW"))
+# The "How this is made" passage on About, and the line on the home page that leads to it. False leaves both off.
+HOW_MADE = True
 
 def money(x, d=1):
     x = float(x)
@@ -108,6 +116,7 @@ FOOT = """<footer>Every figure on this site comes from a public record, named wh
 Nothing here is opinion. Where a number is a model rather than a record, it is labeled <span class="tag model">MODEL</span>.</footer></div>
 <script>function sw(){for(const t of document.querySelectorAll(".tablewrap"))t.classList.toggle("scrolls",t.scrollWidth>t.clientWidth+1)}sw();addEventListener("resize",sw)</script></body></html>"""
 
+assert CSS.count("--paper:#f7f5f0") == 1; CSS = CSS.replace("--paper:#f7f5f0", "--paper:" + PAPER)
 def page(title, desc, root, body, path=""):
     return HEAD.format(title=e(title), desc=e(desc), root=root, path=path) + body + FOOT
 
@@ -144,8 +153,8 @@ b = []
 b.append(f'<main><div class="dateline">{offroll.DATELINE}</div>')
 OCT1 = ('<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Oct. 1, 2026: An earlier version of this page got six institutions&#8217; payments wrong. It gave Brown&#8217;s fiscal 2025 payment as $7 million, the first-year figure reported in 2023; Brown reports paying $11.1 million. It listed RISD and Johnson &amp; Wales at $625,000 and Providence College at $725,000; the 2023 agreement&#8217;s schedule for fiscal 2025 sets them at $612,000, $612,000 and $739,500. It said no payment from Care New England had been found; Care New England paid $350,000 in 2024. And it gave Providence Place&#8217;s payment as about $500,000 a year; it is about $1 million. (The mall&#8217;s figure is replaced by the note of Dec. 23, 2026.)</p>')
 import corrections_fold
-b.append(offroll.update())
-b.append(corrections_fold.fold(offroll.latest(S, groups), [offroll.correction_sort(S, groups), offroll.CORRECTION, OCT1]))
+# branch site-five (Dec 24 2026): the headline first; the update and one dated correction line under the byline; every notice open at the foot
+CORR_LINE, CORR_FOOT = corrections_fold.foot(offroll.latest(S, groups), [offroll.correction_sort(S, groups), offroll.CORRECTION, OCT1])
 TS, TS25 = S["agreements"]["2026"], S["agreements"]["2025"]
 bn = lambda x: f"${x/1e9:.2f}B"
 arrow = lambda a, c: f"{a:,} &#8594; {c:,}"
@@ -153,6 +162,8 @@ b.append(f'<h1>${T26["exempt"]/1e9:.1f} Billion of Providence&#8217;s ${T26["ass
 b.append(f'<p class="deck">Colleges, hospitals, government, churches, a shopping mall and {TS["owners"]} owners under tax agreements pay the City less than the full rate. The City billed {money(T26["taxes"],1)} in all on the 2026 roll, against {money(T["taxes"],1)} on the 2025 roll.</p>')
 b.append(offroll.YEAR)
 b.append('<p class="byline">By <a href="https://liamfreaney.com/" rel="author">Liam Freaney</a> · Off the Roll · from the City&#8217;s 2026 and 2025 tax rolls</p>')
+b.append(offroll.update())
+b.append(CORR_LINE)
 b.append('<div class="big">'
          f'<div><b>{T26["exempt"]/T26["assessed"]:.0%}</b><span>of assessed value exempt, the same as on the 2025 roll</span></div>'
          f'<div><b>{money(R26["fully exempt"]["exempt"],1)}</b><span>fully exempt, {R26["fully exempt"]["parcels"]:,} parcels; {money(R["fully exempt"]["exempt"],1)} on the 2025 roll</span></div>'
@@ -293,7 +304,7 @@ b.append('<h2>Data</h2><p>The 2026 roll, with 2025 beside it: '
          '<a href="data/tsa-report-fy2025.json">tsa-report-fy2025.json</a> · <a href="data/college-schedule.json">college-schedule.json</a>. '
          'In exempt-groups.json and the churches row of incidence.json, owners are sorted the first way, by words in their names. A note in each gives the corrected figures. '
          f'Every organization on the 2025 roll, with its exempt, agreement and taxed property and what it pays: <a href="data/institutions_pvd_2025.csv">institutions_pvd_2025.csv</a> ({e(PV.name)}), '
-         '<a href="data/dictionary.json">dictionary.json</a>. Free to use with credit to Providence, on the record (CC BY 4.0). The 2025 files are archived with a DOI: <a href="https://doi.org/10.6084/m9.figshare.35270620">doi:10.6084/m9.figshare.35270620</a>.</p></main>')
+         '<a href="data/dictionary.json">dictionary.json</a>. Free to use with credit to Providence, on the record (CC BY 4.0). The 2025 files are archived with a DOI: <a href="https://doi.org/10.6084/m9.figshare.35270620">doi:10.6084/m9.figshare.35270620</a>.</p>' + CORR_FOOT + '</main>')
 
 # The sections folded in from sibling projects, below: slug, old address, source folder if not the slug, body attributes.
 FOLDS = [("downtown-ledger", "https://downtownledger.com"),
@@ -399,9 +410,8 @@ BZ = {"n": _bk["meta"]["n"], "y0": _bk["meta"]["first"][:4],
       "pvd": _bk["cols"]["town"].count(_bk["dict"]["town"].index("Providence"))}
 
 # ---------------------------------------------------------------- home
-h = ['<main><div class="dateline">PROVIDENCE</div><h1>Providence, on the record</h1>'
-     '<p class="deck">Reporting and public records on the City of Providence: what it owns, what it taxes, what it builds and who pays.</p>'
-     '<div class="feed">']
+# branch site-five (Dec 24 2026): the page itself is written by home.py, further down, once every page it points to is built. This list still
+# holds every headline and deck; home.py's LEADS says which of them lead.
 items = [("off-the-roll/", "OFF THE ROLL", f'${T26["exempt"]/1e9:.1f} billion of Providence&#8217;s ${T26["assessed"]/1e9:.0f} billion in property is exempt from full taxation',
           f"Colleges, hospitals, government, a mall and {TS['owners']} owners under tax agreements, set against what they pay the City."),
          ("housing/", "HOUSING · NEW", f'Providence permitted {HZ["doh"]:,} new homes in 2025, or {HZ["census"]:,}, depending on which government count you read',
@@ -431,14 +441,12 @@ items = [("off-the-roll/", "OFF THE ROLL", f'${T26["exempt"]/1e9:.1f} billion of
          ("bike-crashes/", "BIKE CRASHES · NEW", f'Police reported {BZ["n"]:,} crashes involving a bicycle in Rhode Island from {BZ["y0"]} to {BZ["last"]}; {BZ["pvd"]:,} were in Providence',
           f"Every one RIDOT produced in records request 26-373, counted, and all but {_bk['meta']['no_coordinate']} mapped, with where they cluster and what the file leaves out."),
          ("coming-up/", "COMING UP", "What is scheduled, with a source for every date", "Hearings, deadlines, elections and agreements that run out, in Providence and at the State House."),
+         ("replays/", "REPLAYS", "Replays: wildfires and threatened animals, replayed from public records", ""),
          ("https://providenceontherecord.substack.com", "REPORTING", "The stories", "Reporting built on the documents, on Substack.")]
-for href, kicker, title, deck in items:
-    h.append(f'<article><div class="kicker">{kicker}</div><h3><a href="{href}">{title}</a></h3><p>{deck}</p></article>')
-h.append('</div></main>')
-(SITE / "index.html").write_text(page("Providence, on the record — Liam Freaney",
-    "Reporting and public records on the City of Providence, by Liam Freaney.", "", "".join(h)))
-(SITE / "style.css").write_text(CSS)
-shutil.copy(HERE / "fold.css", SITE / "fold.css")
+import home
+(SITE / "style.css").write_text(CSS + home.CSS + (".cmark{background:#fff1b8}" if PREVIEW5 else ""))
+_fc = (HERE / "fold.css").read_text(); assert _fc.count("--potr-paper:#f7f5f0") == 1
+(SITE / "fold.css").write_text(_fc.replace("--potr-paper:#f7f5f0", "--potr-paper:" + PAPER))
 
 # ---------------------------------------------------------------- folded sections
 # Downtown Ledger and Inside the Line are built in their own folders (../downtown-ledger,
@@ -551,10 +559,33 @@ c.append('</main>')
 offroll.check_site(SITE)
 
 # ---------------------------------------------------------------- about, sitemap, robots
+# How this is made (branch site-five, Dec 24 2026, from the design audit). Only what the pages and this repository show. The [LIAM: ...] blanks are
+# his to fill or cut: what he checks, what he does by hand, who outside has read the work, where to write. Sentences in his voice were drafted by
+# Claude and are marked on a preview build. The commit counts are read from this repository when the page is built.
+import subprocess
+def _count(*a): return int(subprocess.run(["git", "-C", str(HERE.resolve()), "rev-list", "--count", *a, "HEAD", "--", ".", ":!site"], capture_output=True, text=True, check=True).stdout)
+_all, _cl = _count(), _count("--grep=Co-Authored-By: Claude")
+assert 0 < _cl <= _all
+_rw = (HERE / "static/replays/right-whale/index.html").read_text(); _mb = (HERE / "replays_pages/method.body.html").read_text()
+assert "Claude wrote most of the code and we split the mathematics" in _rw and "the tests were registered and run by Claude sessions" in _mb
+_C = (lambda s: f'<span class="cmark" title="Claude&#8217;s wording, not yet Liam&#8217;s">{s}</span>') if PREVIEW5 else (lambda s: s)
+HOW = ('<h2 id="how">How this is made</h2>'
+       '<p>' + _C('I build this site with Claude, an AI system made by Anthropic.') + ' [LIAM: in your own words, how you pick the questions. One or two sentences.]</p>'
+       '<p>' + _C('What the pages and their code show:') + '</p><ul>'
+       '<li>' + _C(f'Programs build the pages from the records. Of the {_all:,} saved changes to those programs, {_cl:,} name Claude as co-author (counted {datetime.date.today():%b}. {datetime.date.today().day}, {datetime.date.today().year}).') + '</li>'
+       '<li>' + _C('A records request is named by its number on the page that uses it.') + '</li>'
+       '<li>' + _C('Checks in the programs stop a page from being built when a figure disagrees with its source file, and stop it from going up if it would lose a correction.') + '</li>'
+       '<li>' + _C('On <a href="../replays/">Replays</a>, Claude sessions registered and ran the tests. On the <a href="../replays/right-whale/">right whale page</a>, Claude wrote most of the code, and Claude and I split the mathematics.') + '</li>'
+       '<li>' + _C('A number that comes from a model, not from a record, is labeled <span class="tag model">MODEL</span>.') + '</li></ul>'
+       '<p>[LIAM: what you check before a page goes up, and what you check it against.]</p>'
+       '<p>[LIAM: what you do by hand. For example: filing the requests, the calls and emails, reading the documents.]</p>'
+       '<p>[LIAM: people outside who have reviewed any of this, by name. Or: No one outside has reviewed it yet.]</p>'
+       '<p>' + _C('If something here is wrong, write to') + ' [LIAM: the address].</p>') if HOW_MADE else ''
 ab = ['<main><div class="dateline">ABOUT</div><h1>About this site</h1>',
       '<p class="deck">Providence, on the record publishes reporting and public records on the City of Providence, by <a href="https://liamfreaney.com/" rel="author">Liam Freaney</a>.</p>',
       '<p><img src="../liam-freaney.jpg" width="160" height="160" alt="Liam Freaney, Providence" style="border-radius:50%"></p>',
       '<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://providenceontherecord.org/about/","dateModified":"2026-12-22","mainEntity":{"@type":"Person","name":"Liam Freaney","alternateName":"Liam Patrick Freaney","url":"https://liamfreaney.com/","image":"https://providenceontherecord.org/liam-freaney.jpg","sameAs":["https://liamfreaney.com/","https://www.youtube.com/@liamfreaney","https://www.linkedin.com/in/lfreaney/","https://pvdeye.org/author/liam-freaney/","https://liamfreaney.substack.com/","https://quackerygazette.com/","https://bsky.app/profile/liamfreaney.com","https://adplist.org/mentors/liam-freaney-mxnzocd9","https://scholar.google.com/citations?user=b8I1lHUAAAAJ","https://www.researchgate.net/profile/Liam-Freaney","https://www.instagram.com/limapapafoxtrot/"]}}</script>',
+      HOW,
       '<h2>Liam Freaney elsewhere</h2><ul><li><a href="https://liamfreaney.com/">liamfreaney.com</a></li><li><a href="https://www.youtube.com/@liamfreaney">Walkthroughs of these sections, on YouTube</a></li><li><a href="https://www.bostonglobe.com/2026/04/27/metro/superman-building-proposed-plan-providence-ri-commentary/">Boston Globe commentary: the Superman Building plan (April 27, 2026)</a></li><li><a href="https://www.bostonglobe.com/2026/05/13/metro/commentary-ri-providence-rent-stabilization-fight/">Boston Globe commentary: the rent stabilization fight (May 13, 2026)</a></li><li><a href="https://www.bostonglobe.com/2026/06/12/metro/commentary-ri-housing-rent-stabilization/">Boston Globe commentary: housing and rent stabilization (June 12, 2026)</a></li><li><a href="https://www.bostonglobe.com/2026/07/17/metro/commentary-ri-providence-housing-bond/">Boston Globe commentary: the housing bond (July 17, 2026)</a></li><li><a href="https://www.bostonglobe.com/2026/08/20/metro/commentary-providence-ri-rent-control-primary/">Boston Globe commentary: rent control and the primary (August 20, 2026)</a></li><li><a href="https://ecori.org/when-small-problems-are-fixed-people-can-focus-on-the-bigger-issues/">ecoRI News: When Small Problems Are Fixed, People Can Focus on the Bigger Issues</a></li><li><a href="https://ecori.org/most-people-think-a-311-is-a-number-where-you-complain/">ecoRI News: Most People Think a 311 Is a Number Where You Complain</a></li><li><a href="https://ecori.org/the-fox-point-hurricane-barrier-wont-last-forever/">ecoRI News: The Fox Point Hurricane Barrier Won&#8217;t Last Forever</a></li><li><a href="https://ecori.org/waterfires-published-environmental-statement-doesnt-mention-the-river/">ecoRI News: WaterFire&#8217;s Published Environmental Statement Doesn&#8217;t Mention the River</a></li><li><a href="https://pvdeye.org/author/liam-freaney/">The Providence Eye</a></li><li><a href="https://btown.buzzsprout.com/163601/episodes/20042720-who-bears-the-cost-brown-s-expansion-on-brook-street">Bartholomewtown podcast: Who Bears the Cost? Brown&#8217;s Expansion on Brook Street (October 30, 2026)</a></li><li><a href="https://quackerygazette.com/">The Quackery Gazette</a></li><li><a href="https://www.linkedin.com/in/lfreaney/">LinkedIn</a></li><li><a href="https://adplist.org/mentors/liam-freaney-mxnzocd9">ADPList: free mentoring sessions</a></li><li><a href="https://scholar.google.com/citations?user=b8I1lHUAAAAJ">Google Scholar</a></li><li><a href="https://www.researchgate.net/profile/Liam-Freaney">ResearchGate</a></li><li><a href="https://www.instagram.com/limapapafoxtrot/">Instagram</a></li></ul>',
       '<h2>Sections</h2><ul>',
       '<li><a href="../off-the-roll/">Off the Roll</a>: property that comes off the tax roll, and what its owners pay instead.</li>',
@@ -575,11 +606,16 @@ ab = ['<main><div class="dateline">ABOUT</div><h1>About this site</h1>',
       '<li><a href="../coming-up/">Coming up</a>: what is scheduled, with a source for every date.</li>',
       '<li><a href="https://providenceontherecord.substack.com">Reporting</a>: the stories, on Substack.</li></ul>',
       '<h2>Method</h2><p>Every figure on this site comes from a public record, named where it is used. Where a number is a model rather than a record, it is labeled <span class="tag model">MODEL</span>. Most sections publish their data beside them; the others name their sources.</p>',
-      '<h2>Corrections</h2><p>Corrections go at the top of the page they correct, dated, saying what was wrong and what is right.</p>',
+      '<h2>Corrections</h2><p>Every correction is dated and kept in full on the page it corrects, saying what was wrong and what is right. A dated line near the top of the page says what was corrected.</p>',
       '<p>Downtownledger.com and insidetheline.org now lead here.</p></main>']
 (SITE / "about").mkdir(exist_ok=True)
 (SITE / "about/index.html").write_text(page("About Liam Freaney — Providence, on the record",
     "What Providence, on the record is, how it works, and how it corrects itself.", "../", "".join(ab), "about/"))
+# ---------------------------------------------------------------- home (home.py; after every page it points to)
+_home = home.render(items, SITE, {"HZ": HZ, "RZ": RZ, "FZ": FZ, "VZ": VZ}, preview=PREVIEW5)
+if not HOW_MADE: _home = re.sub(r' Built with Claude, an AI system made by Anthropic\. <a href="about/#how">How this is made</a>\.', '', _home)
+(SITE / "index.html").write_text(page("Providence, on the record — Liam Freaney",
+    "Reporting and public records on the City of Providence, by Liam Freaney.", "", _home))
 today = datetime.date.today().isoformat()
 urls = sorted("https://providenceontherecord.org/" + str(f.parent.relative_to(SITE)).replace(".", "").strip("/") + ("/" if f.parent != SITE else "")
               for f in SITE.rglob("index.html"))
@@ -654,3 +690,8 @@ import photo_gps
 photo_gps.strip(SITE)      # Dec 22 2026: no GPS position in any published photo
 fold_guard.warn_changed(HERE.resolve(), _watched)
 print(f"dataset markup on {_n} pages")
+# branch site-five: a blank left for Liam must not go out. ./deploy builds without SITE_FIVE_PREVIEW, so it stops here while one is open.
+_blank = sorted(str(f.relative_to(SITE)) for f in SITE.rglob("*.html") if "[LIAM" in f.read_text(errors="replace"))
+if _blank:
+    print(f"blanks for Liam still open on {len(_blank)} page(s): " + ", ".join(_blank))
+    if not PREVIEW5: raise SystemExit("build stopped: fill or cut each [LIAM: ...] first (About: HOW in build.py; Replays: replays_pages/build_frags.py, then copy out/pub/method.body.html over replays_pages/method.body.html). SITE_FIVE_PREVIEW=1 for a look.")
