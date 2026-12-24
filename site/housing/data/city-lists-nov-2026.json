@@ -1,0 +1,242 @@
+{
+ "years": {
+  "2023": {
+   "permits": 754,
+   "certificates": 618,
+   "corrected": 620,
+   "new": 470,
+   "converted": 148
+  },
+  "2024": {
+   "permits": 631,
+   "certificates": 475,
+   "corrected": 589,
+   "new": 445,
+   "converted": 30
+  },
+  "2025": {
+   "permits": 781,
+   "certificates": 699,
+   "corrected": 714,
+   "new": 456,
+   "converted": 243
+  },
+  "2026": {
+   "permits": 657,
+   "certificates": 738,
+   "corrected": 746,
+   "new": 582,
+   "converted": 156
+  }
+ },
+ "permits_jan_sep_2026": 653,
+ "last_certificate": "2026-10-01",
+ "size_2025": {
+  "list_permits": {
+   "one": 91,
+   "two": 246,
+   "three_four": 42,
+   "five_plus": 402
+  },
+  "state_permits": {
+   "one": 90,
+   "two": 248,
+   "three_four": 38,
+   "five_plus": 402
+  },
+  "list_certificates": {
+   "one": 55,
+   "two": 176,
+   "three_four": 29,
+   "five_plus": 439
+  },
+  "state_certificates": {
+   "one": 60,
+   "two": 168,
+   "three_four": 29,
+   "five_plus": 470
+  },
+  "list_permits_rows_5plus": 19
+ },
+ "buildings_5plus_2025": 19,
+ "full_only": {
+  "2022": 88,
+  "2023": 578,
+  "2024": 571,
+  "2025": 655,
+  "2026": 686
+ },
+ "temporary_only_2026": 102,
+ "missing": {
+  "rows": 38,
+  "homes_by_year": {
+   "2023": 2,
+   "2024": 36,
+   "2025": 10,
+   "2026": 8
+  },
+  "dormitory_suites_2023_not_counted": 207
+ },
+ "fy": {
+  "2023": [
+   628,
+   628,
+   441,
+   439
+  ],
+  "2024": [
+   382,
+   376,
+   685,
+   678
+  ],
+  "2025": [
+   528,
+   519,
+   866,
+   857
+  ],
+  "2026": [
+   997,
+   988,
+   765,
+   726
+  ]
+ },
+ "large": [
+  {
+   "address": "220 Blackstone St",
+   "homes": 178,
+   "certificate": "2026-06-03",
+   "certificate_type": "full",
+   "kind": "new",
+   "tax_2026_roll": "full rate",
+   "building_value_2026": "25338200"
+  },
+  {
+   "address": "65 George M. Cohan Blvd (Tandem)",
+   "homes": 61,
+   "certificate": "2026-06-10",
+   "certificate_type": "State permit",
+   "kind": "new",
+   "tax_2026_roll": "full rate",
+   "building_value_2026": "6938600"
+  },
+  {
+   "address": "161 Gano St",
+   "homes": 35,
+   "certificate": "2026-05-08",
+   "certificate_type": "full",
+   "kind": "new",
+   "tax_2026_roll": "tax stabilization agreement",
+   "building_value_2026": "2303900"
+  },
+  {
+   "address": "157 Gano St",
+   "homes": 35,
+   "certificate": "2026-10-01",
+   "certificate_type": "temporary",
+   "kind": "new",
+   "tax_2026_roll": "tax stabilization agreement",
+   "building_value_2026": "0"
+  },
+  {
+   "address": "265 Manton Ave",
+   "homes": 26,
+   "certificate": "2026-06-15",
+   "certificate_type": "full",
+   "kind": "conversion",
+   "tax_2026_roll": "tax stabilization agreement",
+   "building_value_2026": "1521900"
+  },
+  {
+   "address": "136-144 Westminster St",
+   "homes": 24,
+   "certificate": "2026-06-22",
+   "certificate_type": "full",
+   "kind": "conversion",
+   "tax_2026_roll": "tax stabilization agreement",
+   "building_value_2026": "1290800"
+  },
+  {
+   "address": "24 Eighth St",
+   "homes": 23,
+   "certificate": "2026-01-28",
+   "certificate_type": "temporary",
+   "kind": "new",
+   "tax_2026_roll": "full rate",
+   "building_value_2026": "2714100"
+  },
+  {
+   "address": "386 Atwells Ave",
+   "homes": 21,
+   "certificate": "2026-09-23",
+   "certificate_type": "full",
+   "kind": "new",
+   "tax_2026_roll": "tax stabilization agreement",
+   "building_value_2026": "992800"
+  },
+  {
+   "address": "48 Murray St",
+   "homes": 20,
+   "certificate": "2026-04-27",
+   "certificate_type": "full",
+   "kind": "conversion",
+   "tax_2026_roll": "full rate",
+   "building_value_2026": "2885000"
+  },
+  {
+   "address": "381 Wickenden St",
+   "homes": 14,
+   "certificate": "2026-03-02",
+   "certificate_type": "full",
+   "kind": "new",
+   "tax_2026_roll": "tax stabilization agreement",
+   "building_value_2026": "1453200"
+  },
+  {
+   "address": "262 Blackstone Blvd",
+   "homes": 14,
+   "certificate": "2026-09-04",
+   "certificate_type": "temporary",
+   "kind": "conversion",
+   "tax_2026_roll": "full rate",
+   "building_value_2026": "1171500"
+  },
+  {
+   "address": "536 Smith St",
+   "homes": 12,
+   "certificate": "2026-07-29",
+   "certificate_type": "temporary",
+   "kind": "conversion",
+   "tax_2026_roll": "full rate",
+   "building_value_2026": "855100"
+  },
+  {
+   "address": "531 Smith St",
+   "homes": 9,
+   "certificate": "2026-08-28",
+   "certificate_type": "full",
+   "kind": "conversion",
+   "tax_2026_roll": "full rate",
+   "building_value_2026": "719600"
+  },
+  {
+   "address": "59 Warren St",
+   "homes": 8,
+   "certificate": "2026-05-18",
+   "certificate_type": "full",
+   "kind": "new",
+   "tax_2026_roll": "full rate",
+   "building_value_2026": "1387900"
+  }
+ ],
+ "large_by_tax": {
+  "full rate": 325,
+  "tax stabilization agreement": 155
+ },
+ "large_by_kind": {
+  "conversion": 105,
+  "new": 375
+ }
+}
