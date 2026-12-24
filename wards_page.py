@@ -6,9 +6,16 @@ Tax-sale figures are counts only; owner names never appear. Nothing from council
 import csv, json, pathlib, shutil, sys
 import rent
 WD = pathlib.Path(__file__).parent.parent / "wards"
+TAX = pathlib.Path(__file__).parent / "data/tax-sale-wards.json"
 N = lambda x: f"{x:,}"
 B = lambda x: f"${x/1e9:.1f} billion" if x >= 1e9 else f"${x/1e6:,.0f} million"
 
+TAXSALE = ('<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Dec. 24, 2026: '
+    'This page gave too few parcels on the City&#8217;s tax-sale lists. Its ward counts for the 2026 list added to 655; they add to 668. Parcels on all three lists, 2024 through 2026, added to 88; there are 97. '
+    'The mistake was this site&#8217;s: the program that read the City&#8217;s notices skipped the first listing on each new page, and four more in 2024 that were worded or punctuated differently. '
+    'The 2026 count changes in ten wards: Ward 2 (14, now 15), 4 (67, now 68), 5 (47, now 48), 6 (52, now 54), 8 (65, now 67), 9 (29, now 30), 11 (50, now 52), 12 (51, now 52), 14 (46, now 47) and 15 (36, now 37). '
+    'The count on all three lists changes in seven: Ward 2 (0, now 1), 5 (4, now 5), 6 (3, now 4), 9 (6, now 7), 10 (11, now 13), 11 (8, now 10) and 15 (5, now 6). '
+    'In Ward 15, two of the parcels on the 2026 list are taxed as owner-occupied, not one.</p>')          # data/tax-sale-wards.json; test_wards_tax_sale.py holds these figures to it
 UPDATE = ('<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Update, Dec. 24, 2026: '
     'The covered shares on this page now count subsidized homes. The page left them out, and said so, because the State&#8217;s list of them had not been matched to parcels. '
     'With them counted, the ward with the lowest covered share is Ward 11, at 22 to 34 percent. With them left out, it was Ward 8.</p>')          # rent.ward_shares() stops the build if this moves
@@ -47,6 +54,9 @@ def render(page, e, SITE, DATELINE):
         raise SystemExit("../wards/wards.json is from before Dec 23 2026 (unnamed owners, corners listed twice): merge its branch bike-wards into local master")
     # the rent count, both ends: ../rent-coverage/whole_count.py (Dec 24 2026), with the State's subsidized homes by ward (subsidized_wards.py)
     W = rent.ward_shares()
+    TS = {o["ward"]: o for o in json.load(open(TAX))["wards"]}          # Dec 24 2026: these replace the tax-sale counts in ../wards/wards.json, which are short
+    if sorted(TS) != list(range(1, 16)): raise SystemExit("data/tax-sale-wards.json does not have the 15 wards")
+    for o in D: o.update(TS[o["ward"]])
     at = {o["ward"]: o for o in D}
     for o in D: o.update(rent_covered=0, rent_exempt=0, rent_covered_low=0, rent_exempt_high=0)
     for r in csv.DictReader(open(WD.parent / "rent-coverage/whole_count.csv")):
@@ -59,7 +69,7 @@ def render(page, e, SITE, DATELINE):
         o.update(subsidized_homes=x["subsidized"], subsidized_special_needs=x["special"], rent_exempt=x["homes_high"] - x["covered_high"], rent_exempt_high=x["homes_low"] - x["covered_low"],
                  rent_share_low=round(x["share_low"], 1), rent_share_high=round(x["share_high"], 1), rent_share_low_without_subsidized=round(x["without_low"], 1), rent_share_high_without_subsidized=round(x["without_high"], 1))
     SH = lambda o: (W[o["ward"]]["share_low"], W[o["ward"]]["share_high"]); NS = lambda o: (W[o["ward"]]["without_low"], W[o["ward"]]["without_high"])
-    b = ['<main><div class="dateline">PROVIDENCE · UPDATED DEC. 24, 2026</div>', UPDATE, NEWEST, CORRECTION]
+    b = ['<main><div class="dateline">PROVIDENCE · UPDATED DEC. 24, 2026</div>', TAXSALE, UPDATE, NEWEST, CORRECTION]
     b.append('<h1>Providence, Ward by Ward</h1>')
     b.append('<p class="deck">The records on this site, cut along the 15 City Council wards: who the vetoed rent stabilization ordinance would reach, where the crashes are, how much property is exempt from the property tax, and how many parcels are on the tax-sale list.</p>')
     b.append('<p class="byline">From the City&#8217;s 2025 property tax roll and GIS ward lines, RIDOT crash records (request 26-373), the Tax Collector&#8217;s tax-sale lists and the City&#8217;s school-zone camera list</p>')
@@ -96,12 +106,13 @@ def render(page, e, SITE, DATELINE):
              '<li>Property: the 2025 tax roll, one record per property ID; 48 of 44,062 have no ward. Fully exempt means the roll&#8217;s E01 levy code. It counts property whose owners make payments to the City instead of taxes, Providence Place among them. Owner names as the roll prints them, with different spellings of one public body or institution added together. 132 fully exempt records, $730 million in all, carry no owner on the 2025 roll; they are named here from the 2026 roll. That newer roll moves the exempt share most in Ward 5, from 16 percent to 23, and by about 2 points or less in any other ward.</li>'
              '<li>Rent: the high end takes the City&#8217;s owner-occupied tax rate as the test of where an owner lives. The low end leaves out homes the records do not settle and counts as exempt every building of one to four homes whose owner, a person, has the tax bill mailed there. The covered shares count public and deed-restricted housing, which the text would exempt: the 10,165 rental homes on the State&#8217;s list, matched to parcels by address or by the organization that owns them. The high end leaves out 702 of them, homes for people with special needs. Citywide the share is 44 to 59 percent; with subsidized homes left out, 55 to 71. <a href="../rent-stabilization/#by-ward">More on the count</a>.</li>'
              '<li>Crashes: every crash in RIDOT&#8217;s extract for request 26-373 with a point inside Providence, 2019 through 2025, leaving out interstates, expressways and their ramps. 942 crashes without a point and 202 just outside the simplified lines are not placed. Corners come from the 300 street pairs police named most, each counted by the crashes within 40 meters whatever name the report gave; a corner within 80 meters of a higher one is folded into it. In Ward 14 only five corners are in that pool, so a busier one may be missing.</li>'
-             '<li>Tax sale: the Tax Collector&#8217;s published lists for the 2024, 2025 and 2026 sales, joined to the roll by plat and lot. Owner-occupied means an owner-occupied levy code. No names are published here.</li>'
+             '<li>Tax sale: the Tax Collector&#8217;s published lists for the 2024, 2025 and 2026 sales, joined to the 2025 roll by plat and lot. Each listed parcel is counted once a year; one on the 2026 list has no ward. Owner-occupied means an owner-occupied levy code on that roll. No names are published here.</li>'
              '<li>Cameras: the City&#8217;s 2022 list of 20 school-zone camera sites, 12 placed by address and 8 by the crashes recorded at the listed streets. 311 reports are not on this page. They are counted by ward, from the case export the City released, on <a href="../311/vote/">Providence&#8217;s 311 vote, counted</a>.</li></ul>')
-    b.append('<p class="cite">Code and data: <a href="data/wards.json">wards.json</a>, <a href="data/build_wards.py">build_wards.py</a>, <a href="data/ward_polys.txt">ward lines</a>.</p></main>')
+    b.append('<p class="cite">Code and data: <a href="data/wards.json">wards.json</a>, <a href="data/build_wards.py">build_wards.py</a>, <a href="data/tax-sale-wards.json">tax-sale counts</a>, <a href="data/ward_polys.txt">ward lines</a>.</p></main>')
     out = SITE / "wards"; (out / "data").mkdir(parents=True, exist_ok=True)
     for f in ("wards.json", "build_wards.py", "ward_polys.txt"): shutil.copy(WD / f, out / "data" / f)
     shutil.copy(WD.parent / "housing/wards-nov9/by-ward.csv", out / "data" / "new-homes-by-ward.csv")
+    shutil.copy(TAX, out / "data" / TAX.name)
     # the downloaded rent counts say it too
     (out / "data" / "wards.json").write_text(json.dumps([dict(o, rent_note="rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. rent_exempt and rent_exempt_high include the State's subsidized rental homes; the high end leaves out homes for people with special needs. The ordinance is not in force") for o in D], indent=1))
     (out / "index.html").write_text(page("Providence, ward by ward — Providence, on the record",

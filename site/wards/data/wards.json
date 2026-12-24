@@ -116,9 +116,9 @@
     0
    ]
   ],
-  "tax_sale_2026": 14,
+  "tax_sale_2026": 15,
   "tax_sale_2026_owner_occ": 4,
-  "tax_sale_all_three": 0,
+  "tax_sale_all_three": 1,
   "cameras": [
    "Hope High School (Olney St)",
    "School One",
@@ -256,7 +256,7 @@
     0
    ]
   ],
-  "tax_sale_2026": 67,
+  "tax_sale_2026": 68,
   "tax_sale_2026_owner_occ": 5,
   "tax_sale_all_three": 9,
   "cameras": [
@@ -326,9 +326,9 @@
     3
    ]
   ],
-  "tax_sale_2026": 47,
+  "tax_sale_2026": 48,
   "tax_sale_2026_owner_occ": 7,
-  "tax_sale_all_three": 4,
+  "tax_sale_all_three": 5,
   "cameras": [
    "LaSalle Academy",
    "Mount Pleasant High School"
@@ -396,9 +396,9 @@
     0
    ]
   ],
-  "tax_sale_2026": 52,
+  "tax_sale_2026": 54,
   "tax_sale_2026_owner_occ": 3,
-  "tax_sale_all_three": 3,
+  "tax_sale_all_three": 4,
   "cameras": [
    "Mount Pleasant Academy"
   ],
@@ -534,7 +534,7 @@
     2
    ]
   ],
-  "tax_sale_2026": 65,
+  "tax_sale_2026": 67,
   "tax_sale_2026_owner_occ": 7,
   "tax_sale_all_three": 8,
   "cameras": [
@@ -605,9 +605,9 @@
     1
    ]
   ],
-  "tax_sale_2026": 29,
+  "tax_sale_2026": 30,
   "tax_sale_2026_owner_occ": 3,
-  "tax_sale_all_three": 6,
+  "tax_sale_all_three": 7,
   "cameras": [],
   "pop": 12178,
   "adults": 8902,
@@ -674,7 +674,7 @@
   ],
   "tax_sale_2026": 49,
   "tax_sale_2026_owner_occ": 7,
-  "tax_sale_all_three": 11,
+  "tax_sale_all_three": 13,
   "cameras": [
    "Juanita Sanchez Educational Complex"
   ],
@@ -741,9 +741,9 @@
     2
    ]
   ],
-  "tax_sale_2026": 50,
+  "tax_sale_2026": 52,
   "tax_sale_2026_owner_occ": 4,
-  "tax_sale_all_three": 8,
+  "tax_sale_all_three": 10,
   "cameras": [
    "Providence Career and Technical Academy",
    "Providence Career and Technical Academy (Bridgham St)"
@@ -811,7 +811,7 @@
     1
    ]
   ],
-  "tax_sale_2026": 51,
+  "tax_sale_2026": 52,
   "tax_sale_2026_owner_occ": 1,
   "tax_sale_all_three": 7,
   "cameras": [
@@ -948,7 +948,7 @@
     0
    ]
   ],
-  "tax_sale_2026": 46,
+  "tax_sale_2026": 47,
   "tax_sale_2026_owner_occ": 2,
   "tax_sale_all_three": 2,
   "cameras": [
@@ -1018,9 +1018,9 @@
     1
    ]
   ],
-  "tax_sale_2026": 36,
-  "tax_sale_2026_owner_occ": 1,
-  "tax_sale_all_three": 5,
+  "tax_sale_2026": 37,
+  "tax_sale_2026_owner_occ": 2,
+  "tax_sale_all_three": 6,
   "cameras": [],
   "pop": 12405,
   "adults": 8814,

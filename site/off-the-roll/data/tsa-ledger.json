@@ -29,11 +29,12 @@
   "zero_billed": {
     "parcels": 68,
     "agreements": 10,
-    "every_one_in_an_agreement_billed_on_another_lot": true,
+    "every_one_in_an_agreement_billed_on_another_lot": false,
     "in_neither_report": [
       "355 Blackstone Bl",
       "60 Adrian Hall Way"
-    ]
+    ],
+    "note": "Changed Dec. 24, 2026; see that day's correction on Off the Roll. The 2022 amendment to the CharterCARE agreement sets $898,482.06 for 50 Convent St., unit B, for 2025. No row of the 2025 roll carries it, and the agreement's one bill, $2,418,027.24 at 825 Chalkstone Ave., equals the amount set for the hospital company alone. The roll does not show whether the unit was billed separately."
   },
   "ledger": [
     {
@@ -203,7 +204,8 @@
       "addresses": [
         "50 Convent St"
       ],
-      "main_address": "50 Convent St"
+      "main_address": "50 Convent St",
+      "note": "billed is the roll's; abated is the full rate less that, and does not count the $898,482.06 the agreement sets for 2025. See zero_billed."
     },
     {
       "owner": "CV SOUTH STREET LANDING LLC",

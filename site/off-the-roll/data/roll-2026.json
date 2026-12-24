@@ -232,8 +232,9 @@
    "counted_twice": 43436500,
    "zero_billed": {
     "parcels": 68,
-    "billed_on_another_lot": 68,
-    "agreements_with_no_bill": []
+    "billed_on_another_lot": 67,
+    "agreements_with_no_bill": [],
+    "note": "Changed Dec. 24, 2026; see that day's correction on Off the Roll. The 2022 amendment to the CharterCARE agreement sets $898,482.06 for 50 Convent St., unit B, for 2025. No row of the 2025 roll carries it, and the agreement's one bill, $2,418,027.24 at 825 Chalkstone Ave., equals the amount set for the hospital company alone. The roll does not show whether the unit was billed separately."
    }
   },
   "2026": {

@@ -7,8 +7,11 @@ TO CHANGE A LINE: edit SHORT below. It is the only place a short line is written
 not list or count it (corrections_page.POINTER), and the number of corrections it gives is counted from the page.
 
 The build stops if a figure in a short line is not in that page's own notices, if a listed page has no notice, if a notice would be lost or
-changed in the move, or if a notice is left above the foot. Not touched: Inside the Line; 311/desk (a gas emergency number, kept in view)."""
-import collections, html, re
+changed in the move, or if a notice is left above the foot. Not touched: Inside the Line; 311/desk (a gas emergency number, kept in view).
+
+The wildfire map keeps its notices in its data file. APP says where; lift() writes them at the foot of the page's opening sheet, and the page's
+own script then leaves them out of the list of latest findings (branch wf-map-scars, Dec 24 2026)."""
+import collections, html, json, re
 import corrections_fold, corrections_page as cp
 
 # page: (date on the line, the line, the thing it goes after)
@@ -17,13 +20,15 @@ LEDE = r"<p class=\"lede\"[^>]*>.*?</p>"
 DECK = r"<p class=\"deck\"[^>]*>.*?</p>"
 H1 = r"<h1[^>]*>.*?</h1>"
 D24, D23, D22 = "Dec. 24, 2026", "Dec. 23, 2026", "Dec. 22, 2026"
+WF_DAY = "Dec. 24, 2026"      # the wildfire map's: set by plan/cold65/wf-map-scars/publish.sh, with the notice itself
 SHORT = {
     "rent-stabilization/": (D24, "This page said 46 to 65 percent. The figure is 44 to 59 percent.", BYLINE),
     "rent-stabilization/lookup/": (D24, "This page now answers for apartments in commercial buildings and for condominiums.", r'<div id="out".*?</div>'),
     "rent-stabilization/rings/": (D24, "This page said the vetoed text would cover 17,659 to 26,030 homes. The figure is 20,860 to 30,796.", r"<p class=standing>.*?</p>"),
-    "wards/": (D24, "This page said the vetoed rent ordinance would cover 46 to 65 percent of the city’s rental homes. The figure is 44 to 59 percent. The rent figures for the wards were counted again too.", BYLINE),
+    "wards/": (D24, "This page said the vetoed rent ordinance would cover 46 to 65 percent of the city’s rental homes. The figure is 44 to 59 percent. The rent figures for the wards were counted again too. It also gave too few parcels on the 2026 tax-sale list: the wards add to 668, not 655.", BYLINE),
     # housing's newest notice is Dec. 24; the line states the larger error, corrected on Dec. 23
     "housing/": (D23, "This page said Providence had permitted 69 percent of its housing goal to date. By the City’s own list it is ahead: 653 homes from January through September 2026, where the goal’s share is about 452.", BYLINE),
+    # off-the-roll's newest notice is Dec. 24 (one $0 parcel); the line states the larger error, corrected on Dec. 23
     "off-the-roll/": (D23, "This page said private owners hold $7.18 billion of fully exempt property on the 2025 roll. The figure is $7.08 billion.", BYLINE),
     "off-the-roll/boston/": (D23, "This page said the six colleges and hospitals “paid” their fiscal 2025 total. Part of it was scheduled, not paid.", BYLINE),
     "off-the-roll/terms/": (D23, "This page gave Moses Brown School $45.7 million of exempt property. The figure is $140.4 million.", BYLINE),
@@ -32,6 +37,7 @@ SHORT = {
     "compared/": (D23, "This page gave the Bay Commission’s cost per household as $22,400. The figure is about $12,400 at most.", BYLINE),
     "el-nino/": (D23, "This page said there was no fish survey from 1967 to 1977. Winter flounder were counted every year.", DECK),
     "coming-up/": (D23, "This page listed Board of Licenses meetings on Dec. 24 and Dec. 31. The City has cancelled both.", DECK),
+    "replays/wildfire/": (WF_DAY, "This page left out 28 California wildfires of 2020, about 1.39 million acres. With them in, the 2024 federal map rates burn scars about 2.0 times too high, taking California as a whole, not 1.7.", r"<p>What the wildfire work found, .*?</p>"),
     "downtown-ledger/": (D23, "This page gave the mall’s full tax bill as $26.8 million. The figure is $21.3 million.", LEDE),
     "downtown-ledger/ledger/mall-tax-cliff/": (D23, "This page gave the mall’s full tax bill as $26.8 million. The figure is $21.3 million.", H1),
     "downtown-ledger/ledger/hospital-lots/": (D23, "This page dated the hospital master plan’s approval to May 2026. It was July 15, 2025.", H1),
@@ -41,6 +47,9 @@ SHORT = {
     "replays/rices-whale/": (D22, "This page gave the year’s average in the core area as 1,518 lethal-weighted ship km a day. The figure is 1,565.", LEDE),
     "replays/right-whale/": (D22, "This page said 4 of 5 right whale strikes fell in the lethal field’s top 5 percent of cells. It is 3 of 5, which is not a clear difference from chance.", H1),
 }
+FOOT_INTRO = '<section class="corr" id="corrections"><h2>Corrections</h2><p>Every correction to this page, in full, newest first.</p>'
+# page: (its data file, the way to the list in it, what the foot stands before)
+APP = {"replays/wildfire/": ("data.json", ("spread", "correction"), '<!--foot of the opening sheet-->')}
 NOTICE = re.compile(r"<(p|div)\b[^>]*>(?:<p>)?(?:<b>)?(Corrections?|Update), .*?</\1>", re.S)
 FOOT = re.compile(r'(<section class="corr" id="corrections"><h2>Corrections</h2><p>Every correction to this page, in full, newest first\.[^<]*</p>)(.*?)</section>', re.S)
 plain = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
@@ -76,7 +85,7 @@ def quiet(page, t):
     if len({plain(n) for n in notices}) != len(notices): stop(page, "carries one notice twice")
     # "Update" is a notice that is not a correction, so the sentence over the list says so
     updates = sum(NOTICE.match(n)[2] == "Update" for n in notices)
-    intro = foot[1] if foot else '<section class="corr" id="corrections"><h2>Corrections</h2><p>Every correction to this page, in full, newest first.</p>'
+    intro = foot[1] if foot else FOOT_INTRO
     new = intro + "".join(notices) + "</section>"
     if foot: t = t[:foot.start()] + new + t[foot.end():]
     else:
@@ -98,9 +107,20 @@ def quiet(page, t):
     return t
 
 
+def lift(page, t, data):
+    """the page with the notices of its data file at its foot, in the form quiet() reads"""
+    _, way, before = APP[page]
+    for k in way: data = data[k]
+    if t.count(before) != 1: stop(page, "has no place for its corrections")
+    if not data or not all(isinstance(n, str) and NOTICE.fullmatch(f"<p>{n}</p>") for n in data): stop(page, "has something in its list of corrections that is not a notice")
+    return t.replace(before, FOOT_INTRO + "".join(f"<p>{html.escape(n, quote=False)}</p>" for n in data) + "</section>")
+
+
 def run(site):
     for page in SHORT:
-        f = site / page / "index.html"; was = f.read_text(); now = quiet(page, was)
+        f = site / page / "index.html"; was = f.read_text()
+        if page in APP: was = lift(page, was, json.loads((site / page / APP[page][0]).read_text()))
+        now = quiet(page, was)
         a, b = (collections.Counter(plain(m[0]) for m in NOTICE.finditer(x) if 'class="pointer"' not in m[0]) for x in (was, now))
         if a != b: stop(page, "would lose or change a notice")
         f.write_text(now)

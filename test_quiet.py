@@ -26,5 +26,15 @@ class T(unittest.TestCase):
     def test_no_place_for_the_line(self):
         with self.assertRaises(SystemExit): q.quiet("a/", HEAD.format(N.format(23, 10), "").replace("byline", "x"))
 
+    def test_notices_kept_in_a_data_file(self):
+        app, q.APP = q.APP, {"a/": ("data.json", ("s", "c"), "<!--foot-->")}
+        try:
+            page = '<html><body><div><p class="byline">By me</p><div id="latest"></div><!--foot--></div></body></html>'; ns = ["Correction, Dec. 23, 2026. It said 10 & <less>. It is 12.", "Correction, Dec 10 2026, 7 pm. Older."]
+            t = q.quiet("a/", q.lift("a/", page, {"s": {"c": ns}}))
+            self.assertIn("Read both corrections in full.", t); self.assertIn("10 &amp; &lt;less&gt;", t); self.assertLess(t.index("It is 12.</p>"), t.index("Older."))
+            with self.assertRaises(SystemExit): q.lift("a/", page, {"s": {"c": ["Not a notice"]}})
+            with self.assertRaises(SystemExit): q.lift("a/", page.replace("<!--foot-->", ""), {"s": {"c": ns}})
+        finally: q.APP = app
+
 
 if __name__ == "__main__": unittest.main()

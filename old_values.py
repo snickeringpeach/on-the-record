@@ -51,6 +51,7 @@ rule("roll", M("19.0"), "$17.8 million on the 2025 roll, $14.9 million on the 20
 rule("roll", M("33.9"), "$32.6 million on the 2025 roll")
 rule("roll", r"20,140 (?:owner|homes)[^.]{0,60}exempt", "4,363 homes have an exemption", unless="4,?363")
 rule("roll", r"\b34 parcels", "the bills are on other lots in the same agreements")
+rule("roll", r"each with its bill on another lot|\"every_one_in_an_agreement_billed_on_another_lot\": true|\"billed_on_another_lot\": 68", "all but 50 Convent St., unit B (Dec 24)", on="off-the-roll/*")
 rule("roll", D("9,493,343"), "$10,493,343")
 rule("roll", r"\$45\.7 ?(?:million|M)", "$140.4 million, Moses Brown", on="off-the-roll/*")
 rule("roll", M("231.6"), "$329.1 million")
@@ -129,6 +130,9 @@ rule("wildfire", r"\b240 (?:western )?(?:fire )?starts", "238 starts", on="repla
 rule("wildfire", r"\b(?:the West's |of )69(?: town| by|:|\b)", "66 town fires", on="replays/*", unless=RUN)
 rule("wildfire", r"\b(?:35|33) of (?:California's )?44|\b44 town-fire", "33 of 41", on="replays/*", unless=RUN)
 rule("wildfire", r"\b9\.3 ?h(?:ours)?\b", "a range, median 3.0 hours", on="replays/*", unless="Mati")
+rule("wildfire", r"about 1\.7(?:×| times) too high", "about 2.0 times, California as a whole", on="replays/*")
+rule("wildfire", r"\b0\.787\b|\b0\.716\b", "0.785 against 0.715, with the missing fires in", on="replays/index.html replays/wildfire/index.html replays/wildfire/forecast/*", unless=r"registered|this page gave|W-[A-Z]")
+rule("wildfire", r"\b282 thousand\b", "464 thousand acres", on="replays/*")
 rule("wildfire", r"\bof the 62\b|\bWest's 62\b", "61", on="replays/*", unless=RUN)
 
 # Liam's own pages (check with --site on that folder)

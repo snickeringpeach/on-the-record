@@ -168,7 +168,7 @@ b.append(f'<main><div class="dateline">{offroll.DATELINE}</div>')
 OCT1 = ('<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Oct. 1, 2026: An earlier version of this page got six institutions&#8217; payments wrong. It gave Brown&#8217;s fiscal 2025 payment as $7 million, the first-year figure reported in 2023; Brown reports paying $11.1 million. It listed RISD and Johnson &amp; Wales at $625,000 and Providence College at $725,000; the 2023 agreement&#8217;s schedule for fiscal 2025 sets them at $612,000, $612,000 and $739,500. It said no payment from Care New England had been found; Care New England paid $350,000 in 2024. And it gave Providence Place&#8217;s payment as about $500,000 a year; it is about $1 million. (The mall&#8217;s figure is replaced by the note of Dec. 23, 2026.)</p>')
 import corrections_fold
 # branch site-five (Dec 24 2026): the headline first; the update and one dated correction line under the byline; every notice open at the foot
-CORR_FOOT = corrections_fold.foot([offroll.correction_sort(S, groups), offroll.CORRECTION, OCT1])
+CORR_FOOT = corrections_fold.foot([offroll.CORRECTION_ZERO, offroll.correction_sort(S, groups), offroll.CORRECTION, OCT1])
 TS, TS25 = S["agreements"]["2026"], S["agreements"]["2025"]
 bn = lambda x: f"${x/1e9:.2f}B"
 arrow = lambda a, c: f"{a:,} &#8594; {c:,}"
@@ -205,7 +205,7 @@ D0 = lambda v: f"${v:,.0f}"
 b.append('<h2>What changed from the 2025 roll</h2>')
 b.append(f'<p><b>Roger Williams Medical Center is now fully exempt.</b> It is the largest change in any one bill on the roll. Its {CC["parcels"]} parcels, assessed at {money(CC["exempt_2026"])}, were under a tax agreement whose last tax year was 2025. '
          f'The 2025 roll billed them {money(CC["billed_2025"], 2)}. The 2026 roll lists them as fully exempt and bills nothing. The hospital was sold to the nonprofit Centurion Foundation on March 6, 2026. The roll&#8217;s values are as of Dec. 31, 2025, before the sale; the file, last updated by the City on Dec. 16, 2026, carries a new owner name, CharterCARE Roger Williams Medical Center. No City record found gives the reason for the exemption or the date it began. '
-         f'The value was already counted as exempt under the agreement, so the city&#8217;s exempt total did not rise because of it. One more building in the agreement, at 50 Convent St. under another owner, is now taxed in full: {D0(S["agreements"]["billed_2026_after_leaving"]["chartercare"])}.</p>')
+         f'The value was already counted as exempt under the agreement, so the city&#8217;s exempt total did not rise because of it. Another part of the agreement, 50 Convent St., unit B, under another owner, is now taxed in full: {D0(S["agreements"]["billed_2026_after_leaving"]["chartercare"])}.</p>')
 b.append(f'<p><b>Agreements ended.</b> Eleven others came off the roll. By their ordinances eight had run out; the other three could not be dated. Those properties were billed {D0(ENDED["billed_2025"])} on the 2025 roll and {D0(S["agreements"]["billed_2026_after_leaving"]["ended"])} on the 2026 roll, now at full rates. Most of the rise is one hotel, 11 Dorrance St., from $124,506 to $819,384. '
          f'The Council revoked one agreement, on four Hartford Avenue lots; their bills went from {D0(REV["billed_2025"])} to {D0(S["agreements"]["billed_2026_after_leaving"]["revoked"])}. Four agreements are new and are billed {D0(NEWAG["billed_2026"])}, the full rate, in their first year.</p>')
 b.append(f'<p><b>Affordable housing is billed more.</b> The {EL["on_both"]} parcels taxed under the 8% law on both rolls were billed {money(EL["billed_2025"])} and then {money(EL["billed_2026"])}. The rate did not change, and {EL["same_assessment"]} of the {EL["on_both"]} assessments did not either. '
@@ -268,6 +268,7 @@ dol = lambda v: ("&#8722;" if v < 0 else "") + money(abs(v), 2)
 for m in S["agreements"]["moved_by"]:
     b.append(f'<tr><td>{WHY[m["what"]]}</td><td class="n">{m["parcels"]}</td><td class="n">{dol(m["difference_2025"])}</td><td class="n">{dol(m["difference_2026"])}</td></tr>')
 b.append(f'<tr class="total"><td>All agreements</td><td class="n">{arrow(TS25["parcels"], TS["parcels"])}</td><td class="n">{dol(TS25["difference"])}</td><td class="n">{dol(TS["difference"])}</td></tr></table></div>')
+b.append(offroll.AFTER_TABLE)
 a, a26 = tsa["city_audit_fy2025"], tsa["city_audit_fy2026"]
 b.append(f'<p>The City&#8217;s Internal Auditor counts it the same way. Its fiscal 2026 report, for the same tax year as the 2025 roll, puts its agreements ({a26["agreements"]} by its summary table, whose rows add to 65) at {money(a26["billed"])} billed against {money(a26["full_rate"])} at full rate: {money(a26["abated"])} abated. The $32.7M appears to be about $0.7M too high: it matches the report&#8217;s figures only if CharterCARE is taxed at the previous year&#8217;s $35.10 per $1,000 instead of $29.20, which would make it $32.0M at full rate and $17.5M abated. I asked the Internal Auditor about this on Dec. 23, 2026, and will add the answer here. Its fiscal 2025 report has {a["agreements"]} agreements billed {money(a["billed"])} against {money(a["full_rate"])}: {money(a["abated"])} abated, at the rates before the 2025 revaluation. Neither covers the 2026 roll.</p>')
 b.append('<div class="tablewrap"><table><tr><th>Agreement</th><th>Holder of the billed lot</th><th class="n">Billed</th><th class="n">At full rate</th><th class="n">Difference</th><th class="n">On the 2025 roll</th><th>Last tax year</th></tr>')
@@ -354,6 +355,7 @@ for f, d in offroll.noted(S, groups, inc).items(): (SITE / "off-the-roll/data" /
 offroll.write_inst(next(PV.glob("institutions_pvd_*.csv")), SITE / "off-the-roll/data/institutions_pvd_2025.csv")
 shutil.copy(PV / "dictionary.json", SITE / "off-the-roll/data/dictionary.json")
 for f in offroll.FILES26: shutil.copy(offroll.U26 / f, SITE / "off-the-roll/data" / f)
+for f, t in offroll.unit_b(tsa, S).items(): (SITE / "off-the-roll/data" / f).write_text(t)      # Dec 24 2026: the one $0 parcel whose amount is on no bill
 if NEWHOUSING_ON:
     shutil.copy(U / "new-housing.csv", SITE / "off-the-roll/data/new-housing.csv")
 
@@ -386,6 +388,8 @@ import rent
 RZ = rent.render(page, e, SITE, DATELINE)
 import buses
 buses.render(page, SITE)      # RIPTA's Sept 2025 cuts (Dec 23 2026)
+import shutoffs   # branch shutoffs-page-2, HELD for Liam's yes
+shutoffs.render(page, SITE)
 import sewer
 SZ = sewer.render(page, e, SITE, DATELINE)
 import cliffs
