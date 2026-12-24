@@ -7,25 +7,34 @@
    "when": "Dec 28, 2 PM",
    "desk": "pvd",
    "title": "Board of Contract and Supply meets",
-   "why": "Listed on IQM2; agenda not posted as of Dec 23.",
+   "why": "The agenda has 26 contract items, among them restoring City Hall's exterior and replacing lead water lines, and opens bids for snow and ice control.",
    "conf": "C",
    "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=15741"
+  },
+  {
+   "d": "2026-12-29",
+   "when": "Dec 29, noon",
+   "desk": "state",
+   "title": "Utilities commission votes on 2027-2029 energy efficiency charges",
+   "why": "The filing would lower a 500-kilowatt-hour electric bill by about $1.88 a month and a residential gas-heating bill by $25.46 a year.",
+   "conf": "C",
+   "src": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C439%5C2026%5C574873.pdf"
   },
   {
    "d": "2026-12-31",
    "when": "Dec 31",
    "desk": "pvd",
-   "title": "Tax assessment date; the City's fiscal 2026 audit is due",
-   "why": "Providence has filed audits late before.",
+   "title": "City's fiscal 2026 audit is due",
+   "why": "State law gives cities six months after the fiscal year ends. The state auditor general can grant more time.",
    "conf": "L",
-   "src": "https://www.golocalprov.com/news/providence-fiscal-crisis-audit-delayed"
+   "src": "https://webserver.rilegislature.gov/Statutes/TITLE45/45-10/45-10-5.htm"
   },
   {
    "d": "2027-01-01",
    "when": "Jan 1",
    "desk": "state",
    "title": "State minimum wage rises to $17",
-   "why": "",
+   "why": "It is $16 now.",
    "conf": "C",
    "src": "https://dlt.ri.gov/regulation-and-safety/labor-standards/minimum-wage"
   },
@@ -43,16 +52,16 @@
    "when": "Jan 4",
    "desk": "pvd",
    "title": "New mayor sworn in",
-   "why": "First Monday of January, by past practice.",
-   "conf": "L",
-   "src": "https://turnto10.com/news/local/gallery/brett-smiley-to-take-over-as-providences-39th-mayor-city-of-providence-rhode-island-jan-2-2023"
+   "why": "David Morales takes office on the steps of City Hall. A public celebration follows Jan. 9 at the WaterFire Arts Center.",
+   "conf": "C",
+   "src": "https://www.newsfromthestates.com/article/foulkes-transition-team-releases-inauguration-plans-mum-possibility-private-gala"
   },
   {
    "d": "2027-01-04",
    "when": "Jan 4, noon",
    "desk": "pvd",
    "title": "New City Council holds its organizational meeting",
-   "why": "Listed on IQM2.",
+   "why": "In the Council Chamber at City Hall. Agenda not posted as of Dec 23.",
    "conf": "C",
    "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16273"
   },
@@ -93,6 +102,15 @@
    "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16150"
   },
   {
+   "d": "2027-01-07",
+   "when": "Jan 7",
+   "desk": "pvd",
+   "title": "New City Council's first meeting after its inauguration",
+   "why": "The Council says it reconvenes that day. No agenda is on the City's meeting portal as of Dec 23.",
+   "conf": "C",
+   "src": "https://council.providenceri.gov/2026/12/17/automated-license-plate-reader-ban-to-become-law-as-city-council-overrides-mayors-veto/"
+  },
+  {
    "d": "2027-01-11",
    "when": "Jan 11, 2 PM",
    "desk": "pvd",
@@ -100,6 +118,33 @@
    "why": "Listed on IQM2; agenda not posted as of Dec 23.",
    "conf": "C",
    "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16219"
+  },
+  {
+   "d": "2027-01-11",
+   "when": "Jan 11, 4:45 PM",
+   "desk": "pvd",
+   "title": "Downtown Design Review Committee meets",
+   "why": "It reviews development plans in the downtown zone. Then Feb. 8 and March 8.",
+   "conf": "C",
+   "src": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4753%5C2026%5C573828.pdf"
+  },
+  {
+   "d": "2027-01-12",
+   "when": "Jan 12",
+   "desk": "state",
+   "title": "Coastal Resources Management Council meets",
+   "why": "Its last January and December meetings fell on the second Tuesday. No 2027 schedule found as of Dec 23.",
+   "conf": "L",
+   "src": "https://www.crmc.ri.gov/newsandevents/index.html"
+  },
+  {
+   "d": "2027-01-13",
+   "when": "Jan 13, 5:30 PM",
+   "desk": "pvd",
+   "title": "Zoning Board of Review meets",
+   "why": "The agenda includes a special-use permit for 667 Wickenden St. and more time for a solar-canopy variance at 40 Leander St.",
+   "conf": "C",
+   "src": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4766%5C2026%5C574827.pdf"
   },
   {
    "d": "2027-01-14",
@@ -111,13 +156,94 @@
    "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16075"
   },
   {
+   "d": "2027-01-19",
+   "when": "Jan 19, 4:45 PM",
+   "desk": "pvd",
+   "title": "City Plan Commission meets",
+   "why": "It reviews pending development applications and prepares the City's comprehensive plan.",
+   "conf": "C",
+   "src": "https://www.providenceri.gov/wp-content/uploads/2026/12/CPC-meeting-schedule-2027.pdf"
+  },
+  {
+   "d": "2027-01-20",
+   "when": "Jan 20, 5 PM",
+   "desk": "state",
+   "title": "I-195 Redevelopment District Commission meets",
+   "why": "The first of its posted 2027 meetings, at 225 Dyer St.",
+   "conf": "C",
+   "src": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5943%5C2026%5C574048.pdf"
+  },
+  {
+   "d": "2027-01-21",
+   "when": "Jan 21",
+   "desk": "econ",
+   "title": "Census releases its 2021-2025 neighborhood survey figures",
+   "why": "The five-year American Community Survey, down to the block group.",
+   "conf": "C",
+   "src": "https://www.census.gov/programs-surveys/acs/news/data-releases/2025/release-schedule.html"
+  },
+  {
    "d": "2027-01-24",
    "when": "Jan 24",
    "desk": "pvd",
    "title": "Third-quarter property tax due",
-   "why": "The City gives a grace period through Jan 31. The first tax deadline under the new mayor.",
+   "why": "The City gives a grace period through Jan. 31. The fourth quarter is due April 24.",
    "conf": "C",
    "src": "https://www.providenceri.gov/finance/tax-collector/"
+  },
+  {
+   "d": "2027-01-25",
+   "when": "Jan 25, 2 PM",
+   "desk": "pvd",
+   "title": "Board of Contract and Supply meets",
+   "why": "Listed on IQM2; agenda not posted as of Dec 23.",
+   "conf": "C",
+   "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16220"
+  },
+  {
+   "d": "2027-01-25",
+   "when": "Jan 25, 4:45 PM",
+   "desk": "pvd",
+   "title": "Historic District Commission meets",
+   "why": "It approves or denies exterior work in the City's local historic districts. Then Feb. 22 and March 22.",
+   "conf": "C",
+   "src": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4754%5C2026%5C573303.pdf"
+  },
+  {
+   "d": "2027-01-31",
+   "when": "January",
+   "desk": "pvd",
+   "title": "Rent stabilization expected back before the City Council",
+   "why": "Council leaders are expected to introduce it quickly. The mayor-elect's goal is to sign it within the first 100 days of the term.",
+   "conf": "L",
+   "src": "https://www.bostonglobe.com/2026/11/03/metro/ri-general-election-results-providence-mayor-david-morales/"
+  },
+  {
+   "d": "2027-01-31",
+   "when": "Jan 31",
+   "desk": "pvd",
+   "title": "Last day to take a property tax appeal to the City's board of review",
+   "why": "For owners who appealed by Nov. 15 and got no decision from the assessor by Dec. 31. After a decision, the limit is 30 days.",
+   "conf": "C",
+   "src": "https://providenceri.gov/tax-assessor/property-tax-appeals"
+  },
+  {
+   "d": "2027-01-31",
+   "when": "Jan 31",
+   "desk": "pvd",
+   "title": "Businesses' annual property returns due",
+   "why": "For equipment and other business property held on Dec. 31. Extension requests are due the same day.",
+   "conf": "C",
+   "src": "https://www.providenceri.gov/tax-assessor/tangible-annual-return/"
+  },
+  {
+   "d": "2027-02-01",
+   "when": "Feb 1",
+   "desk": "state",
+   "title": "Cities and towns report their affordable-housing permits to the state",
+   "why": "State law sets the date. The counts go into a state report due March 15.",
+   "conf": "L",
+   "src": "https://webserver.rilegislature.gov/Statutes/TITLE45/45-53/45-53-11.htm"
   },
   {
    "d": "2027-02-04",
@@ -125,17 +251,98 @@
    "desk": "state",
    "title": "New governor's fiscal 2028 budget due",
    "why": "State law gives a newly inaugurated governor until the first Thursday in February.",
-   "conf": "C",
+   "conf": "L",
    "src": "https://webserver.rilegislature.gov/Statutes/TITLE35/35-3/35-3-7.htm"
   },
   {
+   "d": "2027-02-08",
+   "when": "Feb 8 and 22, 2 PM",
+   "desk": "pvd",
+   "title": "Board of Contract and Supply meets",
+   "why": "Both listed on IQM2; agendas not posted as of Dec 23.",
+   "conf": "C",
+   "src": "https://ProvidenceRI.IQM2.com/Citizens/Calendar.aspx?From=2/1/2027&To=2/28/2027"
+  },
+  {
    "d": "2027-02-15",
-   "when": "January or February",
+   "when": "Feb 15",
+   "desk": "state",
+   "title": "State tax amnesty ends",
+   "why": "The 75-day period opened Dec. 3.",
+   "conf": "C",
+   "src": "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-07/2026_summary_of_legislative_changes.pdf"
+  },
+  {
+   "d": "2027-02-23",
+   "when": "Feb 23, 4:45 PM",
+   "desk": "pvd",
+   "title": "City Plan Commission meets",
+   "why": "The fourth Tuesday, not its usual third.",
+   "conf": "C",
+   "src": "https://www.providenceri.gov/wp-content/uploads/2026/12/CPC-meeting-schedule-2027.pdf"
+  },
+  {
+   "d": "2027-02-24",
+   "when": "Feb 24, 5 PM",
+   "desk": "state",
+   "title": "I-195 Redevelopment District Commission meets",
+   "why": "Then March 10.",
+   "conf": "C",
+   "src": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5943%5C2026%5C574048.pdf"
+  },
+  {
+   "d": "2027-02-26",
+   "when": "Late February",
    "desk": "pvd",
    "title": "City pension valuation as of July 1, 2026",
-   "why": "The last one put the plan at 31.4 percent funded.",
+   "why": "The last one, reported Feb. 26, 2026, put the plan at 31.4 percent funded.",
    "conf": "L",
    "src": "https://www.bostonglobe.com/2026/02/26/metro/providence-pension-recovery-milestone-ri"
+  },
+  {
+   "d": "2027-03-01",
+   "when": "March 1",
+   "desk": "pvd",
+   "title": "No right turns on red downtown",
+   "why": "A warning for the first violation, then $50 each. The ban goes citywide in January 2028.",
+   "conf": "C",
+   "src": "https://turnto10.com/news/local/providence-rhode-island-city-council-ordinance-ban-right-turns-on-red-lights-downtown-starting-march-1-2027"
+  },
+  {
+   "d": "2027-03-08",
+   "when": "March 8 and 22, 2 PM",
+   "desk": "pvd",
+   "title": "Board of Contract and Supply meets",
+   "why": "Both listed on IQM2; agendas not posted as of Dec 23.",
+   "conf": "C",
+   "src": "https://ProvidenceRI.IQM2.com/Citizens/Calendar.aspx?From=3/1/2027&To=3/31/2027"
+  },
+  {
+   "d": "2027-03-15",
+   "when": "March 15",
+   "desk": "state",
+   "title": "State's affordable-housing permit report due",
+   "why": "It counts building permits and finished homes, town by town, from comprehensive permits.",
+   "conf": "L",
+   "src": "https://webserver.rilegislature.gov/Statutes/TITLE45/45-53/45-53-11.htm"
+  },
+  {
+   "d": "2027-03-16",
+   "when": "March 16, 4:45 PM",
+   "desk": "pvd",
+   "title": "City Plan Commission meets",
+   "why": "Applications are due Feb. 16.",
+   "conf": "C",
+   "src": "https://www.providenceri.gov/wp-content/uploads/2026/12/CPC-meeting-schedule-2027.pdf"
+  },
+  {
+   "d": "2027-03-31",
+   "when": "March",
+   "desk": "econ",
+   "title": "Census releases county population estimates for July 2026",
+   "why": "The Census Bureau gives the month, not the day. City and housing-unit counts follow in May.",
+   "conf": "C",
+   "src": "https://www.census.gov/programs-surveys/popest/about/schedule.html"
   }
  ]
 }
