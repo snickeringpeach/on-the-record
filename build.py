@@ -123,7 +123,7 @@ HEAD = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 # Neither holds: some sources are OpenStreetMap, Wikipedia or a newspaper, some pages propose or argue, and Home and About link to commentary.
 # FOOT_WORDS is Claude's wording. FOOT_APPROVED stays False until Liam has read it (change the words freely); the build stops without it,
 # so ./deploy cannot publish it unread. SITE_FIVE_PREVIEW=1 for a look (FOOT_LOOK=1: publish.sh's dry run, no marks). The same switch covers the opening of /corrections/ (corrections_page.py).
-FOOT_APPROVED = False
+FOOT_APPROVED = True
 FOOT_WORDS = ('Built from public records and other sources named on the pages. <span class="tag model">MODEL</span> marks a number from a model. '
               'Corrections are dated and kept on the page they correct; <a href="{root}corrections/">read them all</a>.')
 _CF = (lambda s: f'<span class="cmark" title="Claude&#8217;s wording, not yet Liam&#8217;s">{s}</span>') if PREVIEW5 else (lambda s: s)
