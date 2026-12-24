@@ -353,6 +353,8 @@ import boston311
 boston311.render(page, e, SITE, DATELINE)
 import rent
 RZ = rent.render(page, e, SITE, DATELINE)
+import buses
+buses.render(page, SITE)      # RIPTA's Sept 2025 cuts (Dec 23 2026)
 import sewer
 SZ = sewer.render(page, e, SITE, DATELINE)
 import cliffs
@@ -399,6 +401,8 @@ items = [("off-the-roll/", "OFF THE ROLL", f'${T26["exempt"]/1e9:.1f} billion of
           f"Colleges, hospitals, government, a mall and {TS['owners']} owners under tax agreements, set against what they pay the City."),
          ("housing/", "HOUSING · NEW", f'Providence permitted {HZ["doh"]:,} new homes in 2025, or {HZ["census"]:,}, depending on which government count you read',
           f'The State wants {HZ["goal"]:,} over five years. Its count of permits and the Census Bureau&#8217;s disagree by more than two to one.'),
+         ("buses/", "BUSES · NEW", "RIPTA&#8217;s 2025 cuts took a weekend bus from about 26,800 Rhode Island homes, and nearly all are still without it",
+          "Saturday, Sunday or both, counted from RIPTA&#8217;s own timetables before and after Sept. 27, 2025. About 19,000 homes were left with no weekend bus at all."),
          ("rent-stabilization/rings/", "RENT STABILIZATION · NEW", "Three versions of a rent cap for Providence, none of them in force, and who each one leaves in the dark",
           "A full rent registry, a list of units, or the vetoed ordinance as written: who would be covered, what each would cost to run, who would pay, and a backtest of the flat 4 percent since 2015."),
          ("rent-stabilization/", "RENT STABILIZATION", f'The vetoed rent stabilization ordinance would reach {RZ["low"]} to {RZ["high"]} percent of Providence&#8217;s rental homes, most likely 50 to 60',
@@ -554,6 +558,7 @@ ab = ['<main><div class="dateline">ABOUT</div><h1>About this site</h1>',
       '<li><a href="../rent-stabilization/rings/">Rent stabilization in rings</a>: three versions of the ordinance, none in force, who each leaves in the dark, what each costs to run, and a backtest of the cap.</li>',
       '<li><a href="../cliffs/">2028</a>: the dated events that change who pays for Providence, starting with 2028.</li>',
       '<li><a href="../el-nino/">El Niño</a>: El Niño 2026–27 and its effects in Rhode Island, for people and for plants, animals and marine life.</li>',
+      '<li><a href="../buses/">The weekend bus that didn&#8217;t come back</a>: RIPTA&#8217;s September 2025 cuts, from its own timetables.</li>'
       '<li><a href="../sewer/">Who pays for the sewer</a>: the Narragansett Bay Commission bill, what it pays for, and who can&#8217;t pay it.</li>',
       '<li><a href="../311/">311</a>: what the City&#8217;s service-request system publishes, what its form asks, and who files.</li>',
       '<li><a href="../downtown-ledger/">Downtown Ledger</a>: what downtown Providence has, what it does not, and how long the missing take to arrive.</li>',
