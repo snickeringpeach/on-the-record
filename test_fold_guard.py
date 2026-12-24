@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tests for fold_guard.py, on made-up projects in a temporary folder. Run: python3 test_fold_guard.py"""
-import contextlib, io, os, pathlib, subprocess, tempfile, unittest
+import contextlib, io, os, pathlib, re, subprocess, tempfile, unittest
 import fold_guard as fg
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -137,7 +137,7 @@ class Guard(unittest.TestCase):
         b = (HERE / "build.py").read_text()
         self.assertLess(b.index("fold_guard.check("), b.index("shutil.rmtree(SITE)"))
         self.assertLess(b.index("shutil.rmtree(SITE)"), b.index("fold_guard.warn_changed("))
-        self.assertIn("for _args in FOLDS: fold(*_args)", b); self.assertEqual(b.count("fold("), 2)
+        self.assertIn("for _args in FOLDS: fold(*_args)", b); self.assertEqual(len(re.findall(r"(?<![\w.])fold\(", b)), 2)
 
 
 if __name__ == "__main__": unittest.main()
