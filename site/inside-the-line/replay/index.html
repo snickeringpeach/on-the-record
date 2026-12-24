@@ -257,7 +257,7 @@ let last=performance.now();
 function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;
   if(playing){const t=Math.round(T),base=SPD[spdI][0],cap=HOT[t]===2?12:HOT[t]===1?2.5:1e9,sp=Math.min(base,cap);$('slow').textContent=sp<base?'clock slowed near high water':'';T+=sp*dt;if(T>=TMAX){T=TMAX;pause()}render()}
   requestAnimationFrame(frame)}
-$('play').textContent='Pause';$('play').classList.remove('on');
+T=TMAX;pause();   // opens on the last day, stopped: the past plays only when asked
 {const m=location.hash.match(/^#(\d{4}-\d{2}(-\d{2})?)$/);if(m){T=Math.max(0,Math.min(TMAX,Math.round((U(m[1])-T0)/DAY)+(m[1].length===7?14:0)));pause()}}
 addEventListener('resize',sizeTL);sizeTL();render();requestAnimationFrame(frame);
 
