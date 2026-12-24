@@ -139,10 +139,10 @@ KEEP = [
     ("rent-stabilization/data/owner_range.json", "", "holds both ends of the range"),
     ("rent-stabilization/rings/data/dark.json", "", "holds both ends of the range"),
     ("rent-stabilization/rings/data/low_end.json", "", "holds both ends of the range"),
-    ("off-the-roll/data/exempt-groups.json", "", "the page calls it the 2025 roll as first published; OPEN, Dec 23 2026"),
+    ("off-the-roll/data/exempt-groups.json", "", "as first published, with a note in the file that gives the corrected figures"),
     ("off-the-roll/data/roll-2026.json", '"homestead_saves": 389', "under 2025_as_published"),
     ("replays/right-whale/index.html", "the 7 of 8 was cold", "the source line, naming the check of the figure it replaced"),
-    ("off-the-roll/data/incidence.json", "", "the page calls it the 2025 roll as first published; OPEN, Dec 23 2026"),
+    ("off-the-roll/data/incidence.json", "", "as first published, with a note in the file that gives the corrected figures"),
 ]
 
 TEXT = {".csv", ".json", ".geojson", ".js", ".txt", ".xml", ".py"}

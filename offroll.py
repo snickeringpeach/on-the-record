@@ -42,6 +42,47 @@ def correction_sort(s, g):
             f'For the same reason the model&#8217;s row for churches, charities and private schools was −${was["homestead_saves"]:,} for the homeowner and −${was["rental2_5_saves"]:,} for the rental; it is −${now["homestead_saves"]:,} and −${now["rental2_5_saves"]:,}.</p>')
 
 
+def latest(s, g):
+    """The corrections of Dec 23 2026 in two sentences, above the fold that holds them whole (corrections_fold.py)."""
+    d = s["fully_exempt"]["sides"]
+    if round(s["agreements"]["2025"]["difference"], -5) != 17_800_000: stop("the 2025 roll's agreements no longer add to $17.8 million abated")
+    return (f'On the 2025 roll, private owners hold ${d["private"]["exempt_2025"]/1e9:.2f} billion of fully exempt property, not ${g["private"]/1e9:.2f} billion as this page said, and tax agreements took $17.8 million off bills, not $19.0 million. '
+            'It was also wrong about 34 parcels under agreements, CharterCARE&#8217;s back taxes, homeowners&#8217; exemptions, and payments by Brown University, Brown University Health and the mall.')
+
+
+def noted(s, g, inc):
+    """The two 2025 files that still hold figures corrected on Dec 23 2026: every figure as first published, under a note with the corrected ones."""
+    d, now = s["fully_exempt"]["sides"], s["model"]["2025"]["regimes"][3]
+    was = next(r for r in inc["regimes"] if r["regime"].startswith("Churches"))
+    if (was["homestead_saves"], was["rental2_5_saves"]) != (389, 944) or not now["regime"].startswith("Churches"): stop("the churches row moved; read offroll.noted()")
+    say = "Corrected Dec. 23, 2026. "
+    return {"exempt-groups.json": {"note": say + "This file is as first published and sorts owners by words in their names. A hand-checked list sorts the same roll as under corrected; by type, see fully_exempt in roll-2026.json.",
+                                   "corrected": {k: round(d[k]["exempt_2025"]) for k in ("private", "public", "neither")}, **g},
+            "incidence.json": {"note": say + "The row for churches, charities, private schools, cemeteries and libraries is as first published and sorts owners by words in their names. Sorted by a hand-checked list, it is as under corrected.",
+                               "corrected": now, **inc}}
+
+
+def brown_scheduled():
+    r = {x["fy"]: x["brown"] + x["brown_moa"] for x in json.load(open(U / "college-schedule.json"))["rows"]}
+    if (round(r[2025], -5), round(r[2026], -5)) != (11_200_000, 11_300_000): stop("Brown's schedule moved")
+    return f"${r[2025]:,} for fiscal 2025 and ${r[2026]:,} for fiscal 2026"
+
+
+def worked_out(rows):
+    """Of the agreements in the table marked worked out: which have their years printed in the signed agreement, by ../untaxed/ordinance-years."""
+    by = {"A Loft": "191 Dorrance", "80 Smith Street Admin": "80 Smith"}
+    src = {by.get(r["agreement"], r["agreement"].replace(" Street", "")): r for r in csv.DictReader(open(U.parent / "ordinance-years" / "ordinance-terms.csv")) if r["basis"] == "WORKED OUT"}
+    signed, bills = [], []
+    for r in rows:
+        if "worked out" not in r["last_tax_year_by_ordinance"]: continue
+        n = r["agreement"].split(" (")[0].replace(" Street", ""); t = src[n]
+        if not r["last_tax_year_by_ordinance"].startswith(t["last_tax_year"]): stop(f"{n}: {r['last_tax_year_by_ordinance']} here, {t['last_tax_year']} in ordinance-terms.csv")
+        (signed if t["file"].startswith("signed agreements") else bills).append(n)
+    if len(signed) < 2 or len(bills) < 2: stop(f"worked out: {signed}, {bills}")
+    L = lambda x: ", ".join(x[:-1]) + " and " + x[-1]
+    return f"For {L(signed)} streets, the agreement signed under the ordinance prints the years. For {L(bills)} streets, they were matched to the City&#8217;s bills."
+
+
 CORRECTION_PAID = (OPEN_MOVED + 'This page said the six colleges and hospitals &#8220;paid&#8221; their fiscal 2025 total. Part of it was the payments scheduled for RISD, Providence College and Johnson &amp; Wales, '
                    'and $350,000 was Care New England&#8217;s payment of 2024, the last one found. It now says &#8220;paid or were scheduled to pay.&#8221;</p>')
 

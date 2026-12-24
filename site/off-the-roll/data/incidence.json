@@ -1,4 +1,12 @@
 {
+  "note": "Corrected Dec. 23, 2026. The row for churches, charities, private schools, cemeteries and libraries is as first published and sorts owners by words in their names. Sorted by a hand-checked list, it is as under corrected.",
+  "corrected": {
+    "regime": "Churches, charities, private schools, cemeteries, libraries (full rate)",
+    "forgone": 46929247,
+    "share_of_levy": 0.133,
+    "homestead_saves": 370,
+    "rental2_5_saves": 899
+  },
   "levy": 352655566.16,
   "median_homestead_bill": 3154.2,
   "median_2to5_rental_bill": 7654.5,

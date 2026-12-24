@@ -1,4 +1,10 @@
 {
+  "note": "Corrected Dec. 23, 2026. This file is as first published and sorts owners by words in their names. A hand-checked list sorts the same roll as under corrected; by type, see fully_exempt in roll-2026.json.",
+  "corrected": {
+    "private": 7084018100,
+    "public": 3374563643,
+    "neither": 125314000
+  },
   "rate_per_1000": 29.2,
   "total_exempt": 10583895743.0,
   "government": 3404352243.0,
