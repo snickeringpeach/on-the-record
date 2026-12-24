@@ -118,7 +118,7 @@ def render(page, e, SITE, DATELINE, preview=False):
              + C('Released Nov. 13: the list of active case types, a case export and the PVD311 user guide. With them, the City wrote that its Mayor&#8217;s Center for City Services')
              + ' &#8220;does not currently maintain formal service-level agreements (SLAs), established resolution-time targets, or a standardized KPI reporting framework for PVD311.&#8221;</li>'
              '<li>26-2498: PVD311 case data, including requests started and never submitted (filed Sept. 26, 2026). '
-             + C('Released Nov. 14, and counted on <a href="vote/">the vote page</a>.') + '</li>'
+             + C('Released Nov. 14, and counted on <a href="vote/">the vote page</a>. The export doesn&#8217;t mark which were never submitted.') + '</li>'
              '<li><a href="https://providenceri.nextrequest.com/requests/26-2499">26-2499</a>: PVD311 procurement and contracts (filed Sept. 26, 2026). '
              + C('Not released. The City estimated a $30 fee on Oct. 22; I asked it to waive the fee on Nov. 20 and again on Dec. 8.') + '</li>'
              '<li><a href="https://providenceri.nextrequest.com/requests/26-2576">26-2576</a>: the PVD311 site&#8217;s web analytics, including forms started and submitted (filed Oct. 1, 2026). '

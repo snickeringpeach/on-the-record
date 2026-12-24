@@ -384,7 +384,7 @@ def render(page, e, SITE, DATELINE, preview=False):
 
     b.append(f'<h2 id="missing">{C("What this count doesn&#8217;t have")}</h2><ul class="open">'
              '<li>What residents wrote. The export has no description column, so the City&#8217;s categories are all there is to count.</li>'
-             '<li>Reports started and never finished, and calls that never became a case.</li>'
+             '<li>Which reports were started and never finished, and calls that never became a case.</li>'
              '<li>Problems nobody reported.</li>'
              '<li>When the work was done.</li>'
              f'<li>A ward for {N(nw["cases"])} of the reports.</li>'

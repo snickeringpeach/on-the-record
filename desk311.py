@@ -299,7 +299,7 @@ def render(page, e, SITE, DATELINE, preview=False):
          '<label class="f" for="dk-where">Where?</label>',
          '<div class="row"><input type="text" id="dk-where" maxlength="300" placeholder="Street address or the nearest corner" autocomplete="street-address">'
          '<button type="button" class="dk-btn alt" id="dk-loc">Use where I am</button></div>',
-         f'<p class="dk-note" id="dk-wherenote" style="display:none">Add a place. Of the {N(wp["no_point"]["cases"])} reports filed on the City&#8217;s website with no place on the map, '
+         f'<p class="dk-note" id="dk-wherenote" style="display:none">Add a place. Of the {N(wp["no_point"]["cases"])} reports begun on the City&#8217;s website with no place on the map, '
          f'{P(wp["no_point"]["cm"], wp["no_point"]["cases"])} were cancelled or merged.</p>',
          '<p class="dk-note" id="dk-out" style="display:none">That location looks like it&#8217;s outside Providence.</p>',
          '<p class="dk-note" id="dk-locfail" style="display:none">Couldn&#8217;t get your location. Type the address or the nearest corner.</p>',
@@ -332,7 +332,7 @@ def render(page, e, SITE, DATELINE, preview=False):
              f'Its own record shows {N(em["cases"])} reports logged as arriving by email since March 2025. {P(em["resolved"], em["cases"])} are marked Resolved, '
              f'about the same as reports made by phone ({P(phn["resolved"], phn["cases"])}), against {P(web["resolved"], web["cases"])} of reports made on the website.</p>')
     b.append(f'<p>On the website, most of the difference is reports with no place on the map. {P(wp["no_point"]["cm"], wp["no_point"]["cases"])} of those '
-             f'({N(wp["no_point"]["cases"])}) were cancelled or merged, against {P(wp["with_place"]["cm"], wp["with_place"]["cases"])} of the website reports that had one.</p>')
+             f'({N(wp["no_point"]["cases"])}) were cancelled or merged, against {P(wp["with_place"]["cm"], wp["with_place"]["cases"])} of the website reports that had one. The City says its site makes a record as soon as someone begins a report, finished or not.</p>')
     b.append('<p class="cite">Source: PVD311 case export, APRA request 26-2498, cases opened March 10, 2025, to Nov. 12, 2026; the City of Providence homepage.</p>')
 
     b.append(f'<h2>{C("What happens after you send it")}</h2>')

@@ -111,7 +111,7 @@ def render(page, e, SITE, DATELINE, preview=False):
     t = c["teams"]; seven = sum(r["reports"] for r in t)
     b = [STYLE, f'<main><div class="dateline">PROVIDENCE · {day(c["counted_on"]).upper()}</div>',
          f'<h1>{C("Who Answers 311, and What the City Budgets for Them")}</h1>',
-         '<p class="deck">' + C('Every report to the City&#8217;s 311 desk is routed to a department. These are the seven that took the most in fiscal 2026, '
+         '<p class="deck">' + C('The City&#8217;s 311 desk routes reports to departments. These are the seven that took the most in fiscal 2026, '
                                'each beside what the City budgeted for it and what it paid vendors from that budget. Side by side, not divided: '
                                'a department does far more than 311 shows.') + '</p>',
          '<p class="byline">By Liam Freaney · from the City of Providence&#8217;s PVD311 case export (APRA request 26-2498), its fiscal 2026 budget ordinance and its expenditure ledger</p>']
