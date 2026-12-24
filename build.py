@@ -410,7 +410,7 @@ h = ['<main><div class="dateline">PROVIDENCE</div><h1>Providence, on the record<
      '<div class="feed">']
 items = [("off-the-roll/", "OFF THE ROLL", f'${T26["exempt"]/1e9:.1f} billion of Providence&#8217;s ${T26["assessed"]/1e9:.0f} billion in property is exempt from full taxation',
           f"Colleges, hospitals, government, a mall and {TS['owners']} owners under tax agreements, set against what they pay the City."),
-         ("housing/", "HOUSING · NEW", f'Providence permitted {HZ["doh"]:,} new homes in 2025, or {HZ["census"]:,}, depending on which government count you read',
+         ("housing/", "HOUSING · NEW", 'Providence is ahead of the State&#8217;s housing goal by the City&#8217;s own list, and behind by the federal count',
           f'The State wants {HZ["goal"]:,} over five years. Its count of permits and the Census Bureau&#8217;s disagree by more than two to one.'),
          ("buses/", "BUSES · NEW", "RIPTA&#8217;s 2025 cuts took a weekend bus from about 26,800 Rhode Island homes, and nearly all still lack a day they had",
           "Saturday, Sunday or both, counted from RIPTA&#8217;s own timetables before and after Sept. 27, 2025. About 19,000 homes were left with no weekend bus at all."),
