@@ -8,7 +8,7 @@ DESC = "RIPTA's September 2025 cuts, from its own timetables: about 26,800 Rhode
 def main():
     b = ['<main><div class="dateline">RHODE ISLAND · DEC. 23, 2026</div>',
          '<h1>The Weekend Bus That Didn&#8217;t Come Back</h1>',
-         '<p class="deck">In September 2025, RIPTA&#8217;s cuts took the Saturday bus, the Sunday bus or both from about 26,800 Rhode Island homes. Nearly all of them are still without it.</p>',
+         '<p class="deck">In September 2025, RIPTA&#8217;s cuts took the Saturday bus, the Sunday bus or both from about 26,800 Rhode Island homes. Nearly all of them still lack at least one of those days.</p>',
          '<p class="byline">By Liam Freaney · from RIPTA&#8217;s timetables and the 2020 Census</p>',
          '<div class="big"><div><b>26,800</b><span>homes lost bus service within a quarter mile on Saturday, on Sunday or on both</span></div>'
          '<div><b>19,000</b><span>of them were left with no weekend bus at all</span></div>'

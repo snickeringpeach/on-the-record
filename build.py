@@ -401,7 +401,7 @@ items = [("off-the-roll/", "OFF THE ROLL", f'${T26["exempt"]/1e9:.1f} billion of
           f"Colleges, hospitals, government, a mall and {TS['owners']} owners under tax agreements, set against what they pay the City."),
          ("housing/", "HOUSING · NEW", f'Providence permitted {HZ["doh"]:,} new homes in 2025, or {HZ["census"]:,}, depending on which government count you read',
           f'The State wants {HZ["goal"]:,} over five years. Its count of permits and the Census Bureau&#8217;s disagree by more than two to one.'),
-         ("buses/", "BUSES · NEW", "RIPTA&#8217;s 2025 cuts took a weekend bus from about 26,800 Rhode Island homes, and nearly all are still without it",
+         ("buses/", "BUSES · NEW", "RIPTA&#8217;s 2025 cuts took a weekend bus from about 26,800 Rhode Island homes, and nearly all still lack a day they had",
           "Saturday, Sunday or both, counted from RIPTA&#8217;s own timetables before and after Sept. 27, 2025. About 19,000 homes were left with no weekend bus at all."),
          ("rent-stabilization/rings/", "RENT STABILIZATION · NEW", "Three versions of a rent cap for Providence, none of them in force, and who each one leaves in the dark",
           "A full rent registry, a list of units, or the vetoed ordinance as written: who would be covered, what each would cost to run, who would pay, and a backtest of the flat 4 percent since 2015."),
