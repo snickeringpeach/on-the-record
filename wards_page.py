@@ -31,7 +31,7 @@ def new_homes():
         b.append(f'<tr><td>{k}</td><td class="n">{n(k, "permitted")}</td><td class="n">{n(k)}</td><td class="n">{float(w[k]["finished_per_1000"]):.0f}</td><td class="n">{n(k, "finished_largest")}</td><td class="n">{n(k, "finished_inside")}</td></tr>')
     b.append('</table></div>')
     b.append(f'<p class="cite">The City&#8217;s permit and certificate lists, sent Nov. 9, 2026; 2020 Census. A home can be in both columns. The last two columns count finished homes. Two permitted homes could not be placed. '
-             f'Ward 1 leaves out {CLIFFORD} homes at 125 Clifford St., which opened in 2022; with them it has {n("1") + CLIFFORD}. Demolished homes are not subtracted. Council members do not issue permits. <a href="../housing/">Citywide</a>; <a href="data/new-homes-by-ward.csv">by year</a>.</p>')
+             f'Ward 1 leaves out {CLIFFORD} homes at 125 Clifford St., which opened in 2022; with them it has {n("1") + CLIFFORD}. The Housing page counts them in 2023. Demolished homes are not subtracted. Council members do not issue permits. <a href="../housing/">Citywide</a>; <a href="data/new-homes-by-ward.csv">by year</a>.</p>')
     return b
 
 def render(page, e, SITE, DATELINE):
