@@ -16,6 +16,24 @@ CORRECTION = ('<p class="cite" style="border-left:3px solid var(--record);paddin
     'In wards 3, 6, 8, 11 and 15 it listed one corner twice, under two names; the corners are now folded together. '
     'It gave no owner for $730 million in exempt property. The owners are named now: RISD, which was missing, is among the three largest in Ward 2. Owners the roll spells more than one way are added together. That puts the Narragansett Bay Commission, on the roll under two names, third in Ward 10, where this page had the City. It also said 311 reports could not yet be placed; this site has counted them by ward since Dec. 7.</p>')
 
+def new_homes():
+    """HELD, Dec 24 2026 (x-housing-wards). New homes by ward, from ../housing/wards-nov9/by-ward.csv; every figure read from the table, the totals held to the housing page's."""
+    R = list(csv.DictReader(open(WD.parent / "housing/wards-nov9/by-ward.csv"))); w = {r["ward"]: r for r in R}; T = lambda k: sum(int(r[k]) for r in R)
+    if [T(f"{s}_{y}") for s in ("permitted", "finished") for y in range(2023, 2027)] != [754, 631, 781, 653, 369, 475, 699, 738]: raise SystemExit("by-ward.csv does not add up to the housing page's totals")
+    n = lambda k, c="finished": int(w[k][c]); CLIFFORD = 249
+    two = n("1") + n("11"); low = [n(k) for k in ("3", "5", "7", "9")]
+    assert max(low) < min(n(k) for k in w if k not in ("3", "5", "7", "9", "Can't tell")) and n("1") + CLIFFORD > n("11") and n("Can't tell") == 0 and n("Can't tell", "permitted") == 2
+    b = ['<h2 id="new-homes">New homes, 2023 to Oct. 1, 2026</h2>']
+    b.append(f'<p>Two wards, 1 and 11, have {N(two)} of the {N(T("finished"))} homes finished in Providence since 2023. In Ward 11, two buildings, 99 Stewart St. and 220 Blackstone St., account for {n("11", "finished_two_largest")} of {n("11")}. '
+             f'Wards 3, 5, 7 and 9 finished {min(low)} to {max(low)} each.</p>')
+    b.append('<div class="tablewrap"><table><tr><th>Ward</th><th class="n">Homes permitted</th><th class="n">Homes finished</th><th class="n">Finished per 1,000 homes in 2020</th><th class="n">In the largest building</th><th class="n">Made in existing buildings</th></tr>')
+    for k in map(str, range(1, 16)):
+        b.append(f'<tr><td>{k}</td><td class="n">{n(k, "permitted")}</td><td class="n">{n(k)}</td><td class="n">{float(w[k]["finished_per_1000"]):.0f}</td><td class="n">{n(k, "finished_largest")}</td><td class="n">{n(k, "finished_inside")}</td></tr>')
+    b.append('</table></div>')
+    b.append(f'<p class="cite">The City&#8217;s permit and certificate lists, sent Nov. 9, 2026; 2020 Census. A home can be in both columns. The last two columns count finished homes. Two permitted homes could not be placed. '
+             f'Ward 1 leaves out {CLIFFORD} homes at 125 Clifford St., which opened in 2022; with them it has {n("1") + CLIFFORD}. Demolished homes are not subtracted. Council members do not issue permits. <a href="../housing/">Citywide</a>; <a href="data/new-homes-by-ward.csv">by year</a>.</p>')
+    return b
+
 def render(page, e, SITE, DATELINE):
     D = json.load(open(WD / "wards.json"))
     if any(n.startswith("(no owner") for o in D for n, _ in o["top_exempt_owners"]):
@@ -51,6 +69,7 @@ def render(page, e, SITE, DATELINE):
     pp = json.load(open(WD.parent / "bulletin/data/crash-hotspots-373/top.json"))["ppd_by_year"]
     b.append(f'<p class="cite">Read the crash columns with care. Providence police filed {N(pp["2025"])} crash reports in the State&#8217;s file for 2025, against {N(pp["2023"])} for 2023. '
              'The drop may be missing reports rather than fewer crashes. And these are counts, not risk: they do not say how many people walk, ride or drive in a ward.</p>')
+    b += new_homes()
     for o in D:
         w = o["ward"]; rc, rx = o["rent_covered"], o["rent_exempt"]
         b.append(f'<h2 id="ward-{w}">Ward {w}</h2><ul>')
@@ -72,6 +91,7 @@ def render(page, e, SITE, DATELINE):
     b.append('<p class="cite">Code and data: <a href="data/wards.json">wards.json</a>, <a href="data/build_wards.py">build_wards.py</a>, <a href="data/ward_polys.txt">ward lines</a>.</p></main>')
     out = SITE / "wards"; (out / "data").mkdir(parents=True, exist_ok=True)
     for f in ("wards.json", "build_wards.py", "ward_polys.txt"): shutil.copy(WD / f, out / "data" / f)
+    shutil.copy(WD.parent / "housing/wards-nov9/by-ward.csv", out / "data" / "new-homes-by-ward.csv")
     # the downloaded rent counts say it too
     (out / "data" / "wards.json").write_text(json.dumps([dict(o, rent_note="rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. It is not in force") for o in D], indent=1))
     (out / "index.html").write_text(page("Providence, ward by ward — Providence, on the record",
