@@ -93,7 +93,8 @@ def page_date(site, href):
 # the day each page first went up on this site (git log of its file under site/; checked Dec 24 2026)
 FIRST = {"rent-stabilization/": "2026-10-06", "rent-stabilization/rings/": "2026-12-08", "housing/": "2026-10-01", "off-the-roll/": "2026-09-30", "buses/": "2026-12-23",
          "cliffs/": "2026-10-08", "el-nino/": "2026-10-17", "sewer/": "2026-10-08", "wards/": "2026-10-06", "compared/": "2026-10-17", "311/": "2026-10-01",
-         "inside-the-line/": "2026-09-30", "coming-up/": "2026-10-01", "downtown-ledger/": "2026-09-30", "bike-crashes/": "2026-10-06", "replays/": "2026-12-07"}
+         "inside-the-line/": "2026-09-30", "coming-up/": "2026-10-01", "downtown-ledger/": "2026-09-30", "bike-crashes/": "2026-10-06", "replays/": "2026-12-07",
+         "shutoffs/": "2026-12-24"}
 
 
 def updated(site, href):

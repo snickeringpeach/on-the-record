@@ -22,7 +22,7 @@ LATE = [sum(m[3:]) for m in (E25, E26, G25, G26)]
 assert LATE == [7248, 12497, 3764, 3288] and round(100 * (LATE[1] / LATE[0] - 1)) == 72
 assert 1.9 < sum(E26) / sum(E25) < 2, "no longer nearly doubled"
 
-# ---- FRONT CARD, DRAFTED, NOT PLACED. To place it, add this to items in build.py.
+# ---- FRONT CARD, in build.py's items since Dec 24 2026 (Liam's yes).
 CARD = ("shutoffs/", "ENERGY · NEW", "Electric shutoffs in Rhode Island nearly doubled",
         "Rhode Island Energy reported 21,448 from May through October 2026, up from 11,011 a year earlier, right after nine months with none. What the filings leave out, and whom to call.")
 

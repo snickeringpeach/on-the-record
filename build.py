@@ -388,7 +388,7 @@ import rent
 RZ = rent.render(page, e, SITE, DATELINE)
 import buses
 buses.render(page, SITE)      # RIPTA's Sept 2025 cuts (Dec 23 2026)
-import shutoffs   # branch shutoffs-page-2, HELD for Liam's yes
+import shutoffs   # live Dec 24 2026; its card is in items below
 shutoffs.render(page, SITE)
 import sewer
 SZ = sewer.render(page, e, SITE, DATELINE)
@@ -435,6 +435,7 @@ items = [("off-the-roll/", "OFF THE ROLL", f'${T26["exempt"]/1e9:.1f} billion of
           f"Colleges, hospitals, government, a mall and {TS['owners']} owners under tax agreements, set against what they pay the City."),
          ("housing/", "HOUSING · NEW", 'Providence is ahead of the State&#8217;s housing goal by the City&#8217;s own list, and behind by the federal count',
           f'The State wants {HZ["goal"]:,} over five years. Its count of permits and the Census Bureau&#8217;s disagree by more than two to one.'),
+         shutoffs.CARD,
          ("buses/", "BUSES · NEW", "RIPTA&#8217;s 2025 cuts took a weekend bus from about 26,800 Rhode Island homes, and nearly all still lack a day they had",
           "Saturday, Sunday or both, counted from RIPTA&#8217;s own timetables before and after Sept. 27, 2025. About 19,000 homes were left with no weekend bus at all."),
          ("rent-stabilization/rings/", "RENT STABILIZATION · NEW", "Three versions of a rent cap for Providence, none of them in force, and who each one leaves in the dark",
