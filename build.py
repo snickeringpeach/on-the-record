@@ -411,7 +411,7 @@ items = [("off-the-roll/", "OFF THE ROLL", f'${T26["exempt"]/1e9:.1f} billion of
          ("rent-stabilization/rings/", "RENT STABILIZATION · NEW", "Three versions of a rent cap for Providence, none of them in force, and who each one leaves in the dark",
           "A full rent registry, a list of units, or the vetoed ordinance as written: who would be covered, what each would cost to run, who would pay, and a backtest of the flat 4 percent since 2015."),
          ("rent-stabilization/", "RENT STABILIZATION", "The vetoed rent ordinance would cover about half of Providence&#8217;s rental homes",
-          "Between about 45 and 60 percent, depending on how many small landlords live in their own buildings. Counted parcel by parcel from the City&#8217;s own records. The ordinance is not in force."),
+          "Between 44 and 59 percent, depending on how many small landlords live in their own buildings. Counted parcel by parcel from the City&#8217;s tax records, with the State&#8217;s count of subsidized homes. The ordinance is not in force."),
          ("cliffs/", "2028 · NEW", "In 2028 the mall&#8217;s tax agreement ends, every assessment resets, and two institutional payments change",
           "The events that change who pays for Providence, by stage and date, each with its record."),
          ("el-nino/", "EL NIÑO · NEW", "El Niño 2026–27 and Rhode Island",

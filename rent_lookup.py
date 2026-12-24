@@ -32,6 +32,8 @@ NONE = " That text is not in force."
 PROG = " That text is not in force. A housing program may still limit the rent here."
 ANSWERS = {
     "C": ["Would be covered, under the vetoed text", "If that text became law, its rent limits would apply to the rented units in this building. It is not in force, and no citywide limit applies today."],
+    "CN": ["Would probably be covered, under the vetoed text", "The Assessor’s date for this building is too early for the new-construction exemption, but close. The exemption runs from the certificate of occupancy, which can come later than the Assessor’s date. If it did here, the building could be exempt (13-78(m)); if not, that text’s rent limits would apply to its rented units." + NONE],
+    "BH": ["Unknown: this may be subsidized housing", "This count treats the building as covered, because it is on neither the State’s nor HUD’s list of subsidized housing. A nonprofit runs it, and some of its homes may be under a program that limits the rent; the vetoed text would exempt those." + PROG + " To find out, ask the manager, and check whether your lease names a housing program."],
     "OL": ["May be exempt: exempt under the vetoed text if the owner lives there", "13-78(n), 1 to 4 units. The City does not tax this address as owner-occupied, but it mails the owner’s tax bill here. If the owner lives here at least 185 days a year, that text would exempt it; if not, it would be covered." + NONE],
     "OO": [IFLAW + "owner lives here, 1 to 4 units", "13-78(n). The City codes this parcel owner-occupied." + NONE],
     "SP": [MAYBE + "small landlord’s second building", "13-78(n). Owner holds no more than two parcels and lives in one (matched by name)." + NONE],
@@ -42,8 +44,8 @@ ANSWERS = {
     "PH": [IFLAW + "public housing", "13-78(j). The Providence Housing Authority owns it." + PROG],
     "AL": [MAYBE + "assisted living", "13-78(a) exempts homes in care institutions, and this count reads assisted living as one." + NONE],
     "UN": ["Unknown: the records do not settle it", "The City does not tax this parcel as residential, and its records do not say enough about the homes here to apply the vetoed text." + NONE],
-    "Z": ["Not screened", "The Assessor’s record shows no homes on this parcel, so there is nothing here to apply the vetoed text to. If people rent here, the record is out of date." + NONE],
-    "X": ["Not counted here", "The City taxes this parcel as commercial, exempt or vacant, and its records show no rental homes here that this count could sort. If people rent here, check the vetoed text directly." + NONE],
+    "Z": ["Not screened", "The Assessor’s record shows no homes on this parcel, so this count has nothing here to apply the vetoed text to. If an apartment here is rented, that text would cover it unless one of its exemptions applies." + NONE],
+    "X": ["Not counted here", "The City taxes this parcel as commercial, exempt or vacant, and its records show no rental homes here that this count could sort. If an apartment here is rented, that text would cover it unless one of its exemptions applies." + NONE],
 }
 
 
@@ -57,6 +59,8 @@ def build(src_roll):
         seen.add((a, tm)); c = cov[tm]; k = c["CLASS"]
         res = (levy[:2] in ("OO", "NO", "C6") or levy == "C11") and c["SHORT_DESC"] != "Residential Vacant Land"
         code = ("8L" if levy == "8LAW" else "Z" if res else "X") if k == "no homes on record" else CODES[k]          # a class this page does not know stops the build
+        if code == "C" and c["YearBuilt"] in ("2019", "2020", "2021"): code = "CN"          # 13-78(m) runs from the certificate of occupancy
+        if tm == "024-0607-0000": code = "BH"          # 1 Chestnut St.
         show = code not in ("X", "8L", "Z")
         rows.append([a, tm, code, c["HOMES"] if show else "", c["YearBuilt"] if show else "", levy, c["SHORT_DESC"] if show or res else ""])
     rows.sort()

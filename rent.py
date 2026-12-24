@@ -26,8 +26,10 @@ NOTICE = ('<div class="notinforce" role="note"><b>This ordinance is not in force
           '.notinforce .src{font-size:13px}</style>')
 CORR = '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Dec. 24, 2026: %s</p>'
 CORRECTIONS = [
+    CORR % ('An earlier version of this page, published this morning, took 919 homes for people with special needs out of the high end of the range. The number is 702. The other 217 are group-home beds, which the State counts apart, and the mistake was this site&#8217;s. '
+        'The high end is now 30,796 of 52,353 rental homes, not 52,136; it is still 59 percent.'),
     CORR % ('This page said the vetoed text would cover 46 to 65 percent of Providence&#8217;s rental homes, most likely 50 to 60. The count behind that was incomplete in two ways, and the mistake was this site&#8217;s. '
-        'It left out homes in buildings the City taxes as commercial property or under tax agreements, and about 1,100 condominiums; those add about 3,600 covered homes. It also undercounted the subsidized homes the text exempts. '
+        'It left out homes in buildings the City taxes as commercial property or under tax agreements, and about 1,100 condominiums; those add between about 3,400 and 4,700 covered homes. It also undercounted the subsidized homes the text exempts. '
         'It left out public housing, and it took the rest from tax records that list the buildings but not all of their apartments: between 2,700 and 6,400 homes, where the State counts 10,165. '
         'With both fixed, the text would cover about half of the city&#8217;s rental homes: 44 percent if every owner whose tax bill goes to a small building lives there, 59 percent if none does. '
         'The page no longer gives a &#8220;most likely&#8221; figure inside the range; the records don&#8217;t support one.'),
@@ -65,29 +67,29 @@ def render(page, e, SITE, DATELINE):
     line, foot = corrections_fold.foot(SHORT, CORRECTIONS)
     b = [f'<main>{NOTICE}<div class="dateline">{DATELINE}</div>']
     b.append('<h1>The Vetoed Rent Ordinance Would Cover About Half of Providence&#8217;s Rental Homes</h1>')
-    b.append('<p class="deck">Between about 45 and 60 percent, depending on how many small landlords live in their own buildings.</p>')
+    b.append('<p class="deck">Between 44 and 59 percent, depending on how many small landlords live in their own buildings.</p>')
     b.append('<p class="byline">By Liam Freaney · from the 2025 property tax roll, the Assessor&#8217;s parcel database, HUD&#8217;s subsidized-housing files and the State&#8217;s count of affordable homes</p>')
-    b.append(line.replace("all two corrections", "both corrections"))
+    b.append(line)
     b.append('<div class="big">'
              f'<div><b>{100*lc/lt:.0f}&#8211;{tc/tt:.0%}</b><span>of rental homes would be covered <span class="tag model">MODEL</span></span></div>'
              f'<div><b>{RG(lc, tc)}</b><span>rental homes the vetoed text would cover</span></div>'
              f'<div><b>{RG(tt - tc, lt - lc)}</b><span>it would exempt or the records leave open, subsidized homes included</span></div></div>')
     b.append('<p>The City&#8217;s chief financial officer told the Council fewer than 44 percent. That figure counted buildings, not homes: the City&#8217;s worksheet, released in November, divides buildings with two or more homes by all residential buildings, and applies none of the ordinance&#8217;s exemptions. '
-             'The low end here comes out at 44 percent too, by a different route. The Council&#8217;s consultant assumed 60 percent, just above the high end.</p>')
+             'The low end here comes out at 44 percent too, by a different route. The Council&#8217;s consultant assumed 60 percent, about the top of this range.</p>')
     b.append('<p><a href="lookup/"><b>Would my building be covered? Look up an address &#8594;</b></a></p>')
     b.append('<p><a href="rings/"><b>Three versions of the ordinance, side by side: who is in, who is in the dark, what each costs to run &#8594;</b></a></p>')
 
     b.append('<h2>The count</h2>')
-    b.append('<p>This is a count, parcel by parcel, from the City&#8217;s own records, against the final text of the ordinance. Most of the range is about one question: who lives where. The text exempts a building of one to four homes when the owner lives in one as a principal residence, at least 185 days a year. It does not ask which tax rate the owner pays.</p>')
+    b.append('<p>This is a count, parcel by parcel, from the City&#8217;s tax records, with the State&#8217;s count of subsidized homes added, set against the final text of the ordinance. Most of the range is about one question: who lives where. The text exempts a building of one to four homes when the owner lives in one as a principal residence, at least 185 days a year. It does not ask which tax rate the owner pays.</p>')
     b.append(f'<p><b>What the records leave open.</b> In {N(MAYB)} buildings of one to four homes, {N(MAYH)} homes in all, the City does not tax the building as owner-occupied but mails the owner&#8217;s bill there. An owner who lives there may never have applied for the lower rate. An owner who does not may still get mail there. No record the City publishes says which.</p>')
     b.append(f'<p><b>The high end.</b> If none of those owners lives there, the text would cover {N(tc)} of {N(tt)} rental homes, {tc/tt:.0%}. <b>The low end.</b> If all of them do, it would cover {N(lc)} of {N(lt)}, {lc/lt:.0%}. '
              f'Another {N(Z["unsettled"])} homes in buildings taxed as commercial property or under tax agreements could not be sorted; they are counted as covered at the high end and not at the low end.</p>')
-    b.append(f'<p><b>Subsidized homes.</b> The text exempts public housing and homes whose rents are held down by deed. RIHousing, the State&#8217;s housing agency, counts {N(Z["state"]["rental"])} such rental homes in Providence, public housing included. The low end takes out all of them. The high end leaves {Z["state"]["special"]} of them, homes for people with special needs, out of the count altogether, because some may be beds and not apartments.</p>')
+    b.append(f'<p><b>Subsidized homes.</b> The text exempts public housing and homes whose rents are held down by deed. RIHousing, the State&#8217;s housing agency, counts {N(Z["state"]["rental"])} such rental homes in Providence, public housing included. The low end takes out all of them. The high end leaves {Z["state"]["special"]} of them, homes for people with special needs, out of the count altogether, because some may be rooms and not apartments.</p>')
 
     ROWS = [("Owner lives in the building, 1 to 4 units (13-78(n))", ["exempt 13-78(n) owner-occupied 1-4"]),
             ("Owner&#8217;s tax bill goes to the building, 1 to 4 units (13-78(n))", ["exempt 13-78(n) owner's bill goes to the building"]),
-            ("Small landlord&#8217;s second building, 1 to 4 units (13-78(n))", ["exempt 13-78(n) second property", "exempt 13-78(n) second property if the owner lives in the other"]),
-            ("New construction (13-78(m))", ["exempt 13-78(m) built 2022+"]), ("Assisted living (13-78(a))", ["exempt 13-78(a) assisted living"])]
+            ("Small landlord&#8217;s second building, 1 to 4 units, if the owner files proof (13-78(n))", ["exempt 13-78(n) second property", "exempt 13-78(n) second property if the owner lives in the other"]),
+            ("New construction (13-78(m))", ["exempt 13-78(m) built 2022+"]), ("Assisted living, if read as an institution (13-78(a))", ["exempt 13-78(a) assisted living"])]
     cell = lambda x, t: f'<td class="n">{N(x)} ({x/t:.1%})</td>' if x else '<td class="n">0</td>'
     hud = "exempt 13-78(j) HUD project-based"; g = lambda E, ks: sum(E["by_class"].get(k, 0) for k in ks); used = [0, 0]
     b.append('<div class="tablewrap"><table><tr><th>Rental homes</th><th class="n">If none of those owners lives there</th><th class="n">If all do</th></tr>')
@@ -130,9 +132,9 @@ def render(page, e, SITE, DATELINE):
              f'<li>Commercial property and tax agreements: {sum(big.values())} buildings listed with five or more homes were sorted one by one; {big["covered"]} are apartments the text would cover, and the others are hotels, nursing homes, assisted living, new, or not settled. Smaller ones are counted as apartments when they are mixed-use or have more than one home on record. '
              'About 1,200 offices, stores and other commercial parcels list a single &#8220;home&#8221; with no bedroom or bath; those are not counted as homes.</li>'
              '<li>At the low end, a building counts as exempt when its owner is a person, not a company or trust by name, and the tax bill is mailed to the same address. If that owner has one other building of one to four homes, it is exempt at the low end too.</li>'
-             '<li>A small landlord&#8217;s second building of one to four homes would be exempt when the owner holds no more than two parcels and lives in one. Owners are matched by name, so that test is approximate.</li>'
+             '<li>A small landlord&#8217;s second building of one to four homes may be exempt when the owner holds no more than two residential properties, lives in one and files proof with the City&#8217;s rent board. This count assumes that every such owner files. Owners are matched by name, so that test is approximate.</li>'
              '<li>New construction would be exempt for 10 years from its certificate of occupancy, reaching back 5 years from the effective date. Buildings the Assessor dates 2022 or later are counted as exempt, assuming a 2027 effective date; that year field is the database&#8217;s weakest. Had the text taken effect on passage in 2026, buildings from 2021 could be exempt too, about 0.3 of a point.</li>'
-             '<li>Subsidized homes: RIHousing&#8217;s Low and Moderate Income Housing count for 2024. Of its homes, 358 are already identified parcel by parcel from HUD&#8217;s list; the rest are added to the total. RIHousing&#8217;s list of buildings includes 15 Providence public housing developments, 2,606 homes. Some subsidized homes may still be counted as covered where the tax records do not show the subsidy.</li>'
+             '<li>Subsidized homes: RIHousing&#8217;s Low and Moderate Income Housing count for 2024. Of its homes, 358 are already identified parcel by parcel from HUD&#8217;s list; the rest are added to the total. RIHousing&#8217;s list of buildings includes 15 Providence public housing developments, 2,606 homes. A few subsidized homes may still be counted as covered where the tax records do not show the subsidy; the ones found so far would move the range by 0.2 of a point at most. One building could move it more. Beneficent House, at 1 Chestnut St., has 180 homes and is run by a nonprofit that says it provides low- and moderate-income housing, but it is on neither the State&#8217;s list nor HUD&#8217;s. It is counted as covered. If all of it were exempt, the low end would be 43 percent.</li>'
              '<li>Not modeled: the 20-year exemption for new projects built with prevailing wages and apprentices; cooperatives; short-term rentals; and student overlay districts, where the vetoed text gives new buildings no exemption.</li></ul>')
     if rent_night.on(): b.append(rent_night.mixed_use_note())
     b.append('<p class="cite">Code and data: <a href="data/coverage-by-parcel.csv">coverage by parcel (CSV)</a>; <a href="data/whole_count.py">whole_count.py</a>, <a href="data/owner_at_home.py">owner_at_home.py</a>, <a href="data/coverage.py">coverage.py</a> and <a href="data/coverage_v2.py">coverage_v2.py</a> (the match to HUD&#8217;s list); the totals, <a href="data/whole_count.json">whole_count.json</a>; the ward lookup, <a href="data/wards.py">wards.py</a> with <a href="data/ward_runs.txt">ward_runs.txt</a>. '

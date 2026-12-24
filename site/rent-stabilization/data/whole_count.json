@@ -1,9 +1,9 @@
 {
  "top": {
   "covered": 30796,
-  "rental_homes": 52136,
-  "share": 59.1,
-  "subsidized_added": 8888,
+  "rental_homes": 52353,
+  "share": 58.8,
+  "subsidized_added": 9105,
   "without_subsidized": 43248,
   "by_class": {
    "exempt 13-78(n) owner-occupied 1-4": 9858,
@@ -44,6 +44,6 @@
  "tax_exempt_not_sorted": 1315,
  "state": {
   "rental": 10165,
-  "special": 919
+  "special": 702
  }
 }

@@ -16,7 +16,7 @@ import owner_at_home as O, wards
 HERE = os.path.dirname(os.path.abspath(__file__)); at = lambda f: os.path.join(HERE, f)
 RES = ("OO01", "NO01", "OO2-5", "NOO2-5", "C610", "C11")
 NEW = 2022                      # 13-78(m): buildings the Assessor dates this year or later count as new
-STATE = dict(rental=10165, special=919)      # RIHousing, Low and Moderate Income Housing, 2024, Providence: rental homes; of them, homes for people with special needs
+STATE = dict(rental=10165, special=702)      # RIHousing, Low and Moderate Income Housing, 2024, Providence: rental homes; of them, homes for people with special needs (its list of buildings; 217 group-home beds are counted apart)
 n = lambda s: int(float(s)) if str(s or "").strip().replace(".", "", 1).isdigit() else 0
 
 def who(r):
@@ -100,7 +100,7 @@ def main():
         out[e] = dict(covered=cov, rental_homes=base + sub[e], share=round(100 * cov / (base + sub[e]), 1), subsidized_added=sub[e], without_subsidized=base, by_class=t)
     out["may"] = dict(buildings=sum(x["cls"] == MAY for x in X), homes=sum(x["h"] for x in X if x["cls"] == MAY)); out["unsettled"] = sum(x["h"] for x in X if x["cls"] == UNS)
     out["tax_exempt_not_sorted"] = sum(x["h"] for x in X if x["lv"] == "E01" and x["cls"] == OUT); out["state"] = STATE
-    assert [out[e][k] for e in ("top", "bottom") for k in ("covered", "rental_homes")] == [30796, 52136, 20860, 47667], out          # the published ends
+    assert [out[e][k] for e in ("top", "bottom") for k in ("covered", "rental_homes")] == [30796, 52353, 20860, 47667], out          # the published ends
     json.dump(out, open(at("whole_count.json"), "w"), indent=1)
     with open(at("whole_count.csv"), "w", newline="") as f:
         w = csv.writer(f); w.writerow("TAX_MAP LEVY_CODE_1 SHORT_DESC HOMES YearBuilt CLASS TOP_CLASS TOP_HOMES BOTTOM_CLASS BOTTOM_HOMES WARD ZIP".split())
