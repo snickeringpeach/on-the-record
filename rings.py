@@ -14,7 +14,7 @@ SRC = RC / "rings" / "site" / "index.html"
 CODE = [RC / "rings" / n for n in ("rings.py", "tax_side.py", "dark.py", "fetch_backtest.py", "fetch_acs_hist.py", "backtest.py", "low_end.py")] \
     + [RC / "exemption_distribution.py", RC / "owner_at_home.py"]
 DATA = [RC / "rings" / "data" / n for n in ("backtest.json", "tax_series.json", "dark.json", "exemption_curve.json", "low_end.json", "acs_censusreporter.json")]
-DATE = "DEC. 23, 2026"
+DATE = "DEC. 24, 2026"
 URL = "https://providenceontherecord.org/rent-stabilization/rings/"
 TITLE = "Rent stabilization in rings — Providence, on the record"
 DESC = ("Three versions of Providence rent stabilization, from a full registry to the ordinance as written: who is in, "
@@ -46,7 +46,9 @@ body.potr-rr{--bg:var(--potr-paper);--ink:var(--potr-ink);--mute:var(--potr-mute
 </style>"""
 
 # Corrections go at the top, dated (site rule). The source page (rent-coverage/rings/site/index.html) carries the corrected text.
-CORRECTION = ('<div class=correction><p><b>Correction, Dec. 23, 2026.</b> This page gave one number for the homes the vetoed text would cover, 26,030. That is the most it could cover, and the mistake was this site&#8217;s. '
+CORRECTION = ('<div class=correction><p><b>Correction, Dec. 24, 2026.</b> The count of covered homes on this page is too low, and the mistake was this site&#8217;s. It leaves out apartments in buildings the City taxes as commercial property or under tax agreements, and about 1,100 condominiums. '
+              'With them, the vetoed text would cover 20,860 to 30,796 homes, not 17,659 to 26,030, nearly a fifth more. <a href="../">The count</a> has been redone. The figures below have not: read the homes, registry costs, moves and tax shares in each ring as low. The backtest of the cap does not move.</p></div>'
+              '<div class=correction><p><b>Correction, Dec. 23, 2026.</b> This page gave one number for the homes the vetoed text would cover, 26,030. That is the most it could cover, and the mistake was this site&#8217;s. '
               'The text exempts a building of up to four homes when the owner lives there, whatever tax rate the City bills. <a href="../">The count</a> used the tax rate. In 5,033 buildings the City does not tax as owner-occupied, the owner&#8217;s bill goes to the building, and the records do not say who lives there. '
               'If all of those owners do, the text would cover 17,659. So every figure here that rests on the count is now a range: Ring 1 would hold 19,699 to 27,736 homes and cost $2.6 to $9.5 million a year, not $3.6 to $9.5 million; 3,500 to 5,100 households a year would move into covered homes, not 5,100; '
               'and 20 to 30% of the levy sits on covered parcels, not 30%. The backtest of the cap does not move.</p>'
@@ -84,6 +86,9 @@ METHOD = ('<p class=method>Every figure on this site comes from a public record,
           + ", ".join(A(p.name) for p in CODE + DATA) + '.</p>')
 
 EDITS = [
+    # the count was redone Dec 24 2026; this page's own figures were not (see the correction at its top)
+    ("Counting deed-restricted affordable housing, the range is 46 to 65%, most likely 50 to 60.",
+     "With the homes this page leaves out, and all deed-restricted and public housing, <a href=\"../\">the share is about half, 44 to 59%</a>."),
     # head, masthead, light theme only (the site has no dark ground)
     ("<html lang=en>", '<html lang=en data-theme="light">'),
     ("<title>Rent Stabilization Rings</title>", HEADX),
@@ -120,7 +125,7 @@ EDITS = [
     ("the ordinance as written gives notice only", "the vetoed ordinance would give notice only"),
     ("The council's text, which failed and returns in January.", "The council's text: passed in April, vetoed, and expected back in January."),
     ("the CFO's estimate is under 44% covered, Liam's count is 46 to 65%, most likely 50 to 60.",
-     "the CFO's estimate is under 44% covered; <a href='../'>this site's count</a> is 46 to 65%, most likely 50 to 60."),
+     "the CFO's estimate is under 44% covered; <a href='../'>this site's count</a> is about half, 44 to 59%."),
     ("Just cause for ending a tenancy, flagged for a legal read on state preemption.",
      "Just cause for ending a tenancy, subject to a legal read on whether state law allows it."),
     ('C("Flagged: landlord-tenant law is state law (34-18), whether Providence can add just cause under home rule is untested, '
