@@ -1,41 +1,27 @@
 #!/usr/bin/env python3
-"""rings.py — every number in RINGS.md that comes from data on this machine.
-Inputs: ../merged_v2.csv + ../wards.py (coverage, final text), data/acs_censusreporter.json (ACS 2024 1-year, Providence city,
-pulled Nov 4 2026 from api.censusreporter.org). Benchmarks are cited in RINGS.md, not computed here.
+"""rings.py: the count behind the rings page, from ../whole_count.csv (every parcel on the 2025 roll, sorted at both ends of the range by
+../whole_count.py), and the Census rates it is multiplied by: data/acs_censusreporter.json (ACS 2024 1-year, Providence city, pulled Nov 4 2026
+from api.censusreporter.org). Fees are cited on the page, not computed here. Dec 24 2026: moved to the whole count; before that it read an
+older file that left out commercial and tax-agreement buildings and about 1,100 condominiums.
 """
-import csv, json, os, sys, collections
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
-import wards
-
-rows = list(csv.DictReader(open(os.path.join(HERE, "..", "merged_v2.csv"))))
-units = lambda r: int(float(r["RENTAL_UNITS"] or 0))
-cov = sum(units(r) for r in rows if r["CLASS_V2"] == "covered")
-ex = collections.Counter()
-for r in rows:
-    if r["CLASS_V2"] != "covered": ex[r["CLASS_V2"]] += units(r)
-tot = cov + sum(ex.values())
-unk = sum(v for k, v in ex.items() if k.startswith("unknown"))      # owner on HUD's list, address not: neither covered nor exempt
-print(f"rental units {tot:,}: covered {cov:,} ({cov/tot:.1%}), exempt {sum(ex.values()) - unk:,}, not settled {unk:,}")
-for k, v in ex.most_common(): print(f"   {k}: {v:,}")
-
-w = collections.defaultdict(lambda: [0, 0])
-for r in rows:
-    wd = wards.ward(r["TAX_MAP"]) if hasattr(wards, "ward") else None
-    if wd is None: continue
-    if not r["CLASS_V2"].startswith("unknown"): w[wd][0 if r["CLASS_V2"] == "covered" else 1] += units(r)
-for wd in sorted(w, key=lambda x: int(x)):
-    c, e = w[wd]; print(f"ward {wd:>2}: covered {c:>6,} exempt {e:>6,}  exempt share {e/(c+e):.0%}")
-
-a = json.load(open(os.path.join(HERE, "data", "acs_censusreporter.json")))
-g = a["data"]["16000US4459000"]; rel = a["release"]["name"]
-B = g["B25038"]["estimate"]; C = g["C16002"]["estimate"]
-rent = B["B25038009"]; recent = B["B25038010"]
-print(f"\n{rel}: renter households {rent:,.0f}; moved in 2023 or later {recent:,.0f} ({recent/rent:.1%})")
-per_year = recent / rent / 1.5   # survey year 2024: interviews run through 2024, so 'Jan 2023 or later' averages ~1.5 years (as dark.py)
-print(f"  ~{per_year:.1%} of renter households move in per year (window of ~1.5 years) -> ~{cov*per_year:,.0f} covered units turn over a year")
-lep = {"Spanish": C["C16002004"], "Other Indo-European": C["C16002007"], "Asian and Pacific Island": C["C16002010"], "Other": C["C16002013"]}
-hh = C["C16002001"]
-print(f"  limited-English households (all tenures) {sum(lep.values()):,.0f} of {hh:,.0f} ({sum(lep.values())/hh:.1%}); non-Spanish {sum(lep.values())-lep['Spanish']:,.0f}")
-
-for lo, hi, name in [(130, 130, "Mountain View FY26"), (137, 137, "Oakland FY26"), (344, 344, "Berkeley FY26 full")]:
-    print(f"  at {name} ${lo}/unit: ${cov*lo/1e6:,.1f}M a year for {cov:,} covered units")
+import collections, csv, json, os
+HERE = os.path.dirname(os.path.abspath(__file__)); UP = os.path.dirname(HERE)
+rows = list(csv.DictReader(open(os.path.join(UP, "whole_count.csv")))); T = json.load(open(os.path.join(UP, "whole_count.json")))
+a = json.load(open(os.path.join(HERE, "data", "acs_censusreporter.json"))); g = a["data"]["16000US4459000"]
+B, C = g["B25038"]["estimate"], g["C16002"]["estimate"]
+rent, recent = B["B25038009"], B["B25038010"]
+per_year = recent / rent / 1.5         # interviews run through 2024, so "2023 or later" covers about 1.5 years (as dark.py)
+for end, col in (("bottom", "BOTTOM"), ("top", "TOP")):
+    n = collections.Counter(); w = collections.defaultdict(collections.Counter)
+    for r in rows:
+        h = int(r[col + "_HOMES"]); k = r[col + "_CLASS"]; n[k] += h; w[r["WARD"]][k == "covered"] += h
+    t = T[end]; assert n["covered"] == t["covered"] and sum(n.values()) == t["without_subsidized"]
+    print(f"{end}: covered {t['covered']:,} of {t['rental_homes']:,} rental homes ({t['share']}%), {t['subsidized_added']:,} of them subsidized homes added from the State's count")
+    for k, v in n.most_common():
+        if v: print(f"   {k}: {v:,}")
+    for wd in sorted((x for x in w if x), key=int): print(f"   ward {wd:>2}: covered {w[wd][True]:>6,}  exempt or not settled {w[wd][False]:>6,}  ({w[wd][False] / sum(w[wd].values()):.0%})")
+    print(f"   about {t['covered'] * per_year:,.0f} covered homes change tenants a year")
+    for fee, name in ((130, "Mountain View"), (137, "Oakland"), (344, "Berkeley")): print(f"   at {name}'s 2025-26 fee, ${fee}: ${t['covered'] * fee / 1e6:,.1f}M a year")
+print(f"{a['release']['name']}: renter households {rent:,.0f}; moved in 2023 or later {recent:,.0f} ({recent / rent:.1%}); about {per_year:.1%} a year")
+lep = {"Spanish": C["C16002004"], "Other Indo-European": C["C16002007"], "Asian and Pacific Island": C["C16002010"], "Other": C["C16002013"]}; hh = C["C16002001"]
+print(f"limited-English households (all tenures) {sum(lep.values()):,.0f} of {hh:,.0f} ({sum(lep.values()) / hh:.1%}); other than Spanish {sum(lep.values()) - lep['Spanish']:,.0f}")

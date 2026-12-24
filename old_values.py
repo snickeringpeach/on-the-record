@@ -20,18 +20,19 @@ R = []
 def rule(line, old, new, on="*", unless=None, off=(), year=False): R.append((line, re.compile(old, re.I), new, on.split(), re.compile(unless, re.I) if unless else None, off, year))
 
 # rent (Dec 23)
-rule("rent", N("26,165"), "17,659 to 26,030")
-rule("rent", N("26,030"), "17,659 to 26,030, a range", unless=r"17,?659|at most|the most|top of|8,371|11,633 exempt")
+rule("rent", N("26,165"), "20,860 to 30,796")
+rule("rent", N("26,030") + "|" + N("17,659"), "20,860 to 30,796 (the count of Dec 24)")
 rule("rent", r"\b69(?:\.4)? ?(?:%|percent)", "about half; 44 to 59 percent", on="rent-stabilization/* index.html wards/* cv.html", unless=r"54\.6|17,?659|\b\d\d ?(?:–|to) ?69")
 rule("rent", r"\b60 ?(?:to|–|-) ?65 ?(?:%|percent)|59\.8%|65\.4%", "about half; 44 to 59 percent")
 rule("rent", r"\b46 ?(?:to|–|-) ?65 ?(?:%|percent)|most likely 50 to 60", "about half; 44 to 59 percent", on="rent-stabilization/* index.html wards/* cv.html")
 rule("rent", N("11,538"), "11,633 to 14,620")
-rule("rent", N("27,871") + "|" + N("27,900"), "19,699 to 27,736")
-rule("rent", N("27,736"), "19,699 to 27,736, a range", unless="19,?699")
-rule("rent", N("11,424"), "11,416", on="rent-stabilization/*")
-rule("rent", r"\$3\.6 ?(?:to|–|-) ?\$?9\.[56]|\$2\.7 ?(?:to|–|-) ?\$?9\.6", "$2.6 to $9.5 million a year")
-rule("rent", N("5,100") + r" (?:households|move)", "3,500 to 5,100 a year", unless="3,?500")
-rule("rent", r"\$6\.5 ?(?:to|–|-) ?\$?7\.5 ?M", "$3.5 to $5.3 million")
+rule("rent", N("27,871") + "|" + N("27,900") + "|" + N("27,736") + "|" + N("19,699"), "23,325 to 32,538 in Ring 1")
+rule("rent", N("11,424") + "|" + N("11,416"), "7,253 to 12,827 parcels", on="rent-stabilization/*")
+rule("rent", r"\$3\.6 ?(?:to|–|-) ?\$?9\.[56]|\$2\.[67] ?(?:to|–|-) ?\$?9\.[56]", "$3.0 to $11.2 million a year")
+rule("rent", N("5,100") + r" (?:households|move)|\b3,500 ?(?:to|–|-) ?5,100\b", "4,100 to 6,000 a year")
+rule("rent", r"\b8,500 ?(?:to|–|-) ?12,500\b", "10,000 to 14,800 after three years")
+rule("rent", r"\$6\.5 ?(?:to|–|-) ?\$?7\.5 ?M|\$3\.5 ?(?:to|–|-) ?\$?5\.3 ?M", "$3.5 to $5.4 million", on="rent-stabilization/*")
+rule("rent", r"\b20\.3 ?(?:to|–|-) ?30\.4 ?%", "20.7 to 31.2%, residential tax codes", on="rent-stabilization/*")
 rule("rent", r"\b87 ?(?:%|percent) of rental", "83 to 87 percent", unless=r"\b83\b")
 rule("rent", r"\b57 ?(?:%|percent) in Ward 8", "35 to 56 percent")
 rule("rent", r"(?<!vetoed )final text covers|\bthe ordinance covers\b", "the vetoed text would cover")
@@ -138,8 +139,6 @@ KEEP = [
     ("311/desk/data/desk.json", "Report a Smell of Gas", "the City's own description, as the City gives it; the page puts the gas emergency line in its place"),
     ("rent-stabilization/index.html", "26,030 (69.0%)", "the top of the range, in a table that gives both ends"),
     ("rent-stabilization/data/owner_range.json", "", "holds both ends of the range"),
-    ("rent-stabilization/rings/data/dark.json", "", "holds both ends of the range"),
-    ("rent-stabilization/rings/data/low_end.json", "", "holds both ends of the range"),
     ("off-the-roll/data/exempt-groups.json", "", "as first published, with a note in the file that gives the corrected figures"),
     ("off-the-roll/data/roll-2026.json", '"homestead_saves": 389', "under 2025_as_published"),
     ("replays/right-whale/index.html", "the 7 of 8 was cold", "the source line, naming the check of the figure it replaced"),

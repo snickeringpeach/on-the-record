@@ -2,9 +2,9 @@
 """The ward dark map: who moves into covered units without a registry, by 2022 council ward.
 
 Inputs
-  ../merged_v2.csv                 rental parcels with CLASS_V2 (covered / exempt ...) and RENTAL_UNITS
+  ../whole_count.csv               every parcel, with its rental homes and the answer at both ends of the range (../whole_count.py)
   ../2025_Property_Tax_Roll_20260910.csv   parcel points ("Property Location" = POINT(lon lat)), joined on TAX_MAP
-  ../wards.py                      parcel -> 2022 ward (city GIS Parcels_with_Ward_and_Zoning)
+                                   and its 2022 ward (city GIS Parcels_with_Ward_and_Zoning)
   ~/Projects/pvd311/data/geo/tracts-bg-2020.json   2020 tract polygons, Providence County
   ~/Projects/pvd311/data/geo/acs5-2024.json        ACS 2020-24 5-yr C16002 (limited-English households) by tract
   data/geo/wards2022.geojson       city GIS Hosted/2022_PVD_Wards (pulled Nov 4 2026)
@@ -19,8 +19,10 @@ Method
   ((B25038_E010 + E011) / E009: "2023 or later" + "2020 to 2022"; the top bucket alone has a ~100% tract-level MOE).
   Ward rate = covered-unit-weighted mean of tract shares, rescaled so the covered-unit-weighted city mean equals 19.6%.
   Move-ins per year into covered units = ward rate × covered units. Dark after N years = 1 - (1 - rate)^N.
-  Low end (Dec 23 2026): the same, with the buildings in ../owner_at_home.csv taken out of the covered count, as if every one of
-  those owners lives there. Rescaled to the same citywide rate.
+  Low end: the same on the homes covered at the bottom of the range, rescaled to the same citywide rate.
+  "exempt" in the output is every other rental home in the ward, not settled ones included. Subsidized homes known only from the State's
+  citywide count have no ward and are left out. Every covered home is taken to be rented; the Census counts fewer rental homes than the tax
+  records do, so the move-ins are more likely high than low. Dec 24 2026: moved to the whole count.
 Output: data/dark.json
 """
 import csv, json, os, re, sys, urllib.request, collections
@@ -28,7 +30,6 @@ from shapely.geometry import shape, Point
 from shapely.strtree import STRtree
 
 HERE = os.path.dirname(os.path.abspath(__file__)); UP = os.path.dirname(HERE)
-sys.path.insert(0, UP); import wards
 GEO = os.path.expanduser("~/Projects/pvd311/data/geo")
 
 # ---- ACS 5-yr B25038 by tract ---------------------------------------------
@@ -66,33 +67,22 @@ with open(os.path.join(UP, "2025_Property_Tax_Roll_20260910.csv"), newline="", e
     for r in csv.DictReader(f):
         m = re.match(r"POINT \(([-\d.]+) ([-\d.]+)\)", r.get("Property Location") or "")
         if m: pts[r["TAX_MAP"]] = (float(m.group(1)), float(m.group(2)))
-rows = [r for r in csv.DictReader(open(os.path.join(UP, "merged_v2.csv"))) if float(r["RENTAL_UNITS"] or 0) > 0]
-units = lambda r: int(float(r["RENTAL_UNITS"]))
-W = collections.defaultdict(lambda: {"covered": 0, "exempt": 0, "cov_w": 0.0, "cov_n": 0, "lep_w": 0.0, "lep_n": 0, "nopt": 0, "notract": 0})
-tract_cov = collections.Counter()
-HOME = {r["TAX_MAP"] for r in csv.DictReader(open(os.path.join(UP, "owner_at_home.csv")))}
-L = collections.defaultdict(lambda: {"covered": 0, "exempt": 0, "cov_w": 0.0, "cov_n": 0, "lep_w": 0.0, "lep_n": 0})
+rows = [r for r in csv.DictReader(open(os.path.join(UP, "whole_count.csv"))) if int(r["TOP_HOMES"]) or int(r["BOTTOM_HOMES"])]
+new = lambda: {"covered": 0, "exempt": 0, "cov_w": 0.0, "cov_n": 0, "lep_w": 0.0, "lep_n": 0, "unlocated": 0}
+W, L = collections.defaultdict(new), collections.defaultdict(new)
 for r in rows:
-    wd = wards.ward(r["TAX_MAP"])
-    if wd is None: continue
-    u = units(r); cov = r["CLASS_V2"] == "covered"
-    if not r["CLASS_V2"].startswith("unknown"): W[wd]["covered" if cov else "exempt"] += u
-    low = cov and r["TAX_MAP"] not in HOME
-    if low: L[wd]["covered"] += u
-    elif not r["CLASS_V2"].startswith("unknown"): L[wd]["exempt"] += u - (r["TAX_MAP"] in HOME)      # the owner's own home is not a rental
-    if not cov: continue
-    pt = pts.get(r["TAX_MAP"]) or pts.get(r["TAX_MAP"][:8] + "-0000")
-    if not pt: W[wd]["nopt"] += u; continue
-    t = tract_of(*pt)
-    if not t or t not in B or B[t]["B25038_E009"] <= 0: W[wd]["notract"] += u; continue
-    tract_cov[t] += u
-    W[wd]["cov_w"] += u * (B[t]["B25038_E010"] + B[t]["B25038_E011"]) / B[t]["B25038_E009"]; W[wd]["cov_n"] += u
-    if low: L[wd]["cov_w"] += u * (B[t]["B25038_E010"] + B[t]["B25038_E011"]) / B[t]["B25038_E009"]; L[wd]["cov_n"] += u
-    a = A.get(t)
-    if a and a["C16002_E001"] > 0:
-        lep = (a["C16002_E004"] + a["C16002_E007"] + a["C16002_E010"] + a["C16002_E013"]) / a["C16002_E001"]
-        W[wd]["lep_w"] += u * lep; W[wd]["lep_n"] += u
-        if low: L[wd]["lep_w"] += u * lep; L[wd]["lep_n"] += u
+    assert r["WARD"], r["TAX_MAP"]
+    pt = pts.get(r["TAX_MAP"]) or pts.get(r["TAX_MAP"][:8] + "-0000"); t = tract_of(*pt) if pt else None
+    if t not in B or B[t]["B25038_E009"] <= 0: t = None
+    a = A.get(t) if t else None
+    for S, end in ((W, "TOP"), (L, "BOTTOM")):
+        d = S[int(r["WARD"])]; u = int(r[end + "_HOMES"])
+        if r[end + "_CLASS"] != "covered": d["exempt"] += u; continue
+        d["covered"] += u
+        if not t: d["unlocated"] += u; continue
+        d["cov_w"] += u * (B[t]["B25038_E010"] + B[t]["B25038_E011"]) / B[t]["B25038_E009"]; d["cov_n"] += u
+        if a and a["C16002_E001"] > 0:
+            d["lep_w"] += u * (a["C16002_E004"] + a["C16002_E007"] + a["C16002_E010"] + a["C16002_E013"]) / a["C16002_E001"]; d["lep_n"] += u
 
 # ---- anchor ----------------------------------------------------------------
 c1 = json.load(open(os.path.join(HERE, "data", "acs_censusreporter.json")))["data"]["16000US4459000"]["B25038"]["estimate"]
@@ -114,9 +104,9 @@ for wd in sorted(W, key=int):
     movers = rate * d["covered"] if rate else None
     out["wards"][str(wd)] = {"covered": d["covered"], "exempt": d["exempt"], "rate": rate, "movers_per_year": movers,
                              "dark_3yr": 1 - (1 - rate) ** 3 if rate else None, "dark_5yr": 1 - (1 - rate) ** 5 if rate else None,
-                             "lep_share": lep, "unlocated_units": d["nopt"] + d["notract"]}
+                             "lep_share": lep, "unlocated_units": d["unlocated"]}
     tot_cov += d["covered"]; tot_in += movers or 0
-    print(f"ward {wd:>2}: covered {d['covered']:>6,} exempt {d['exempt']:>6,} rate {rate:.1%} movers/yr {movers:6,.0f} dark3 {1-(1-rate)**3:.0%} LEP {lep:.0%}  unlocated {d['nopt']+d['notract']}")
+    print(f"ward {wd:>2}: covered {d['covered']:>6,} exempt {d['exempt']:>6,} rate {rate:.1%} movers/yr {movers:6,.0f} dark3 {1-(1-rate)**3:.0%} LEP {lep:.0%}  unlocated {d['unlocated']}")
 out["city"] = {"covered": tot_cov, "movers_per_year": tot_in}
 scale_low = annual / (sum(d["cov_w"] for d in L.values()) / sum(d["cov_n"] for d in L.values()))
 for wd, d in L.items():

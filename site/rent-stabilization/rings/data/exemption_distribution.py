@@ -1,53 +1,39 @@
 #!/usr/bin/env python3
-"""Distribution of exempt owner-occupied holdings by combined assessed value.
+"""exemption_distribution.py: owner-occupiers whose rentals the text would exempt, by combined assessed value. Writes rings/data/exemption_curve.json.
 
-Reads merged.csv (from coverage.py) and the 2025 roll. For every owner who
-holds a 13-78(n) parcel, sums TOTAL_ASSMT across their 13-78(n) parcels
-(own building + exempt second property). Landlords = owners with >=1 exempt
-rental unit. Prints percentiles and how many exempt rental units sit above
-each line.
+Reads whole_count.csv and the 2025 roll. For every owner who holds a parcel exempt under 13-78(n), adds up the assessed value of those parcels
+(their own home or building, and an exempt second property) and the exempt rental homes in them. Landlords are owners with at least one. The
+dollar lines are percentiles of the landlords on the record. The bottom of the range adds the owners whose tax bill goes to the building,
+held to the same dollar lines. A second property taxed as commercial counts at its whole value, since Ring 1's line is drawn on what the
+owner holds, shops included. Dec 24 2026: moved to the whole count. Prints no names.
 """
-import csv, collections, os, re
-HERE = os.path.dirname(os.path.abspath(__file__))
-
+import collections, csv, json, os, re
+HERE = os.path.dirname(os.path.abspath(__file__)); RES_OWN = "owner's own home"
+num = lambda s: float(re.sub(r"[^0-9.]", "", s or "") or 0)
 def owner(r):
     co = (r["OWNER_COMPANY"] or "").strip().upper()
-    if co:
-        return ("ENTITY", re.sub(r"[^A-Z0-9]", "", co))
-    nm = ((r["OWNER_LAST_NAME"] or "") + "|" + (r["OWNER_FIRST_NAME"] or "")).upper()
-    return ("INDIV", re.sub(r"[^A-Z0-9|]", "", nm))
-
+    return ("E", re.sub(r"[^A-Z0-9]", "", co)) if co else ("I", re.sub(r"[^A-Z0-9|]", "", ((r["OWNER_LAST_NAME"] or "") + "|" + (r["OWNER_FIRST_NAME"] or "")).upper()))
 roll = {}
-for r in csv.DictReader(open(os.path.join(HERE, "2025_Property_Tax_Roll_20260910.csv"))):
-    roll.setdefault(r["TAX_MAP"], r)
-
-val = collections.Counter(); units = collections.Counter(); parcels = collections.Counter()
-for m in csv.DictReader(open(os.path.join(HERE, "merged.csv"))):
-    if not m["CLASS"].startswith("exempt 13-78(n)"):
-        continue
-    r = roll[m["TAX_MAP"]]
-    o = owner(r)
-    if o[1] in ("", "|"):          # blank owner name: can't aggregate
-        continue
-    v = float(re.sub(r"[^0-9.]", "", r["TOTAL_ASSMT"] or "") or 0)
-    val[o] += v; units[o] += int(m["RENTAL_UNITS"] or 0); parcels[o] += 1
-
-land = [o for o in val if units[o] > 0]
-vs = sorted(val[o] for o in land)
-n = len(vs); tot_u = sum(units[o] for o in land)
-def pct(p): return vs[min(n - 1, int(p * n))]
-print(f"owners holding exempt 13-78(n) rentals: {n:,}   exempt rental units: {tot_u:,}")
-print(f"median combined assessed value: ${pct(.5):,.0f}\n")
-print(f"{'line':<10}{'threshold':>14}{'owners above':>14}{'units above':>13}{'share of units':>16}")
-for p in (.75, .9, .95, .975, .99):
-    t = pct(p)
-    above = [o for o in land if val[o] > t]
-    ua = sum(units[o] for o in above)
-    print(f"p{p*100:<9g}{'$'+format(t,',.0f'):>14}{len(above):>14,}{ua:>13,}{ua/tot_u:>16.1%}")
-print()
-for t in (1e6, 1.5e6, 2e6, 3e6, 5e6):
-    above = [o for o in land if val[o] >= t]
-    print(f">= ${t/1e6:g}M combined: {len(above):>5,} owners, {sum(units[o] for o in above):>5,} exempt units")
-print("\ntop 10 combined:")
-for o in sorted(land, key=lambda o: -val[o])[:10]:
-    print(f"  ${val[o]:>12,.0f}  {parcels[o]} parcel(s)  {units[o]} rental unit(s)")
+for r in csv.DictReader(open(os.path.join(HERE, "2025_Property_Tax_Roll_20260910.csv"), encoding="utf-8-sig", errors="replace")): roll.setdefault(r["TAX_MAP"], r)
+rows = list(csv.DictReader(open(os.path.join(HERE, "whole_count.csv"))))
+def holdings(end):
+    val, un = collections.Counter(), collections.Counter()
+    for m in rows:
+        k = m[end + "_CLASS"]
+        if not (k == RES_OWN or k.startswith("exempt 13-78(n)")): continue
+        r = roll[m["TAX_MAP"]]; o = owner(r)
+        if o[1] in ("", "|"): continue           # no owner name: cannot be added up
+        val[o] += num(r["TOTAL_ASSMT"]); un[o] += int(m[end + "_HOMES"])
+    return [(val[o], un[o]) for o in val if un[o] > 0]
+def main():
+    hi, lo = holdings("TOP"), holdings("BOTTOM"); vs = sorted(v for v, _ in hi); n = len(vs); curve = []
+    for p in range(50, 100):
+        t = vs[min(n - 1, p * n // 100)]
+        a, b = [u for v, u in hi if v > t], [u for v, u in lo if v > t]
+        curve.append(dict(p=p, threshold=t, owners=len(a), units=sum(a), units_low=sum(b), owners_low=len(b)))
+    out = dict(owners=n, exempt_units_held=sum(u for _, u in hi), curve=curve)
+    json.dump(out, open(os.path.join(HERE, "rings", "data", "exemption_curve.json"), "w"))
+    print(f"owners on the record with exempt rentals: {n:,}; exempt rental homes: {out['exempt_units_held']:,}; median combined value ${vs[n // 2]:,.0f}")
+    for c in curve:
+        if c["p"] in (75, 90, 95, 99): print(c)
+if __name__ == "__main__": main()
