@@ -73,6 +73,12 @@ th.n{font-family:var(--sans);font-size:13px;white-space:normal}
 .jump{display:flex;flex-wrap:wrap;gap:8px}.jump a{display:inline-block;min-width:40px;padding:8px 0;text-align:center;border:1px solid var(--rule);background:var(--raised);text-decoration:none;font:500 15px/20px var(--sans)}
 td>a:only-child{display:inline-block;padding:4px 0}
 .tablewrap.scrolls::before{content:"Swipe the table for more →";display:block;position:sticky;left:0;font:500 12px/16px var(--sans);color:var(--muted);margin:0 0 4px}
+sup{line-height:0}sup+sup::before{content:","}
+@media (max-width:560px){/* phones: 40px targets, nothing under 12px */
+nav.sections a{padding:10px 0}header.mast .tag a{padding:8px 0}
+.cu .cite a,.byline a{padding:10px 0}th>a:only-child{display:inline-block;padding:11px 0}
+sup{font-size:12px}sup a{padding:12px 2px}
+.tag,.tag.model,.kick,td small,label small{font-size:12px}}
 @media (max-width:560px){
 body{font-size:17px;line-height:27px}
 .wrap{padding:0 16px}
@@ -473,6 +479,7 @@ def fold(slug, old, src_dir=None, body_attr=""):
         if f.suffix == ".html":
             if body_attr: t = t.replace("<body>", f"<body {body_attr}>", 1)
             rel = f.relative_to(SITE).as_posix(); t = fold_meta.titled(t, rel)
+            t = t.replace('alt="walk photo">', 'alt="walk photo" loading="lazy" style="min-height:200px">')      # one walk page has 48 MB of photos: each loads as a reader reaches it
             t = t.replace("</head>", FONTS + fold_meta.tags(t, rel) + "</head>", 1)
             t = re.sub(r"<body([^>]*)>", lambda m: f'<body class="{BODYCLASS[slug]}"{m.group(1)}>' + mast(slug), t, count=1)
         f.write_text(t)

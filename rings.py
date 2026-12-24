@@ -43,6 +43,8 @@ body.potr-rr{--bg:var(--potr-paper);--ink:var(--potr-ink);--mute:var(--potr-mute
 .potr-rr h2 .tag,.potr-rr h3 .tag{vertical-align:5px;margin-left:4px}
 .potr-rr .method{font:14px/1.6 var(--potr-sans);color:var(--potr-muted)}
 .potr-rr .correction{font:15px/1.55 var(--potr-sans);max-width:76ch;margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--potr-record)}.potr-rr .correction p,.potr-rr .correction ul{margin:0}.potr-rr .correction ul{padding-left:1.2em}.potr-rr .correction li{margin:5px 0 0}
+@media (max-width:560px){.potr-rr svg.rings text{font-size:19px}.potr-rr .map text{font-size:17px}.potr-rr .tag,.potr-rr small,.potr-rr .wt .h{font-size:12px}
+.potr-rr .picker button,.potr-rr .tbtn,.potr-rr .dl .rst{min-height:40px}}
 </style>"""
 
 # Corrections go at the top, dated (site rule). The source page (rent-coverage/rings/site/index.html) carries the corrected text.
