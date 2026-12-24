@@ -20,6 +20,8 @@ assert [round(100 * a / b) for a, b in ((BACK["e26"], sum(E26)), (BACK["g26"], s
 # August to October alone, months with shutoffs in both years and none of the restart's first three
 LATE = [sum(m[3:]) for m in (E25, E26, G25, G26)]
 assert LATE == [7248, 12497, 3764, 3288] and round(100 * (LATE[1] / LATE[0] - 1)) == 72
+RATE = 100 * sum(E26) / 452383      # the company's average residential customers in 2024, EIA-112; ../plan/cold65/shutoffs-states and shutoffs-lowincome
+assert round(RATE, 1) == 4.7
 assert 1.9 < sum(E26) / sum(E25) < 2, "no longer nearly doubled"
 
 # ---- FRONT CARD, in build.py's items since Dec 24 2026 (Liam's yes).
@@ -36,6 +38,7 @@ REPORTS = [("Oct. and Nov. 2025", DOCS + "2026-01/4770%20-%20Low-Income%20Monthl
            ("Dec. 2023", DOCS + "2024-01/4770-RIE-LIMonthly-Dec2023.pdf"),
            ("April 2023", DOCS + "2023-06/4770-LI%20Monthly%20Report%20April%202023-PUC%205-26-23.pdf"),
            ("Nov. 2021", OLD + "Nov.%202021%20(PUC%2012-21-21).pdf"), ("March 2021", OLD + "(Mar.%202021)%20(PUC%204-26-2021).pdf")]
+EIA = "https://www.eia.gov/analysis/requests/residential/utility/"
 RULE = "https://rules.sos.ri.gov/regulations/Part/810-10-00-1"
 OSM = "https://www.oceanstatemedia.org/economy/2026-07-27/power-to-the-people-electricity-cut-offs-spike-in-rhode-island"
 
@@ -57,8 +60,9 @@ def main():
          '<h1>Electric Shutoffs in Rhode Island Nearly Doubled</h1>',
          '<p class="byline">By Liam Freaney · from Rhode Island Energy&#8217;s monthly reports to the state</p>',
          '<p>Rhode Island Energy shut off residential electric service for nonpayment 21,448 times from May through October 2026, up from 11,011 in the same months of 2025. Gas shutoffs rose from 5,650 to 6,885.</p>',
+         f'<p>That is about {RATE:.1f} electric shutoffs for every 100 residential customers. In the same six months of 2024, the latest <a href="{EIA}">federal figures</a> I found, the national rate was 4.9 and the middle state&#8217;s was 3.4.</p>',
          f'<p>2025 is an unusual year to compare with. The company&#8217;s reports show no shutoffs from August 2024 through April 2025, so May 2025 was a restart. From August through October alone, electric shutoffs rose 72 percent, from {LATE[0]:,} to {LATE[1]:,}. Gas shutoffs fell in those three months, from {LATE[2]:,} to {LATE[3]:,}.</p>',
-         '<p>These are shutoffs, not households, and one account can be counted more than once. On accounts listed as low-income, electric shutoffs went from 554 to 2,645.</p>',
+         '<p>These are shutoffs, not households, and one account can be counted more than once. On accounts listed as low-income, electric shutoffs went from 554 to 2,645. But 2025 is a weak base for that comparison: from July through September the reports show only 31 of them, against 5,544 on all other accounts. In the same six months of 2023 there were 1,662. In 2026 there were about 8.6 shutoffs for every 100 low-income accounts, against 4.4 for every 100 others.</p>',
          chart(),
          '<p>2026 is also far above 2023, the last full season before that gap, when there were 9,018 electric shutoffs.</p>',
          '<h2>How many came back on</h2>',
@@ -73,7 +77,7 @@ def main():
          '<p>Call Rhode Island Energy at <a href="tel:+18557431101">855-743-1101</a>, weekdays 8 to 7 or Saturdays 9 to 5. Ask for a payment plan, and say if any of those protections fits you. If you&#8217;re protected and were shut off by mistake, the company has to restore service immediately.</p>',
          '<p>If you can&#8217;t reach an agreement, call the state Division of Public Utilities and Carriers at <a href="tel:+14017809700">401-780-9700</a> and ask for a review, before the date on your shutoff notice if you have one. Your service can&#8217;t be shut off while the review is pending.</p>',
          f'<p class="cite">Sources: Rhode Island Energy, Low-Income Monthly Reports, Public Utilities Commission docket 4770: <a href="{NOV26}">Nov. 2026</a>, {", ".join(f'<a href="{u}">{t}</a>' for t, u in REPORTS)}. Each covers 13 months. I haven&#8217;t read the reports for 2017 to 2019. '
-         f'Commission <a href="{ORDER}">Order 25525</a>. Termination rules, <a href="{RULE}">810-RICR-10-00-1</a>, which also give the Division&#8217;s number. Company number: its <a href="https://rienergy.com/site/contact-us">contact page</a>.</p></main>']
+         f'Commission <a href="{ORDER}">Order 25525</a>. Termination rules, <a href="{RULE}">810-RICR-10-00-1</a>, which also give the Division&#8217;s number. Company number: its <a href="https://rienergy.com/site/contact-us">contact page</a>. National and state rates: U.S. Energy Information Administration, <a href="{EIA}">Form EIA-112</a>, 2024; Rhode Island&#8217;s 2026 rate uses the company&#8217;s 2024 customer count.</p></main>']
     return "".join(b)
 
 def render(page, SITE):
