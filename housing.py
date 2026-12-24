@@ -21,7 +21,7 @@ CHART_CSS = """<style>
 .sh{position:relative;padding:0 0 26px}.sh .on{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:var(--ink);box-shadow:0 0 0 1.5px var(--paper);z-index:1}
 .sh .cen .on{bottom:-20px}.sh .onl{position:absolute;bottom:0;transform:translateX(-50%);font:700 13px/18px var(--sans);white-space:nowrap}
 .sh .rl{margin:0 0 7px}
-.sh .br{position:relative;display:flex;align-items:center;gap:8px;height:26px;margin:0 0 16px}.sh .br i{display:block;height:26px;box-sizing:border-box;border:1.5px solid var(--ink)}
+.sh .br{position:relative;display:flex;align-items:center;gap:8px;height:26px;margin:0 0 16px}.sh .br i{flex:none;display:block;height:26px;box-sizing:border-box;border:1.5px solid var(--ink)}
 .sh .br b{font:700 17px/26px var(--sans);position:relative;z-index:2;background:var(--paper);padding:0 2px}
 .sh .city i{background:var(--harbor);border-color:var(--harbor)}.sh .cen i{background:repeating-linear-gradient(135deg,var(--paper) 0 5px,#a5a49f 5px 7px)}
 table.tw{table-layout:fixed}table.tw th,table.tw td{padding:7px 0;vertical-align:middle;font-size:14px}table.tw th{vertical-align:bottom}
@@ -33,7 +33,7 @@ table.tw th.v,table.tw td.v{text-align:right;font-variant-numeric:tabular-nums}
 .pl .s,.ky.s{width:9px;height:9px;border-radius:50%;background:var(--harbor)}
 .pl .l,.ky.l{width:14px;height:14px;border:2px solid var(--record)}.pl .l{transform:translate(-50%,-50%) rotate(45deg)}.ky.l{transform:rotate(45deg);margin-bottom:3px}
 .ky{margin:0 3px 6px auto}.pl span{position:absolute;bottom:0;transform:translateX(-50%);font-weight:400}
-@media (max-width:560px){.fg figcaption p.cite{font-size:12px;line-height:18px}.tw col.y{width:34px}.tw col.v{width:47px}table.tw th,table.tw td{font-size:12.5px}.pl{margin:0 10px}}
+@media (max-width:560px){.sh .br{gap:6px}.sh .br b{font-size:15px;padding:0}.fg figcaption p.cite{font-size:12px;line-height:18px}.tw col.y{width:34px}.tw col.v{width:47px}table.tw th,table.tw td{font-size:12.5px}.pl{margin:0 10px}}
 @media print{.sh i,.pl i,.ky{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>"""
 
@@ -63,8 +63,9 @@ def render(page, e, SITE, DATELINE):
     def part(name): assert name in ORDER and name not in P, name; P[name] = []; return P[name]
     b = part("top")
     b.append(CHART_CSS)
-    b[:0] = [f'<main><div class="dateline">PROVIDENCE · UPDATED DEC. 23, 2026</div>']
+    b[:0] = [f'<main><div class="dateline">PROVIDENCE · UPDATED DEC. 24, 2026</div>']
     NOTICES = [
+        '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Dec. 24, 2026: This page said Providence&#8217;s goal is &#8220;about 602 a year, of which 301 are to be affordable.&#8221; That reads as 301 affordable homes a year. The State&#8217;s goal sheet gives 301 as the affordable goal for all five years: 301 of the 3,010 homes, about 60 a year.</p>',
         '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Dec. 23, 2026: This page set the State&#8217;s and the Census Bureau&#8217;s counts for other towns side by side as if both counted the same homes. They do not. The State counts homes made by converting old buildings, and the Census leaves conversions out. The page gave Warwick&#8217;s gap for 2025, 297 homes, without saying that the Census lists 297 homes in large buildings there in February 2026. It treated the close or exact match between the two counts in Pawtucket and Middletown from 2018 through 2023, and in Providence in 2022, as agreement. All but one of those State figures, Pawtucket&#8217;s for 2019, carry no mark as reported by the city or town, which by their source&#8217;s own note means they come from the Census. It called the Census count for Providence low without saying that some of the difference is conversions. And it listed Pawtucket&#8217;s survey answers and permits as still awaited; the city sent its permits on Nov. 3, and the State sent the city&#8217;s answers on Oct. 16 and Nov. 18.</p>',
         '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Dec. 23, 2026: This page said Providence had permitted 69% of its housing goal to date. That figure uses the City&#8217;s reports to the Census Bureau, which miss many new apartment buildings, and the State has said it will measure the goal with data it collects directly from cities and towns. A list the City sent on Nov. 9 shows permits for 653 added homes from January through September 2026, more than the goal&#8217;s share for those nine months, about 452. (This note first said 582, for a few hours on Dec. 23. The City&#8217;s list adds to 653.)</p>',
         '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Dec. 23, 2026: This page said the City&#8217;s October release gives a number of homes only in the permit&#8217;s description; a second file in that release has a count of dwelling units for most building permits since 2021. It said the assessor&#8217;s parcel list was pulled early in 2025; the list carries sales into September 2026, and its values are the 2025 tax roll&#8217;s. It mentioned 169 Canal St. without the City&#8217;s Oct. 13 answer about the building, which is now included.</p>',
@@ -73,7 +74,8 @@ def render(page, e, SITE, DATELINE):
         '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Oct. 2, 2026: The section &#8220;The gap is apartments,&#8221; first published earlier today, gave 1,053 homes in single-family houses for the State&#8217;s 2025 survey and a difference of 323 from the Census. The State&#8217;s table lists two towns, Narragansett and New Shoreham, with a building count and a total but no units. They are now counted as single-family houses, making the State figure 1,080 and the difference 350. The apartment figures did not change.</p>',
         '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Oct. 1, 2026: An earlier version of this page was built on the State&#8217;s 2024 housing report and said the State estimates how many homes get built with a formula instead of counting them. The State&#8217;s 2025 report, published Apr. 15, 2026, counts certificates of occupancy reported by each city and town. This page now leads with the 2025 report; the 2024 figures remain below.</p>']
     share9 = round(pv["goal_2026_2030"] / 5 * .75)
-    assert "%d added homes" % C9["permits_jan_sep_2026"] in NOTICES[1] and "about %d" % share9 in NOTICES[1]
+    assert "%d added homes" % C9["permits_jan_sep_2026"] in NOTICES[2] and "about %d" % share9 in NOTICES[2]
+    assert (pv["goal_2026_2030"], pv["goal_per_year"], pv["affordable_goal_2026_2030"]) == (3010, 602, 301), "housing.py: the Dec. 24 notice quotes the goal sheet"
     CORR_LINE, CORR_FOOT = corrections_fold.foot('This page said Providence had permitted 69% of its housing goal to date, by a Census count that misses many new apartment buildings. '
              f'By the City&#8217;s own list, permits from January through September 2026 added {N(C9["permits_jan_sep_2026"])} homes, more than the goal&#8217;s share for those months, about {N(share9)}. It also compared the State&#8217;s and the Census&#8217;s counts for other towns as if both counted the same homes; only the State counts conversions.', NOTICES)
     pp = next(r for r in csv.DictReader(open(H / "pace-2030.csv")) if r["town"] == "Providence"); mm = int(pp["through_month"])      # B901c: 2026 pace (bps_pace.py)
@@ -83,7 +85,8 @@ def render(page, e, SITE, DATELINE):
     b.append('<h1>Providence Is Ahead of the State&#8217;s Housing Goal by the City&#8217;s Own List, and Behind by the Federal Count</h1>')
     b.append(f'<p class="deck">By the City&#8217;s list, permits from January through September 2026 add {N(list_n)} homes, {list_share:.0%} of the goal&#8217;s share for those months; by the City&#8217;s reports to the Census Bureau, permits through {MON} reach {cen_share:.0%}. A permit is not a finished home.</p>')
     b.append('<p class="byline">By Liam Freaney · from the Census Bureau, the RI Executive Office of Housing and the City&#8217;s own records</p>')
-    b.append(CORR_LINE)
+    assert CORR_LINE.count("Correction, Dec. 24, 2026:") == 1      # foot() dates the line by the newest notice; the line states the larger error, corrected on Dec. 23
+    b.append(CORR_LINE.replace("Correction, Dec. 24, 2026:", "Correction, Dec. 23, 2026:"))
 
     b = part("counts")
     b.append('<h2>The same city, two counts</h2>')
@@ -108,7 +111,7 @@ def render(page, e, SITE, DATELINE):
 
     b = part("goal")
     b.append('<h2>The goal</h2>')
-    b.append(f'<p>Under Housing 2030, the State&#8217;s housing plan, each city and town is expected to permit new homes equal to a share of its housing each year: 0.4 percent for towns without many jobs or much transit, 0.6 percent for towns with more jobs, and 0.8 percent for places with both. Providence is in the third group. Its goal is {N(pv["goal_2026_2030"])} homes from 2026 through 2030, about {N(pv["goal_per_year"])} a year, of which {N(pv["affordable_goal_2026_2030"])} are to be affordable.</p>')
+    b.append(f'<p>Under Housing 2030, the State&#8217;s housing plan, each city and town is expected to permit new homes equal to a share of its housing each year: 0.4 percent for towns without many jobs or much transit, 0.6 percent for towns with more jobs, and 0.8 percent for places with both. Providence is in the third group. Its goal is {N(pv["goal_2026_2030"])} homes from 2026 through 2030, about {N(pv["goal_per_year"])} a year; {N(pv["affordable_goal_2026_2030"])} of the {N(pv["goal_2026_2030"])} are to be affordable.</p>')
     b.append('<p class="cite">RI Department of Housing, Housing 2030 municipal growth categories and production goals (housing.ri.gov/media/3401). Providence&#8217;s goal is 0.8 percent of 75,257 homes, times five years.</p>')
 
     # B901c: 2026 pace, read from ../housing/data/pace-2030*.csv (bps_pace.py + pace_merged.py); no hand-typed figure
@@ -121,7 +124,7 @@ def render(page, e, SITE, DATELINE):
     assert K9["new"] + K9["other"] == C9["permits_jan_sep_2026"], "housing.py: the new/existing split no longer adds to the City's list"
     b = part("pace")
     b.append('<h2>Is Providence on pace?</h2>')
-    W1 = 1.75; assert list_share < 1.5, "housing.py: chart 1 needs a longer scale"
+    W1 = 1.8; assert list_share < 1.5, "housing.py: chart 1 needs a longer scale"
     b.append(f'<figure class="fg" aria-labelledby="fg1"><h3 id="fg1">Share of the goal to date</h3>'
              f'<div class="sh" role="img" aria-label="Two bars against a line at 100 percent, the goal&#8217;s share for the same months. The City&#8217;s own list, January to September 2026: {N(list_n)} homes, {list_share:.0%}, past the line. The City&#8217;s reports to the Census, January to {MON} 2026: {N(cen_n)} homes, {cen_share:.0%}, short of the line.">'
              f'<div class="onl" style="left:{1 / W1:.2%}">100%, on pace</div>'
@@ -129,12 +132,13 @@ def render(page, e, SITE, DATELINE):
              f'<div class="rl"><span><b>The City&#8217;s reports to the Census.</b> {N(cen_n)} new homes permitted, January&#8211;{MON} 2026, by a count that is low and leaves out conversions</span></div><div class="br cen"><i style="width:{cen_share / W1:.2%}"></i><div class="on" style="left:{1 / W1:.2%}"></div><b>{cen_share:.0%}</b></div></div>'
              f'<figcaption><p>Each bar is measured against the goal&#8217;s share for its own months: about {N(share9)} homes for nine, about {N(round(float(pp["goal_ytd"])))} for {mm if mm > 10 else "ten" if mm == 10 else mm}.</p>'
              f'<p class="cite">City of Providence, list of permits sent Nov. 9, 2026. Census Bureau Building Permits Survey, through {MON} 2026. Housing 2030 goals.</p></figcaption></figure>')
-    b.append(f'<p>The State says it will measure the goal with permit counts it collects from cities and towns. The City&#8217;s own list, sent to this site on Nov. 9, 2026, has permits that add {N(C9["permits_jan_sep_2026"])} homes from January through September, against about {N(round(pv["goal_2026_2030"] / 5 * .75))} for nine months of the goal. The list counts new buildings and homes made inside existing ones, as the State&#8217;s 2025 survey form does. It leaves out land in the I-195 District, where the State issues the permits. A permit is permission to build; some of these homes may never be built.</p>')
+    gap9 = max(abs(Y9["2024"]["permits"] - pd["permitted_total"]), abs(Y9["2025"]["permits"] - p25["total"])); assert gap9 < 10 and K9["new"] > share9
+    b.append(f'<p>The goal is written in permits. The Executive Office of Housing told this site on Oct. 5, 2026, that it will measure the goal with permit counts it collects from cities and towns. The City&#8217;s own list, sent to this site on Nov. 9, 2026, is not that count; in 2024 and 2025 the two were within {gap9} homes of each other. The list counts new buildings and homes made inside existing ones, as the State&#8217;s 2025 survey form does. New buildings alone add about {K9["new"]} homes, still more than the {N(share9)}. The list leaves out land in the I-195 District, where the State issues the permits. A permit is permission to build; some of these homes may never be built.</p>')
     b = part("low")
     b.append('<h2>Why the counts differ</h2>')
     b.append(f'<p>The Census count is low, and it covers less: it leaves out homes made inside existing buildings. By the City&#8217;s permit file, those are about {K9["other"]} of the {N(C9["permits_jan_sep_2026"])}. New buildings alone add about {K9["new"]} homes on the City&#8217;s list, against {K9["census"]} in the Census for the same nine months. In that time the Census shows two new buildings of five or more homes in Providence; the City&#8217;s permit file shows 13. I asked the City about its Census reports on Dec. 23, 2026, and will add the answer here.</p>')
     b = part("census")
-    b.append(f'<p>The Census Bureau has posted building permits through {MON}. Providence reported {N(int(pp["ytd_2026"]))} new homes in that time, {float(pp["pace"]):.0%} of its goal to date: the five-year goal&#8217;s share for {mm} months, about {N(round(float(pp["goal_ytd"])))} homes. '
+    b.append(f'<p>The Census Bureau has posted building permits through {MON}. Providence reported {N(int(pp["ytd_2026"]))} new homes in that time, {float(pp["pace"]):.0%} of its goal to date by that count: the five-year goal&#8217;s share for {mm} months, about {N(round(float(pp["goal_ytd"])))} homes. '
              f'Statewide, the 39 cities and towns reported {N(s_ytd)}, {s_ytd / s_goal:.0%} of their combined goal to date and about {s_ytd / s_base:.1f} times their usual year, by the same Census count, which leaves out conversions everywhere and may be low elsewhere too. '
              f'Scaling a year&#8217;s total to {mm} months assumes permits arrive evenly through the year, so read the multiple as rough.</p>')
     b.append(f'<p class="cite">Census Bureau Building Permits Survey, year-to-date place files through {MON} 2026 (Northeast region); Housing 2030 goals as above. '
@@ -182,7 +186,7 @@ def render(page, e, SITE, DATELINE):
     for t in mgap:
         b.append(f'<tr><td>{e(t["town"])}</td><td class="n">{N(t["doh_2024"]["permitted_multi"])}</td><td class="n">{N(ms(t["census"]["2024"]))}</td><td class="n">{N(ms(t["doh_2025"]["permitted"]))}</td><td class="n">{N(ms(t["census"]["2025"]))}</td></tr>')
     b.append('</table></div>')
-    b.append('<p class="cite">Homes permitted in buildings of two or more homes, the ten towns with the largest 2025 difference between the State and the Census. State 2025: RI Executive Office of Housing, 2025 Integrated Housing Report, Figure 2.1 (two-family, three-or-four-family and five-or-more columns). State 2024: RI Department of Housing, 2024 Integrated Housing Report, Figure 2.3, the multifamily column. Census: Building Permits Survey annual place files, 2024 and 2025, buildings of two or more homes. Narragansett (15) and New Shoreham (12) appear in the State&#8217;s table with a building count and a total but no units; they are counted here as single-family houses. Town survey forms for 2025: released by the State on Oct. 16, 2026. Bristol mill: <a href="https://www.crmc.ri.gov/applicationnotices/2023-02-061.pdf">Coastal Resources Management Council notice 2023-02-061</a>. Walker Lofts: <a href="https://pbn.com/124-unit-housing-project-breaks-ground-in-lincoln/">Providence Business News</a>, Oct. 21, 2025, which gives 124 homes. What the Census leaves out: <a href="https://census.gov/construction/pdf/bps_classification_faqs.pdf">its guide for permit offices</a>. Every town: <a href="data/two-counts-by-town.csv">two-counts-by-town.csv</a>.</p>')
+    b.append('<p class="cite">Homes permitted in buildings of two or more homes, the ten towns with the largest 2025 difference between the State and the Census. State 2025: RI Executive Office of Housing, 2025 Integrated Housing Report, Figure 2.1 (two-family, three-or-four-family and five-or-more columns). State 2024: RI Department of Housing, 2024 Integrated Housing Report, Figure 2.3, the multifamily column. Census: Building Permits Survey annual place files, 2024 and 2025, buildings of two or more homes. Narragansett (15) and New Shoreham (12) appear in the State&#8217;s table with a building count and a total but no units; they are counted here as single-family houses. Town survey forms for 2025: released by the State on Oct. 16, 2026. Bristol mill: <a href="https://web.archive.org/web/20250529220609/https://www.crmc.ri.gov/applicationnotices/2023-02-061.pdf">Coastal Resources Management Council notice 2023-02-061</a>. Walker Lofts: <a href="https://pbn.com/124-unit-housing-project-breaks-ground-in-lincoln/">Providence Business News</a>, Oct. 21, 2025, which gives 124 homes. What the Census leaves out: <a href="https://census.gov/construction/pdf/bps_classification_faqs.pdf">its guide for permit offices</a>. Every town: <a href="data/two-counts-by-town.csv">two-counts-by-town.csv</a>.</p>')
 
     b = part("howstate")
     b.append('<h2>How the State counts what got built</h2>')
@@ -284,14 +288,15 @@ def render(page, e, SITE, DATELINE):
              f'<li>Why the City&#8217;s Census reports for 2025 add to {N(c25["total"])}. The City&#8217;s Oct. 8 answer is above; I asked again on Dec. 23, 2026.</li></ul>')
     b = part("data")
     b.append('<h2>Data</h2><p>' + " · ".join(f'<a href="data/{f}">{f}</a>' for f in FILES) + '</p><p>The pace files use the Census count, which is low for Providence.</p>')
-    b.append(CORR_FOOT.replace('newest first.</p>', 'newest first. These notices are as they were written, when they stood at the top of the page.</p>') + '</main>')
+    b.append(CORR_FOOT.replace('newest first.</p>', 'newest first. The notices of Dec. 23 and earlier are as they were written, when they stood at the top of the page; where one says &#8220;below,&#8221; the passage is now above.</p>') + '</main>')
     assert list(P) and set(P) == set(ORDER), set(ORDER) ^ set(P)
     b = [x for name in ORDER for x in P[name]]
 
     (SITE / "housing/data").mkdir(parents=True, exist_ok=True)
     (SITE / "housing/index.html").write_text(page("Housing — Providence, on the record",
         "How many homes Providence permits and builds, by three government counts that disagree, and what the State's Housing 2030 goal asks.",
-        "../", "".join(b), "housing/"))
+        "../", "".join(b), "housing/").replace("Corrections go at the top of the page they correct, dated.",      # here the notices stand at the foot; the words are branch site-five's
+        "Every correction is dated and kept in full on the page it corrects, with a dated line near the top."))
     for f in FILES:
         shutil.copy(H / f, SITE / "housing/data" / f)
     public_text.check(SITE / "housing/data")
