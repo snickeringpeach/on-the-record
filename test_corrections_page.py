@@ -32,7 +32,7 @@ class T(unittest.TestCase):
     def test_update_apart(self):
         d, rows = built({"a/index.html": ("A", N1 + '<p class="cite">Update, Dec. 23, 2026: This page moved to the 2026 roll.</p>')})
         self.assertEqual(sorted(r["kind"] for r in rows), ["correction", "update"])
-        t = (d / "corrections/index.html").read_text(); self.assertIn("1 corrections and 1 updates", t); self.assertLess(t.index("It is 12"), t.index('id="updates"')); self.assertGreater(t.index("2026 roll"), t.index('id="updates"'))
+        t = (d / "corrections/index.html").read_text(); self.assertIn("1 correction and 1 update<", t); self.assertLess(t.index("It is 12"), t.index('id="updates"')); self.assertGreater(t.index("2026 roll"), t.index('id="updates"'))
     def test_items_under_a_dated_heading(self):
         b = '<section id=corrections><details><summary><b>Corrected December 23, 2026.</b> What this page said, and what it says now</summary><ul><li><b>Claims.</b> The page said 249. It is 226.</li><li><b>Hours.</b> Wrong.</li></ul></details></section>'
         d, rows = built({"a/index.html": ("A", '<p class=note>Corrected December 23, 2026. <a href="#corrections">What changed</a>.</p>' + b)})
@@ -88,12 +88,19 @@ class T(unittest.TestCase):
     def test_guard_the_count_in_the_opening(self):
         d, rows = built({"a/index.html": ("A", N1 + N2)}); f = d / "corrections/index.html"; f.write_text(f.read_text().replace("2 corrections and", "3 corrections and"))
         self.assertTrue(any("says (3, 0)" in x for x in cp.problems(d)))
-    # who found an error is said only where a notice says it
-    def test_who(self):
-        d, rows = built({"a/index.html": ("A", N1 + N2)}); self.assertNotIn("found by", (d / "corrections/index.html").read_text())
-        d, rows = built({"a/index.html": ("A", N1 + '<p class="cite">Correction, Dec. 10, 2026: Two sensors were mixed. Found by Claude reading the stored results.</p>')})
-        self.assertIn("one says it was found by Claude reading stored results, and the other one does not say who found it", (d / "corrections/index.html").read_text())
-        with self.assertRaises(SystemExit): built({"a/index.html": ("A", '<p class="cite">Correction, Dec. 10, 2026: The street was misnamed. A reader pointed it out.</p>')})
+    def test_a_correction_told_in_brackets_inside_a_row(self):
+        b = "<p>No effect on the clock (x-night; this row first said 'later', corrected Dec. 10, 2026). Stands.</p>"
+        d, rows = built({"a/index.html": ("A", N1 + b)}); self.assertEqual(len(rows), 2); self.assertEqual(cp.problems(d), [])
+        d, rows = built({"a/index.html": ("A", N1)}); add(d, "a/index.html", "A", N1 + b); self.assertTrue(any("inside a row" in x for x in cp.problems(d)))
+    def test_a_dated_notice_with_a_full_stop(self):
+        d, rows = built({"a/index.html": ("A", '<div class="corr"><p><b>Correction, Dec. 24, 2026.</b> The page said 71%. It is 44 to 59%.</p></div>')})
+        self.assertEqual(rows[0]["paras"], ["The page said 71%. It is 44 to 59%."]); self.assertEqual(cp.problems(d), [])
+    def test_the_link_goes_to_the_notice_not_to_the_line_above_it(self):
+        top = '<p class="cite">Correction, Dec. 23, 2026: This page said 10, not 12.</p><p class="corr"><a href="#corrections">Read all two corrections in full, Dec. 21 to Dec. 23, 2026</a></p>'
+        d, rows = built({"a/index.html": ("A", top + '<section class="corr" id="corrections"><h2>Corrections</h2>' + N1 + N2 + "</section>")})
+        t = (d / "corrections/index.html").read_text()
+        self.assertIn('href="../a/#corrections:~:text=Correction%2C%20Dec.%2023%2C%202026%3A%20This%20page%20said%2010."', t); self.assertEqual(cp.problems(d), [])
+        add(d, "a/index.html", "A", t.replace("said 10.", "said 11.")); self.assertTrue(any("links to words" in x for x in cp.problems(d)))
 
 
 if __name__ == "__main__": unittest.main()
