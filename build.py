@@ -14,7 +14,8 @@ DATELINE = "PROVIDENCE · UPDATED OCT. 1, 2026"
 # branch site-five (Dec 24 2026). One variable sets the page colour everywhere, the folded sections included: the cream of the approved
 # paper-and-ink look, or white ("#ffffff"). PAPER=#ffffff python3 build.py for a look; change the default here to keep it.
 PAPER = os.environ.get("PAPER", "#f7f5f0")
-# SITE_FIVE_PREVIEW=1 python3 build.py: a look at home with Claude's wording marked, and with the [LIAM: ...] blanks still open. Without it the
+# SITE_FIVE_PREVIEW=1 python3 build.py: a look at home with Claude's wording marked in yellow, and with the [LIAM: ...] blanks still open
+# (SITE_FIVE_PREVIEW=plain: the same without the yellow, to see the page as it would go up). Without it the
 # build stops while a blank is open, so ./deploy cannot publish one.
 PREVIEW5 = bool(os.environ.get("SITE_FIVE_PREVIEW"))
 # The "How this is made" passage on About, and the line on the home page that leads to it. False leaves both off.
@@ -112,7 +113,7 @@ HEAD = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <nav class="sections"><a href="{root}off-the-roll/">Off the Roll</a><a href="{root}housing/">Housing</a><a href="{root}311/">311</a><a href="{root}downtown-ledger/">Downtown Ledger</a>
 <a href="{root}inside-the-line/">Inside the Line</a><a href="{root}replays/">Replays</a><a href="{root}coming-up/">Coming up</a><a href="https://providenceontherecord.substack.com">Reporting</a><a href="{root}about/">About</a></nav></header>
 """
-FOOT = """<footer>Every figure on this site comes from a public record, named where it is used. Corrections go at the top of the page they correct, dated.
+FOOT = """<footer>Every figure on this site comes from a public record, named where it is used. Every correction is dated and kept in full on the page it corrects, with a dated line near the top.
 Nothing here is opinion. Where a number is a model rather than a record, it is labeled <span class="tag model">MODEL</span>.</footer></div>
 <script>function sw(){for(const t of document.querySelectorAll(".tablewrap"))t.classList.toggle("scrolls",t.scrollWidth>t.clientWidth+1)}sw();addEventListener("resize",sw)</script></body></html>"""
 
@@ -444,7 +445,7 @@ items = [("off-the-roll/", "OFF THE ROLL", f'${T26["exempt"]/1e9:.1f} billion of
          ("replays/", "REPLAYS", "Replays: wildfires and threatened animals, replayed from public records", ""),
          ("https://providenceontherecord.substack.com", "REPORTING", "The stories", "Reporting built on the documents, on Substack.")]
 import home
-(SITE / "style.css").write_text(CSS + home.CSS + (".cmark{background:#fff1b8}" if PREVIEW5 else ""))
+(SITE / "style.css").write_text(CSS + home.CSS + (".cmark{background:#fff1b8}" if PREVIEW5 and os.environ["SITE_FIVE_PREVIEW"] != "plain" else ""))
 _fc = (HERE / "fold.css").read_text(); assert _fc.count("--potr-paper:#f7f5f0") == 1
 (SITE / "fold.css").write_text(_fc.replace("--potr-paper:#f7f5f0", "--potr-paper:" + PAPER))
 
