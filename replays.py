@@ -50,6 +50,10 @@ PAGES = [
 ]
 
 
+# the index on a phone (Dec 24 2026): the status table keeps readable columns and scrolls sideways, as it already says
+PHONE = "@media (max-width:560px){.st{font-size:12px}.tablewrap.scrolls td:nth-child(n+2){min-width:210px}}"
+
+
 def share(out):
     """Dec 24 2026: what a shared link to a replay shows - the page's own title, this index's sentence about it, the site's icon. Written on
     the copies in site/, only where a page has none. Wildfire is left to its own source."""
@@ -111,7 +115,7 @@ def render(page, e, SITE, DATELINE):
     out = SITE / "replays"; out.mkdir(parents=True, exist_ok=True)
     index = page("Replays \u2014 Providence, on the record",
         "A replay is the first rung: public records played forward on a map, then a fair test, a forecast with a score, the holes in hours, and sensor experiments run on the replay.",
-        "../", (here / "method.body.html").read_text(), "replays/")
+        "../", (here / "method.body.html").read_text().replace("</style>", PHONE + "</style>", 1), "replays/")
     late = index.replace('rel="stylesheet" media="print" onload=', 'rel="stylesheet" media=print onload=', 1)      # build.py's HEAD is late already; same bytes as served
     assert late.count("media=print") == 1, "replays: the font line is not as expected"      # Dec 23 2026: the text shows before Google Fonts answers
     (out / "index.html").write_text(late)
