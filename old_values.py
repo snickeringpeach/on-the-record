@@ -51,6 +51,7 @@ rule("roll", M("19.0"), "$17.8 million on the 2025 roll, $14.9 million on the 20
 rule("roll", M("33.9"), "$32.6 million on the 2025 roll")
 rule("roll", r"20,140 (?:owner|homes)[^.]{0,60}exempt", "4,363 homes have an exemption", unless="4,?363")
 rule("roll", r"\b34 parcels", "the bills are on other lots in the same agreements")
+rule("roll", r"each with its bill on another lot|\"every_one_in_an_agreement_billed_on_another_lot\": true|\"billed_on_another_lot\": 68", "all but 50 Convent St., unit B (Dec 24)", on="off-the-roll/*")
 rule("roll", D("9,493,343"), "$10,493,343")
 rule("roll", r"\$45\.7 ?(?:million|M)", "$140.4 million, Moses Brown", on="off-the-roll/*")
 rule("roll", M("231.6"), "$329.1 million")

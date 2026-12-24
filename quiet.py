@@ -24,6 +24,7 @@ SHORT = {
     "wards/": (D24, "This page said the vetoed rent ordinance would cover 46 to 65 percent of the city’s rental homes. The figure is 44 to 59 percent. The rent figures for the wards were counted again too.", BYLINE),
     # housing's newest notice is Dec. 24; the line states the larger error, corrected on Dec. 23
     "housing/": (D23, "This page said Providence had permitted 69 percent of its housing goal to date. By the City’s own list it is ahead: 653 homes from January through September 2026, where the goal’s share is about 452.", BYLINE),
+    # off-the-roll's newest notice is Dec. 24 (one $0 parcel); the line states the larger error, corrected on Dec. 23
     "off-the-roll/": (D23, "This page said private owners hold $7.18 billion of fully exempt property on the 2025 roll. The figure is $7.08 billion.", BYLINE),
     "off-the-roll/boston/": (D23, "This page said the six colleges and hospitals “paid” their fiscal 2025 total. Part of it was scheduled, not paid.", BYLINE),
     "off-the-roll/terms/": (D23, "This page gave Moses Brown School $45.7 million of exempt property. The figure is $140.4 million.", BYLINE),

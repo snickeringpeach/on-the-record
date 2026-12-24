@@ -132,6 +132,33 @@ CORRECTION = (OPEN +
     'It said Brown University Health had no payment scheduled for 2026; its second $750,000 is for fiscal 2026. '
     f'It put every payment under Brown&#8217;s own 10-year agreement one fiscal year early; <a href="{MOA}">by their due dates</a> they run from fiscal 2025 '
     'through 2034, and still total $46 million. Its fiscal 2025 table of who kept the terms misread four answers: First Source is 21 met and 44 could not tell, not 20 and 45, and apprenticeship is 66 could not tell, not 65 and one not met.</p>')
+# x-offroll-zeros-fix, Dec 24 2026: all 68 tested in ../plan/cold65/offroll-zeros-fix/ (zeros68.csv). The two amounts are the ordinance's, Exhibit B-1 of the 2022 amendment.
+UNIT_B, HOSPITAL = 898_482.06, 2_418_027.21
+CORRECTION_ZERO = (OPEN.replace("Dec. 23", "Dec. 24") + 'This page said that each of the 68 agreement parcels billed $0 on the 2025 roll had its bill on another lot. '
+    'For one of them, 50 Convent St., unit B, that is not shown. The 2022 amendment to CharterCARE&#8217;s agreement sets $898,482 for the unit for 2025, and the one bill on the roll for that agreement, '
+    '$2,418,027 at 825 Chalkstone Ave., equals the amount set for the hospital company alone. The Dec. 23 correction said the same of 34 parcels, this one among them. '
+    'The roll does not show whether the unit was billed separately.</p>')
+AFTER_TABLE = ('<p class="cite">The 2025 column is the full rate less what the roll billed. CharterCARE&#8217;s line counts 50 Convent St., unit B, as billed $0; '
+    'the agreement also sets $898,482 for that unit for 2025, which is not on the roll.</p>')
+_B_NOTE = ("Changed Dec. 24, 2026; see that day's correction on Off the Roll. The 2022 amendment to the CharterCARE agreement sets $898,482.06 for 50 Convent St., unit B, for 2025. No row of the 2025 roll carries it, and the agreement's one bill, "
+           "$2,418,027.24 at 825 Chalkstone Ave., equals the amount set for the hospital company alone. The roll does not show whether the unit was billed separately.")
+
+
+def unit_b(tsa, s):
+    """The two data files that said all 68 were billed on another lot, with the one that is not shown to be. Stops if ../untaxed no longer reads as it did."""
+    row = [d for d in tsa["ledger"] if d["main_address"] == "50 Convent St"]
+    if [(d["parcels"], d["billed"], d["abated"]) for d in row] != [(1, 0, 690_355)]: stop("50 Convent St., unit B, is not the $0 row it was; read CORRECTION_ZERO")
+    if abs(s["chartercare"]["billed_2025"] - HOSPITAL) > 0.04: stop("the bill at 825 Chalkstone Ave. is not the hospital company's amount; read CORRECTION_ZERO")
+    led = json.load(open(U / "tsa-ledger.json")); z = led["zero_billed"]
+    z["every_one_in_an_agreement_billed_on_another_lot"] = False; z["note"] = _B_NOTE
+    r = next(d for d in led["ledger"] if d["main_address"] == "50 Convent St")
+    r["note"] = "billed is the roll's; abated is the full rate less that, and does not count the $898,482.06 the agreement sets for 2025. See zero_billed."
+    r26 = json.load(open(U26 / "roll-2026.json")); z = r26["agreements"]["2025"]["zero_billed"]
+    if z["billed_on_another_lot"] != 68: stop("roll-2026.json's 2025 zero_billed moved; read offroll.unit_b()")
+    z["billed_on_another_lot"] = 67; z["note"] = _B_NOTE
+    return {"tsa-ledger.json": json.dumps(led, indent=2), "roll-2026.json": json.dumps(r26, indent=1) + "\n"}
+
+
 CORRECTION_BOSTON = (OPEN + 'This page said RISD was billed no property tax. The roll bills it $102,124 on eight taxable parcels, '
     'listed under a second spelling of its name.</p>')
 CORRECTION_TERMS = (OPEN + 'This page gave Moses Brown School $45.7 million of exempt property. That left out $94.7 million the roll lists under other '
@@ -146,8 +173,12 @@ CORRECTION_COMING = (OPEN + 'This page listed Board of Licenses meetings on Dec.
 ZERO = ('<p>On the 2026 roll, 36 of the 95 agreement parcels are billed $0. For 34 of them the agreement covers several lots and the bill is on another one: '
         'the 16 units at 225 Weybosset St., whose building is billed $148,898; six lots in the 33 Bassett St. agreement; five at 49 Westfield St.; three at 745 Branch Ave.; two at 1-5 Avenue of the Arts; '
         '35 Holden St.; and 45 Parade St. The other two are 350 Eddy St., which has no bill at all on this roll (see above). Two parcels the roll does bill, 355 Blackstone Blvd. '
-        '($343,256) and 201 Washington St. ($10,000; it was 60 Adrian Hall Way on the 2025 roll), are not among the agreements in the auditor&#8217;s reports. On the 2025 roll, 68 of the 137 were billed $0, each with its bill on another lot.</p>'
-        '<p class="cite">2026 roll, set against the lots each agreement lists in the auditor&#8217;s fiscal 2025 and 2026 reports. Nine of the 95 are tied to their agreement by a note or by owner, because the heading does not list their lots.</p>')
+        '($343,256) and 201 Washington St. ($10,000; it was 60 Adrian Hall Way on the 2025 roll), are not among the agreements in the auditor&#8217;s reports. On the 2025 roll, 68 of the 137 were billed $0. In every case the agreement&#8217;s one bill is on another lot, '
+        'but for 50 Convent St., unit B, that bill leaves the unit&#8217;s amount out: the 2022 amendment to CharterCARE&#8217;s agreement sets $898,482 for the unit for 2025, and the bill, $2,418,027 at 825 Chalkstone Ave., '
+        'equals the amount set for the hospital company alone. The roll does not show whether the unit was billed separately.</p>'
+        '<p class="cite">2026 roll, set against the lots each agreement lists in the auditor&#8217;s fiscal 2025 and 2026 reports. Nine of the 95 are tied to their agreement by a note or by owner, because the heading does not list their lots. '
+        f'2025 roll: for 64 of the other 67 parcels, the ordinance&#8217;s amount or its own words put the parcel under that one bill. For two at 1-5 Avenue of the Arts and one at 725R Branch Ave., what ties them is the auditor&#8217;s fiscal 2026 report, which sets the bill against the lots&#8217; combined value. '
+        f'The 2022 amendment: <a href="{IQM}13960">City Council, Dec. 15, 2022</a>, Exhibit B-1.</p>')
 ZERO_IS = {"225 Weybosset Street": 16, "33 Bassett Street": 6, "49 Westfield LLC": 5, "745 Branch Avenue": 3, "1-5 Avenue of the Arts": 2, "25 Holden Street": 1, "35 Parade Street": 1, "350 Eddy Street": 2}
 
 OPEN_CHARTERCARE = ('<li>Whether Roger Williams Medical Center&#8217;s new nonprofit owner, Centurion, has agreed to a payment in lieu of taxes, and why the City now lists the hospital as exempt. For back taxes, '
