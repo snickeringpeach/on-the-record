@@ -7,7 +7,8 @@ Reads what is staged under site/ (git add site first), or a folder with --site D
   - a page, or a file that belongs to it, would change, appear or go away and the page is not named; or
   - a page would lose a correction line, or a box saying it is not a warning or to call 911, or the box's border or color,
     even if the page is named. --lose names a page where that is meant.
-  - a page cannot be fetched: no answer is not a yes.
+  - a page cannot be fetched: no answer is not a yes; or
+  - a figure this site has corrected stands anywhere outside a corrections list (old_values.py holds the list).
 Does not count as a change: the visit-counter script, and the dates in sitemap.xml. A file other than a page is compared with origin/main.
 ./deploy runs this: PAGES="311/ inside-the-line/" LOSE="" ./deploy "message". Tests: test_check_live.py. Not read: text
 that only a script writes on the page (a change there still has to be named). Dec 23 2026."""
@@ -154,6 +155,8 @@ def main():
     behind = [f for f in html_ if isinstance(live.get(f), bytes) and blob(live[f]) != tree.get(f)]
     if behind: print(f"note: {len(behind)} page(s) are not served as origin/main has them, first /{url(behind[0])}: another push may still be going up")
     bad, notes = compare(fresh, live, clean2(a.pages), clean2(a.lose))
+    import old_values      # a corrected figure that comes back stops the deploy, named page or not
+    bad += [f"/{url(f) if f.endswith('.html') else f}  an old value is back: {old!r}, now {new}  ...{t}..." for f, _, _, old, t, new in old_values.check(fresh)]
     for x in notes: print("  named: " + x)
     if not bad: print(f"check_live: {len(html_)} pages against the live site; nothing lost, nothing unnamed"); return
     print(f"check_live: REFUSED, {len(bad)} reason(s)")

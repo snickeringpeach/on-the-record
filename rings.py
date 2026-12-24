@@ -166,6 +166,9 @@ def render(SITE, mast, fonts):
         assert t.count(anchor2) == 1, "rent_night: who-is-out anchor moved"
         t = t.replace(anchor2, rent_night.registry_section() + anchor2)
     assert t.count("<body>") == 1 and t.count("</head>") == 1
+    blocking = 'display=swap" rel="stylesheet">'      # the page's own font tag: late, like the site's
+    assert t.count(blocking) == 1, "rings.py: the page's font tag moved"
+    t = t.replace(blocking, 'display=swap" rel="stylesheet" media=print onload="this.media=\'all\'">')
     t = t.replace("</head>", fonts + STYLE + "</head>", 1)
     t = t.replace("<body>", '<body class="potr-rr">' + mast("rent-stabilization"), 1)
     for bad in ("Liam's", "rent-coverage/", "Flagged", "it failed", "Claude"):

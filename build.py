@@ -439,11 +439,8 @@ NEW = "https://providenceontherecord.org"
 ROOTS = r"(?:about|data|fonts|ledger|photos|places|streets|walks|style|og)"
 LINK = re.compile(r'(["\'(`])/(?=' + ROOTS + r'\b|#|["\'])')
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&family=Roboto+Mono&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">'
+         '<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&family=Roboto+Mono&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet" media=print onload="this.media=\'all\'">'      # late: the text shows before Google Fonts answers
          '<link rel="stylesheet" href="/fold.css">')
-# Dec 23 2026: on the flood pages the text shows before Google Fonts answers. The other folded pages are not live this way yet.
-FONTS_LATE = FONTS.replace('display=swap" rel="stylesheet">', 'display=swap" rel="stylesheet" media=print onload="this.media=\'all\'">')
-assert FONTS_LATE.count("media=print") == 1
 NAV = [("off-the-roll", "Off the Roll"), ("housing", "Housing"), ("311", "311"), ("downtown-ledger", "Downtown Ledger"),
        ("inside-the-line", "Inside the Line"), ("replays", "Replays"), ("coming-up", "Coming up")]
 def mast(slug):
@@ -467,7 +464,7 @@ def fold(slug, old, src_dir=None, body_attr=""):
         if f.suffix == ".html":
             if body_attr: t = t.replace("<body>", f"<body {body_attr}>", 1)
             rel = f.relative_to(SITE).as_posix(); t = fold_meta.titled(t, rel)
-            t = t.replace("</head>", (FONTS_LATE if slug == "inside-the-line" else FONTS) + fold_meta.tags(t, rel) + "</head>", 1)
+            t = t.replace("</head>", FONTS + fold_meta.tags(t, rel) + "</head>", 1)
             t = re.sub(r"<body([^>]*)>", lambda m: f'<body class="{BODYCLASS[slug]}"{m.group(1)}>' + mast(slug), t, count=1)
         f.write_text(t)
     print(f"folded {slug}: {sum(1 for _ in dst.rglob('*.html'))} pages, {n} links re-pointed")
