@@ -91,7 +91,7 @@ button.on{background:var(--ink);color:#fff} button:hover{background:var(--hair)}
 <li>&ldquo;Now&rdquo; is NOAA&rsquo;s latest gauge reading, and is shown only when it is less than an hour old. The forecast is the National Weather Service&rsquo;s for the next three days. Neither is made here.</li>
 </ul>
 <h2>Sources</h2>
-<p>NOAA CO-OPS station 8454000 (Providence): verified high and low tides, monthly highest water, 6-minute water levels. USGS daily streamflow, gauges 01114500 and 01114000. ERA5 reanalysis (Copernicus Climate Change Service), via Open-Meteo. National Weather Service, National Water Prediction Service gauge FOXR1. U.S. Army Corps of Engineers, Fox Point Hurricane Barrier operation summaries, 2010&ndash;2025; Fox Point Storm Surge Barrier System Vulnerability Assessment, April 2026, pp. 14, 40, 47, 50 and 56 (the closing level). USGS 3DEP lidar (the model). FEMA flood zones (the rings).</p>
+<p>NOAA CO-OPS station 8454000 (Providence): verified high and low tides, monthly highest water, 6-minute water levels. USGS daily streamflow, gauges 01114500 and 01114000. Rain: ERA5 reanalysis (Copernicus Climate Change Service), daily totals, <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); the seven-day sums are added here. National Weather Service, National Water Prediction Service gauge FOXR1. U.S. Army Corps of Engineers, Fox Point Hurricane Barrier operation summaries, 2010&ndash;2025; Fox Point Storm Surge Barrier System Vulnerability Assessment, April 2026, pp. 14, 40, 47, 50 and 56 (the closing level). USGS 3DEP lidar (the model). FEMA flood zones (the rings).</p>
 </section>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -167,7 +167,7 @@ function legend(){while(leg.firstChild)leg.removeChild(leg.firstChild);const mk=
   if(liveFc!=null){mk('polygon',{points:'98,398 106,393.5 106,402.5',fill:'#fff',stroke:'#13283A'});mk('text',{x:110,y:401,'font-size':8.5,fill:'#13283A'},'forecast peak')}}
 // ---------- map ----------
 const map=L.map('map',{scrollWheelZoom:false,zoomControl:true}).fitBounds([[41.806,-71.422],[41.832,-71.396]]);
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors'}).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,attribution:'Powered by <a href="https://www.esri.com">Esri</a> | Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, and the GIS user community'}).addTo(map);
 fetch('../rings.geojson').then(r=>r.json()).then(g=>(ringsG=g,L.geoJSON(g,{interactive:false,style:f=>({color:f.properties.colour,weight:1,fillColor:f.properties.colour,fillOpacity:f.properties.ring==='inside'?.10:.22})}).addTo(map))).catch(()=>{});
 const CLAY=[];let shown=-1;
 fetch('../compound.geojson').then(r=>r.json()).then(g=>{for(const f of g.features)CLAY.push([f.properties.level_mllw,L.geoJSON(f,{interactive:false,style:{color:'#1F4E6B',weight:.8,fillColor:'#1F4E6B',fillOpacity:.55}})]);CLAY.sort((a,b)=>a[0]-b[0]);render()}).catch(()=>{});

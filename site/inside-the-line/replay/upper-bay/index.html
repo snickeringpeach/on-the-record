@@ -86,7 +86,7 @@ const kx=Math.cos(41.71*Math.PI/180),A=D.newport,B=D.providence,dx=(B[1]-A[1])*k
 const tOf=(la,lo)=>Math.max(0,Math.min(1,(((lo-A[1])*kx)*dx+(la-A[0])*dy)/L2));
 const TR=new Float32Array(NY);for(let y=0;y<NY;y++)TR[y]=N-(y+.5)*D.dla;const TC=new Float32Array(NX);for(let x=0;x<NX;x++)TC[x]=W+(x+.5)*D.dlo;
 const map=L.map('map').fitBounds([[41.66,-71.35],[41.78,-71.24]]);
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,attribution:'Tiles &copy; Esri'}).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,attribution:'Powered by <a href="https://www.esri.com">Esri</a> | Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, and the GIS user community'}).addTo(map);
 const BB=[[S,W],[N,E]];
 const cv=document.createElement('canvas');cv.width=NX;cv.height=NY;const cx=cv.getContext('2d');const img=cx.createImageData(NX,NY);
 let ov=L.imageOverlay(cv.toDataURL(),BB,{opacity:.85}).addTo(map);

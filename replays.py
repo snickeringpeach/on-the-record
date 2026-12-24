@@ -35,6 +35,7 @@ Wildfire, Dec 23 2026, second time (branch wf-doubles, on wf-audit): fires count
 map page from ../wildfire-atlas branch wf-doubles; the counts from ../plan/cold65/doubles-page/COUNT.json. The frozen test files are as they were.
 Dec 24 2026 (branch phone-fix): polar-bear and right-whale have one phone line at the end of their <style> (12px text, 40px buttons), here and not in the
 atlas repos: put it back after re-copying one. Share tags are written on the copies in site/ by share(), below.
+Right whale viewer, Dec 24 2026 (branch terms-fix): its Sources name Canada's fishery notices by title with their address, here and not in whale-mesh.
 This module writes the index at /replays/."""
 PAGES = [
     ("right-whale", "Right whale replay, 2010\u20132026",

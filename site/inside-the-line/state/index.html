@@ -176,7 +176,7 @@ const map = L.map('map', {scrollWheelZoom:false}).setView([41.6,-71.5], 9);
 function fit(){const s=map.getSize(); if(s.x&&s.y){map.invalidateSize(); map.fitBounds(RI);}}
 fit(); addEventListener('load', fit); new ResizeObserver(()=>map.invalidateSize()).observe(document.getElementById('map'));
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-  {maxZoom:16, attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors'}).addTo(map);
+  {maxZoom:16, attribution:'Powered by <a href="https://www.esri.com">Esri</a> | Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, and the GIS user community'}).addTo(map);
 const SCALES = {
   change: {lab:'Insured units, 2010 to 2024', stops:[[-0.5,'#7a2a1e'],[-0.25,'#d98b6b'],[0,'#f4efe4'],[0.25,'#8fb3c7'],[0.5,'#1F4E6B']], fmt:v=>(v>0?'+':'')+Math.round(v*100)+'%'},
   p2024: {lab:'Insured units in 2024', stops:[[0,'#f4efe4'],[300,'#c6d6df'],[1000,'#6f97b1'],[2500,'#1F4E6B']], fmt:v=>v.toLocaleString()},

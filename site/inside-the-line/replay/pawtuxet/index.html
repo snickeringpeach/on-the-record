@@ -83,7 +83,7 @@ let ALL=false;
 const WG=await ld('water.png');const NX=D.nx,NY=D.ny,[S,N,W,E]=D.box,T=D.t,LEV=D.lev,ck=D.check;
 document.getElementById('verdict').innerHTML=`<b>The registered check was ${ck.verdict}.</b> Read at the flood's edge within 15 m, the maps matched ${ck.matched} of ${ck.n} surveyed 2010 high-water marks to half a metre (the bar was four in five). Most misses find no mapped edge that close: the survey's file places a mark to about 30 m. Read within 30 m — not the registered rule — ${ck.edge30} of ${ck.n} match. The maps are also of a changed river: a dam at Pawtuxet Falls is gone and the levee at Warwick's plant is higher.`;
 const map=L.map('map',{zoomControl:true}).fitBounds([[41.716,-71.492],[41.76,-71.43]]);
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,attribution:'Tiles &copy; Esri'}).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,attribution:'Powered by <a href="https://www.esri.com">Esri</a> | Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, and the GIS user community'}).addTo(map);
 const B=[[S,W],[N,E]];
 const cv=document.createElement('canvas');cv.width=NX;cv.height=NY;const cx=cv.getContext('2d');const img=cx.createImageData(NX,NY);
 let ov=L.imageOverlay(cv.toDataURL(),B,{opacity:.85}).addTo(map);

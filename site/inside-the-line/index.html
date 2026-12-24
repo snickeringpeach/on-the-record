@@ -221,7 +221,7 @@ footer a{color:inherit}
 
 <footer id=sources>
 Sources: <a href="https://www.rigis.org/">RIGIS</a> (RIEMA effective flood zones, FEMA FIRM 44007C; RIDEM tax parcels);
-<a href="https://tidesandcurrents.noaa.gov/stationhome.html?id=8454000">NOAA tide gauge 8454000, Providence</a> and its <a href="https://tidesandcurrents.noaa.gov/datums.html?id=8454000">datums</a>; RIGIS 5-ft contours (2011 Northeast LiDAR); US Census Bureau, 2020 redistricting data and LEHD LODES 8; City of Providence 2025 tax roll; OpenStreetMap (tanks, plants, substations);
+<a href="https://tidesandcurrents.noaa.gov/stationhome.html?id=8454000">NOAA tide gauge 8454000, Providence</a> and its <a href="https://tidesandcurrents.noaa.gov/datums.html?id=8454000">datums</a>; RIGIS 5-ft contours (2011 Northeast LiDAR); US Census Bureau, 2020 redistricting data and LEHD LODES 8; City of Providence 2025 tax roll; tanks, plants and substations <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, available under the Open Database License (ODbL);
 <a href="https://www.nae.usace.army.mil/Missions/Projects-Topics/Fox-Point-Hurricane-Barrier/">US Army Corps of Engineers, New England District</a>;
 <a href="https://www.crmc.ri.gov/sampmetrobay/MBSAMP-Hazards-Jan2009.pdf">RI CRMC, Metro Bay SAMP, natural hazards chapter (draft, Jan 2009)</a>; US Army Corps of Engineers, FY 2026 O&amp;M Work Plan; American Community Survey 2020–2024; FEMA, OpenFEMA NFIP policies and claims; City of Providence neighborhood boundaries.
 Map tiles © Esri; © OpenStreetMap contributors. Type: Source Serif 4 and Public Sans (SIL Open Font License).<br>Liam Freaney, Providence.
@@ -232,7 +232,7 @@ Map tiles © Esri; © OpenStreetMap contributors. Type: Source Serif 4 and Publi
 function drawMap(){
 const map = L.map('map', {scrollWheelZoom:false}).fitBounds([[41.795,-71.43],[41.834,-71.393]]);
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-  {maxZoom:16, attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors'}).addTo(map);
+  {maxZoom:16, attribution:'Powered by <a href="https://www.esri.com">Esri</a> | Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, and the GIS user community'}).addTo(map);
 const ctl = L.control.layers(null, null, {collapsed:true}).addTo(map);
 fetch('rings.geojson').then(r=>r.json()).then(g=>{
   const lay = L.geoJSON(g, {style:f=>({color:f.properties.colour, weight:1, fillColor:f.properties.colour, fillOpacity:.38}),
