@@ -118,7 +118,6 @@ def fig_line(site, z):
     y = lambda ft: 250 - float(ft) * 12          # 0 to 20 feet on 240 px
     s = ['<div class="fig"><div class="t">Water at the Providence gauge, in feet</div><svg viewBox="0 0 360 262" role="img" aria-label="Water heights at the Providence gauge, in feet above the gauge&#8217;s zero: '
          + "; ".join(m[1] for m in marks) + '"><rect x="28" y="10" width="26" height="240" fill="var(--raised)" stroke="var(--ink)"/>']
-    s.append(f'<rect x="28" y="{y(7.68):.1f}" width="26" height="{250 - y(7.68):.1f}" fill="#cfe1ea" stroke="var(--ink)"/>')
     for ft in (0, 5, 10, 15, 20):
         s.append(f'<path d="M22 {y(ft):.1f}H28" stroke="var(--ink)"/><text class="mu" x="18" y="{y(ft) + 4:.1f}" text-anchor="end">{ft}</text>')
     for ft, label, dy in marks:
