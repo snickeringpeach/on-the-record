@@ -52,6 +52,8 @@ rule("roll", M("33.9"), "$32.6 million on the 2025 roll")
 rule("roll", r"20,140 (?:owner|homes)[^.]{0,60}exempt", "4,363 homes have an exemption", unless="4,?363")
 rule("roll", r"\b34 parcels", "the bills are on other lots in the same agreements")
 rule("roll", r"each with its bill on another lot|\"every_one_in_an_agreement_billed_on_another_lot\": true|\"billed_on_another_lot\": 68", "all but 50 Convent St., unit B (Dec 24)", on="off-the-roll/*")
+rule("roll", M("575.5") + "|" + N("575,472,600"), "$575.9 million, Providence College on the 2025 roll", on="off-the-roll/*")
+rule("roll", r"Every organization on the (?:2025 )?roll", "every owner of exempt or agreement property (Dec 24)", on="off-the-roll/*")
 rule("roll", D("9,493,343"), "$10,493,343")
 rule("roll", r"\$45\.7 ?(?:million|M)", "$140.4 million, Moses Brown", on="off-the-roll/*")
 rule("roll", M("231.6"), "$329.1 million")
@@ -145,6 +147,7 @@ KEEP = [
     ("rent-stabilization/index.html", "26,030 (69.0%)", "the top of the range, in a table that gives both ends"),
     ("rent-stabilization/data/owner_range.json", "", "holds both ends of the range"),
     ("off-the-roll/data/exempt-groups.json", "", "as first published, with a note in the file that gives the corrected figures"),
+    ("off-the-roll/data/roll-summary.json", "575472600", "as first published: its owners are as the roll spells them, each spelling apart"),
     ("off-the-roll/data/roll-2026.json", '"homestead_saves": 389', "under 2025_as_published"),
     ("replays/right-whale/index.html", "the 7 of 8 was cold", "the source line, naming the check of the figure it replaced"),
     ("off-the-roll/data/incidence.json", "", "as first published, with a note in the file that gives the corrected figures"),

@@ -5,6 +5,7 @@ Needs ../untaxed from Dec 23 2026 or later (tsa.py that counts each building onc
 With an older ../untaxed the build stops here, before site/ is touched. That is the point: the older files carry private names.
 """
 import csv, json, pathlib
+import owner_table
 HERE = pathlib.Path(__file__).parent
 U = HERE.parent / "untaxed" / "data"
 # The day Off the Roll and its two subpages moved to the 2026 roll. One line: PUBLISH.sh sets it, here and on the three pages, to the day they go up.
@@ -105,7 +106,7 @@ def load26():
     """The 2026 figures with 2025 beside them, and the institutions on each roll."""
     if not (U26 / "roll-2026.json").exists(): stop(f"{U26} is not there: ../untaxed needs its branch roll-2026, or run python3 offroll_2026.py there")
     s = json.load(open(U26 / "roll-2026.json"))
-    rows = list(csv.DictReader(open(U26 / "institutions-2026.csv")))
+    rows = college(list(csv.DictReader(open(U26 / "institutions-2026.csv"))))
     if "payments" not in rows[0]: stop("../untaxed's institutions-2026.csv is the one with a single pairing of years; it needs its branch roll-2026-final")
     # matched: fiscal 2026 payments on the roll that bills fiscal 2026, the pages' figure. 2026 and 2025: the two pairings kept for the notes
     s["inst"] = {k: [r for r in rows if (r["roll"], r["payments"].split(":")[0]) == w]
@@ -208,20 +209,11 @@ def others():
     return json.load(open(f))["owners"]
 
 
-def inst_rows(path):
-    """records' owner file as published: the mall's payment from the City's receipts, RISD's taxable parcels (a second spelling the
-    file misses), and no name on a row for a unit at 225 Weybosset held by someone who may be a private person."""
-    rows = list(csv.DictReader(open(path)))
+def inst_rows():
+    """The 2025 owner table, v0.4 (owner_table.py; until Dec 24 2026 it was ../records' v0.3, patched here), with the mall's payment from the City's receipts."""
+    rows = owner_table.rows()
     mall = next(r for r in rows if r["owner_uid"] == "pvd:providence-place")
     mall["agreement_cash"], mall["agreement_fiscal_year"] = str(MALL["FY2025"]), "FY2025"
-    risd = next(r for r in rows if r["owner_uid"] == "pvd:risd")
-    if risd["taxed_parcels"] == "0":
-        risd["taxed_parcels"], risd["taxed_value"], risd["tax_billed"] = "8", "3497400", "102124.08"
-    for r in rows:
-        # an owner with nothing but one agreement parcel, no bill and no company word: a unit owner, not an organization
-        if r["exempt_parcels"] == r["taxed_parcels"] == "0" and r["agreement_parcels"] == "1" and r["stabilization_agreements"] == "0" and not _org(r["name"]):
-            r["owner_uid"], r["name"] = "pvd:c:withheld", "UNIT OWNER AT 225 WEYBOSSET ST (NOT NAMED)"
-    if sum(r["owner_uid"] == "pvd:c:withheld" for r in rows) > 1: stop("inst_rows() is withholding more than the one unit owner it should; look at them")
     return rows
 
 
@@ -230,10 +222,45 @@ def _org(name):
     return bool({"LLC", "LP", "LLP", "INC", "CORP", "CORPORATION", "UNIVERSITY", "PARTNERS", "BAC"} & set(w))
 
 
-def write_inst(path, out):
-    rows = inst_rows(path)
+def write_inst(out):
+    rows = inst_rows()
     with open(out, "w", newline="") as f:
         w = csv.DictWriter(f, rows[0].keys()); w.writeheader(); w.writerows(rows)
+
+
+# x-owner-table-fix, Dec 24 2026. One lot of Providence College's is written last name first on the 2025 roll, and ../untaxed's two institution files miss it.
+PC_WAS, PC_NOW = (62, 575_472_600), (63, 575_863_000)
+
+
+def college(rows, rate=0.0292):
+    """Providence College's rows on the 2025 roll, with that lot. Changes nothing once ../untaxed counts it; stops if it reads neither way."""
+    for r in rows:
+        if r["institution"] != "Providence College" or r.get("roll", "2025") != "2025": continue
+        got = (int(r["parcels"]), int(r["exempt_value"]))
+        if got == PC_NOW: continue
+        if got != PC_WAS: stop(f"Providence College on the 2025 roll is {got}; read offroll.college()")
+        full = PC_NOW[1] * rate; paid = float(r.get("paid") or r.get("pilot_paid")); share = "share_paid"; state = "state_share_modeled" if "state_share_modeled" in r else "state_pilot_modeled"
+        r["parcels"], r["exempt_value"], r["full_rate_tax"] = str(PC_NOW[0]), str(PC_NOW[1]), str(round(full))
+        r[share] = f"{paid / full:.1%}" if "%" in r[share] else str(round(paid / full, 4))
+        r[state] = str(round(full * 0.27)); r["unpaid_after_state"] = str(round(full - paid - full * 0.27))
+    return rows
+
+
+def write_college(name, out):
+    """institutions.csv or institutions-2026.csv with that lot counted; every other line as ../untaxed has it."""
+    src = (U if name == "institutions.csv" else U26) / name
+    text = open(src, newline="").read(); end = "\r\n" if "\r\n" in text else "\n"
+    rows = college(list(csv.DictReader(open(src, newline=""))))
+    with open(out, "w", newline="") as f:
+        w = csv.DictWriter(f, rows[0].keys(), lineterminator=end); w.writeheader(); w.writerows(rows)
+
+
+CORRECTION_OWNERS = (OPEN.replace("Dec. 23", "Dec. 24") + 'The table of owners on the 2025 roll offered under Data was wrong in places. It was described as every organization on the roll, but 72 exempt or agreement parcels, '
+    'worth $510.7 million, were on no row. It gave Moses Brown School $1.4 million of exempt property; the roll holds $94.7 million, most of it under a misspelled name. It gave the State $1.85 billion and the City $954.0 million by counting '
+    'separate agencies as theirs, the City&#8217;s own Public Buildings Authority among the State&#8217;s; in their own names the State holds $808.9 million and the City $651.6 million. It showed no agreement for the companies that hold CharterCARE&#8217;s, '
+    '126 Adelaide Ave.&#8217;s and 18 Eighth St.&#8217;s, though the auditor&#8217;s report lists one for each, and it put the agreement at 100-500 Exchange St. on the row of an owner of other units there. In the corrected table every exempt and agreement parcel is on one row; '
+    'owners who may be private people are counted, not named. On this page, Providence College&#8217;s exempt property on the 2025 roll was given as $575.5 million; with one lot listed under its name in reverse order, it is $575.9 million. No total on this page changes.</p>')
+CORRECTION_COLLEGE = (OPEN.replace("Dec. 23", "Dec. 24") + 'This page gave Providence College&#8217;s exempt property on the 2025 roll as $575.5 million. It is $575.9 million: one lot, listed under its name in reverse order, had been left out. No total on this page changes.</p>')
 
 
 def check(roll, tsa, inst, inc):
@@ -289,10 +316,10 @@ def names_check(site):
     try: import published_names
     finally: sys.path.pop(0)
     otr = site / "off-the-roll"
-    todo = [f for f in otr.rglob("*") if f.is_file() and ("2026" in f.name or f.name == "index.html") and "_bos_" not in f.name]
+    todo = [f for f in otr.rglob("*") if f.is_file() and ("2026" in f.name or f.name == "index.html" or f.name.startswith("institutions_pvd")) and "_bos_" not in f.name]
     bad = [str(f.relative_to(site)) for f in todo if published_names.hits(_plain(f))]
     if bad: stop(f"a name that may be a private owner's is in {bad}")
-    print(f"offroll: {len(todo)} pages and 2026 files searched for the private owners on both rolls, none found")
+    print(f"offroll: {len(todo)} pages, 2026 files and owner tables searched for the private owners on both rolls, none found")
 
 
 # Names the pages print that are no owner withheld on the roll, though a withheld entry holds the same two words: the author, a hospital, and

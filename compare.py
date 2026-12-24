@@ -27,7 +27,7 @@ def rows(roll="matched"):
         if r["kind"] not in ("higher ed", "hospital"): continue
         out.append(dict(city="Providence", name=r["institution"], type={"higher ed": "university"}.get(r["kind"], r["kind"]), exempt=num(r["exempt_value"]),
                         cash=num(r["paid"]), credit=None, basis=None, requested=None, pct=None, taxed=num(r["tax_billed"]) or 0, year=r["paid_year"]))
-    for r in offroll.inst_rows(next(pv.glob("institutions_pvd_*.csv"))) if roll == "2025" else []:
+    for r in offroll.inst_rows() if roll == "2025" else []:
         if r["owner_type"] not in ("university", "hospital") or not num(r["agreement_cash"]): continue
         out.append(dict(city="Providence", name=r["name"], type=r["owner_type"], exempt=num(r["exempt_value"]),
                         cash=num(r["agreement_cash"]), credit=None, basis=None, requested=None, pct=None,
@@ -85,7 +85,7 @@ def render(page, e, SITE, DATELINE):
     skipped = [x for x in X if x["per"] is None]
     big4 = [x for x in ranked if x["name"] in ("Boston University", "Harvard University", "Massachusetts General Hospital", "Northeastern University")]
 
-    b = [f'<main><div class="dateline">{DATELINE}</div>', offroll.update(sub=True), offroll.CORRECTION_PAID, offroll.CORRECTION_BOSTON,
+    b = [f'<main><div class="dateline">{DATELINE}</div>', offroll.update(sub=True), offroll.CORRECTION_COLLEGE, offroll.CORRECTION_PAID, offroll.CORRECTION_BOSTON,
          '<h1>What Colleges and Hospitals Pay on Their Exempt Property, in Providence and in Boston</h1>',
          f'<p class="deck">For every $1,000 of exempt property on the tax roll that bills fiscal 2026, the {W(P["n"])} Providence colleges and hospitals paid or were scheduled to pay the City {D(P["per"])} in cash for that year. That counts Care New England&#8217;s last known payment, $350,000 in 2024; without it the figure is {D(no_cne)}. Boston&#8217;s {B["n"]} PILOT institutions paid Boston {D(B["per"])} in fiscal 2025. Boston also credits community programs against what it asks; counted that way, its figure is {D(B["per_cr"])}.</p>',
          '<p class="byline">From both cities&#8217; tax rolls, Providence&#8217;s payment agreements and Boston&#8217;s PILOT recap</p>', offroll.YEAR,
@@ -196,12 +196,12 @@ def render(page, e, SITE, DATELINE):
                                       "cash_per_1000_exempt", "cash_plus_credit_per_1000_exempt", "roll_match_incomplete"])
         for x in xs: w.writerow(["" if x[c] is None else (round(x[c], 4) if isinstance(x[c], float) else x[c]) for c in cols])
     files = ["compare_pvd_fy2026_bos.csv", "compare_pvd_bos.csv"]
-    shutil.copy(offroll.U26 / "institutions-2026.csv", out / "data/institutions-2026.csv"); files.append("institutions-2026.csv")
-    for d in (pv, bv):
-        for p in list(d.glob("institutions_*.csv")) + list(d.glob("pilot_history_*.csv")) + list(d.glob("agreement_schedules_*.csv")): (offroll.write_inst if p.name.startswith("institutions_pvd") else shutil.copy)(p, out / "data" / p.name); files.append(p.name)
+    offroll.write_college("institutions-2026.csv", out / "data/institutions-2026.csv"); files.append("institutions-2026.csv")
+    offroll.write_inst(out / "data" / offroll.owner_table.NAME); files.append(offroll.owner_table.NAME)
+    for p in list(bv.glob("institutions_*.csv")) + list(bv.glob("pilot_history_*.csv")) + list(bv.glob("agreement_schedules_*.csv")): shutil.copy(p, out / "data" / p.name); files.append(p.name)
     b.append('<h2>Data</h2><p>' + " · ".join(f'<a href="data/{f}">{f}</a>' for f in files) + '</p>'
              '<p class="cite">compare_pvd_fy2026_bos.csv is this page; compare_pvd_bos.csv is the 2025 roll with fiscal 2025 payments, as first published. Sources: City of Providence 2026 and 2025 tax rolls and payment agreements; City of Boston FY2026 Property Assessment file (data.boston.gov) PILOT Recaps, FY2021 through FY2025, and its 2026 agreements with Boston University and Wentworth Institute of Technology; City of Boston PILOT Task Force final report, 2010. '
-             f'Built from Off the Roll {pv.name} (Providence) and {bv.name} (Boston). Data licensed CC BY 4.0: credit &#8220;Providence, on the record.&#8221;</p></main>')
+             f'Built from Off the Roll {offroll.owner_table.VERSION} (Providence) and {bv.name} (Boston). Data licensed CC BY 4.0: credit &#8220;Providence, on the record.&#8221;</p></main>')
     (out / "index.html").write_text(page("Providence and Boston — Off the Roll — Providence, on the record",
         "What colleges and hospitals pay on their exempt property, in Providence and in Boston, from both cities' tax rolls.",
         "../../", "".join(b), "off-the-roll/boston/"))

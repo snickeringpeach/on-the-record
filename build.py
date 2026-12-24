@@ -139,7 +139,7 @@ roll = json.load(open(U / "roll-summary.json"))
 groups = json.load(open(U / "exempt-groups.json"))
 tsa = json.load(open(U / "tsa-ledger.json"))
 inc = json.load(open(U / "incidence.json"))
-inst = list(csv.DictReader(open(U / "institutions.csv")))
+inst = offroll.college(list(csv.DictReader(open(U / "institutions.csv"))))
 sp = json.load(open(U / "state-pilot.json"))
 rep = json.load(open(U / "tsa-report-fy2025.json"))
 pil = json.load(open(U / "pilots.json"))
@@ -152,7 +152,7 @@ T26, R26, R25 = S["totals"]["2026"], S["regimes"]["2026"], S["regimes"]["2025"]
 REC = HERE.parent / "records" / "products" / "off-the-roll"
 PV = sorted((REC / "pvd").glob("v*"), key=lambda p: [int(x) for x in p.name[1:].split(".")])[-1]
 offroll.check(roll, tsa, inst, inc); offroll.check26(S, roll)
-prod = {r["owner_uid"]: r for r in offroll.inst_rows(next(PV.glob("institutions_pvd_*.csv")))}
+prod = {r["owner_uid"]: r for r in offroll.inst_rows()}
 UID = {"Brown University": "pvd:brown", "RISD": "pvd:risd", "Providence College": "pvd:pc", "Johnson & Wales": "pvd:jwu",
        "Brown University Health": "pvd:buh", "Care New England": "pvd:cne", "Providence Place": "pvd:providence-place"}
 for r in inst:
@@ -168,7 +168,7 @@ b.append(f'<main><div class="dateline">{offroll.DATELINE}</div>')
 OCT1 = ('<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Oct. 1, 2026: An earlier version of this page got six institutions&#8217; payments wrong. It gave Brown&#8217;s fiscal 2025 payment as $7 million, the first-year figure reported in 2023; Brown reports paying $11.1 million. It listed RISD and Johnson &amp; Wales at $625,000 and Providence College at $725,000; the 2023 agreement&#8217;s schedule for fiscal 2025 sets them at $612,000, $612,000 and $739,500. It said no payment from Care New England had been found; Care New England paid $350,000 in 2024. And it gave Providence Place&#8217;s payment as about $500,000 a year; it is about $1 million. (The mall&#8217;s figure is replaced by the note of Dec. 23, 2026.)</p>')
 import corrections_fold
 # branch site-five (Dec 24 2026): the headline first; the update and one dated correction line under the byline; every notice open at the foot
-CORR_FOOT = corrections_fold.foot([offroll.CORRECTION_ZERO, offroll.correction_sort(S, groups), offroll.CORRECTION, OCT1])
+CORR_FOOT = corrections_fold.foot([offroll.CORRECTION_OWNERS, offroll.CORRECTION_ZERO, offroll.correction_sort(S, groups), offroll.CORRECTION, OCT1])
 TS, TS25 = S["agreements"]["2026"], S["agreements"]["2025"]
 bn = lambda x: f"${x/1e9:.2f}B"
 arrow = lambda a, c: f"{a:,} &#8594; {c:,}"
@@ -317,8 +317,8 @@ b.append('<h2>Data</h2><p>The 2026 roll, with 2025 beside it: '
          '<a href="data/incidence.json">incidence.json</a> · <a href="data/state-pilot.json">state-pilot.json</a> · '
          '<a href="data/tsa-report-fy2025.json">tsa-report-fy2025.json</a> · <a href="data/college-schedule.json">college-schedule.json</a>. '
          'In exempt-groups.json and the churches row of incidence.json, owners are sorted the first way, by words in their names. A note in each gives the corrected figures. '
-         f'Every organization on the 2025 roll, with its exempt, agreement and taxed property and what it pays: <a href="data/institutions_pvd_2025.csv">institutions_pvd_2025.csv</a> ({e(PV.name)}), '
-         '<a href="data/dictionary.json">dictionary.json</a>. Free to use with credit to Providence, on the record (CC BY 4.0). The 2025 files are archived with a DOI: <a href="https://doi.org/10.6084/m9.figshare.35270620">doi:10.6084/m9.figshare.35270620</a>.</p>' + CORR_FOOT + '</main>')
+         f'Every owner of fully exempt or agreement property on the 2025 roll, one row each, with its other parcels and what it pays: <a href="data/institutions_pvd_2025.csv">institutions_pvd_2025.csv</a> ({offroll.owner_table.VERSION}, corrected Dec. 24, 2026). Owners who may be private people are counted on one row, and three agreements with no one named owner on another. Its columns: '
+         '<a href="data/dictionary.json">dictionary.json</a>. Free to use with credit to Providence, on the record (CC BY 4.0). The 2025 files are archived with a DOI: <a href="https://doi.org/10.6084/m9.figshare.35270620">doi:10.6084/m9.figshare.35270620</a>. The archived owner table is the one from before that correction.</p>' + CORR_FOOT + '</main>')
 
 # The sections folded in from sibling projects, below: slug, old address, source folder if not the slug, body attributes.
 FOLDS = [("downtown-ledger", "https://downtownledger.com"),
@@ -352,9 +352,10 @@ terms_kept.copy_data(SITE / "off-the-roll/data")
 for f in ["roll-summary.json", "exempt-groups.json", "institutions.csv", "tsa-ledger.json", "incidence.json", "pilots.json", "state-pilot.json", "tsa-report-fy2025.json", "college-schedule.json"]:
     shutil.copy(U / f, SITE / "off-the-roll/data" / f)
 for f, d in offroll.noted(S, groups, inc).items(): (SITE / "off-the-roll/data" / f).write_text(json.dumps(d, indent=2))
-offroll.write_inst(next(PV.glob("institutions_pvd_*.csv")), SITE / "off-the-roll/data/institutions_pvd_2025.csv")
-shutil.copy(PV / "dictionary.json", SITE / "off-the-roll/data/dictionary.json")
+offroll.write_inst(SITE / "off-the-roll/data/institutions_pvd_2025.csv")
+offroll.owner_table.write_dictionary(SITE / "off-the-roll/data/dictionary.json")
 for f in offroll.FILES26: shutil.copy(offroll.U26 / f, SITE / "off-the-roll/data" / f)
+for f in ("institutions.csv", "institutions-2026.csv"): offroll.write_college(f, SITE / "off-the-roll/data" / f)
 for f, t in offroll.unit_b(tsa, S).items(): (SITE / "off-the-roll/data" / f).write_text(t)      # Dec 24 2026: the one $0 parcel whose amount is on no bill
 if NEWHOUSING_ON:
     shutil.copy(U / "new-housing.csv", SITE / "off-the-roll/data/new-housing.csv")

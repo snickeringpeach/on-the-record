@@ -61,7 +61,7 @@ def load(roll_year="2026"):
     pr = roll["full_rate"]["commercial_per_1000"]
     br = boston_rate()
     pv, bv = latest("pvd"), latest("bos")
-    P = offroll.inst_rows(next(pv.glob("institutions_pvd_*.csv")))
+    P = offroll.inst_rows()
     S26 = offroll.load26()
     if roll_year == "2026":
         pr = S26["rate_per_1000"]["C01"]
@@ -140,7 +140,7 @@ def body(D, DATELINE, D25):
     ask26, sch = sum(r26[x["name"]] for x in six), sum(SC.values())
     NONE27 = {"Brown University Health": "none", "Care New England": "none found", "Providence Place": "&#8212;"}
     b25 = six25["Brown University"]
-    b = [f'<main><div class="dateline">{DATELINE}</div>', offroll.update(sub=True), offroll.CORRECTION_PAID, offroll.CORRECTION_TERMS,
+    b = [f'<main><div class="dateline">{DATELINE}</div>', offroll.update(sub=True), offroll.CORRECTION_COLLEGE, offroll.CORRECTION_PAID, offroll.CORRECTION_TERMS,
          '<h1>Asked and Paid: Providence&#8217;s Agreements on Boston&#8217;s Terms</h1>',
          f'<p class="deck">Boston asks its colleges and hospitals for a quarter of the tax their exempt property would owe. Asked that way, at Providence&#8217;s commercial rate on the 2025 roll, Providence&#8217;s six paying colleges and hospitals would be asked {M(p_ask)} for fiscal 2026. Under their agreements they paid or were scheduled to pay {M(p_paid)} that year, {pct(p_paid/p_ask)} of it. That counts $350,000 from Care New England, whose last known payment was in 2024. Boston asked its 38 institutions {M(b_asked)} in fiscal 2025 and was paid {M(b_cash)} in cash, {pct(b_cash/b_asked)}; the rest was met in credited community programs or not at all.</p>',
          '<p class="byline">From both cities&#8217; tax rolls, Providence&#8217;s payment agreements and the City Internal Auditor&#8217;s FY2025 report, and Boston&#8217;s FY25 PILOT recap</p>', offroll.YEAR,
@@ -245,7 +245,7 @@ def render(page, e_, SITE_, DATELINE):
     out = (SITE_ / "off-the-roll/terms") if LIVE else (HERE / "drafts/off-the-roll/terms")
     files = write_data(out, D, Z, "2026") + write_data(out, D25, Z)      # the 2025 files stay as first published
     b.append('<h2>Data</h2><p>' + " · ".join(f'<a href="data/{f}">{f}</a>' for f in files) + '</p>'
-             f'<p class="cite">terms_pvd_fy2026_bos.csv and terms_pvd2026_no_agreement.csv are this page; terms_pvd_bos.csv and terms_pvd_no_agreement.csv are the 2025 roll with fiscal 2025 payments, as first published. Sources: City of Providence 2026 and 2025 Property Tax Rolls (data.providenceri.gov) and payment agreements; City of Providence Internal Auditor, Tax Stabilization Agreements report, FY2025; City of Boston FY2026 Property Assessment file and FY25 PILOT Recap; City of Boston PILOT Task Force final report, 2010. Built from Off the Roll {D["pv"].name} (Providence) and {D["bv"].name} (Boston). Data licensed CC BY 4.0: credit &#8220;Providence, on the record.&#8221;</p></main>')
+             f'<p class="cite">terms_pvd_fy2026_bos.csv and terms_pvd2026_no_agreement.csv are this page; terms_pvd_bos.csv and terms_pvd_no_agreement.csv are the 2025 roll with fiscal 2025 payments, as first published. Sources: City of Providence 2026 and 2025 Property Tax Rolls (data.providenceri.gov) and payment agreements; City of Providence Internal Auditor, Tax Stabilization Agreements report, FY2025; City of Boston FY2026 Property Assessment file and FY25 PILOT Recap; City of Boston PILOT Task Force final report, 2010. Built from Off the Roll {offroll.owner_table.VERSION} (Providence) and {D["bv"].name} (Boston). Data licensed CC BY 4.0: credit &#8220;Providence, on the record.&#8221;</p></main>')
     title = "Asked and Paid — Off the Roll — Providence, on the record"
     desc = "Providence's payment agreements on Boston's terms: exempt value, what was asked, what was paid, for every institution in both cities, and Providence's 66 stabilization agreements."
     if LIVE:
