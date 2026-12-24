@@ -874,10 +874,10 @@ A = f"""<p class="dateline">Replays · method</p>
 <h2>How every number here was made</h2>
 <ol>
 <li><b>The test is written first.</b> Each run starts as a rule file: the data, the bar that decides each word, guards that must pass, and the registrant's own expectations. It is committed before the data is opened.</li>
-<li><b>Someone else runs it.</b> A second session that has not seen the work runs the rule cold. If a guard fails, the run is not read; it is rerun alone. On Dec 11 two runs sharing a machine tripped each other's guards; rerun alone, every value came back the same.</li>
+<li><b>A separate Claude session runs it.</b> It is a second session that has not seen the work, and it runs the rule cold. [LIAM: confirm or change before this goes up: No outside person has checked the tests.] If a guard fails, the run is not read; it is rerun alone. On Dec 11 two runs sharing a machine tripped each other's guards; rerun alone, every value came back the same.</li>
 <li><b>Every result is kept.</b> The wildfire ledger lists {len(rows)} tests one line each, misses with the rest.</li>
 <li><b>The registrant is scored too.</b> About {round(ex_met/ex_all*10)} in 10 of the expectations written before the runs came true ({ex_met} of {ex_all}), scored run by run on the state page — so the registrant is not reading the answer first.</li>
-<li><b>Every public number traces to a record.</b> The page builders read each figure from a committed file and stop if it changes; models are labeled MODEL; corrections go at the top of the page they correct, dated.</li>
+<li><b>Every public number traces to a record.</b> The page builders read each figure from a committed file and stop if it changes; models are labeled MODEL; corrections are dated and kept in full on the page they correct.</li>
 </ol>
 <h2>What the climb is for</h2>
 <p>Under every system sits the same question: where does harm land, when is it seen, and what would see it sooner. The replay answers none of these. The fair test answers the first, the holes the second in hours, and the sensor experiments the third — on the record, before money is spent.</p>
@@ -969,14 +969,29 @@ CORR_M23D = ('<div class="draft"><b>Correction, Dec. 23, 2026.</b> The wildfire 
              f'The number of sites for half of California\'s blind hours moves furthest, from about {hn} to about {c_half}, with anywhere from {c_lo} to {c_hi} fitting. Three comparisons between groups of fires can no longer be read the way they were. The details are on the <a href="wildfire/forecast/">forecast page</a>.</div>')
 STYLE = f'<style>{EXTRA}</style>'
 BYL = '<p class="byline">By <a href="https://liamfreaney.com/" rel="author">Liam Freaney</a></p>'
+# branch site-five (Dec 24 2026, from the design audit): on the Replays index the headline comes first. Under the byline: who made what (the
+# paragraph that closed the page, moved, not reworded), then one dated line with the correction that changed a headline figure, linked to the list.
+# Every notice stands open at the foot, as written. MADE must match the last paragraph of A word for word; the line's wording is Claude's - Liam's to change.
+MADE = ('<p class="byline">The frame — replay as the floor, and the question of what would see harm sooner — is Liam Freaney\'s. The five-rung decomposition and this wording are Claude\'s; '
+        'the tests were registered and run by Claude sessions and are listed in the ledgers.</p>')
 def pub_method(list_html):
     a = A.replace(f'<a href="{SITE}/replays/wildfire/">Wildfire</a>', '<a href="wildfire/forecast/">Wildfire</a>')
     a = a.replace(f'<a href="{SITE}/replays/right-whale/">Right whale</a>', '<a href="right-whale/">Right whale</a>')
     a = a.replace('<p class="dateline">Replays · method</p>', '<div class="dateline">REPLAYS · DEC. 11, 2026</div>')
-    a = a.replace('</p>\n<h2>The ladder</h2>', '</p>\n' + BYL + '\n<h2>The ladder</h2>', 1)
+    notices = CORR_LIVEM + CORR_M23D + CORR_M23 + CORR_M22E + CORR_M22 + CORR_RW22 + CORR_M21 + CORR_M + CORR      # a new notice goes in front, as before
+    ds = re.findall(r'<div class="draft"><b>Correction, ((?:Dec|Jan|Feb)\. \d+, \d{4})', notices); n = len(ds); assert n == notices.count('<div class="draft">') > 1 and n in WORD, n
+    span = f'{ds[-1][:-6]} to {ds[0]}' if ds[-1][-4:] == ds[0][-4:] else f'{ds[-1]} to {ds[0]}'      # oldest to newest; the notices stand newest first
+    assert 'It is ' + f'{rw_sk} of {rw_sn} ({rw_strike_pct}%)' in CORR_RW22 and 'Three of the eight were humpback whales' in CORR_M21 and 'not a clear difference' in CORR_RW22
+    line = ('<p class="corr" style="border-left:3px solid var(--record);padding-left:10px;font:14px/1.45 \'Public Sans\',system-ui,sans-serif"><b>Corrected ' + RW_DAY + '.</b> '
+            f'This page said 88% of right whale strikes fell in the lethal field\'s top 5%. Three of the eight whales counted were humpbacks. It is {rw_sk} of {rw_sn} ({rw_strike_pct}%), '
+            f'which is not a clear difference from chance. <a href="#corrections">All {WORD[n]} corrections, {span}, in full</a>.</p>')
+    assert a.count(MADE) == 1 and a.rstrip().endswith(MADE)
+    a = a.replace('\n' + MADE, '', 1)
+    a = a.replace('</p>\n<h2>The ladder</h2>', '</p>\n' + BYL + '\n' + MADE + '\n' + line + '\n<h2>The ladder</h2>', 1)
     a = a.replace('<h2>How every number here was made</h2>', '<h2>The replays</h2>\n' + list_html + '\n<h2>How every number here was made</h2>', 1)
-    assert a.count('wildfire/forecast/') == 2 and a.count(BYL) == 1 and '<h2>The replays</h2>' in a
-    return '<main>' + STYLE + CORR_LIVEM + CORR_M23D + CORR_M23 + CORR_M22E + CORR_M22 + CORR_RW22 + CORR_M21 + CORR_M + CORR + a + '</main>' + TIPJS
+    assert a.count('wildfire/forecast/') == 2 and a.count(BYL) == 1 and '<h2>The replays</h2>' in a and a.count(MADE) == 1
+    foot = '<section class="corr" id="corrections"><h2>Corrections</h2><p>Every correction to this page, in full, newest first.</p>' + notices + '</section>'
+    return '<main>' + STYLE + a + foot + '</main>' + TIPJS
 b = B.replace('<p class="dateline">Replays · wildfire</p>', '<div class="dateline">REPLAYS · WILDFIRE · DEC. 11, 2026</div>')
 b = b.replace('</p>\n<h2>The five rungs, for wildfire</h2>', '</p>\n' + BYL + '\n<h2>The five rungs, for wildfire</h2>', 1)
 old = '<p class="cite">The replay map and the rest of the current page follow this top, unchanged.</p>'
