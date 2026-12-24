@@ -16,7 +16,7 @@ class T(unittest.TestCase):
     def test_split_tags(self): self.assertTrue(hits("cliffs/index.html", "The mall pays <b>$500,000</b> a year in City property tax."))
     def test_mall_right(self): self.assertFalse(hits("cliffs/index.html", "The mall pays about $1.2 million a year: $500,000, and a second payment."))
     def test_correction_may_name_it(self): self.assertFalse(hits("rent-stabilization/index.html", c='<p class="cite">Correction, Dec. 23, 2026: This page said 26,165.</p>'))
-    def test_range(self): self.assertFalse(hits("rent-stabilization/index.html", "between 17,659 and 26,030 homes")); self.assertTrue(hits("rent-stabilization/index.html", "26,030 homes are covered"))
+    def test_range(self): self.assertFalse(hits("rent-stabilization/index.html", "between 20,860 and 30,796 homes")); self.assertTrue(hits("rent-stabilization/index.html", "between 17,659 and 26,030 homes"))
     def test_other_number(self): self.assertFalse(hits("housing/index.html", "parcel 126,165 and 26,1650"))
     def test_csv(self):
         row = "2020,2020,8,FC,2020-11-16,07:39,10:36,2.95,3,1,,{},,,ran 1 pump,"; f = "inside-the-line/data/x.csv"

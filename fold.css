@@ -43,7 +43,11 @@ body.potr-bk{--concrete:var(--potr-paper);--paper:#fff;--asphalt:var(--potr-ink)
 .potr-mast{padding:20px 16px 14px}
 .potr-itl h1{font-size:40px}
 }
-@media (max-width:560px){
+@media (max-width:560px){/* phones: 40px targets */
+.potr-mast nav a,.toc a,body>header nav a{padding:10px 0}.potr-mast .tagline a{padding:8px 0}
+.brand,header .home{padding:12px 0;margin:-12px 0}
+.potr-bk #map .maplibregl-ctrl-group button{width:40px;height:40px}
+.potr-bk .filters select{min-height:40px}.potr-bk .sevpick label{min-height:40px}
 .potr-mast a.name{font-size:22px;line-height:28px}
 .potr-itl h1,.potr-dl h1{font-size:30px;line-height:36px}
 .potr-itl h2,.potr-dl h2,.potr-bk h2{font-size:24px;line-height:30px}

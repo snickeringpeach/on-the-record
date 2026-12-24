@@ -48,6 +48,12 @@ th.n{font-family:var(--sans);font-size:13px;white-space:normal}
 .jump{display:flex;flex-wrap:wrap;gap:8px}.jump a{display:inline-block;min-width:40px;padding:8px 0;text-align:center;border:1px solid var(--rule);background:var(--raised);text-decoration:none;font:500 15px/20px var(--sans)}
 td>a:only-child{display:inline-block;padding:4px 0}
 .tablewrap.scrolls::before{content:"Swipe the table for more →";display:block;position:sticky;left:0;font:500 12px/16px var(--sans);color:var(--muted);margin:0 0 4px}
+sup{line-height:0}sup+sup::before{content:","}
+@media (max-width:560px){/* phones: 40px targets, nothing under 12px */
+nav.sections a{padding:10px 0}header.mast .tag a{padding:8px 0}
+.cu .cite a,.byline a{padding:10px 0}th>a:only-child{display:inline-block;padding:11px 0}
+sup{font-size:12px}sup a{padding:12px 2px}
+.tag,.tag.model,.kick,td small,label small{font-size:12px}}
 @media (max-width:560px){
 body{font-size:17px;line-height:27px}
 .wrap{padding:0 16px}
@@ -62,3 +68,42 @@ th,td{padding:6px 8px 6px 0}td.n{font-size:12px}
 details summary{padding:10px 0}
 .cite{font-size:12px;line-height:18px;overflow-wrap:anywhere}
 }
+
+.wrap:has(main.home){max-width:1080px}
+main.home h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+main.home .deck{font-size:19px;line-height:27px;margin:26px 0 6px;max-width:44em}
+main.home .made{font:400 14px/20px var(--sans);color:var(--muted);margin:0 0 26px}
+.lead{display:grid;grid-template-columns:7fr 5fr;gap:40px;border-top:3px solid var(--ink);padding:24px 0 30px;align-items:start}
+.lead h2{font:600 34px/40px var(--serif);border:0;margin:0 0 10px;padding:0}
+.lead h2 a,.four h3 a,.idx .l a{color:var(--ink);text-decoration:none}
+.lead h2 a:hover,.four h3 a:hover,.idx .l a:hover{text-decoration:underline}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 48px;border-top:1px solid var(--ink);padding:26px 0 10px}
+.four h3{font:600 21px/27px var(--serif);margin:0 0 12px}
+.four .fig{margin:0 0 12px}
+.fig .t{font-weight:700;margin:0 0 2px}
+.four p,.lead p{margin:0 0 8px}
+main.home .from{font:400 13px/19px var(--sans);color:var(--muted);margin:8px 0 0}
+main.home .from b{color:var(--ink);font-weight:700}
+.fig{margin:0;font:400 13px/18px var(--sans);color:var(--ink)}
+.fig .bar{display:flex;height:30px;border:1px solid var(--ink);margin:4px 0 8px;background:var(--raised)}
+.fig .bar i{display:block;height:100%}
+.fig .h{background:var(--harbor)}.fig .l{background:#cdb972}.fig .w{background:var(--raised)}
+.fig .bar i+i{border-left:1px solid var(--ink)}
+.fig .k{display:flex;gap:8px;align-items:baseline;margin:3px 0}
+.fig .k i{flex:none;display:inline-block;width:12px;height:12px;border:1px solid var(--ink);position:relative;top:1px}
+.fig .row{margin:0 0 10px}.fig .row .bar{margin:3px 0 0}
+.fig .axis{display:flex;justify-content:space-between;color:var(--muted);margin:-4px 0 6px}
+.fig .track{position:relative;height:30px;border:1px solid var(--ink);background:var(--raised);margin:4px 0 8px}
+.fig .track i{position:absolute;top:0;bottom:0}
+.fig .track .tick{width:0;border-left:2px dashed var(--ink);top:-5px;bottom:-5px}
+.fig .cap{color:var(--muted);margin:6px 0 0}
+.fig svg{display:block;width:100%;max-width:420px;height:auto}
+.fig svg text{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+.fig svg text.wt{fill:var(--harbor)}.fig svg text.mu{fill:var(--muted)}
+.idx{border-top:3px solid var(--ink);margin-top:30px;padding-top:18px}
+.idx h2{border:0;padding:0;margin:0 0 2px;font:600 22px/28px var(--serif)}
+.idx .note{font:400 13px/19px var(--sans);color:var(--muted);margin:0 0 12px}
+.idx .cols{columns:2;column-gap:48px}
+.idx .l{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:9px 0;border-top:1px solid var(--rule);font:400 17px/24px var(--serif);break-inside:avoid}
+.idx .l span{font:400 13px/24px var(--sans);color:var(--muted);white-space:nowrap}
+@media (max-width:760px){.lead,.four{grid-template-columns:1fr;gap:22px}.lead{padding:20px 0 24px}.lead h2{font-size:26px;line-height:32px}.idx .cols{columns:1}}
