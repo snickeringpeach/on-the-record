@@ -702,6 +702,7 @@ for _rel, _d in DATASETS.items():
         _f.write_text(_t.replace("</head>", _tag + "</head>", 1)); _n += 1
 import photo_gps
 photo_gps.strip(SITE)      # Dec 22 2026: no GPS position in any published photo
+photo_gps.bare(SITE / "downtown-ledger/photos")      # Dec 24 2026: nor the exact time in the Downtown Ledger's
 hold_live.front311(SITE, FZ); hold_live.flood(SITE)      # again, after the steps that touch every page
 fold_guard.warn_changed(HERE.resolve(), _watched)
 print(f"dataset markup on {_n} pages")

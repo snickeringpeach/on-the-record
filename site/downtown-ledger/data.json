@@ -472,365 +472,261 @@
   "observations": [
     {
       "id": "IMG_0350",
-      "datetime": "2026-09-04T14:48:26-04:00",
+      "date": "2026-09-04",
       "kind": "walk",
       "photos": [
         "IMG_0350.jpg"
       ],
-      "gps": {
-        "lat": 41.820347,
-        "lon": -71.406806
-      },
       "notes": null,
       "edge": "aloft-dorrance-to-city-hall-dorrance"
     },
     {
       "id": "IMG_0351",
-      "datetime": "2026-09-04T14:54:27-04:00",
+      "date": "2026-09-04",
       "kind": "walk",
       "photos": [
         "IMG_0351.jpg"
       ],
-      "gps": {
-        "lat": 41.821122,
-        "lon": -71.408311
-      },
       "notes": null,
       "edge": "aloft-dorrance-to-city-hall-dorrance"
     },
     {
       "id": "IMG_0353",
-      "datetime": "2026-09-04T14:58:18-04:00",
+      "date": "2026-09-04",
       "kind": "walk",
       "photos": [
         "IMG_0353.jpg"
       ],
-      "gps": {
-        "lat": 41.822264,
-        "lon": -71.409944
-      },
       "notes": null,
       "edge": "aloft-dorrance-to-city-hall-dorrance"
     },
     {
       "id": "IMG_0354",
-      "datetime": "2026-09-04T14:59:57-04:00",
+      "date": "2026-09-04",
       "kind": "walk",
       "photos": [
         "IMG_0354.jpg"
       ],
-      "gps": {
-        "lat": 41.822503,
-        "lon": -71.410303
-      },
       "notes": null,
       "edge": "aloft-dorrance-to-city-hall-dorrance"
     },
     {
       "id": "IMG_0355",
-      "datetime": "2026-09-04T15:00:17-04:00",
+      "date": "2026-09-04",
       "kind": "walk",
       "photos": [
         "IMG_0355.jpg"
       ],
-      "gps": {
-        "lat": 41.8228,
-        "lon": -71.410453
-      },
       "notes": null,
       "edge": "aloft-dorrance-to-city-hall-dorrance"
     },
     {
       "id": "IMG_0356",
-      "datetime": "2026-09-04T15:00:47-04:00",
+      "date": "2026-09-04",
       "kind": "walk",
       "photos": [
         "IMG_0356.jpg"
       ],
-      "gps": {
-        "lat": 41.823069,
-        "lon": -71.410767
-      },
       "notes": null,
       "edge": "aloft-dorrance-to-city-hall-dorrance"
     },
     {
       "id": "IMG_0357",
-      "datetime": "2026-09-04T15:02:49-04:00",
+      "date": "2026-09-04",
       "kind": "walk",
       "photos": [
         "IMG_0357.jpg"
       ],
-      "gps": {
-        "lat": 41.823364,
-        "lon": -71.411042
-      },
       "notes": null,
       "edge": "aloft-dorrance-to-city-hall-dorrance"
     },
     {
       "id": "IMG_0358",
-      "datetime": "2026-09-04T15:03:22-04:00",
+      "date": "2026-09-04",
       "kind": "walk",
       "photos": [
         "IMG_0358.jpg"
       ],
-      "gps": {
-        "lat": 41.823567,
-        "lon": -71.411392
-      },
       "notes": null,
       "edge": "aloft-dorrance-to-city-hall-dorrance"
     },
     {
       "id": "IMG_0359",
-      "datetime": "2026-09-04T15:04:55-04:00",
+      "date": "2026-09-04",
       "kind": "walk",
       "photos": [
         "IMG_0359.jpg"
       ],
-      "gps": {
-        "lat": 41.823631,
-        "lon": -71.411353
-      },
       "notes": null,
       "edge": "aloft-dorrance-to-city-hall-dorrance"
     },
     {
       "id": "IMG_0360",
-      "datetime": "2026-09-04T15:05:46-04:00",
+      "date": "2026-09-04",
       "kind": "walk",
       "photos": [
         "IMG_0360.jpg"
       ],
-      "gps": {
-        "lat": 41.823761,
-        "lon": -71.411819
-      },
       "notes": null,
       "edge": "aloft-dorrance-to-city-hall-dorrance"
     },
     {
       "id": "IMG_0361",
-      "datetime": "2026-09-04T15:06:24-04:00",
+      "date": "2026-09-04",
       "kind": "walk",
       "photos": [
         "IMG_0361.jpg"
       ],
-      "gps": {
-        "lat": 41.824056,
-        "lon": -71.412003
-      },
       "notes": null,
       "edge": "aloft-dorrance-to-city-hall-dorrance"
     },
     {
       "id": "IMG_0362",
-      "datetime": "2026-09-04T15:08:15-04:00",
+      "date": "2026-09-04",
       "kind": "walk",
       "photos": [
         "IMG_0362.jpg"
       ],
-      "gps": {
-        "lat": 41.824056,
-        "lon": -71.41185
-      },
       "notes": null,
       "edge": "aloft-dorrance-to-city-hall-dorrance"
     },
     {
       "id": "IMG_0363",
-      "datetime": "2026-09-04T15:09:19-04:00",
+      "date": "2026-09-04",
       "kind": "walk",
       "photos": [
         "IMG_0363.jpg"
       ],
-      "gps": {
-        "lat": 41.823872,
-        "lon": -71.411758
-      },
       "notes": null,
       "edge": "aloft-dorrance-to-city-hall-dorrance"
     },
     {
       "id": "IMG_0364",
-      "datetime": "2026-09-04T15:10:23-04:00",
+      "date": "2026-09-04",
       "kind": "walk",
       "photos": [
         "IMG_0364.jpg"
       ],
-      "gps": {
-        "lat": 41.823969,
-        "lon": -71.411942
-      },
       "notes": null,
       "edge": "aloft-dorrance-to-city-hall-dorrance"
     },
     {
       "id": "IMG_0365",
-      "datetime": "2026-09-04T15:12:26-04:00",
+      "date": "2026-09-04",
       "kind": "walk",
       "photos": [
         "IMG_0365.jpg"
       ],
-      "gps": {
-        "lat": 41.823547,
-        "lon": -71.411444
-      },
       "notes": null,
       "edge": "aloft-dorrance-to-city-hall-dorrance"
     },
     {
       "id": "IMG_0366",
-      "datetime": "2026-09-04T15:12:52-04:00",
+      "date": "2026-09-04",
       "kind": "walk",
       "photos": [
         "IMG_0366.jpg"
       ],
-      "gps": {
-        "lat": 41.823292,
-        "lon": -71.411203
-      },
       "notes": null,
       "edge": "aloft-dorrance-to-city-hall-dorrance"
     },
     {
       "id": "IMG_0367",
-      "datetime": "2026-09-04T15:13:59-04:00",
+      "date": "2026-09-04",
       "kind": "walk",
       "photos": [
         "IMG_0367.jpg"
       ],
-      "gps": {
-        "lat": 41.823364,
-        "lon": -71.411011
-      },
       "notes": null,
       "edge": "aloft-dorrance-to-city-hall-dorrance"
     },
     {
       "id": "IMG_0368",
-      "datetime": "2026-09-04T15:14:06-04:00",
+      "date": "2026-09-04",
       "kind": "walk",
       "photos": [
         "IMG_0368.jpg"
       ],
-      "gps": {
-        "lat": 41.823439,
-        "lon": -71.411028
-      },
       "notes": null,
       "edge": "aloft-dorrance-to-city-hall-dorrance"
     },
     {
       "id": "IMG_0369",
-      "datetime": "2026-09-04T15:14:11-04:00",
+      "date": "2026-09-04",
       "kind": "walk",
       "photos": [
         "IMG_0369.jpg"
       ],
-      "gps": {
-        "lat": 41.823453,
-        "lon": -71.411056
-      },
       "notes": null,
       "edge": "aloft-dorrance-to-city-hall-dorrance"
     },
     {
       "id": "IMG_0370",
-      "datetime": "2026-09-04T15:15:28-04:00",
+      "date": "2026-09-04",
       "kind": "walk",
       "photos": [
         "IMG_0370.jpg"
       ],
-      "gps": {
-        "lat": 41.822931,
-        "lon": -71.410714
-      },
       "notes": null,
       "edge": "aloft-dorrance-to-city-hall-dorrance"
     },
     {
       "id": "IMG_0371",
-      "datetime": "2026-09-04T15:15:49-04:00",
+      "date": "2026-09-04",
       "kind": "walk",
       "photos": [
         "IMG_0371.jpg"
       ],
-      "gps": {
-        "lat": 41.822753,
-        "lon": -71.4105
-      },
       "notes": null,
       "edge": "aloft-dorrance-to-city-hall-dorrance"
     },
     {
       "id": "IMG_0372",
-      "datetime": "2026-09-04T15:16:48-04:00",
+      "date": "2026-09-04",
       "kind": "walk",
       "photos": [
         "IMG_0372.jpg"
       ],
-      "gps": {
-        "lat": 41.822297,
-        "lon": -71.409897
-      },
       "notes": null,
       "edge": "aloft-dorrance-to-city-hall-dorrance"
     },
     {
       "id": "IMG_0373",
-      "datetime": "2026-09-04T15:17:35-04:00",
+      "date": "2026-09-04",
       "kind": "walk",
       "photos": [
         "IMG_0373.jpg"
       ],
-      "gps": {
-        "lat": 41.8219,
-        "lon": -71.409164
-      },
       "notes": null,
       "edge": "aloft-dorrance-to-city-hall-dorrance"
     },
     {
       "id": "IMG_0374",
-      "datetime": "2026-09-04T15:18:17-04:00",
+      "date": "2026-09-04",
       "kind": "walk",
       "photos": [
         "IMG_0374.jpg"
       ],
-      "gps": {
-        "lat": 41.821647,
-        "lon": -71.409181
-      },
       "notes": null,
       "edge": "aloft-dorrance-to-city-hall-dorrance"
     },
     {
       "id": "IMG_0375",
-      "datetime": "2026-09-04T15:19:21-04:00",
+      "date": "2026-09-04",
       "kind": "walk",
       "photos": [
         "IMG_0375.jpg"
       ],
-      "gps": {
-        "lat": 41.821689,
-        "lon": -71.409225
-      },
       "notes": null,
       "edge": "aloft-dorrance-to-city-hall-dorrance"
     },
     {
       "id": "IMG_0376",
-      "datetime": "2026-09-04T15:20:31-04:00",
+      "date": "2026-09-04",
       "kind": "walk",
       "photos": [
         "IMG_0376.jpg"
       ],
-      "gps": {
-        "lat": 41.821439,
-        "lon": -71.408744
-      },
       "notes": null,
       "edge": "aloft-dorrance-to-city-hall-dorrance"
     }
