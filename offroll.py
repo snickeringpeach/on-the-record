@@ -178,7 +178,7 @@ ZERO = ('<p>On the 2026 roll, 36 of the 95 agreement parcels are billed $0. For 
         'equals the amount set for the hospital company alone. The roll does not show whether the unit was billed separately.</p>'
         '<p class="cite">2026 roll, set against the lots each agreement lists in the auditor&#8217;s fiscal 2025 and 2026 reports. Nine of the 95 are tied to their agreement by a note or by owner, because the heading does not list their lots. '
         f'2025 roll: for 64 of the other 67 parcels, the ordinance&#8217;s amount or its own words put the parcel under that one bill. For two at 1-5 Avenue of the Arts and one at 725R Branch Ave., what ties them is the auditor&#8217;s fiscal 2026 report, which sets the bill against the lots&#8217; combined value. '
-        f'The 2022 amendment: <a href="{IQM}13960">City Council, Dec. 15, 2022</a>, Exhibit B-1.</p>')
+        f'The 2022 amendment: City Council journal, Dec. 15, 2022, Exhibit B-1.</p>')
 ZERO_IS = {"225 Weybosset Street": 16, "33 Bassett Street": 6, "49 Westfield LLC": 5, "745 Branch Avenue": 3, "1-5 Avenue of the Arts": 2, "25 Holden Street": 1, "35 Parade Street": 1, "350 Eddy Street": 2}
 
 OPEN_CHARTERCARE = ('<li>Whether Roger Williams Medical Center&#8217;s new nonprofit owner, Centurion, has agreed to a payment in lieu of taxes, and why the City now lists the hospital as exempt. For back taxes, '
