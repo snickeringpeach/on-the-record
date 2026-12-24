@@ -362,6 +362,8 @@ import terms
 terms.render(page, e, SITE, offroll.DATELINE)
 import front_door
 FZ = front_door.render(page, e, SITE, DATELINE)
+import hold_live; assert hold_live.NEW in FOOT
+FZ = hold_live.front311(SITE, FZ)      # does nothing without HOLD_LIVE=1
 # The 311 vote, counted (Dec 7 2026): /311/vote/, from data/311-vote.json. python3 vote311.py count refreshes it.
 import vote311
 VZ = vote311.render(page, e, SITE, DATELINE)
@@ -616,6 +618,7 @@ ab = ['<main><div class="dateline">ABOUT</div><h1>About this site</h1>',
 (SITE / "about/index.html").write_text(page("About Liam Freaney — Providence, on the record",
     "What Providence, on the record is, how it works, and how it corrects itself.", "../", "".join(ab), "about/"))
 # ---------------------------------------------------------------- home (home.py; after every page it points to)
+hold_live.flood(SITE)
 _home = home.render(items, SITE, {"HZ": HZ, "RZ": RZ, "FZ": FZ, "VZ": VZ}, preview=PREVIEW5)
 if not HOW_MADE: _home = re.sub(r' Built with Claude, an AI system made by Anthropic\. <a href="about/#how">How this is made</a>\.', '', _home)
 (SITE / "index.html").write_text(page("Providence, on the record — Liam Freaney",
@@ -692,6 +695,7 @@ for _rel, _d in DATASETS.items():
         _f.write_text(_t.replace("</head>", _tag + "</head>", 1)); _n += 1
 import photo_gps
 photo_gps.strip(SITE)      # Dec 22 2026: no GPS position in any published photo
+hold_live.front311(SITE, FZ); hold_live.flood(SITE)      # again, after the steps that touch every page
 fold_guard.warn_changed(HERE.resolve(), _watched)
 print(f"dataset markup on {_n} pages")
 # branch site-five: a blank left for Liam must not go out. ./deploy builds without SITE_FIVE_PREVIEW, so it stops here while one is open.
