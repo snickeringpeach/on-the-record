@@ -443,7 +443,7 @@ items = [("off-the-roll/", "OFF THE ROLL", f'${T26["exempt"]/1e9:.1f} billion of
           "Providence winters, river peaks, winter flounder in the bay and heating oil, from the public record. A series to come."),
          ("sewer/", "WHO PAYS · NEW", "Providence houses of up to six units pay the Bay Commission $309.87 a year per apartment before using any water",
           "Principal and interest take 41 percent of what the Commission raises. The last phase of its sewer-overflow program, which includes a 2.2-mile tunnel, is now put at $1.4 billion. There is no discount for households that can&#8217;t pay."),
-         ("wards/", "BY WARD · NEW", f'The vetoed rent ordinance would reach {WZ["hi"]} percent of the rental homes in Ward {WZ["hi_ward"]} and {WZ["lo"]} percent in Ward {WZ["lo_ward"]}, leaving out subsidized homes',
+         ("wards/", "BY WARD · NEW", f'The vetoed rent ordinance would cover {WZ["hi"]} percent of rental homes in Ward {WZ["hi_ward"]} and {WZ["lo"]} percent in Ward {WZ["lo_ward"]}',
           "Rent coverage, crashes, untaxed property and the tax-sale list, for each of the 15 City Council wards."),
          ("compared/", "COMPARED", "Three bills Providence pays, set against other places",
           "The sewer-overflow tunnels, the dams upstream, and the line against the sea."),

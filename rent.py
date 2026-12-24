@@ -38,6 +38,29 @@ CORRECTIONS = [
         'It counted as covered 8,371 homes in 5,033 buildings that the City does not tax as owner-occupied but where it mails the owner&#8217;s bill to the building. If every one of those owners lives there, the text would cover 17,659. The corrected figure is a range, 46 to 65 percent, most likely 50 to 60. '
         'The page also did not say at first that the ordinance was vetoed on April 17, 2026, and is not in force, and it misread the federal list of assisted housing: its first count was 26,165.')]
 COUNTED = "covered"
+UPDATE = CORR.replace("Correction, ", "Update, ") % ('The ward table now counts subsidized homes. It left them out, and said so, because the State&#8217;s list of them had not been matched to parcels. '
+    'With them counted, the ward with the lowest covered share is Ward 11, at 22 to 34 percent. With them left out, it was Ward 8. The citywide range is the same, 44 to 59 percent.')
+
+def ward_shares():
+    """{ward: covered, all rental homes and the share at each end, with subsidized homes (whole_count.py's rules, ../rent-coverage/subsidized_wards.py) and without}.
+    The build stops unless the wards add to the citywide totals."""
+    Z = json.load(open(RC / "whole_count.json")); W = {w: {} for w in range(1, 16)}
+    for r in csv.DictReader(open(RC / "subsidized_wards.csv")): W[int(r["ward"])].update(subsidized=int(r["subsidized_rental_homes"]), special=int(r["of_them_special_needs"]), add_low=int(r["added_low_end"]), add_high=int(r["added_high_end"]))
+    c = collections.Counter()
+    for r in csv.DictReader(open(RC / "whole_count.csv")):
+        for end, k in (("TOP", "high"), ("BOTTOM", "low")):
+            h = int(r[end + "_HOMES"])
+            if h: c[int(r["WARD"]), k, "base"] += h; c[int(r["WARD"]), k, "covered"] += h * (r[end + "_CLASS"] == COUNTED)
+    for w, o in W.items():
+        for k in ("low", "high"):
+            cov, base = c[w, k, "covered"], c[w, k, "base"]; tot = base + o["add_" + k]
+            o.update({"covered_" + k: cov, "homes_" + k: tot, "base_" + k: base, "share_" + k: 100 * cov / tot, "without_" + k: 100 * cov / base})
+    for k, end in (("low", "bottom"), ("high", "top")):
+        if [sum(o[f"{x}_{k}"] for o in W.values()) for x in ("covered", "homes", "base")] != [Z[end][x] for x in ("covered", "rental_homes", "without_subsidized")]: raise SystemExit(f"the wards do not add to the citywide {k} end")
+    if (sum(o["subsidized"] for o in W.values()), sum(o["special"] for o in W.values())) != (Z["state"]["rental"], Z["state"]["special"]): raise SystemExit("subsidized_wards.csv does not add to the State's count")
+    mid = lambda a: min(W, key=lambda w: W[w][a + "_low"] + W[w][a + "_high"]); o = W[11]          # UPDATE and the page name these
+    if (mid("share"), mid("without"), f'{o["share_low"]:.0f} to {o["share_high"]:.0f}') != (11, 8, "22 to 34"): raise SystemExit("the lowest ward has moved: rent.py UPDATE, wards_page.py UPDATE")
+    return W
 
 def render(page, e, SITE, DATELINE):
     DATELINE = "PROVIDENCE · UPDATED DEC. 24, 2026"
@@ -60,10 +83,11 @@ def render(page, e, SITE, DATELINE):
             for t in [by_size[bucket(int(r["HOMES"]))]] + ([by_zip[r["ZIP"]]] if re.fullmatch(r"029\d\d", r["ZIP"]) else []) + ([by_ward[int(r["WARD"])]] if r["WARD"] else []):
                 t[i + (r[end + "_CLASS"] != COUNTED)] += h
     assert [sum(v[i] for v in by_size.values()) for i in range(4)] == [tc, T["without_subsidized"] - tc, lc, L["without_subsidized"] - lc]
+    F = json.load(open(RC / "second_building.json")); assert [round(F[k]["share"]) for k in ("bottom", "top")] == [46, 61], F          # "If none did", below
     MAYB, MAYH = Z["may"]["buildings"], Z["may"]["homes"]
 
     foot = corrections_fold.foot(CORRECTIONS)
-    b = [f'<main>{NOTICE}<div class="dateline">{DATELINE}</div>']
+    b = [f'<main>{NOTICE}<div class="dateline">{DATELINE}</div>', UPDATE]          # quiet.py moves the update to the foot
     b.append('<h1>The Vetoed Rent Ordinance Would Cover About Half of Providence&#8217;s Rental Homes</h1>')
     b.append('<p class="deck">Between 44 and 59 percent, depending on how many small landlords live in their own buildings.</p>')
     b.append('<p><a href="lookup/"><b>Would my building be covered? Look up an address &#8594;</b></a></p>')
@@ -103,17 +127,25 @@ def render(page, e, SITE, DATELINE):
 
     share = f'{100*lc/L["without_subsidized"]:.0f} to {100*tc/T["without_subsidized"]:.0f} percent'
     b.append('<h2 id=by-size>By building size</h2>')
-    b.append(f'<p>The State&#8217;s count of subsidized homes has not been placed by building size, ward or ZIP code, so this table and the two after it leave those homes out. Their covered shares therefore run higher than the citywide figure: without subsidized homes, the whole city would be {share}. Each range runs from every owner whose tax bill goes to the building living there to none.</p>')
+    b.append(f'<p>This table leaves subsidized homes out. The tax records show far fewer homes in many subsidized buildings than the State counts, so those homes cannot be sorted by building size. The covered shares here therefore run higher than the citywide figure: without subsidized homes, the whole city would be {share}. Each range runs from every owner whose tax bill goes to the building living there to none.</p>')
     head = lambda k, extra="": f'<div class="tablewrap"><table><tr><th>{k}</th><th class="n">Would be covered</th><th class="n">Would be exempt, or not settled</th><th class="n">Covered share, subsidized homes left out</th>{extra}</tr>'
     def line3(k, v, extra=""): c, x, cl, xl = v; b.append(f'<tr><td>{k}</td><td class="n">{RG(cl, c)}</td><td class="n">{RG(x, xl)}</td><td class="n">{SH(c, x, cl, xl)}</td>{extra}</tr>')
     b.append(head("Homes in the building"))
     for k in ["1", "2", "3", "4", "5 to 10", "11 to 49", "50 or more"]: line3(k, by_size[k])
     b.append('</table></div>')
-    b.append('<h2>By ward</h2>'); b.append(head("Ward", '<th class="n">8 Law parcels</th>'))
-    for w in sorted(by_ward): line3(w, by_ward[w], f'<td class="n">{N(law8[str(w)])}</td>')
+    W = ward_shares(); top = max(W, key=lambda w: W[w]["subsidized"]); assert top == 11 and [[o["covered_high"], o["base_high"] - o["covered_high"], o["covered_low"], o["base_low"] - o["covered_low"]] for o in W.values()] == [by_ward[w] for w in W]
+    RP = lambda a, b: f"{min(a, b):.0f}&#8211;{max(a, b):.0f}%"
+    b.append('<h2 id="by-ward">By ward</h2>')
+    b.append(f'<p>This table counts subsidized homes, as the citywide figure does. Ward {top} has {N(W[top]["subsidized"])} of the State&#8217;s {N(Z["state"]["rental"])}, the most of any ward, and the lowest covered share. The next column gives the share with subsidized homes left out.</p>')
+    b.append('<div class="tablewrap"><table><tr><th>Ward</th><th class="n">Would be covered</th><th class="n">Covered share</th><th class="n">Covered share, subsidized homes left out</th><th class="n">Would be exempt, or not settled</th><th class="n">8 Law parcels</th></tr>')
+    for w, o in W.items():
+        b.append(f'<tr><td>{w}</td><td class="n">{RG(o["covered_low"], o["covered_high"])}</td><td class="n"><b>{RP(o["share_low"], o["share_high"])}</b></td><td class="n">{RP(o["without_low"], o["without_high"])}</td>'
+                 f'<td class="n">{RG(o["homes_high"] - o["covered_high"], o["homes_low"] - o["covered_low"])}</td><td class="n">{N(law8[str(w)])}</td></tr>')
     b.append('</table></div>')
-    b.append('<p class="cite">Wards are the City Council wards drawn in 2022, as the City&#8217;s GIS server assigns them to each parcel (layer Parcels_with_Ward_and_Zoning, read Oct. 6, 2026). 8 Law parcels are taxed under the state&#8217;s affordable-housing rule and would be exempt. The roll does not say how many apartments each holds, so they are counted here as parcels and are not in the covered share.</p>')
-    b.append('<h2>By ZIP code</h2>'); b.append(head("ZIP"))
+    b.append(f'<p class="cite">Wards are the City Council wards drawn in 2022, as the City&#8217;s GIS server assigns them to each parcel (layer Parcels_with_Ward_and_Zoning, read Oct. 6, 2026). 8 Law parcels are taxed under the state&#8217;s affordable-housing rule and would be exempt. The roll does not say how many apartments each holds, so that column counts parcels; the subsidized homes in the shares come from the State&#8217;s list. The wards add to the citywide totals. The 4 homes on two developments the State lists as &#8220;Mixed&#8221; are not in its {N(Z["state"]["rental"])} and are not counted.</p>')
+    b.append('<h2>By ZIP code</h2>')
+    b.append('<p>This table leaves subsidized homes out. About 800 of them stand on parcels with no ZIP code on the roll, too many to give a fair share for each ZIP code.</p>')
+    b.append(head("ZIP"))
     shown = [z for z in sorted(by_zip, key=lambda z: -sum(by_zip[z][:2])) if sum(by_zip[z][:2]) >= 100]
     for z in shown: line3(z, by_zip[z])
     b.append('</table></div>')
@@ -129,21 +161,22 @@ def render(page, e, SITE, DATELINE):
              f'<li>Commercial property and tax agreements: {sum(big.values())} buildings listed with five or more homes were sorted one by one; {big["covered"]} are apartments the text would cover, and the others are hotels, nursing homes, assisted living, new, or not settled. Smaller ones are counted as apartments when they are mixed-use or have more than one home on record. '
              'About 1,200 offices, stores and other commercial parcels list a single &#8220;home&#8221; with no bedroom or bath; those are not counted as homes.</li>'
              '<li>At the low end, a building counts as exempt when its owner is a person, not a company or trust by name, and the tax bill is mailed to the same address. If that owner has one other building of one to four homes, it is exempt at the low end too.</li>'
-             '<li>A small landlord&#8217;s second building of one to four homes may be exempt when the owner holds no more than two residential properties, lives in one and files proof with the City&#8217;s rent board. This count assumes that every such owner files. Owners are matched by name, so that test is approximate.</li>'
+             '<li>A small landlord&#8217;s second building of one to four homes may be exempt when the owner holds no more than two residential properties, lives in one and files proof with the City&#8217;s rent board. This count assumes that every such owner files. If none did, the range would be about 46 to 61 percent. Owners are matched by name, so that test is approximate.</li>'
              '<li>New construction would be exempt for 10 years from its certificate of occupancy, reaching back 5 years from the effective date. Buildings the Assessor dates 2022 or later are counted as exempt, assuming a 2027 effective date; that year field is the database&#8217;s weakest. Had the text taken effect on passage in 2026, buildings from 2021 could be exempt too, about 0.3 of a point.</li>'
-             '<li>Subsidized homes: RIHousing&#8217;s Low and Moderate Income Housing count for 2024. Of its homes, 358 are already identified parcel by parcel from HUD&#8217;s list; the rest are added to the total. RIHousing&#8217;s list of buildings includes 15 Providence public housing developments, 2,606 homes. A few subsidized homes may still be counted as covered where the tax records do not show the subsidy; the ones found so far would move the range by 0.2 of a point at most. One building could move it more. Beneficent House, at 1 Chestnut St., has 180 homes and is run by a nonprofit that says it provides low- and moderate-income housing, but it is on neither the State&#8217;s list nor HUD&#8217;s. It is counted as covered. If all of it were exempt, the low end would be 43 percent.</li>'
+             '<li>Subsidized homes: RIHousing&#8217;s Low and Moderate Income Housing count for 2024. Of its homes, 358 are already identified parcel by parcel from HUD&#8217;s list; the rest are added to the total. RIHousing&#8217;s list of buildings includes 15 Providence public housing developments, 2,606 homes. For the ward table, each rental development on that list was matched to parcels by street address or by the organization that owns it, which placed 98 percent of the homes; the rest take the ward of a nearby address or of the development&#8217;s other buildings. '
+             'A few homes on the State&#8217;s list, probably 9 to 14, are also counted here as covered; counting them once would leave both 44 and 59 percent unchanged. One building could move it more. Beneficent House, at 1 Chestnut St., has 180 homes and is run by a nonprofit that says it provides low- and moderate-income housing, but it is on neither the State&#8217;s list nor HUD&#8217;s. It is counted as covered. If all of it were exempt, the low end would be 43 percent.</li>'
              '<li>Not modeled: the 20-year exemption for new projects built with prevailing wages and apprentices; cooperatives; short-term rentals; and student overlay districts, where the vetoed text gives new buildings no exemption.</li></ul>')
     if rent_night.on(): b.append(rent_night.mixed_use_note())
-    b.append('<p class="cite">Code and data: <a href="data/coverage-by-parcel.csv">coverage by parcel (CSV)</a>; <a href="data/whole_count.py">whole_count.py</a>, <a href="data/owner_at_home.py">owner_at_home.py</a>, <a href="data/coverage.py">coverage.py</a> and <a href="data/coverage_v2.py">coverage_v2.py</a> (the match to HUD&#8217;s list); the totals, <a href="data/whole_count.json">whole_count.json</a>; the ward lookup, <a href="data/wards.py">wards.py</a> with <a href="data/ward_runs.txt">ward_runs.txt</a>. '
+    b.append('<p class="cite">Code and data: <a href="data/coverage-by-parcel.csv">coverage by parcel (CSV)</a>; <a href="data/whole_count.py">whole_count.py</a>, <a href="data/owner_at_home.py">owner_at_home.py</a>, <a href="data/coverage.py">coverage.py</a> and <a href="data/coverage_v2.py">coverage_v2.py</a> (the match to HUD&#8217;s list); the totals, <a href="data/whole_count.json">whole_count.json</a>; subsidized homes by ward, <a href="data/subsidized_wards.csv">subsidized_wards.csv</a>, made by <a href="data/subsidized_wards.py">subsidized_wards.py</a>; the range if no owner files for a second building, <a href="data/second_building.py">second_building.py</a>; the ward lookup, <a href="data/wards.py">wards.py</a> with <a href="data/ward_runs.txt">ward_runs.txt</a>. '
              'The CFO&#8217;s figure and the consultant&#8217;s 60 percent: Boston Globe, Feb. 20, 2026; the City&#8217;s worksheet, records request 26-2542: 14,654 of 33,785 parcels, 43.4 percent. HUD Multifamily Assistance and Section 8 database. '
              'RIHousing: <a href="https://www.rihousing.com/wp-content/uploads/2026/01/Low-mod-2024-Providence-Municipal-Sheet-Final.pdf">its list of Providence buildings, 2024</a>.</p>')
     b.append(foot + '</main>')
 
     out = SITE / "rent-stabilization"; (out / "data").mkdir(parents=True, exist_ok=True)
     for s in ("coverage_8law.py", "owner_range.json"): (out / "data" / s).unlink(missing_ok=True)          # the count they made is replaced
-    for s in ("coverage.py", "coverage_v2.py", "owner_at_home.py", "wards.py", "whole_count.py"):
+    for s in ("coverage.py", "coverage_v2.py", "owner_at_home.py", "wards.py", "whole_count.py", "subsidized_wards.py", "second_building.py"):
         (out / "data" / s).write_text((RC / s).read_text().replace("from David Dos Reis", "from the Assessor's office"))
-    for s in ("ward_runs.txt", "whole_count.json"): shutil.copy(RC / s, out / "data" / s)
+    for s in ("ward_runs.txt", "whole_count.json", "subsidized_wards.csv", "second_building.json"): shutil.copy(RC / s, out / "data" / s)
     # a downloaded row has to say it too: the class is what the vetoed text would do
     SAY = {"covered": "would be covered", "owner may live there": "may be exempt 13-78(n): exempt if the owner lives there, covered if not", "not settled": "not settled by the records",
            "exempt 13-78(m) built 2022+": "may be exempt 13-78(m): built 2022 or later"}

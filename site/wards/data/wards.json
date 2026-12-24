@@ -20,7 +20,7 @@
    ]
   ],
   "rent_covered": 4012,
-  "rent_exempt": 732,
+  "rent_exempt": 1517,
   "crashes": 4879,
   "injury": 821,
   "ksi": 30,
@@ -57,8 +57,14 @@
   "adults": 12288,
   "housing_units": 7232,
   "rent_covered_low": 3572,
-  "rent_exempt_high": 901,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. Subsidized homes are not in these ward counts. It is not in force"
+  "rent_exempt_high": 1693,
+  "subsidized_homes": 792,
+  "subsidized_special_needs": 7,
+  "rent_share_low": 67.8,
+  "rent_share_high": 72.6,
+  "rent_share_low_without_subsidized": 79.9,
+  "rent_share_high_without_subsidized": 84.6,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. rent_exempt and rent_exempt_high include the State's subsidized rental homes; the high end leaves out homes for people with special needs. The ordinance is not in force"
  },
  {
   "ward": 2,
@@ -123,7 +129,13 @@
   "housing_units": 4572,
   "rent_covered_low": 1391,
   "rent_exempt_high": 697,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. Subsidized homes are not in these ward counts. It is not in force"
+  "subsidized_homes": 0,
+  "subsidized_special_needs": 0,
+  "rent_share_low": 66.6,
+  "rent_share_high": 85.8,
+  "rent_share_low_without_subsidized": 66.6,
+  "rent_share_high_without_subsidized": 85.8,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. rent_exempt and rent_exempt_high include the State's subsidized rental homes; the high end leaves out homes for people with special needs. The ordinance is not in force"
  },
  {
   "ward": 3,
@@ -146,7 +158,7 @@
    ]
   ],
   "rent_covered": 2083,
-  "rent_exempt": 918,
+  "rent_exempt": 1590,
   "crashes": 2969,
   "injury": 624,
   "ksi": 25,
@@ -185,8 +197,14 @@
   "adults": 11589,
   "housing_units": 6114,
   "rent_covered_low": 1459,
-  "rent_exempt_high": 1173,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. Subsidized homes are not in these ward counts. It is not in force"
+  "rent_exempt_high": 1864,
+  "subsidized_homes": 694,
+  "subsidized_special_needs": 19,
+  "rent_share_low": 43.9,
+  "rent_share_high": 56.7,
+  "rent_share_low_without_subsidized": 55.4,
+  "rent_share_high_without_subsidized": 69.4,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. rent_exempt and rent_exempt_high include the State's subsidized rental homes; the high end leaves out homes for people with special needs. The ordinance is not in force"
  },
  {
   "ward": 4,
@@ -209,7 +227,7 @@
    ]
   ],
   "rent_covered": 2187,
-  "rent_exempt": 888,
+  "rent_exempt": 1479,
   "crashes": 3612,
   "injury": 828,
   "ksi": 29,
@@ -249,8 +267,14 @@
   "adults": 9068,
   "housing_units": 5146,
   "rent_covered_low": 1166,
-  "rent_exempt_high": 1412,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. Subsidized homes are not in these ward counts. It is not in force"
+  "rent_exempt_high": 2023,
+  "subsidized_homes": 736,
+  "subsidized_special_needs": 20,
+  "rent_share_low": 36.6,
+  "rent_share_high": 59.7,
+  "rent_share_low_without_subsidized": 45.2,
+  "rent_share_high_without_subsidized": 71.1,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. rent_exempt and rent_exempt_high include the State's subsidized rental homes; the high end leaves out homes for people with special needs. The ordinance is not in force"
  },
  {
   "ward": 5,
@@ -273,7 +297,7 @@
    ]
   ],
   "rent_covered": 1565,
-  "rent_exempt": 680,
+  "rent_exempt": 821,
   "crashes": 1637,
   "injury": 340,
   "ksi": 10,
@@ -313,8 +337,14 @@
   "adults": 9831,
   "housing_units": 4489,
   "rent_covered_low": 703,
-  "rent_exempt_high": 1047,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. Subsidized homes are not in these ward counts. It is not in force"
+  "rent_exempt_high": 1199,
+  "subsidized_homes": 152,
+  "subsidized_special_needs": 11,
+  "rent_share_low": 37.0,
+  "rent_share_high": 65.6,
+  "rent_share_low_without_subsidized": 40.2,
+  "rent_share_high_without_subsidized": 69.7,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. rent_exempt and rent_exempt_high include the State's subsidized rental homes; the high end leaves out homes for people with special needs. The ordinance is not in force"
  },
  {
   "ward": 6,
@@ -337,7 +367,7 @@
    ]
   ],
   "rent_covered": 1720,
-  "rent_exempt": 868,
+  "rent_exempt": 1127,
   "crashes": 2064,
   "injury": 430,
   "ksi": 10,
@@ -376,8 +406,14 @@
   "adults": 9189,
   "housing_units": 4647,
   "rent_covered_low": 1023,
-  "rent_exempt_high": 1171,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. Subsidized homes are not in these ward counts. It is not in force"
+  "rent_exempt_high": 1430,
+  "subsidized_homes": 259,
+  "subsidized_special_needs": 0,
+  "rent_share_low": 41.7,
+  "rent_share_high": 60.4,
+  "rent_share_low_without_subsidized": 46.6,
+  "rent_share_high_without_subsidized": 66.5,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. rent_exempt and rent_exempt_high include the State's subsidized rental homes; the high end leaves out homes for people with special needs. The ordinance is not in force"
  },
  {
   "ward": 7,
@@ -400,7 +436,7 @@
    ]
   ],
   "rent_covered": 1404,
-  "rent_exempt": 860,
+  "rent_exempt": 1757,
   "crashes": 2698,
   "injury": 550,
   "ksi": 21,
@@ -439,8 +475,14 @@
   "adults": 9211,
   "housing_units": 4605,
   "rent_covered_low": 730,
-  "rent_exempt_high": 1134,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. Subsidized homes are not in these ward counts. It is not in force"
+  "rent_exempt_high": 2050,
+  "subsidized_homes": 916,
+  "subsidized_special_needs": 19,
+  "rent_share_low": 26.3,
+  "rent_share_high": 44.4,
+  "rent_share_low_without_subsidized": 39.2,
+  "rent_share_high_without_subsidized": 62.0,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. rent_exempt and rent_exempt_high include the State's subsidized rental homes; the high end leaves out homes for people with special needs. The ordinance is not in force"
  },
  {
   "ward": 8,
@@ -463,7 +505,7 @@
    ]
   ],
   "rent_covered": 1524,
-  "rent_exempt": 1094,
+  "rent_exempt": 1512,
   "crashes": 3272,
   "injury": 737,
   "ksi": 29,
@@ -504,8 +546,14 @@
   "adults": 9294,
   "housing_units": 4554,
   "rent_covered_low": 818,
-  "rent_exempt_high": 1402,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. Subsidized homes are not in these ward counts. It is not in force"
+  "rent_exempt_high": 1923,
+  "subsidized_homes": 639,
+  "subsidized_special_needs": 103,
+  "rent_share_low": 29.8,
+  "rent_share_high": 50.2,
+  "rent_share_low_without_subsidized": 36.8,
+  "rent_share_high_without_subsidized": 58.2,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. rent_exempt and rent_exempt_high include the State's subsidized rental homes; the high end leaves out homes for people with special needs. The ordinance is not in force"
  },
  {
   "ward": 9,
@@ -528,7 +576,7 @@
    ]
   ],
   "rent_covered": 1461,
-  "rent_exempt": 1053,
+  "rent_exempt": 1523,
   "crashes": 3223,
   "injury": 826,
   "ksi": 29,
@@ -565,8 +613,14 @@
   "adults": 8902,
   "housing_units": 4299,
   "rent_covered_low": 965,
-  "rent_exempt_high": 1300,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. Subsidized homes are not in these ward counts. It is not in force"
+  "rent_exempt_high": 1805,
+  "subsidized_homes": 529,
+  "subsidized_special_needs": 35,
+  "rent_share_low": 34.8,
+  "rent_share_high": 49.0,
+  "rent_share_low_without_subsidized": 42.6,
+  "rent_share_high_without_subsidized": 58.1,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. rent_exempt and rent_exempt_high include the State's subsidized rental homes; the high end leaves out homes for people with special needs. The ordinance is not in force"
  },
  {
   "ward": 10,
@@ -589,7 +643,7 @@
    ]
   ],
   "rent_covered": 1372,
-  "rent_exempt": 821,
+  "rent_exempt": 1391,
   "crashes": 2832,
   "injury": 672,
   "ksi": 24,
@@ -628,8 +682,14 @@
   "adults": 9330,
   "housing_units": 4282,
   "rent_covered_low": 759,
-  "rent_exempt_high": 1063,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. Subsidized homes are not in these ward counts. It is not in force"
+  "rent_exempt_high": 1665,
+  "subsidized_homes": 602,
+  "subsidized_special_needs": 32,
+  "rent_share_low": 31.3,
+  "rent_share_high": 49.7,
+  "rent_share_low_without_subsidized": 41.7,
+  "rent_share_high_without_subsidized": 62.6,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. rent_exempt and rent_exempt_high include the State's subsidized rental homes; the high end leaves out homes for people with special needs. The ordinance is not in force"
  },
  {
   "ward": 11,
@@ -652,7 +712,7 @@
    ]
   ],
   "rent_covered": 1323,
-  "rent_exempt": 634,
+  "rent_exempt": 2592,
   "crashes": 4122,
   "injury": 1110,
   "ksi": 54,
@@ -692,8 +752,14 @@
   "adults": 8795,
   "housing_units": 4584,
   "rent_covered_low": 881,
-  "rent_exempt_high": 842,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. Subsidized homes are not in these ward counts. It is not in force"
+  "rent_exempt_high": 3108,
+  "subsidized_homes": 2276,
+  "subsidized_special_needs": 308,
+  "rent_share_low": 22.1,
+  "rent_share_high": 33.8,
+  "rent_share_low_without_subsidized": 51.1,
+  "rent_share_high_without_subsidized": 67.6,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. rent_exempt and rent_exempt_high include the State's subsidized rental homes; the high end leaves out homes for people with special needs. The ordinance is not in force"
  },
  {
   "ward": 12,
@@ -716,7 +782,7 @@
    ]
   ],
   "rent_covered": 2867,
-  "rent_exempt": 974,
+  "rent_exempt": 1528,
   "crashes": 4145,
   "injury": 972,
   "ksi": 26,
@@ -756,8 +822,14 @@
   "adults": 10300,
   "housing_units": 5892,
   "rent_covered_low": 2120,
-  "rent_exempt_high": 1375,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. Subsidized homes are not in these ward counts. It is not in force"
+  "rent_exempt_high": 1972,
+  "subsidized_homes": 597,
+  "subsidized_special_needs": 43,
+  "rent_share_low": 51.8,
+  "rent_share_high": 65.2,
+  "rent_share_low_without_subsidized": 60.7,
+  "rent_share_high_without_subsidized": 74.6,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. rent_exempt and rent_exempt_high include the State's subsidized rental homes; the high end leaves out homes for people with special needs. The ordinance is not in force"
  },
  {
   "ward": 13,
@@ -780,7 +852,7 @@
    ]
   ],
   "rent_covered": 3568,
-  "rent_exempt": 984,
+  "rent_exempt": 1822,
   "crashes": 3675,
   "injury": 749,
   "ksi": 18,
@@ -817,8 +889,14 @@
   "adults": 10547,
   "housing_units": 6316,
   "rent_covered_low": 2818,
-  "rent_exempt_high": 1330,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. Subsidized homes are not in these ward counts. It is not in force"
+  "rent_exempt_high": 2243,
+  "subsidized_homes": 913,
+  "subsidized_special_needs": 75,
+  "rent_share_low": 55.7,
+  "rent_share_high": 66.2,
+  "rent_share_low_without_subsidized": 67.9,
+  "rent_share_high_without_subsidized": 78.4,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. rent_exempt and rent_exempt_high include the State's subsidized rental homes; the high end leaves out homes for people with special needs. The ordinance is not in force"
  },
  {
   "ward": 14,
@@ -841,7 +919,7 @@
    ]
   ],
   "rent_covered": 1748,
-  "rent_exempt": 623,
+  "rent_exempt": 917,
   "crashes": 1150,
   "injury": 240,
   "ksi": 8,
@@ -881,8 +959,14 @@
   "adults": 10757,
   "housing_units": 4143,
   "rent_covered_low": 1137,
-  "rent_exempt_high": 831,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. Subsidized homes are not in these ward counts. It is not in force"
+  "rent_exempt_high": 1151,
+  "subsidized_homes": 398,
+  "subsidized_special_needs": 26,
+  "rent_share_low": 49.7,
+  "rent_share_high": 65.6,
+  "rent_share_low_without_subsidized": 57.8,
+  "rent_share_high_without_subsidized": 73.7,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. rent_exempt and rent_exempt_high include the State's subsidized rental homes; the high end leaves out homes for people with special needs. The ordinance is not in force"
  },
  {
   "ward": 15,
@@ -905,7 +989,7 @@
    ]
   ],
   "rent_covered": 1930,
-  "rent_exempt": 987,
+  "rent_exempt": 1645,
   "crashes": 4034,
   "injury": 873,
   "ksi": 31,
@@ -942,7 +1026,13 @@
   "adults": 8814,
   "housing_units": 4382,
   "rent_covered_low": 1318,
-  "rent_exempt_high": 1322,
-  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. Subsidized homes are not in these ward counts. It is not in force"
+  "rent_exempt_high": 1984,
+  "subsidized_homes": 662,
+  "subsidized_special_needs": 4,
+  "rent_share_low": 39.9,
+  "rent_share_high": 54.0,
+  "rent_share_low_without_subsidized": 49.9,
+  "rent_share_high_without_subsidized": 66.2,
+  "rent_note": "rent_covered and rent_exempt: what the vetoed rent stabilization ordinance would do if the City's owner-occupied tax code settles who lives where, the most it could cover; rent_covered_low and rent_exempt_high: if every owner whose tax bill goes to the building lives there. rent_exempt and rent_exempt_high include the State's subsidized rental homes; the high end leaves out homes for people with special needs. The ordinance is not in force"
  }
 ]
