@@ -73,7 +73,7 @@ def render(page, e, SITE, DATELINE):
          '<div class="tablewrap"><table><tr><th>What</th><th>When</th><th>What it moves</th><th>Record</th></tr>']
     rows = [
         ("Providence Place&#8217;s tax agreement ends", "2028",
-         f"The 30-year agreement expires. The mall pays the City {offroll.MALL_TEXT} under it: $500,000, and a second payment that was $682,562 in June 2026. At the 2025 roll&#8217;s commercial rate, $29.20 per $1,000, its $730.8 million assessment would be billed $21.3 million. At the $133 million sale price, the same rate would bill about $3.9 million. It sold this year for $133 million; the buyer&#8217;s bid did not depend on a new tax deal.",
+         f"The 30-year agreement expires. The mall pays the City {offroll.MALL_TEXT} under it: $500,000, and a second payment that was $682,562 in June 2026. At the 2025 roll&#8217;s commercial rate, $29.20 per $1,000, its $730.8 million assessment would be billed $21.3 million. It sold this year for $133 million; the buyer&#8217;s bid did not depend on a new tax deal. At the $133 million sale price, the same rate would bill about $3.9 million.",
          '<a href="https://rhodeislandcurrent.com/2026/04/30/providence-place-in-line-for-a-makeover-under-133m-sale-and-maybe-a-costco/">Rhode Island Current, Apr. 30, 2026</a>; City receipts, records request 26-2544; 2025 tax roll'),
         ("Citywide revaluation", "Values as of Dec. 31, 2027; likely first billed in fiscal 2029",
          "Every assessment resets, the mall&#8217;s included. The City&#8217;s contract board approved Vision Government Solutions for the full revaluation, at up to $2,044,000.",
