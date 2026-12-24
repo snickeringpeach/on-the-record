@@ -2,7 +2,7 @@
 and every notice in full, word for word and dated, one tap below it. Plain <details>, so no script is needed; it prints open.
 The box is class corr, which check_live.py and old_values.py read as a corrections list. Used by Housing (Dec 23 2026).
 foot() is the other form (branch site-five, Dec 24 2026, from the design audit): the headline comes first, one dated line under the byline
-states the latest correction, and every notice stands open at the foot of the page. Used by Off the Roll and Housing."""
+states the latest correction, and every notice stands open at the foot of the page. Used by Off the Roll, Housing and the rent pages."""
 import datetime, html, re
 
 P = '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">'

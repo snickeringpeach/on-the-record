@@ -236,7 +236,7 @@ def render(page, e, SITE, DATELINE, preview=False):
     counted = day(c["counted_on"])
     b = [STYLE, f'<main><div class="dateline">PROVIDENCE · {counted.upper()}</div>',
          f'<h1>{C("Providence&#8217;s 311 Vote, Counted")}</h1>',
-         f'<p class="deck">Residents filed {N(n)} reports with the City&#8217;s 311 desk in twenty months. This is the tally: what was asked, where, what the City marked done, and what it cancelled.</p>',
+         f'<p class="deck">Residents filed {N(n)} reports with the City&#8217;s 311 desk in twenty months. This is the tally: what was asked, where, what the City marked done, and what it cancelled.</p><p class="cite">The count includes 3,398 records cancelled or merged with no usable location. Some may be reports begun online and never finished.</p>',
          '<p class="byline">By Liam Freaney · from the City of Providence&#8217;s PVD311 case export (APRA request 26-2498), 311.providenceri.gov and the Census Bureau</p>',
          '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">'
          + C('Correction, Dec. 23, 2026: This page said 833 of the records closed with no usable location were last changed on Feb. 25, 2026; the number is 1,013. '

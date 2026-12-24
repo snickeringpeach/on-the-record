@@ -3,7 +3,8 @@
 Source: ../rent-coverage/rings/site/index.html, built there by build_site.sh (RINGS.md has the method; the same page
 went to reviewers privately in November). This module copies it in, puts it under the site's masthead, dates and
 bylines it, says where the ordinance stands, labels the modeled figures MODEL, and publishes the code and data beside
-it. The figures that rest on the count of covered homes are ranges (Dec 23 2026; ../rent-coverage/rings/low_end.py). Every edit is an exact-match replacement that must hit exactly once: if the source page changes, the build stops
+it. The figures that rest on the count of covered homes are ranges, on the whole count since
+Dec 24 2026 (../rent-coverage/whole_count.py and rings/low_end.py). Every edit is an exact-match replacement that must hit exactly once: if the source page changes, the build stops
 here instead of shipping a half-edited page. Called from build.py after the folds.
 Published Dec 8 2026 on Liam's word ("publish rent stabilization on providence on the record").
 """
@@ -14,7 +15,7 @@ SRC = RC / "rings" / "site" / "index.html"
 CODE = [RC / "rings" / n for n in ("rings.py", "tax_side.py", "dark.py", "fetch_backtest.py", "fetch_acs_hist.py", "backtest.py", "low_end.py")] \
     + [RC / "exemption_distribution.py", RC / "owner_at_home.py"]
 DATA = [RC / "rings" / "data" / n for n in ("backtest.json", "tax_series.json", "dark.json", "exemption_curve.json", "low_end.json", "acs_censusreporter.json")]
-DATE = "DEC. 23, 2026"
+DATE = "DEC. 24, 2026"
 URL = "https://providenceontherecord.org/rent-stabilization/rings/"
 TITLE = "Rent stabilization in rings — Providence, on the record"
 DESC = ("Three versions of Providence rent stabilization, from a full registry to the ordinance as written: who is in, "
@@ -48,7 +49,14 @@ body.potr-rr{--bg:var(--potr-paper);--ink:var(--potr-ink);--mute:var(--potr-mute
 </style>"""
 
 # Corrections go at the top, dated (site rule). The source page (rent-coverage/rings/site/index.html) carries the corrected text.
-CORRECTION = ('<div class=correction><p><b>Correction, Dec. 23, 2026.</b> This page gave one number for the homes the vetoed text would cover, 26,030. That is the most it could cover, and the mistake was this site&#8217;s. '
+CORRECTION = ('<div class=correction><p><b>Correction, Dec. 24, 2026.</b> The count of covered homes behind this page was too low, and the mistake was this site&#8217;s. It left out apartments in buildings the City taxes as commercial property or under tax agreements, and about 1,100 condominiums. '
+              'With them, the vetoed text would cover 20,860 to 30,796 homes, not 17,659 to 26,030. <a href="../">The count</a> was redone first, and every figure here that rests on it has now been redone. '
+              'Ring 1 would hold 23,325 to 32,538 homes, not 19,699 to 27,736, and its registry would cost $3.0 to $11.2 million a year, not $2.6 to $9.5 million. '
+              'About 4,100 to 6,000 households a year would move into covered homes, not 3,500 to 5,100, and after three years 10,000 to 14,800 homes would be on rents nobody could check, not 8,500 to 12,500.</p>'
+              '<p style="margin-top:6px">The old count also left out many subsidized homes, which the text exempts. With them counted, the covered share would be 44 to 59% of rental homes, not 46 to 65%. '
+              'Parcels on residential tax codes with covered homes pay 20.7 to 31.2% of the levy, not 20.3 to 30.4%, and a 6&#8211;7% drop in their value would shift about $3.5&#8211;5.4M a year onto other taxpayers, not $3.5&#8211;5.3M. '
+              'Buildings that mix shops and apartments, or are under tax agreements, pay another 4.5 to 5.9% of the levy. The records do not say how much of that is for apartments, so it is given separately. The backtest of the cap does not depend on the count and has not changed.</p></div>'
+              '<div class=correction><p><b>Correction, Dec. 23, 2026.</b> This page gave one number for the homes the vetoed text would cover, 26,030. That is the most it could cover, and the mistake was this site&#8217;s. '
               'The text exempts a building of up to four homes when the owner lives there, whatever tax rate the City bills. <a href="../">The count</a> used the tax rate. In 5,033 buildings the City does not tax as owner-occupied, the owner&#8217;s bill goes to the building, and the records do not say who lives there. '
               'If all of those owners do, the text would cover 17,659. So every figure here that rests on the count is now a range: Ring 1 would hold 19,699 to 27,736 homes and cost $2.6 to $9.5 million a year, not $3.6 to $9.5 million; 3,500 to 5,100 households a year would move into covered homes, not 5,100; '
               'and 20 to 30% of the levy sits on covered parcels, not 30%. The backtest of the cap does not move.</p>'
@@ -95,7 +103,7 @@ EDITS = [
     ("who is in, who is out, who is in the dark, what each costs to run, and who pays.\">", "who is in, who is out, who is in the dark, what each costs to run, and who pays. None is in force.\">"),
     # modeled figures
     ("<p><span class=c>A sketch of the time Ring 1 takes.", f"<p>{M} <span class=c>A sketch of the time Ring 1 takes."),
-    ("about 48% of covered units are on rents nobody can check.", f"about 48% of covered units are on rents nobody can check. {M}"),
+    ("about 48% of covered units would be on rents nobody could check.", f"about 48% of covered units would be on rents nobody could check. {M}"),
     ("<p class=note>Sensitivity, not an estimate. Sources: 2025 tax roll;",
      f"<p class=note>{M} Sensitivity, not an estimate. Sources: 2025 tax roll ({A('tax_side.py')});"),
     ("<h3>Backtest: what each rule would have allowed, 2015–2027</h3>", f"<h3>Backtest: what each rule would have allowed, 2015–2027 {M}</h3>"),
@@ -109,7 +117,7 @@ EDITS = [
     # code and data: published beside the page instead of a path on Liam's machine
     ("<p class=note>2025 tax roll joined to the Assessor's CAMA export; ordinance text as written. Wards are 2022 boundaries.</p>",
      "<p class=note>2025 tax roll joined to the Assessor's CAMA export; ordinance text as written. Wards are 2022 boundaries. "
-     f"Code: {A('rings.py')}, {A('exemption_distribution.py')}; every parcel: <a href=\"../data/coverage-by-parcel.csv\">coverage-by-parcel.csv</a>.</p>"),
+     f"Code: {A('rings.py')}, {A('exemption_distribution.py')}; {A('low_end.py')}, {A('low_end.json')}; the count: <a href=\"../data/whole_count.py\">whole_count.py</a>, <a href=\"../data/whole_count.json\">whole_count.json</a>; every parcel: <a href=\"../data/coverage-by-parcel.csv\">coverage-by-parcel.csv</a>.</p>"),
     ("Code: <code>rent-coverage/rings/dark.py</code>.", f"Code and data: {A('dark.py')}, {A('dark.json')}."),
     ("Code: <code>rent-coverage/rings/backtest.py</code>.",
      f"Code and data: {A('fetch_backtest.py')}, {A('fetch_acs_hist.py')}, {A('backtest.py')}, {A('backtest.json')}, {A('tax_series.json')}."),
@@ -121,8 +129,6 @@ EDITS = [
     ("The ordinance creates a fund (13-86) but writes no fee", "The vetoed ordinance would create a fund (13-86) but writes no fee"),
     ("the ordinance as written gives notice only", "the vetoed ordinance would give notice only"),
     ("The council's text, which failed and returns in January.", "The council's text: passed in April, vetoed, and expected back in January."),
-    ("the CFO's estimate is under 44% covered, Liam's count is 46 to 65%, most likely 50 to 60.",
-     "the CFO's estimate is under 44% covered; <a href='../'>this site's count</a> is 46 to 65%, most likely 50 to 60."),
     ("Just cause for ending a tenancy, flagged for a legal read on state preemption.",
      "Just cause for ending a tenancy, subject to a legal read on whether state law allows it."),
     ('C("Flagged: landlord-tenant law is state law (34-18), whether Providence can add just cause under home rule is untested, '
@@ -139,13 +145,24 @@ EDITS = [
 
 
 def check(t):
-    """The typed figures against the arithmetic (low_end.json); a moved count stops the build."""
-    d = json.loads((RC / "rings" / "data" / "low_end.json").read_text()); h, l = d["high"], d["low"]; n = lambda x: f"{x:,.0f}"; k = lambda x: f"{round(x, -2):,.0f}"; m = lambda x: f"{x / 1e6:.1f}"
-    want = [f"already lists up to {n(h['units'])} covered units, on {n(h['parcels'])} parcels ({n(l['units'])} on {n(l['parcels'])},", f"about {k(l['movers_per_year'])} to {k(h['movers_per_year'])} households a year move",
-            f"<b>{k(l['movers_per_year'])} to {k(h['movers_per_year'])} households a year</b>", f"{k(l['dark_3yr'])} to {k(h['dark_3yr'])} within three years", f"between {n(l['units'])} and {n(h['units'])} rental units",
-            f"{n(l['ring1_units'])}–{n(h['ring1_units'])}</span>", f"${m(l['ring1_cost'][0])}–{m(h['ring1_cost'][1])}M</span>", f"plus {n(h['ring1_added'])} to {n(l['ring1_added'])} units", f"{l['levy_share']*100:.1f} to {h['levy_share']*100:.1f}% of the levy",
-            f"${m(l['onto_6_7'][0])}–{m(h['onto_6_7'][1])}M a year shifts", f"${l['assessed']/1e9:.2f}B, ${m(l['taxes'])}M and {l['levy_share']*100:.1f}%", f"${m(l['off_1pct'])}M to ${m(h['off_1pct'])}M off"]
+    """The typed figures, on the page and in its Dec. 24 correction, against the arithmetic (low_end.json, whole_count.json); a moved count stops the build."""
+    d = json.loads((RC / "rings" / "data" / "low_end.json").read_text()); T = json.loads((RC / "whole_count.json").read_text()); h, l = d["high"], d["low"]
+    H, L, ho, lo = h["residential_codes"], l["residential_codes"], h["commercial_and_agreements"], l["commercial_and_agreements"]
+    n = lambda x: f"{x:,.0f}"; k = lambda x: f"{round(x, -2):,.0f}"; m = lambda x: f"{x / 1e6:.1f}"; p = lambda x: f"{100 * x:.1f}"; tk = lambda x: f"{round(x, -4):,.0f}"
+    assert [h["units"], l["units"], h["rental_homes"], l["rental_homes"]] == [T["top"]["covered"], T["bottom"]["covered"], T["top"]["rental_homes"], T["bottom"]["rental_homes"]], "rings.py: low_end.json is older than whole_count.json"
+    want = [f"already lists up to {n(h['units'])} covered units, on {n(h['parcels'])} parcels ({n(l['units'])} on {n(l['parcels'])},", f"about {k(l['movers_per_year'])} to {k(h['movers_per_year'])} households a year would move",
+            f"<b>{k(l['movers_per_year'])} to {k(h['movers_per_year'])} households a year</b>", f"{k(l['dark_3yr'])} to {k(h['dark_3yr'])} within three years", f"~{k(l['movers_per_year'])}–{k(h['movers_per_year'])} a year",
+            f"between {n(l['units'])} and {n(h['units'])} rental units, {l['share']:.0f} to {h['share']:.0f}% of them", f"{n(h['units'])} of {n(h['rental_homes'])} rental units", f"{n(l['units'])} of {n(l['rental_homes'])}.",
+            f"In {n(T['may']['buildings'])} buildings", f"Another {n(T['unsettled'])} units", f"{n(ho['units'])} at the top, {n(lo['units'])} at the bottom", f"Of the {n(h['rental_homes'] - h['units'])} units that would be out", f"RIHousing counts {n(T['state']['rental'])}",
+            f"{n(l['ring1_units'])}–{n(h['ring1_units'])}</span>", f"${m(l['ring1_cost'][0])}–{m(h['ring1_cost'][1])}M</span>", f"plus {n(h['ring1_added'])} to {n(l['ring1_added'])} units", f"{n(h['ring1_added'])} units lose the exemption, so about {k(h['ring1_units'])}",
+            f"{n(l['ring1_added'])} units lose it and about {k(l['ring1_units'])}", f"{p(L['levy_share'])} to {p(H['levy_share'])}% of the levy", f"${m(L['onto_6_7'][0])}–{m(H['onto_6_7'][1])}M a year shifts",
+            f"carry ${H['assessed']/1e9:.2f}B in assessed value and ${m(H['taxes'])}M in taxes, which is {p(H['levy_share'])}%", f"${L['assessed']/1e9:.2f}B, ${m(L['taxes'])}M and {p(L['levy_share'])}%", f"${m(L['off_1pct'])}M to ${m(H['off_1pct'])}M off",
+            f"${tk(L['onto_1pct'])} to ${tk(H['onto_1pct'])} lands", f"{n(lo['parcels'])} to {n(ho['parcels'])} parcels taxed as commercial", f"${m(lo['taxes'])}M to ${m(ho['taxes'])}M, another {p(lo['levy_share'])} to {p(ho['levy_share'])}% of the levy",
+            f"COVERED={h['units']}, LOW={l['units']},", "const W=" + json.dumps([[int(w), *v] for w, v in sorted(d["wards"].items(), key=lambda x: int(x[0]))], separators=(",", ":"))]
     for w in want: assert w in t, f"rings.py: the page does not say {w!r}"
+    fix = [f"would cover {n(l['units'])} to {n(h['units'])} homes", f"hold {n(l['ring1_units'])} to {n(h['ring1_units'])} homes", f"cost ${m(l['ring1_cost'][0])} to ${m(h['ring1_cost'][1])} million", f"About {k(l['movers_per_year'])} to {k(h['movers_per_year'])} households",
+           f"three years {k(l['dark_3yr'])} to {k(h['dark_3yr'])} homes", f"share would be {l['share']:.0f} to {h['share']:.0f}%", f"pay {p(L['levy_share'])} to {p(H['levy_share'])}% of the levy", f"about ${m(L['onto_6_7'][0])}&#8211;{m(H['onto_6_7'][1])}M a year", f"another {p(lo['levy_share'])} to {p(ho['levy_share'])}% of the levy"]
+    for w in fix: assert w in CORRECTION, f"rings.py: the Dec. 24 correction does not say {w!r}"
 
 
 def render(SITE, mast, fonts):
