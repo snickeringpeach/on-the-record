@@ -569,18 +569,14 @@ offroll.check_site(SITE)
 # ---------------------------------------------------------------- about, sitemap, robots
 # How this is made (branch site-five, Dec 24 2026, from the design audit). Only what the pages and this repository show. The [LIAM: ...] blanks are
 # his to fill or cut: what he checks, what he does by hand, who outside has read the work, where to write. Sentences in his voice were drafted by
-# Claude and are marked on a preview build. The commit counts are read from this repository when the page is built.
-import subprocess
-def _count(*a): return int(subprocess.run(["git", "-C", str(HERE.resolve()), "rev-list", "--count", *a, "HEAD", "--", ".", ":!site"], capture_output=True, text=True, check=True).stdout)
-_all, _cl = _count(), _count("--grep=Co-Authored-By: Claude")
-assert 0 < _cl <= _all
+# Claude and are marked on a preview build.
 _rw = (HERE / "static/replays/right-whale/index.html").read_text(); _mb = (HERE / "replays_pages/method.body.html").read_text()
 assert "Claude wrote most of the code and we split the mathematics" in _rw and "the tests were registered and run by Claude sessions" in _mb
 _C = (lambda s: f'<span class="cmark" title="Claude&#8217;s wording, not yet Liam&#8217;s">{s}</span>') if PREVIEW5 else (lambda s: s)
 HOW = ('<h2 id="how">How this is made</h2>'
        '<p>' + _C('I build this site with Claude, an AI system made by Anthropic.') + ' [LIAM: in your own words, how you pick the questions. One or two sentences.]</p>'
        '<p>' + _C('What the pages and their code show:') + '</p><ul>'
-       '<li>' + _C(f'Programs build the pages from the records. Of the {_all:,} saved changes to those programs, {_cl:,} name Claude as co-author (counted {datetime.date.today():%b}. {datetime.date.today().day}, {datetime.date.today().year}).') + '</li>'
+       '<li>' + _C('Programs build the pages from the records.') + '</li>'
        '<li>' + _C('A records request is named by its number on the page that uses it.') + '</li>'
        '<li>' + _C('Checks in the programs stop a page from being built when a figure disagrees with its source file, and stop it from going up if it would lose a correction.') + '</li>'
        '<li>' + _C('On <a href="../replays/">Replays</a>, Claude sessions registered and ran the tests. On the <a href="../replays/right-whale/">right whale page</a>, Claude wrote most of the code, and Claude and I split the mathematics.') + '</li>'

@@ -2,7 +2,7 @@
 on its own page and a line saying where the record came from; then every other page in one dated index.
 
 TO CHANGE WHAT LEADS: edit LEADS below. It is the only list. The first address is drawn large; the rest follow in a grid. An address taken out
-of LEADS drops into the index by itself. The five here are a placeholder set: which pages lead is Liam's choice.
+of LEADS drops into the index by itself. Three since branch site-one (Dec 24 2026).
 
 Headlines and decks are the ones build.py already holds (the `items` list there); nothing here rewrites them. The FROM lines and the drawings'
 labels are Claude's wording, from facts on the pages; on a preview build (SITE_FIVE_PREVIEW=1) they are marked. Every figure a drawing uses is
@@ -10,7 +10,7 @@ looked for on the page it leads to, and the build stops if it is not there. Tide
 Dates in the index are the ones each page carries in its dateline; a page that carries none gets none."""
 import html, pathlib, re
 
-LEADS = ["buses/", "rent-stabilization/", "inside-the-line/", "housing/", "311/"]
+LEADS = ["rent-stabilization/", "inside-the-line/", "311/"]
 
 CSS = """
 .wrap:has(main.home){max-width:1080px}
