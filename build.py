@@ -576,17 +576,17 @@ _rw = (HERE / "static/replays/right-whale/index.html").read_text(); _mb = (HERE 
 assert "Claude wrote most of the code and we split the mathematics" in _rw and "the tests were registered and run by Claude sessions" in _mb
 _C = (lambda s: f'<span class="cmark" title="Claude&#8217;s wording, not yet Liam&#8217;s">{s}</span>') if PREVIEW5 else (lambda s: s)
 HOW = ('<h2 id="how">How this is made</h2>'
-       '<p>' + _C('I build this site with Claude, an AI system made by Anthropic.') + ' [LIAM: in your own words, how you pick the questions. One or two sentences.]</p>'
+       '<p>' + _C('I build this site with Claude, an AI system made by Anthropic.') + ' ' + _C('Most of it comes down to one question: who bears the cost? Some of the topics are ones I brought, and some are ones Claude suggested and I chose.') + '</p>'
        '<p>' + _C('What the pages and their code show:') + '</p><ul>'
        '<li>' + _C('Programs build the pages from the records.') + '</li>'
        '<li>' + _C('A records request is named by its number on the page that uses it.') + '</li>'
        '<li>' + _C('Checks in the programs stop a page from being built when a figure disagrees with its source file, and stop it from going up if it would lose a correction.') + '</li>'
        '<li>' + _C('On <a href="../replays/">Replays</a>, Claude sessions registered and ran the tests. On the <a href="../replays/right-whale/">right whale page</a>, Claude wrote most of the code, and Claude and I split the mathematics.') + '</li>'
        '<li>' + _C('A number that comes from a model, not from a record, is labeled <span class="tag model">MODEL</span>.') + '</li></ul>'
-       '<p>[LIAM: what you check before a page goes up, and what you check it against.]</p>'
-       '<p>[LIAM: what you do by hand. For example: filing the requests, the calls and emails, reading the documents.]</p>'
-       '<p>[LIAM: people outside who have reviewed any of this, by name. Or: No one outside has reviewed it yet.]</p>'
-       '<p>' + _C('If something here is wrong, write to') + ' [LIAM: the address].</p>') if HOW_MADE else ''
+       '<p>' + _C('Nothing goes up until I say yes to it. Programs check the figures, and separate Claude sessions work them out again from the records. Mistakes still get through, and each correction says what was wrong.') + '</p>'
+       '<p>' + _C('The calls and the meetings are mine, and so is the decision to publish.') + '</p>'
+       '<p>' + _C('No one outside has checked the whole site. City Council staff were sent earlier versions of the rent count.') + '</p>'
+       '<p>' + _C('If something here is wrong, write to') + ' <a href="mailto:lfreaney@gmail.com">lfreaney@gmail.com</a>.</p>') if HOW_MADE else ''
 ab = ['<main><div class="dateline">ABOUT</div><h1>About this site</h1>',
       '<p class="deck">Providence, on the record publishes reporting and public records on the City of Providence, by <a href="https://liamfreaney.com/" rel="author">Liam Freaney</a>.</p>',
       '<p><img src="../liam-freaney.jpg" width="160" height="160" alt="Liam Freaney, Providence" style="border-radius:50%"></p>',

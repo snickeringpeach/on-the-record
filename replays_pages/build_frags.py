@@ -874,7 +874,7 @@ A = f"""<p class="dateline">Replays · method</p>
 <h2>How every number here was made</h2>
 <ol>
 <li><b>The test is written first.</b> Each run starts as a rule file: the data, the bar that decides each word, guards that must pass, and the registrant's own expectations. It is committed before the data is opened.</li>
-<li><b>A separate Claude session runs it.</b> It is a second session that has not seen the work, and it runs the rule cold. [LIAM: confirm or change before this goes up: No outside person has checked the tests.] If a guard fails, the run is not read; it is rerun alone. On Dec 11 two runs sharing a machine tripped each other's guards; rerun alone, every value came back the same.</li>
+<li><b>A separate Claude session runs it.</b> It is a second session that has not seen the work, and it runs the rule cold. No outside person has checked the tests. If a guard fails, the run is not read; it is rerun alone. On Dec 11 two runs sharing a machine tripped each other's guards; rerun alone, every value came back the same.</li>
 <li><b>Every result is kept.</b> The wildfire ledger lists {len(rows)} tests one line each, misses with the rest.</li>
 <li><b>The registrant is scored too.</b> About {round(ex_met/ex_all*10)} in 10 of the expectations written before the runs came true ({ex_met} of {ex_all}), scored run by run on the state page — so the registrant is not reading the answer first.</li>
 <li><b>Every public number traces to a record.</b> The page builders read each figure from a committed file and stop if it changes; models are labeled MODEL; corrections are dated and kept in full on the page they correct.</li>

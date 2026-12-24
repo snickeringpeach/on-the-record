@@ -104,11 +104,11 @@ def fig_buses(site, z):
 
 def fig_rent(site, z):
     lo, hi = z["RZ"]["low"], z["RZ"]["high"]
-    on_page(site, "rent-stabilization/", f"{lo}–{hi}%", "most likely 50 to 60", "fewer than 44 percent")
+    on_page(site, "rent-stabilization/", f"{lo}–{hi}%", "About Half", "fewer than 44 percent")
     return (f'<div class="fig"><div class="t">Share of Providence&#8217;s rental homes the vetoed ordinance would cover</div>'
-            f'<div class="track" aria-hidden="true"><i class="l" style="left:{lo}%;width:{hi - lo}%"></i><i class="h" style="left:50%;width:10%"></i><i class="tick" style="left:44%"></i></div>'
+            f'<div class="track" aria-hidden="true"><i class="h" style="left:{lo}%;width:{hi - lo}%"></i><i class="tick" style="left:44%"></i></div>'
             '<div class="axis" aria-hidden="true"><span>0</span><span>100 percent of rental homes</span></div>'
-            + key("l", f"{lo} to {hi} percent: the range of this count") + key("h", "50 to 60 percent: most likely")
+            + key("h", f"{lo} to {hi} percent: this count. It depends on how many small landlords live in their own buildings.")
             + '<div class="k"><i style="border:0;border-left:2px dashed var(--ink);width:0;margin:0 5px"></i><span>Fewer than 44 percent: what the City&#8217;s finance chief told the Council. That figure counts buildings.</span></div></div>')
 
 
@@ -147,7 +147,7 @@ def fig_311(site, z):
 def LEAD(site, z):
     return {
         "buses/": (fig_buses, "RIPTA&#8217;s timetable files and the 2020 Census. The page compares the timetable in force the day before Sept. 27, 2025, with the one that replaced it."),
-        "rent-stabilization/": (fig_rent, "the 2025 property tax roll, the Assessor&#8217;s parcel database and HUD&#8217;s subsidized-housing files. The City&#8217;s worksheet behind its 44 percent is from records request 26-2542."),
+        "rent-stabilization/": (fig_rent, "the 2025 property tax roll, the Assessor&#8217;s parcel database, HUD&#8217;s files and the State&#8217;s count of subsidized homes. The City&#8217;s worksheet behind its 44 percent is from records request 26-2542."),
         "inside-the-line/": (fig_line, "NOAA&#8217;s Providence gauge, and the Army Corps of Engineers&#8217; Fox Point operation summaries for 2010&#8211;2025, released under the Freedom of Information Act in October 2026. "
                                        "This page is not a warning or a forecast."),
         "housing/": (fig_housing, "the Census Bureau, the RI Executive Office of Housing and the City&#8217;s own records. The City released its permits, December 2016 to October 2026, on Oct. 8, 2026 (records request 26-2319)."),
