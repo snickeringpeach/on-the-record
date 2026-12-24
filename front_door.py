@@ -62,7 +62,7 @@ def render(page, e, SITE, DATELINE, preview=False):
     for lab, c in origins:
         b.append(f'<tr><td>{e(lab)}</td><td class="n">{N(c)}</td><td class="n">{c/otot:.0%}</td></tr>')
     b.append('</table></div><p class="cite">Source: PVD311 &#8220;Top Service Requests&#8221; page (/analytics), calendar year to date, the six largest channels, read '
-             + e(an.get("_asof", asof)) + '.</p>')
+             + e(an.get("_asof", asof)) + '. Through Nov. 12, 3,337 of this year&#8217;s Web cases had been closed as cancelled or merged with no usable location. The City says its system creates a record when someone begins a report online, finished or not.</p>')
 
     b.append('<h2>The menu</h2>')
     b.append(f'<p>To file, a resident picks one of {len(types)} case types from a single alphabetical list, from &#8220;{e(types[0]["name"])}&#8221; to &#8220;{e(types[-1]["name"])}.&#8221; '
