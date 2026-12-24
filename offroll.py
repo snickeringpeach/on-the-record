@@ -255,11 +255,10 @@ def write_college(name, out):
         w = csv.DictWriter(f, rows[0].keys(), lineterminator=end); w.writeheader(); w.writerows(rows)
 
 
-CORRECTION_OWNERS = (OPEN.replace("Dec. 23", "Dec. 24") + 'The table of owners on the 2025 roll offered under Data was wrong in places. It was described as every organization on the roll, but 72 exempt or agreement parcels, '
-    'worth $510.7 million, were on no row. It gave Moses Brown School $1.4 million of exempt property; the roll holds $94.7 million, most of it under a misspelled name. It gave the State $1.85 billion and the City $954.0 million by counting '
-    'separate agencies as theirs, the City&#8217;s own Public Buildings Authority among the State&#8217;s; in their own names the State holds $808.9 million and the City $651.6 million. It showed no agreement for the companies that hold CharterCARE&#8217;s, '
-    '126 Adelaide Ave.&#8217;s and 18 Eighth St.&#8217;s, though the auditor&#8217;s report lists one for each, and it put the agreement at 100-500 Exchange St. on the row of an owner of other units there. In the corrected table every exempt and agreement parcel is on one row; '
-    'owners who may be private people are counted, not named. On this page, Providence College&#8217;s exempt property on the 2025 roll was given as $575.5 million. It is $575.9 million: one lot, on which the roll splits the college&#8217;s name between its first-name and last-name columns, had been left out. No total on this page changes.</p>')
+CORRECTION_OWNERS = (OPEN.replace("Dec. 23", "Dec. 24") + 'The table of owners on the 2025 roll, offered under Data, was wrong in places. It left out 72 exempt or agreement parcels, worth $510.7 million. '
+    'It gave Moses Brown School $1.4 million of exempt property; the roll holds $94.7 million. It gave the State $1.85 billion and the City $954.0 million. The figures are $808.9 million and $808.2 million, mostly because separate agencies now stand in their own names. '
+    'The City&#8217;s includes 12 public school lots that the roll lists as &#8220;City of Providence/Children&#8217;s Friend.&#8221; Eight of the 66 tax agreements in the auditor&#8217;s report were on no row, and one was on the wrong row. '
+    'This page also gave Providence College&#8217;s exempt property on the 2025 roll as $575.5 million. It is $575.9 million: one lot had been left out. No total on this page changes.</p>')
 CORRECTION_COLLEGE = (OPEN.replace("Dec. 23", "Dec. 24") + 'This page gave Providence College&#8217;s exempt property on the 2025 roll as $575.5 million. It is $575.9 million: one lot, on which the roll splits the college&#8217;s name between its first-name and last-name columns, had been left out. No total on this page changes.</p>')
 
 

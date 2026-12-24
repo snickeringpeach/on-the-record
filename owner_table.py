@@ -35,6 +35,14 @@ CLASS = {"Church": "religious", "Charitable": "nonprofit", "School": "nonprofit"
 LOT = {"Prospect CharterCare": "082-0283-0000", "126 Adelaide Avenue": "052-0351-0000", "18 Eighth Street": "091-0671-0000", "100-500 Exchange Street": "019-0102-BCBS"}
 # ... and two with no one owner to give them to
 NOBODY = {"32 Custom House Street": "eleven condominium units under different owners", "220 Blackstone Street": "its three lots are not on the 2025 roll"}
+# The City's school lots under two names. The 2025 roll lists 12 lots as "City of Providence/Children's Friend", and ../untaxed's list keeps that name apart. Liam's decision,
+# Dec 24 2026: they are public schools and count as the City's. The assessor's file (../untaxed/data/roll/cama-2026-09-10.csv) gives "Providence Schools" as second owner of
+# all 12; the roll classes 11 as School and 110 Sackett St. (060-0184), open land, as Municipal. If the roll ever has other lots under the name, the build stops.
+# The 2026 table (owners-2026.csv) is ../untaxed's and still has them on a row of their own.
+CITY_SCHOOLS = "City of Providence / Children's Friend"
+CITY_SCHOOL_LOTS = {"028-0827-0000", "035-0543-0000", "036-0181-0000", "042-0079-0000", "058-0458-0000", "060-0184-0000", "063-0354-0000", "071-0296-0000",
+                    "082-0092-0000", "097-0344-0000", "107-0501-0000", "129-0001-0000"}
+CITY_SCHOOLS_VALUE = 156_652_900
 TOTALS = dict(exempt=(2488, 10_583_895_743), agreement=(137, 1_160_868_400), agreements=(66, 15_921_545))
 
 
@@ -93,6 +101,11 @@ def _build():
             if not N.get(p, {}).get("owner"): stop(f"{r['TAX_MAP']}: no owner on either roll")
             s = [N[p]["owner"]]; late.add(p)
         who[p] = label(s) if s else ("", False)
+    # city_schools: the 12 lots named above go on the City's row
+    ours = [p for p, (o, _) in who.items() if o == CITY_SCHOOLS]
+    if {R[p]["TAX_MAP"] for p in ours} != CITY_SCHOOL_LOTS or len(ours) != 12 or sum(round(_amt(R[p]["TOTAL_ASSMT"])) for p in ours) != CITY_SCHOOLS_VALUE or any(R[p]["LEVY_CODE_1"] != "E01" for p in ours):
+        stop("the lots listed as City of Providence/Children's Friend are not the 12 school lots; read CITY_SCHOOL_LOTS")
+    for p in ours: who[p] = ("City of Providence", True)
     rows, cls = {}, collections.defaultdict(collections.Counter)
     def row(o, named=True):
         u, n, t = PAGE.get(o) or (uid(o), o, "") if named else (WITHHELD, "", "")
@@ -169,15 +182,15 @@ def write(path):
 DICTIONARY = {
     "file": "One row per owner with fully exempt property or property under a tax agreement on Providence's 2025 roll. Every such parcel is on exactly one row. The last two rows are not owners: one counts the owners not named because they may be private people, the other the agreements with no one named owner. Rows add to 2,488 exempt parcels, $10,583,895,743, and 137 agreement parcels, $1,160,868,400.",
     "owner_uid": "id of the row; the same as in v0.3 where the row's name did not change",
-    "name": "Spellings are joined only by hand, on the same mailing address or the same parcel. Names that look alike but mail to different addresses are left apart. Brown University Health is Rhode Island and Miriam hospitals; Care New England is Women and Infants and Butler hospitals. Agencies are listed apart from the State and the City.",
+    "name": "Spellings are joined only by hand, on the same mailing address or the same parcel. Names that look alike but mail to different addresses are left apart. Brown University Health is Rhode Island and Miriam hospitals; Care New England is Women and Infants and Butler hospitals. Agencies are listed apart from the State and the City. The City's row includes 12 public school lots, $156,652,900, that the roll lists as \"City of Providence/Children's Friend\".",
     "owner_type": "government, railroad, university and hospital by name; religious and nonprofit by the roll's class for the owner's exempt parcels; not_placed: the roll does not show whether it is a public body; business_entity: every other",
     "exempt_parcels / exempt_value": "parcels with levy code E01 (fully exempt), and their assessed value, dollars",
     "agreement_parcels / agreement_value": "parcels with levy code TSA (tax stabilization agreement), and their assessed value as the roll lists it. The roll lists $43,436,500 twice: 350 Eddy St. (on CV South Street's row) and the units at 225 Weybosset St.",
     "taxed_parcels / taxed_value / tax_billed": "the owner's other parcels, those under the 8% law included, their assessed value and the tax the roll bills",
     "agreement_fiscal_year / agreement_cash": "for the seven owners with a payment agreement: the payment in place of taxes, and its year",
     "agreement_value_basis / agreement_requested / agreement_credit / agreement_pct_met": "blank: Boston publishes these, Providence does not",
-    "stabilization_agreements / stabilization_billed / stabilization_abated": "the agreements in the Internal Auditor's fiscal 2025 report, for tax year 2024: how many, the tax billed, and the full-rate tax less that. Each is on the row of the 2025 owner of its billed lot. 0 means none in that report, even if the owner has parcels under an agreement in 2025. Abated is blank where the report prints no full-rate column.",
-    "named_from_2026_roll_parcels / named_from_2026_roll_value": "of this row's parcels, those the 2025 roll lists with no owner, named by the owner the City's 2026 roll gives the same parcel",
+    "stabilization_agreements / stabilization_billed / stabilization_abated": "the agreements in the Internal Auditor's fiscal 2025 report, for tax year 2024, a year before the roll: how many, the tax billed, and the full-rate tax less that. Each is on the row of the 2025 owner of its billed lot. 0 means none in that report, even if the owner has parcels under an agreement in 2025. Abated is blank where the report prints no full-rate column.",
+    "named_from_2026_roll_parcels / named_from_2026_roll_value": "of this row's parcels, those the 2025 roll lists with no owner, named by the owner the City's 2026 roll gives the same parcel, a year later. 135 parcels, $741,455,700, in all",
 }
 def write_dictionary(path): pathlib.Path(path).write_text(json.dumps(DICTIONARY, indent=1) + "\n")
 if __name__ == "__main__":
