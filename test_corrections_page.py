@@ -32,7 +32,7 @@ class T(unittest.TestCase):
     def test_update_apart(self):
         d, rows = built({"a/index.html": ("A", N1 + '<p class="cite">Update, Dec. 23, 2026: This page moved to the 2026 roll.</p>')})
         self.assertEqual(sorted(r["kind"] for r in rows), ["correction", "update"])
-        t = (d / "corrections/index.html").read_text(); self.assertIn("1 correction and 1 update<", t); self.assertLess(t.index("It is 12"), t.index('id="updates"')); self.assertGreater(t.index("2026 roll"), t.index('id="updates"'))
+        t = (d / "corrections/index.html").read_text(); self.assertIn('data-corrections="1" data-updates="1"', t); self.assertLess(t.index("It is 12"), t.index('id="updates"')); self.assertGreater(t.index("2026 roll"), t.index('id="updates"'))
     def test_items_under_a_dated_heading(self):
         b = '<section id=corrections><details><summary><b>Corrected December 23, 2026.</b> What this page said, and what it says now</summary><ul><li><b>Claims.</b> The page said 249. It is 226.</li><li><b>Hours.</b> Wrong.</li></ul></details></section>'
         d, rows = built({"a/index.html": ("A", '<p class=note>Corrected December 23, 2026. <a href="#corrections">What changed</a>.</p>' + b)})
@@ -86,7 +86,7 @@ class T(unittest.TestCase):
         d, rows = built({"a/index.html": ("A", N1)}); (d / "a/x.json").write_text(json.dumps({"n": "Corrected Dec. 19, 2026. This file had two rows twice."}))
         self.assertTrue(any("/a/x.json keeps" in x for x in cp.problems(d)))
     def test_guard_the_count_in_the_opening(self):
-        d, rows = built({"a/index.html": ("A", N1 + N2)}); f = d / "corrections/index.html"; f.write_text(f.read_text().replace("2 corrections and", "3 corrections and"))
+        d, rows = built({"a/index.html": ("A", N1 + N2)}); f = d / "corrections/index.html"; f.write_text(f.read_text().replace('data-corrections="2"', 'data-corrections="3"'))
         self.assertTrue(any("says (3, 0)" in x for x in cp.problems(d)))
     def test_a_correction_told_in_brackets_inside_a_row(self):
         b = "<p>No effect on the clock (x-night; this row first said 'later', corrected Dec. 10, 2026). Stands.</p>"
@@ -101,6 +101,26 @@ class T(unittest.TestCase):
         t = (d / "corrections/index.html").read_text()
         self.assertIn('href="../a/#corrections:~:text=Correction%2C%20Dec.%2023%2C%202026%3A%20This%20page%20said%2010."', t); self.assertEqual(cp.problems(d), [])
         add(d, "a/index.html", "A", t.replace("said 10.", "said 11.")); self.assertTrue(any("links to words" in x for x in cp.problems(d)))
+    # quiet.py's short line near the top: a pointer to the foot, never a row
+    TOP = '<p class="pointer">Correction, Dec. {}, 2026: This page said 10. The figure is 12. <a href="#corrections">Read {} in full.</a></p>'
+    FOOT = '<section class="corr" id="corrections"><h2>Corrections</h2><p>Every correction to this page, in full, newest first.</p>{}</section>'
+    def test_a_pointer_is_not_a_row(self):
+        for n, words in ((N1, "the correction"), (N1 + N2, "both corrections"), (N1 + N2 + N2.replace("21", "20"), "all three corrections")):
+            d, rows = built({"a/index.html": ("A", self.TOP.format(23, words) + self.FOOT.format(n))})
+            self.assertEqual(len(rows), n.count("<p")); self.assertEqual(cp.problems(d), []); self.assertNotIn("The figure is 12", (d / "corrections/index.html").read_text())
+    def test_a_pointer_with_an_update(self):
+        d, rows = built({"a/index.html": ("A", self.TOP.format(23, "the update and the correction") + self.FOOT.format('<p class="cite">Update, Dec. 23, 2026: This page moved to the 2026 roll.</p>' + N1))})
+        self.assertEqual(sorted(r["kind"] for r in rows), ["correction", "update"]); self.assertEqual(cp.problems(d), [])
+    def test_guard_a_pointer_with_the_wrong_count_day_or_link(self):
+        for top, foot, says in ((self.TOP.format(23, "both corrections"), self.FOOT, "points to both corrections"), (self.TOP.format(22, "the correction"), self.FOOT, "of a day with no correction"),
+                                (self.TOP.format(23, "the correction"), "{}", "leads nowhere"), (self.TOP.format(23, "the correction") * 2, self.FOOT, "2 short lines")):
+            d, rows = built({"a/index.html": ("A", top + foot.format(N1))}); self.assertEqual(len(rows), 1)
+            self.assertTrue(any(says in x for x in cp.problems(d)), says)
+            with self.assertRaises(SystemExit): cp.guard(d)
+    def test_guard_a_pointer_listed_as_a_correction(self):
+        top = self.TOP.format(23, "the correction"); d, rows = built({"a/index.html": ("A", top + self.FOOT.format(N1))}); f = d / "corrections/index.html"
+        t = f.read_text(); f.write_text(t.replace("This page said 10. It is 12.</p>", "This page said 10. It is 12.</p><p class=\"cxt\">This page said 10. The figure is 12. Read the correction in full.</p>"))
+        self.assertTrue(any("listed as a correction" in x for x in cp.problems(d))); self.assertTrue(any("lists a short line" in x for x in cp.problems(d)))
 
 
 if __name__ == "__main__": unittest.main()

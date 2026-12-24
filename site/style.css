@@ -104,6 +104,7 @@ main.home .from b{color:var(--ink);font-weight:700}
 .idx h2{border:0;padding:0;margin:0 0 2px;font:600 22px/28px var(--serif)}
 .idx .note{font:400 13px/19px var(--sans);color:var(--muted);margin:0 0 12px}
 .idx .cols{columns:2;column-gap:48px}
-.idx .l{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:9px 0;border-top:1px solid var(--rule);font:400 17px/24px var(--serif);break-inside:avoid}
-.idx .l span{font:400 13px/24px var(--sans);color:var(--muted);white-space:nowrap}
+.idx .l{padding:9px 0;border-top:1px solid var(--rule);font:400 17px/24px var(--serif);break-inside:avoid}
+.idx .l span{display:block;font:400 13px/19px var(--sans);color:var(--muted)}
+main.home .ask{font:500 16px/24px var(--sans);margin:10px 0}
 @media (max-width:760px){.lead,.four{grid-template-columns:1fr;gap:22px}.lead{padding:20px 0 24px}.lead h2{font-size:26px;line-height:32px}.idx .cols{columns:1}}

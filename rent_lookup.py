@@ -69,12 +69,12 @@ def build(src_roll):
 
 BODY = """<main>{notice}<div class="dateline">{dateline}</div>
 <h1>Would My Building Be Covered?</h1>
-<p class="deck">Type a Providence street address. The answer applies the text the mayor vetoed to the City&#8217;s own records for that parcel. It is the same count behind the finding that the ordinance would cover about half of the city&#8217;s rental homes. Where the records cannot say whether the owner lives in the building, neither does the answer.</p>
-{correction}
-<form class="lk" onsubmit="return false"><input id="q" type="search" autocomplete="off" placeholder="e.g. 120 Broad St" aria-label="Street address"></form>
+<p class="deck">Type a Providence street address. The answer applies the vetoed text to the City&#8217;s records for that building.</p>
+<form class="lk" onsubmit="return false"><input id="q" type="search" autocomplete="off" placeholder="e.g. 100 Glasgow St" aria-label="Street address"></form>
 <div id="out" aria-live="polite"><p class="cite">Loading the City&#8217;s records&#8230;</p></div>
 <h2>What the answer rests on</h2>
 <ul>
+<li>It is the same count behind the finding that the ordinance would cover about half of the city&#8217;s rental homes.</li>
 <li>The 2025 property tax roll (City open data, dataset 6ub4-iebe) for the address and the City&#8217;s owner-occupancy code; the Assessor&#8217;s parcel database for unit count and year built; HUD&#8217;s Multifamily database for federally assisted housing.</li>
 <li>Buildings with federal or state rent subsidies are only partly identified here. If your rent is set by a housing program, treat this answer as unknown.</li>
 <li>A building of 1 to 4 units would be exempt when the owner lives there (13-78(n)). The City&#8217;s records show which tax rate it bills and where it mails the bill, not who lives there. Taxed as owner-occupied, the answer is would be exempt. Not taxed that way, but with the owner&#8217;s bill mailed to the building, it is may be exempt.</li>
@@ -128,7 +128,7 @@ NOTICES = [
 
 def render(page, SITE, DATELINE, src_roll):
     import corrections_fold, rent
-    line, foot = corrections_fold.foot(NOTICES[0], [rent.CORR % NOTICES[0], rent.CORR.replace('Dec. 24', 'Dec. 23') % NOTICES[1]])
+    foot = corrections_fold.foot([rent.CORR % NOTICES[0], rent.CORR.replace('Dec. 24', 'Dec. 23') % NOTICES[1]])
     rows = build(src_roll); n = len({r[1] for r in rows if r[2] == "OL"}); assert n == 5388, n          # whole_count.json
     out = SITE / "rent-stabilization" / "lookup"
     out.mkdir(parents=True, exist_ok=True)
@@ -136,5 +136,5 @@ def render(page, SITE, DATELINE, src_roll):
         "columns": ["address", "plat-lot", "answer code", "units", "year built", "levy code", "building type"], "answers": ANSWERS, "rows": rows}, separators=(",", ":"), ensure_ascii=False))
     (out / "index.html").write_text(page("Would my building be covered? Rent stabilization lookup — Providence, on the record",
         "Type a Providence address: would the vetoed rent stabilization ordinance have reached it? It is not in force. From the City's own records.",
-        "../../", BODY.format(dateline=DATELINE, notice=rent.NOTICE, correction=line.replace("all two corrections", "both corrections"), foot=foot), "rent-stabilization/lookup/"))
+        "../../", BODY.format(dateline=DATELINE, notice=rent.NOTICE, foot=foot), "rent-stabilization/lookup/"))
     return len(rows)

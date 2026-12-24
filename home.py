@@ -7,8 +7,10 @@ of LEADS drops into the index by itself. Three since branch site-one (Dec 24 202
 Headlines and decks are the ones build.py already holds (the `items` list there); nothing here rewrites them. The FROM lines and the drawings'
 labels are Claude's wording, from facts on the pages; on a preview build (SITE_FIVE_PREVIEW=1) they are marked. Every figure a drawing uses is
 looked for on the page it leads to, and the build stops if it is not there. Tide heights are feet above the gauge's zero (MLLW), never NAVD88.
-Dates in the index are the ones each page carries in its dateline; a page that carries none gets none."""
-import html, pathlib, re
+Dates in the index: FIRST holds the day each page first went up on this site, from git; the updated date is read from the page, the later of
+its dateline and its newest dated notice. A page with neither stops the build."""
+import datetime, html, pathlib, re
+import corrections_page
 
 LEADS = ["rent-stabilization/", "inside-the-line/", "311/"]
 
@@ -48,8 +50,9 @@ main.home .from b{color:var(--ink);font-weight:700}
 .idx h2{border:0;padding:0;margin:0 0 2px;font:600 22px/28px var(--serif)}
 .idx .note{font:400 13px/19px var(--sans);color:var(--muted);margin:0 0 12px}
 .idx .cols{columns:2;column-gap:48px}
-.idx .l{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:9px 0;border-top:1px solid var(--rule);font:400 17px/24px var(--serif);break-inside:avoid}
-.idx .l span{font:400 13px/24px var(--sans);color:var(--muted);white-space:nowrap}
+.idx .l{padding:9px 0;border-top:1px solid var(--rule);font:400 17px/24px var(--serif);break-inside:avoid}
+.idx .l span{display:block;font:400 13px/19px var(--sans);color:var(--muted)}
+main.home .ask{font:500 16px/24px var(--sans);margin:10px 0}
 @media (max-width:760px){.lead,.four{grid-template-columns:1fr;gap:22px}.lead{padding:20px 0 24px}.lead h2{font-size:26px;line-height:32px}.idx .cols{columns:1}}
 """
 
@@ -80,11 +83,38 @@ def page_date(site, href):
     """the date in the page's own dateline, as (text, sort key), or ('', None) where the page carries none"""
     f = site / href / "index.html"
     if href.startswith("http") or not f.exists(): return "", None
-    m = re.search(r'class="dateline"[^>]*>(.*?)</', f.read_text(), re.S)
+    m = re.search(r'class="?dateline"?[^>]*>(.*?)</', f.read_text(), re.S)
     d = m and re.search(r"\b([A-Z]{3,5})\.? (\d{1,2}), (\d{4})\b", html.unescape(m[1]).upper())
     if not d or d[1] not in MONTHS: return "", None
     mon = MONTHS[d[1]]
     return f"{mon} {int(d[2])}, {d[3]}", (int(d[3]), ORDER.index(mon), int(d[2]))
+
+
+# the day each page first went up on this site (git log of its file under site/; checked Dec 24 2026)
+FIRST = {"rent-stabilization/": "2026-10-06", "rent-stabilization/rings/": "2026-12-08", "housing/": "2026-10-01", "off-the-roll/": "2026-09-30", "buses/": "2026-12-23",
+         "cliffs/": "2026-10-08", "el-nino/": "2026-10-17", "sewer/": "2026-10-08", "wards/": "2026-10-06", "compared/": "2026-10-17", "311/": "2026-10-01",
+         "inside-the-line/": "2026-09-30", "coming-up/": "2026-10-01", "downtown-ledger/": "2026-09-30", "bike-crashes/": "2026-10-06", "replays/": "2026-12-07"}
+
+
+def updated(site, href):
+    """the later of the date in the page's dateline and its newest dated correction or update"""
+    f = site / href / "index.html"; ds = []
+    _, k = page_date(site, href)
+    if k: ds.append(datetime.date(k[0], k[1] + 1, k[2]))
+    ds += [r["date"] for r in corrections_page.read_page(href, f.read_text())[0]]
+    if not ds: stop(f"{href} gives no date in its dateline or in a notice")
+    return max(ds)
+
+
+def dates(site, href):
+    """("First published Oct. 1 · updated Dec. 24, 2026", sort key); an outside link has neither"""
+    if href.startswith("http"): return "", None
+    if href not in FIRST: stop(f"{href} has no first date: add it to FIRST, from git")
+    a, b = datetime.date.fromisoformat(FIRST[href]), updated(site, href)
+    if b < a: stop(f"{href} gives an updated date, {b}, before it was first published, {a}")
+    say = lambda d: f"{ORDER[d.month - 1]} {d.day}"
+    when = f"First published {say(a)}, {a.year}" if a == b else f"First published {say(a)}{'' if a.year == b.year else f', {a.year}'} · updated {say(b)}, {b.year}"
+    return when, (b.year, b.month - 1, b.day)
 
 
 def key(cls, label): return f'<div class="k"><i class="{cls}"></i><span>{label}</span></div>'
@@ -108,7 +138,7 @@ def fig_rent(site, z):
     return (f'<div class="fig"><div class="t">Share of Providence&#8217;s rental homes the vetoed ordinance would cover</div>'
             f'<div class="track" aria-hidden="true"><i class="h" style="left:{lo}%;width:{hi - lo}%"></i><i class="tick" style="left:44%"></i></div>'
             '<div class="axis" aria-hidden="true"><span>0</span><span>100 percent of rental homes</span></div>'
-            + key("h", f"{lo} to {hi} percent: this count. It depends on how many small landlords live in their own buildings.")
+            + key("h", f"{lo} to {hi} percent: this count.")
             + '<div class="k"><i style="border:0;border-left:2px dashed var(--ink);width:0;margin:0 5px"></i><span>Fewer than 44 percent: what the City&#8217;s finance chief told the Council. That figure counts buildings.</span></div></div>')
 
 
@@ -151,7 +181,7 @@ def LEAD(site, z):
         "inside-the-line/": (fig_line, "NOAA&#8217;s Providence gauge, and the Army Corps of Engineers&#8217; Fox Point operation summaries for 2010&#8211;2025, released under the Freedom of Information Act in October 2026. "
                                        "This page is not a warning or a forecast."),
         "housing/": (fig_housing, "the Census Bureau, the RI Executive Office of Housing and the City&#8217;s own records. The City released its permits, December 2016 to October 2026, on Oct. 8, 2026 (records request 26-2319)."),
-        "311/": (fig_311, f'the City&#8217;s 311 site. The City&#8217;s case export, {N(z["VZ"]["cases"])} reports, was released on Nov. 14, 2026 (APRA request 26-2498); it is counted on <a href="311/vote/">the vote page</a>.'),
+        "311/": (fig_311, f'the City&#8217;s 311 site. The City&#8217;s case export, {N(z["VZ"]["cases"])} reports filed from March 10, 2025, to Nov. 12, 2026, was released on Nov. 14, 2026 (APRA request 26-2498); it is counted on <a href="311/vote/">the vote page</a>.'),
     }
 
 
@@ -164,6 +194,7 @@ def render(items, site, z, preview=False):
         if href not in by: stop(f"LEADS names {href}, which is not in build.py's items")
         if href not in lead: stop(f"LEADS names {href}, and home.py has no drawing or source line for it yet: add one to LEAD()")
     on_page(site, "311/vote/", N(z["VZ"]["cases"]), "26-2498")
+    on_page(site, "311/vote/", "March 10, 2025, to Nov. 12, 2026")
     on_page(site, "311/", "26-2498", "Released Nov. 14")
     on_page(site, "rent-stabilization/", "26-2542")
     on_page(site, "housing/", "26-2319", "Oct. 8, 2026")
@@ -174,7 +205,8 @@ def render(items, site, z, preview=False):
     for i, href in enumerate(LEADS):
         title, deck = by[href]; fig, src = lead[href]
         text = f'<a href="{href}">{title}</a>'
-        frm = '<p class="from"><b>From</b> ' + C(src) + '</p>'
+        ask = '<p class="ask">' + C('<a href="rent-stabilization/lookup/">Would my building be covered? Look up an address.</a>') + '</p>' if href == "rent-stabilization/" else ""
+        frm = ask + '<p class="from"><b>From</b> ' + C(src) + '</p>'
         if i == 0:
             h.append(f'<section class="lead"><div><h2>{text}</h2><p>{deck}</p>{frm}</div>{fig(site, z)}</section><section class="four">')
         else:
@@ -183,10 +215,10 @@ def render(items, site, z, preview=False):
     rest = []
     for n, (href, _, title, deck) in enumerate(items):
         if href in LEADS: continue
-        when, k = page_date(site, href)
+        when, k = dates(site, href)
         rest.append((k or (0, 0, 0), -n, href, title, when))
     rest.sort(reverse=True)
-    h.append('<section class="idx"><h2>Everything else</h2><p class="note">' + C('Newest first. The date is the one each page carries.') + '</p><div class="cols">')
+    h.append('<section class="idx"><h2>Everything else</h2><p class="note">' + C('Most recently updated first.') + '</p><div class="cols">')
     for _, _, href, title, when in rest:
         h.append(f'<div class="l"><a href="{href}">{title}</a><span>{when}</span></div>')
     h.append('</div></section></main>')

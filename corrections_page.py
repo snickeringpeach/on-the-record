@@ -16,7 +16,7 @@ page carries a notice of that date. guard() checks each of those against the lis
 
 guard() reads the written page back and reads the site again by another route (check_live.py's reader and a plain search of the
 text). The build stops if a page or data file carries a dated correction the list does not have, if a count a page gives for its
-own corrections is not the count listed for it, or if the number in the opening sentence is not the number of rows.
+own corrections is not the count listed for it, if a short top line is listed as a correction, or if its count, day or link is wrong.
 Tests: test_corrections_page.py. Branch corrections-page, Dec 24 2026."""
 import argparse, collections, datetime, html, html.parser, json, pathlib, re, sys, urllib.parse
 import check_live as cl
@@ -29,6 +29,8 @@ NOTICE = re.compile(r"(Corrections?|Corrected|Updated?),? " + DATE + TIME + r"\s
 MULTI = re.compile(r"Corrected " + MON + r" ((?:\d{1,2}, )*\d{1,2} and \d{1,2}), (20\d\d) \((\d+) notices?\)")
 READALL = re.compile(r"Read (?:all )?(\w+) corrections? in full, ")
 INFULL = re.compile(r"\bAll (\w+) corrections?, .{0,60}in full\.?$")
+# quiet.py's one line near the top of a corrected page: a pointer to the foot, never a row; guard() checks its count, its day and its link
+POINTER = re.compile(r"\bRead (?:the update and )?(?:all (\w+) corrections|(both) corrections|(the) correction) in full\.$")
 POINTS = re.compile(r"(?:See )?[Ww]hat changed\.?$")
 HEADS = {"What this page said, and what it says now"}
 INLINE = re.compile(r"\b(Corrected|Correction|Updated?),? " + DATE + TIME + r": ")
@@ -36,7 +38,7 @@ INLINE = re.compile(r"\b(Corrected|Correction|Updated?),? " + DATE + TIME + r": 
 # a correction told inside a row, in brackets: "(x-spread-nightmoist; this row first said 'night arrivals later', corrected Dec 10)"
 ASIDE = re.compile(r"(?<=\()[^()]*\bfirst said\b[^()]*, corrected " + DATE + r"(?=\))")
 BOILER = re.compile(r"Corrections$|Every correction to this page, in full, newest first\.(?: The notices of [^.]*\. .*| The notices of .*)?$", re.S)
-NUM = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split())} | {"both": 2}
+NUM = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split())} | {"both": 2, "the": 1}
 # A notice that gives no year. The year is not guessed: it is looked up once and written here with where it came from.
 # (pages under, the day as given, words of the notice)
 YEARS = {("downtown-ledger/", "Sep 3", "the first pass reported Showcase"): (2026, "The notice gives no year; 2026 is from the Downtown Ledger’s own history (its change of Sept. 3, 2026, “cinema corrected”)."),
@@ -125,6 +127,7 @@ def read_page(page, text):
             if POINTS.match(rest): head = last = None; continue                                      # a line that points to the list
             if tag == "summary" or rest in HEADS or (rest.endswith(":") and len(rest) < 60):       # a dated heading over a list of items
                 head, last = (m[1], d, m[5], rest if rest.endswith(":") else "", box, note), None; continue
+            if POINTER.search(rest) and not box: says.append(("pointer", rest)); head = last = None; continue
             k = INFULL.search(rest)
             if k or READALL.match(nxt):                                                              # the one-line summary over the full list
                 if k: says.append(("corrections", k[1]))
@@ -230,7 +233,6 @@ CSS = """<style>
 .cx .cxt{font-size:16px;line-height:25px;margin:0 0 10px;overflow-wrap:anywhere}
 .cx .cxn{font:400 12px/18px var(--mono);color:var(--muted);margin:-4px 0 10px}
 .cxm{font:400 14px/28px var(--sans);margin:0 0 6px}.cxm a{margin-right:8px;white-space:nowrap}.cxm b{margin-right:6px}
-#corrections h2 small{font:500 14px/20px var(--sans);color:var(--muted)}
 </style>"""
 
 
@@ -239,8 +241,7 @@ def render(page, e, SITE, mark=lambda s: s):
     rows, titles, says = gather(SITE)
     if not rows: stop("no correction notice found on any page; the reader is broken")
     cor = [r for r in rows if r["kind"] == "correction"]; upd = [r for r in rows if r["kind"] == "update"]
-    pages = sorted({p for r in rows for p in r["pages"] if not r["via"]})
-    first, lastd = min(r["date"] for r in rows), max(r["date"] for r in rows)
+    lastd = max(r["date"] for r in rows)
     link = lambda p, at="": f'<a href="../{e(href(SITE, p, at))}">{e(titles.get(p, p))}</a>'
     def one(r):
         where = " · ".join(link(p, r["at"].get(p, "")) for p in r["pages"]) + (f' <span>· {e(r["when"])}</span>' if r["when"] else "")
@@ -254,19 +255,13 @@ def render(page, e, SITE, mark=lambda s: s):
         return "".join(out)
     days = collections.Counter(r["date"] for r in cor); months = {}
     for d in sorted(days, reverse=True): months.setdefault((d.year, d.month), []).append(d)
-    s = lambda n, w: f"{n} {w}{'' if n == 1 else 's'}"
-    jump = "".join(f'<p class="cxm"><b>{ds[0]:%B}{"" if len({y for y, _ in months}) == 1 else f" {ds[0].year}"}: {sum(days[d] for d in ds)}</b> '
-                   + " ".join(f'<a href="#d{d.isoformat()}">{f"{d:%b}".replace("Sep", "Sept")}&nbsp;{d.day}&nbsp;({days[d]})</a>' for d in ds) + "</p>" for ds in months.values())
-    per = collections.Counter((p, r["kind"]) for r in rows for p in r["pages"])
-    order = sorted({p for p, _ in per}, key=lambda p: (-per[p, "correction"] - per[p, "update"], p))
-    table = ('<div class="tablewrap"><table><tr><th>Page or file</th><th class="n">Corrections</th><th class="n">Updates</th></tr>'
-             + "".join(f'<tr><td>{link(p)}</td><td class="n">{per[p, "correction"] or ""}</td><td class="n">{per[p, "update"] or ""}</td></tr>' for p in order) + "</table></div>")
+    jump = "".join(f'<p class="cxm"><b>{ds[0]:%B}{"" if len({y for y, _ in months}) == 1 else f" {ds[0].year}"}</b> '
+                   + " ".join(f'<a href="#d{d.isoformat()}">{f"{d:%b}".replace("Sep", "Sept")}&nbsp;{d.day}</a>' for d in ds) + "</p>" for ds in months.values())
     c = [f'<main>{CSS}<p class="dateline">PROVIDENCE · THROUGH {say(lastd).upper()}</p><h1>Corrections</h1>',
-         '<p class="deck">' + mark(f'Every correction on this site, newest first, in the words of the page it corrects: <span id="count">{s(len(cor), "correction")} and {s(len(upd), "update")}</span> from {s(len(pages), "page")}.') + '</p>',
-         jump, '<p class="cxm">' + (f'<a href="#updates">Updates ({len(upd)})</a> · ' if upd else "") + '<a href="#by-page">Counts by page</a></p>',
-         f'<section class="corr" id="corrections"><h2>Corrections <small>{len(cor)}</small></h2>', block(cor, True),
-         (f'<h2 id="updates">Updates <small>{len(upd)}</small></h2>' + block(upd)) if upd else "",
-         '<h2 id="by-page">By page</h2><p class="cite">' + mark("A notice can correct several things and is counted once. One printed on two pages counts for both here, so these add to more than the total.") + '</p>', table,
+         '<p class="deck">' + mark('Every correction on this site, newest first, in the words of the page it corrects.') + '</p>',
+         jump, '<p class="cxm"><a href="#updates">Updates</a></p>' if upd else "",
+         f'<section class="corr" id="corrections" data-corrections="{len(cor)}" data-updates="{len(upd)}"><h2>Corrections</h2>', block(cor, True),
+         ('<h2 id="updates">Updates</h2>' + block(upd)) if upd else "",
          "</section></main>"]
     (SITE / "corrections").mkdir(exist_ok=True)
     (SITE / "corrections/index.html").write_text(page("Corrections" + SUFFIX,
@@ -288,14 +283,14 @@ def listed(site):
     for m in re.finditer(r'(?s)<div class="cx" data-kind="(\w+)" data-date="([\d-]+)" data-pages="([^"]*)">(.*?)</div>', t):
         paras = [html.unescape(re.sub(r"<[^>]+>", "", x)) for x in re.findall(r'(?s)<p class="cxt">(.*?)</p>', m[4])]
         rows.append((m[1], datetime.date.fromisoformat(m[2]), html.unescape(m[3]).split(), norm(" ".join(paras))))
-    k = re.search(r'<span id="count">(\d+) corrections? and (\d+) updates?</span>', t)
+    k = re.search(r'id="corrections" data-corrections="(\d+)" data-updates="(\d+)"', t)
     return rows, (int(k[1]), int(k[2])) if k else None
 
 
 def problems(site):
     """every way the list falls short of the site; empty when it holds everything"""
     site = pathlib.Path(site); rows, said = listed(site); bad = []
-    got = (sum(r[0] == "correction" for r in rows), sum(r[0] == "update" for r in rows))
+    pointed = {}; got = (sum(r[0] == "correction" for r in rows), sum(r[0] == "update" for r in rows))
     if said != got: bad.append(f"/corrections/ says {said} corrections and updates and lists {got}")
     by, sect = collections.defaultdict(list), collections.defaultdict(set)
     for k, d, ps, t in rows:
@@ -307,7 +302,7 @@ def problems(site):
         page = url(f.relative_to(site).as_posix())
         if page == "corrections/": continue
         mine = by.get(page, []); dates = {d for _, d, _ in mine}; texts = [t for _, _, t in mine]; ncor = sum(k == "correction" for k, _, _ in mine)
-        p = cl.Lines(); p.feed(f.read_text("utf-8", "replace")); p.close(); p.flush()
+        raw = f.read_text("utf-8", "replace"); p = cl.Lines(); p.feed(raw); p.close(); p.flush()
         for i, (t, boxed, _, _) in enumerate(p.out):
             for m in G_DATE.finditer(t):
                 if not has(dates, m[2], m[3], m[4]): bad.append(f"/{page} carries a dated correction the list does not have: {t[m.start():m.start() + 110]}")
@@ -323,7 +318,14 @@ def problems(site):
                 g = [x for x in m.groups() if x is not None]; mon, d, y = g[0], g[1], g[2] if len(g) > 2 else None
                 if not (has(dates, mon, d, y) or has(sect[page.split("/")[0]], mon, d, y)):
                     bad.append(f"/{page} mentions a correction of a date the list does not have: {m[0]}")
-            lead = G_LEAD.match(t)
+            lead = G_LEAD.match(t); k = POINTER.search(t)
+            if lead and k and not boxed:
+                pointed.setdefault(page, []).append(t); w = k[1] or k[2] or k[3]; n = NUM.get(w, int(w) if w.isdigit() else None)
+                if n != ncor: bad.append(f"/{page} points to {w} corrections; the list has {ncor} for it")
+                if not has({d for kd, d, _ in mine if kd == "correction"}, lead[2], lead[3], lead[4]): bad.append(f"/{page} has a short line of a day with no correction: {t[:90]}")
+                if not re.search(r"""\bid=["']?corrections["' >]""", raw) or 'href="#corrections"' not in raw: bad.append(f"/{page} has a short line that leads nowhere")
+                if any(norm(lead[6].strip()) in x for x in texts): bad.append(f"/{page} has its short line listed as a correction")
+                continue
             if not (lead or boxed) or (boxed and BOILER.match(t)) or MULTI.match(t): continue
             k = READALL.match(t) or INFULL.search(t)
             if k:
@@ -335,6 +337,8 @@ def problems(site):
                 body = lead[6].strip(); nxt = p.out[i + 1][0] if i + 1 < len(p.out) else ""
                 if POINTS.match(body) or body in HEADS or (body.endswith(":") and len(body) < 60) or READALL.match(nxt): continue
             if not any(norm(body) in x for x in texts): bad.append(f"/{page} carries a notice the list does not have: {t[:120]}")
+    bad += [f"/{p} has {len(v)} short lines pointing to its corrections; one is the most" for p, v in pointed.items() if len(v) > 1]
+    bad += [f"/corrections/ lists a short line that only points to a correction: {t[:90]}" for _, _, _, t in rows if POINTER.search(t)]
     whole = {}
     for h in re.findall(r'<p class="cxp">(.*?)</p>', (site / "corrections/index.html").read_text("utf-8")):
         for u in re.findall(r'href="\.\./([^"]*)"', h):

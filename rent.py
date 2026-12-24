@@ -37,8 +37,6 @@ CORRECTIONS = [
         'Those figures are the top of the range, not the middle, and the mistake was this site&#8217;s. The text exempts a building of one to four homes when the owner lives there, whatever tax rate the City bills. This page used the tax rate. '
         'It counted as covered 8,371 homes in 5,033 buildings that the City does not tax as owner-occupied but where it mails the owner&#8217;s bill to the building. If every one of those owners lives there, the text would cover 17,659. The corrected figure is a range, 46 to 65 percent, most likely 50 to 60. '
         'The page also did not say at first that the ordinance was vetoed on April 17, 2026, and is not in force, and it misread the federal list of assisted housing: its first count was 26,165.')]
-SHORT = ('This page said 46 to 65 percent, most likely 50 to 60. That count left out homes in buildings taxed as commercial property and about 1,100 condominiums, and it undercounted subsidized homes, which the text exempts. '
-         'The mistake was this site&#8217;s. The figure is about half: 44 to 59 percent.')
 COUNTED = "covered"
 
 def render(page, e, SITE, DATELINE):
@@ -64,19 +62,18 @@ def render(page, e, SITE, DATELINE):
     assert [sum(v[i] for v in by_size.values()) for i in range(4)] == [tc, T["without_subsidized"] - tc, lc, L["without_subsidized"] - lc]
     MAYB, MAYH = Z["may"]["buildings"], Z["may"]["homes"]
 
-    line, foot = corrections_fold.foot(SHORT, CORRECTIONS)
+    foot = corrections_fold.foot(CORRECTIONS)
     b = [f'<main>{NOTICE}<div class="dateline">{DATELINE}</div>']
     b.append('<h1>The Vetoed Rent Ordinance Would Cover About Half of Providence&#8217;s Rental Homes</h1>')
     b.append('<p class="deck">Between 44 and 59 percent, depending on how many small landlords live in their own buildings.</p>')
-    b.append('<p class="byline">By Liam Freaney · from the 2025 property tax roll, the Assessor&#8217;s parcel database, HUD&#8217;s subsidized-housing files and the State&#8217;s count of affordable homes</p>')
-    b.append(line)
+    b.append('<p><a href="lookup/"><b>Would my building be covered? Look up an address &#8594;</b></a></p>')
+    b.append('<p class="byline">By Liam Freaney · from the 2025 property tax roll, the Assessor&#8217;s parcel database, HUD&#8217;s subsidized-housing files and the State&#8217;s count of subsidized homes</p>')
     b.append('<div class="big">'
              f'<div><b>{100*lc/lt:.0f}&#8211;{tc/tt:.0%}</b><span>of rental homes would be covered <span class="tag model">MODEL</span></span></div>'
              f'<div><b>{RG(lc, tc)}</b><span>rental homes the vetoed text would cover</span></div>'
              f'<div><b>{RG(tt - tc, lt - lc)}</b><span>it would exempt or the records leave open, subsidized homes included</span></div></div>')
     b.append('<p>The City&#8217;s chief financial officer told the Council fewer than 44 percent. That figure counted buildings, not homes: the City&#8217;s worksheet, released in November, divides buildings with two or more homes by all residential buildings, and applies none of the ordinance&#8217;s exemptions. '
              'The low end here comes out at 44 percent too, by a different route. The Council&#8217;s consultant assumed 60 percent, about the top of this range.</p>')
-    b.append('<p><a href="lookup/"><b>Would my building be covered? Look up an address &#8594;</b></a></p>')
     b.append('<p><a href="rings/"><b>Three versions of the ordinance, side by side: who is in, who is in the dark, what each costs to run &#8594;</b></a></p>')
 
     b.append('<h2>The count</h2>')

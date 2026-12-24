@@ -89,8 +89,8 @@ STANDING = ('<p class=standing><b>None of the three is in force.</b> The City Co
             'taking office in January, has said he will sign rent stabilization within his first 100 days and have it in place by fall 2027 '
             'or early 2028; council leaders are expected to bring it back in January. Ring 3 below is the vetoed text as written. The January '
             f'text may differ. (<a href="{COUNCIL}">City Council</a>; <a href="{OSM}">Ocean State Media</a>; <a href="{GLOBE}">Boston Globe, Nov. 3</a>)</p>')
-METHOD = ('<p class=method>Every figure on this site comes from a public record, named where it is used. Where a number is a model rather '
-          f'than a record, it is labeled {M}. Corrections go at the top of the page they correct, dated. Code and data for this page: '
+METHOD = ('<p class=method>Built from public records and other sources named on the page. '
+          f'{M} marks a number from a model. Corrections are dated and kept on the page they correct; <a href="/corrections/">read them all</a>. Code and data for this page: '
           + ", ".join(A(p.name) for p in CODE + DATA) + '.</p>')
 
 EDITS = [

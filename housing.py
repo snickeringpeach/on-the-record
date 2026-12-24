@@ -76,8 +76,7 @@ def render(page, e, SITE, DATELINE):
     share9 = round(pv["goal_2026_2030"] / 5 * .75)
     assert "%d added homes" % C9["permits_jan_sep_2026"] in NOTICES[2] and "about %d" % share9 in NOTICES[2]
     assert (pv["goal_2026_2030"], pv["goal_per_year"], pv["affordable_goal_2026_2030"]) == (3010, 602, 301), "housing.py: the Dec. 24 notice quotes the goal sheet"
-    CORR_LINE, CORR_FOOT = corrections_fold.foot('This page said Providence had permitted 69% of its housing goal to date, by a Census count that misses many new apartment buildings. '
-             f'By the City&#8217;s own list, permits from January through September 2026 added {N(C9["permits_jan_sep_2026"])} homes, more than the goal&#8217;s share for those months, about {N(share9)}. It also compared the State&#8217;s and the Census&#8217;s counts for other towns as if both counted the same homes; only the State counts conversions.', NOTICES)
+    CORR_FOOT = corrections_fold.foot(NOTICES)
     pp = next(r for r in csv.DictReader(open(H / "pace-2030.csv")) if r["town"] == "Providence"); mm = int(pp["through_month"])      # B901c: 2026 pace (bps_pace.py)
     MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][mm - 1]
     list_n = C9["permits_jan_sep_2026"]; list_share = list_n / (pv["goal_2026_2030"] / 5 * .75); cen_n = int(pp["ytd_2026"]); cen_share = float(pp["pace"])
@@ -85,8 +84,6 @@ def render(page, e, SITE, DATELINE):
     b.append('<h1>Providence Is Ahead of the State&#8217;s Housing Goal by the City&#8217;s Own List, and Behind by the Federal Count</h1>')
     b.append(f'<p class="deck">By the City&#8217;s list, permits from January through September 2026 add {N(list_n)} homes, {list_share:.0%} of the goal&#8217;s share for those months; by the City&#8217;s reports to the Census Bureau, permits through {MON} reach {cen_share:.0%}. A permit is not a finished home.</p>')
     b.append('<p class="byline">By Liam Freaney · from the Census Bureau, the RI Executive Office of Housing and the City&#8217;s own records</p>')
-    assert CORR_LINE.count("Correction, Dec. 24, 2026:") == 1      # foot() dates the line by the newest notice; the line states the larger error, corrected on Dec. 23
-    b.append(CORR_LINE.replace("Correction, Dec. 24, 2026:", "Correction, Dec. 23, 2026:"))
 
     b = part("counts")
     b.append('<h2>The same city, two counts</h2>')

@@ -125,7 +125,7 @@ HEAD = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 # so ./deploy cannot publish it unread. SITE_FIVE_PREVIEW=1 for a look (FOOT_LOOK=1: publish.sh's dry run, no marks). The same switch covers the opening of /corrections/ (corrections_page.py).
 FOOT_APPROVED = False
 FOOT_WORDS = ('Built from public records and other sources named on the pages. <span class="tag model">MODEL</span> marks a number from a model. '
-              'Every correction is dated and kept on the page it corrects; <a href="{root}corrections/">read them all</a>.')
+              'Corrections are dated and kept on the page they correct; <a href="{root}corrections/">read them all</a>.')
 _CF = (lambda s: f'<span class="cmark" title="Claude&#8217;s wording, not yet Liam&#8217;s">{s}</span>') if PREVIEW5 else (lambda s: s)
 FOOT = "<footer>" + _CF(FOOT_WORDS) + """</footer></div>
 <script>function sw(){for(const t of document.querySelectorAll(".tablewrap"))t.classList.toggle("scrolls",t.scrollWidth>t.clientWidth+1)}sw();addEventListener("resize",sw)</script></body></html>"""
@@ -168,7 +168,7 @@ b.append(f'<main><div class="dateline">{offroll.DATELINE}</div>')
 OCT1 = ('<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Oct. 1, 2026: An earlier version of this page got six institutions&#8217; payments wrong. It gave Brown&#8217;s fiscal 2025 payment as $7 million, the first-year figure reported in 2023; Brown reports paying $11.1 million. It listed RISD and Johnson &amp; Wales at $625,000 and Providence College at $725,000; the 2023 agreement&#8217;s schedule for fiscal 2025 sets them at $612,000, $612,000 and $739,500. It said no payment from Care New England had been found; Care New England paid $350,000 in 2024. And it gave Providence Place&#8217;s payment as about $500,000 a year; it is about $1 million. (The mall&#8217;s figure is replaced by the note of Dec. 23, 2026.)</p>')
 import corrections_fold
 # branch site-five (Dec 24 2026): the headline first; the update and one dated correction line under the byline; every notice open at the foot
-CORR_LINE, CORR_FOOT = corrections_fold.foot(offroll.latest(S, groups), [offroll.correction_sort(S, groups), offroll.CORRECTION, OCT1])
+CORR_FOOT = corrections_fold.foot([offroll.correction_sort(S, groups), offroll.CORRECTION, OCT1])
 TS, TS25 = S["agreements"]["2026"], S["agreements"]["2025"]
 bn = lambda x: f"${x/1e9:.2f}B"
 arrow = lambda a, c: f"{a:,} &#8594; {c:,}"
@@ -177,7 +177,6 @@ b.append(f'<p class="deck">Colleges, hospitals, government, churches, a shopping
 b.append(offroll.YEAR)
 b.append('<p class="byline">By <a href="https://liamfreaney.com/" rel="author">Liam Freaney</a> · Off the Roll · from the City&#8217;s 2026 and 2025 tax rolls</p>')
 b.append(offroll.update())
-b.append(CORR_LINE)
 b.append('<div class="big">'
          f'<div><b>{T26["exempt"]/T26["assessed"]:.0%}</b><span>of assessed value exempt, the same as on the 2025 roll</span></div>'
          f'<div><b>{money(R26["fully exempt"]["exempt"],1)}</b><span>fully exempt, {R26["fully exempt"]["parcels"]:,} parcels; {money(R["fully exempt"]["exempt"],1)} on the 2025 roll</span></div>'
@@ -448,8 +447,8 @@ items = [("off-the-roll/", "OFF THE ROLL", f'${T26["exempt"]/1e9:.1f} billion of
           "Rent coverage, crashes, untaxed property and the tax-sale list, for each of the 15 City Council wards."),
          ("compared/", "COMPARED", "Three bills Providence pays, set against other places",
           "The sewer-overflow tunnels, the dams upstream, and the line against the sea."),
-         ("311/", "311 · NEW", f'Providence&#8217;s 311 logged {FZ["web"]:,} of the {FZ["total"]:,} cases in its six largest channels this year as &#8220;Web.&#8221; Its New Request button leads to a sign-in screen',
-          f'{FZ["guest"]:,} came through the guest form. What PVD311 publishes, what its menu of {FZ["types"]} case types asks, and who files.'),
+         ("311/", "311 · NEW", 'Two-thirds of Providence&#8217;s 311 cases are logged as &#8220;Web,&#8221; and its New Request button leads to a sign-in screen',
+          f'What PVD311 publishes, what its menu of {FZ["types"]} case types asks, and who files.'),
          ("downtown-ledger/", "DOWNTOWN LEDGER", "What downtown has, what it lacks, and how long the missing takes to arrive",
           "Workers, storefronts, transit and the walk between them, measured."),
          ("inside-the-line/", "INSIDE THE LINE", "Who the hurricane barrier protects",
@@ -583,49 +582,47 @@ _rw = (HERE / "static/replays/right-whale/index.html").read_text(); _mb = (HERE 
 assert "Claude wrote most of the code and we split the mathematics" in _rw and "the tests were registered and run by Claude sessions" in _mb
 _C = (lambda s: f'<span class="cmark" title="Claude&#8217;s wording, not yet Liam&#8217;s">{s}</span>') if PREVIEW5 else (lambda s: s)
 HOW = ('<h2 id="how">How this is made</h2>'
-       '<p>' + _C('I build this site with Claude, an AI system made by Anthropic.') + ' ' + _C('Most of it comes down to one question: who bears the cost? Some of the topics are ones I brought, and some are ones Claude suggested and I chose.') + '</p>'
-       '<p>' + _C('What the pages and their code show:') + '</p><ul>'
-       '<li>' + _C('Programs build the pages from the records.') + '</li>'
-       '<li>' + _C('A records request is named by its number on the page that uses it.') + '</li>'
-       '<li>' + _C('Checks in the programs stop a page from being built when a figure disagrees with its source file, and stop it from going up if it would lose a correction.') + '</li>'
-       '<li>' + _C('On <a href="../replays/">Replays</a>, Claude sessions registered and ran the tests. On the <a href="../replays/right-whale/">right whale page</a>, Claude wrote most of the code, and Claude and I split the mathematics.') + '</li>'
-       '<li>' + _C('A number that comes from a model, not from a record, is labeled <span class="tag model">MODEL</span>.') + '</li></ul>'
+       '<p>' + _C('I build this site with Claude, an AI system made by Anthropic. Some of the topics are ones I brought, and some are ones Claude suggested and I chose. I make the phone calls, go to the meetings and decide what is published.') + '</p>'
+       '<p>' + _C('Programs build the pages from the records, and checks in the programs stop a page from being built when a figure disagrees with its source file. A records request is named by its number on the page that uses it.') + '</p>'
        '<p>' + _C('Nothing goes up until I say yes to it. Programs check the figures, and separate Claude sessions work them out again from the records. Mistakes still get through, and each <a href="../corrections/">correction</a> says what was wrong.') + '</p>'
-       '<p>' + _C('The calls and the meetings are mine, and so is the decision to publish.') + '</p>'
        '<p>' + _C('No one outside has checked the whole site. City Council staff were sent earlier versions of the rent count.') + '</p>'
-       '<p>' + _C('If something here is wrong, write to') + ' <a href="mailto:lfreaney@gmail.com">lfreaney@gmail.com</a>.</p>') if HOW_MADE else ''
+       '<p>' + _C('On <a href="../replays/">Replays</a>, Claude wrote the tests down in advance and ran them. On the <a href="../replays/right-whale/">right whale page</a>, Claude wrote most of the code, and Claude and I split the mathematics.') + '</p>') if HOW_MADE else ''
+# Who he is: every fact is from the home page of liamfreaney.com, read Dec. 24, 2026. The published list: the same links as before, together.
+_G = "https://www.bostonglobe.com/2026/"
+_li = lambda rows: "<ul>" + "".join(f'<li><a href="{u}">{x}</a></li>' for u, x in rows) + "</ul>"
 ab = ['<main><div class="dateline">ABOUT</div><h1>About this site</h1>',
       '<p class="deck">Providence, on the record publishes reporting and public records on the City of Providence, by <a href="https://liamfreaney.com/" rel="author">Liam Freaney</a>.</p>',
       '<p><img src="../liam-freaney.jpg" width="160" height="160" alt="Liam Freaney, Providence" style="border-radius:50%"></p>',
-      '<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://providenceontherecord.org/about/","dateModified":"2026-12-22","mainEntity":{"@type":"Person","name":"Liam Freaney","alternateName":"Liam Patrick Freaney","url":"https://liamfreaney.com/","image":"https://providenceontherecord.org/liam-freaney.jpg","sameAs":["https://liamfreaney.com/","https://www.youtube.com/@liamfreaney","https://www.linkedin.com/in/lfreaney/","https://pvdeye.org/author/liam-freaney/","https://liamfreaney.substack.com/","https://quackerygazette.com/","https://bsky.app/profile/liamfreaney.com","https://adplist.org/mentors/liam-freaney-mxnzocd9","https://scholar.google.com/citations?user=b8I1lHUAAAAJ","https://www.researchgate.net/profile/Liam-Freaney","https://www.instagram.com/limapapafoxtrot/"]}}</script>',
+      '<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://providenceontherecord.org/about/","dateModified":"2026-12-24","mainEntity":{"@type":"Person","name":"Liam Freaney","alternateName":"Liam Patrick Freaney","url":"https://liamfreaney.com/","image":"https://providenceontherecord.org/liam-freaney.jpg","sameAs":["https://liamfreaney.com/","https://www.youtube.com/@liamfreaney","https://www.linkedin.com/in/lfreaney/","https://pvdeye.org/author/liam-freaney/","https://liamfreaney.substack.com/","https://quackerygazette.com/","https://bsky.app/profile/liamfreaney.com","https://adplist.org/mentors/liam-freaney-mxnzocd9","https://scholar.google.com/citations?user=b8I1lHUAAAAJ","https://www.researchgate.net/profile/Liam-Freaney","https://www.instagram.com/limapapafoxtrot/"]}}</script>',
+      '<p>' + _C('I&#8217;m a mathematician in Providence. I get public records, build models from them and publish what they show. Most of it comes down to one question: who bears the cost?') + '</p>',
+      '<p>' + _C('I spent eight years in analytics, at the New York Yankees, Hearst and Sony Music among others. I have a BS in mathematics and a BA in economics from Villanova, and I was in the M.S. program in mathematics at NYU&#8217;s Courant Institute: 30 credits earned, no degree conferred. I also publish The Quackery Gazette, a monthly satirical print newspaper about Providence.') + '</p>',
+      '<h2>Published elsewhere</h2>',
+      '<p><b>The Boston Globe</b>, commentary</p>', _li([
+          (_G + "08/20/metro/commentary-providence-ri-rent-control-primary/", "Rent control and the primary (August 20, 2026)"),
+          (_G + "07/17/metro/commentary-ri-providence-housing-bond/", "The housing bond (July 17, 2026)"),
+          (_G + "06/12/metro/commentary-ri-housing-rent-stabilization/", "Housing and rent stabilization (June 15, 2026)"),
+          (_G + "05/13/metro/commentary-ri-providence-rent-stabilization-fight/", "The rent stabilization fight (May 13, 2026)"),
+          (_G + "04/27/metro/superman-building-proposed-plan-providence-ri-commentary/", "The Superman Building plan (April 27, 2026)")]),
+      '<p><b>ecoRI News</b></p>', _li([
+          ("https://ecori.org/when-small-problems-are-fixed-people-can-focus-on-the-bigger-issues/", "When Small Problems Are Fixed, People Can Focus on the Bigger Issues"),
+          ("https://ecori.org/most-people-think-a-311-is-a-number-where-you-complain/", "Most People Think a 311 Is a Number Where You Complain"),
+          ("https://ecori.org/the-fox-point-hurricane-barrier-wont-last-forever/", "The Fox Point Hurricane Barrier Won&#8217;t Last Forever"),
+          ("https://ecori.org/waterfires-published-environmental-statement-doesnt-mention-the-river/", "WaterFire&#8217;s Published Environmental Statement Doesn&#8217;t Mention the River")]),
+      '<p><b>The Providence Eye</b>: <a href="https://pvdeye.org/author/liam-freaney/">my author page</a></p>',
+      '<p><b>Bartholomewtown podcast</b>: <a href="https://btown.buzzsprout.com/163601/episodes/20042720-who-bears-the-cost-brown-s-expansion-on-brook-street">Who Bears the Cost? Brown&#8217;s Expansion on Brook Street (October 30, 2026)</a></p>',
       HOW,
-      '<h2>Liam Freaney elsewhere</h2><ul><li><a href="https://liamfreaney.com/">liamfreaney.com</a></li><li><a href="https://www.youtube.com/@liamfreaney">Walkthroughs of these sections, on YouTube</a></li><li><a href="https://www.bostonglobe.com/2026/04/27/metro/superman-building-proposed-plan-providence-ri-commentary/">Boston Globe commentary: the Superman Building plan (April 27, 2026)</a></li><li><a href="https://www.bostonglobe.com/2026/05/13/metro/commentary-ri-providence-rent-stabilization-fight/">Boston Globe commentary: the rent stabilization fight (May 13, 2026)</a></li><li><a href="https://www.bostonglobe.com/2026/06/12/metro/commentary-ri-housing-rent-stabilization/">Boston Globe commentary: housing and rent stabilization (June 15, 2026)</a></li><li><a href="https://www.bostonglobe.com/2026/07/17/metro/commentary-ri-providence-housing-bond/">Boston Globe commentary: the housing bond (July 17, 2026)</a></li><li><a href="https://www.bostonglobe.com/2026/08/20/metro/commentary-providence-ri-rent-control-primary/">Boston Globe commentary: rent control and the primary (August 20, 2026)</a></li><li><a href="https://ecori.org/when-small-problems-are-fixed-people-can-focus-on-the-bigger-issues/">ecoRI News: When Small Problems Are Fixed, People Can Focus on the Bigger Issues</a></li><li><a href="https://ecori.org/most-people-think-a-311-is-a-number-where-you-complain/">ecoRI News: Most People Think a 311 Is a Number Where You Complain</a></li><li><a href="https://ecori.org/the-fox-point-hurricane-barrier-wont-last-forever/">ecoRI News: The Fox Point Hurricane Barrier Won&#8217;t Last Forever</a></li><li><a href="https://ecori.org/waterfires-published-environmental-statement-doesnt-mention-the-river/">ecoRI News: WaterFire&#8217;s Published Environmental Statement Doesn&#8217;t Mention the River</a></li><li><a href="https://pvdeye.org/author/liam-freaney/">The Providence Eye</a></li><li><a href="https://btown.buzzsprout.com/163601/episodes/20042720-who-bears-the-cost-brown-s-expansion-on-brook-street">Bartholomewtown podcast: Who Bears the Cost? Brown&#8217;s Expansion on Brook Street (October 30, 2026)</a></li><li><a href="https://quackerygazette.com/">The Quackery Gazette</a></li><li><a href="https://www.linkedin.com/in/lfreaney/">LinkedIn</a></li><li><a href="https://adplist.org/mentors/liam-freaney-mxnzocd9">ADPList: free mentoring sessions</a></li><li><a href="https://scholar.google.com/citations?user=b8I1lHUAAAAJ">Google Scholar</a></li><li><a href="https://www.researchgate.net/profile/Liam-Freaney">ResearchGate</a></li><li><a href="https://www.instagram.com/limapapafoxtrot/">Instagram</a></li></ul>',
-      '<h2>Sections</h2><ul>',
-      '<li><a href="../off-the-roll/">Off the Roll</a>: property that comes off the tax roll, and what its owners pay instead.</li>',
-      '<li><a href="../housing/">Housing</a>: how many homes Providence permits and builds, by every count the government keeps.</li>',
-      '<li><a href="../rent-stabilization/">Rent stabilization</a>: how many of Providence&#8217;s rental homes the vetoed ordinance would cover, counted parcel by parcel.</li>',
-      '<li><a href="../rent-stabilization/rings/">Rent stabilization in rings</a>: three versions of the ordinance, none in force, who each leaves in the dark, what each costs to run, and a backtest of the cap.</li>',
-      '<li><a href="../cliffs/">2028</a>: the dated events that change who pays for Providence, starting with 2028.</li>',
-      '<li><a href="../el-nino/">El Niño</a>: El Niño 2026–27 and its effects in Rhode Island, for people and for plants, animals and marine life.</li>',
-      '<li><a href="../buses/">The weekend bus that didn&#8217;t come back</a>: RIPTA&#8217;s September 2025 cuts, from its own timetables.</li>'
-      '<li><a href="../sewer/">Who pays for the sewer</a>: the Narragansett Bay Commission bill, what it pays for, and who can&#8217;t pay it.</li>',
-      '<li><a href="../311/">311</a>: what the City&#8217;s service-request system publishes, what its form asks, and who files.</li>',
-      '<li><a href="../downtown-ledger/">Downtown Ledger</a>: what downtown Providence has, what it does not, and how long the missing take to arrive.</li>',
-      '<li><a href="../inside-the-line/">Inside the Line</a>: the Fox Point Hurricane Barrier and what lies on either side of it.</li>',
-      '<li><a href="../bike-crashes/">Bike crashes</a>: every crash involving a bicycle that police reported to the state since 2015, statewide, opening on Providence.</li>',
-      '<li><a href="../wards/">By ward</a>: rent coverage, crashes, untaxed property and the tax-sale list, for each of the 15 wards.</li>',
-      '<li><a href="../compared/">Compared</a>: Providence&#8217;s sewer bill, Rhode Island&#8217;s dams and the Fox Point barrier, set against other places.</li>',
-      '<li><a href="../replays/">Replays</a>: wildfires and threatened animals, replayed from public records.</li>',
-      '<li><a href="../coming-up/">Coming up</a>: what is scheduled, with a source for every date.</li>',
-      '<li><a href="https://providenceontherecord.substack.com">Reporting</a>: the stories, on Substack.</li></ul>',
-      '<h2>Method</h2><p>Every figure on this site comes from a public record, named where it is used. Where a number is a model rather than a record, it is labeled <span class="tag model">MODEL</span>. Most sections publish their data beside them; the others name their sources.</p>',
-      '<h2>Corrections</h2><p>Every correction is dated and kept in full on the page it corrects, saying what was wrong and what is right. A dated line near the top of the page says what was corrected.</p>',
+      '<h2>Corrections and contact</h2><p>' + _C('Every correction on this site is listed on <a href="../corrections/">one page</a>. If something here is wrong, write to') + ' <a href="mailto:lfreaney@gmail.com">lfreaney@gmail.com</a>.</p>',
+      '<p>Also: <a href="https://liamfreaney.com/">liamfreaney.com</a> · <a href="https://quackerygazette.com/">The Quackery Gazette</a> · <a href="https://www.youtube.com/@liamfreaney">walkthroughs of these sections, on YouTube</a> · <a href="https://www.linkedin.com/in/lfreaney/">LinkedIn</a> · '
+      '<a href="https://adplist.org/mentors/liam-freaney-mxnzocd9">ADPList</a> · <a href="https://scholar.google.com/citations?user=b8I1lHUAAAAJ">Google Scholar</a> · <a href="https://www.researchgate.net/profile/Liam-Freaney">ResearchGate</a> · <a href="https://www.instagram.com/limapapafoxtrot/">Instagram</a></p>',
       '<p>Downtownledger.com and insidetheline.org now lead here.</p></main>']
 (SITE / "about").mkdir(exist_ok=True)
 (SITE / "about/index.html").write_text(page("About Liam Freaney — Providence, on the record",
     "What Providence, on the record is, how it works, and how it corrects itself.", "../", "".join(ab), "about/"))
 # ---------------------------------------------------------------- home (home.py; after every page it points to)
 hold_live.flood(SITE)
+import quiet      # one dated line near the top of each corrected page, every notice at its foot
+quiet.run(SITE)
+if not 0.655 <= FZ["web"] / FZ["total"] <= 0.68: raise SystemExit(f'build stopped: the home page says two-thirds of 311 cases are logged as Web; it is {FZ["web"]} of {FZ["total"]}. Change the headline in items.')
 _home = home.render(items, SITE, {"HZ": HZ, "RZ": RZ, "FZ": FZ, "VZ": VZ}, preview=PREVIEW5)
 if not HOW_MADE: _home = re.sub(r' Built with Claude, an AI system made by Anthropic\. <a href="about/#how">How this is made</a>\.', '', _home)
 (SITE / "index.html").write_text(page("Providence, on the record — Liam Freaney",
@@ -710,8 +707,8 @@ fold_guard.warn_changed(HERE.resolve(), _watched)
 print(f"dataset markup on {_n} pages")
 corrections_page.guard(SITE)      # stops the build if a page carries a dated correction /corrections/ does not have
 if not FOOT_APPROVED:
-    print("the footer and the opening of /corrections/ are Claude's wording and wait for Liam (FOOT_WORDS in build.py; render() in corrections_page.py)")
-    if not PREVIEW5 and not os.environ.get("FOOT_LOOK"): raise SystemExit("build stopped: read the new footer (FOOT_WORDS in build.py) and the opening of /corrections/, change or keep them, then set FOOT_APPROVED = True. SITE_FIVE_PREVIEW=1 for a look.")
+    print("the footer, the opening of /corrections/, the short correction lines, Home and About hold Claude's wording and wait for Liam (list: plan/cold65/quieter/README.md)")
+    if not PREVIEW5 and not os.environ.get("FOOT_LOOK"): raise SystemExit("build stopped: read the new wording first (footer: FOOT_WORDS in build.py; short lines: quiet.py; Home: home.py; About: HOW and ab in build.py; /corrections/: corrections_page.py), change or keep it, then set FOOT_APPROVED = True. SITE_FIVE_PREVIEW=1 for a look.")
 # branch site-five: a blank left for Liam must not go out. ./deploy builds without SITE_FIVE_PREVIEW, so it stops here while one is open.
 _blank = sorted(str(f.relative_to(SITE)) for f in SITE.rglob("*.html") if "[LIAM" in f.read_text(errors="replace"))
 if _blank:

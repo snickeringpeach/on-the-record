@@ -1,8 +1,7 @@
 """Long lists of correction notices, folded so a phone reader reaches the headline: the latest in a sentence or two, always in view,
 and every notice in full, word for word and dated, one tap below it. Plain <details>, so no script is needed; it prints open.
 The box is class corr, which check_live.py and old_values.py read as a corrections list. Used by Housing (Dec 23 2026).
-foot() is the other form (branch site-five, Dec 24 2026, from the design audit): the headline comes first, one dated line under the byline
-states the latest correction, and every notice stands open at the foot of the page. Used by Off the Roll, Housing and the rent pages."""
+foot() is the other form (Dec 24 2026): every notice stands open at the foot of the page, and quiet.py writes one dated line near the top that points to it. Used by Off the Roll, Housing and the rent pages; quiet.py gives the same foot to the others."""
 import datetime, html, re
 
 P = '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">'
@@ -39,14 +38,9 @@ def _when(notices):
     return say(d[0]), n, when
 
 
-def foot(short, notices):
-    """The same two arguments as fold(). Returns (line, foot): the line goes under the byline, the foot before </main>.
-    The line and the link keep the words fold() gave them, so check_live.py sees no correction line lost when a page moves from one form to the other.
-    Every notice is in the foot as it was written: nothing is folded and nothing is shortened."""
-    first, n, when = _when(notices)
-    line = (P + f'Correction, {first}: <span style="color:var(--ink)">{short}</span></p>'
-            '<p class="cite corr" style="border-left:3px solid var(--record);padding-left:10px;margin-top:-16px">'
-            f'<a href="#corrections">Read all {n} corrections in full, {when}</a></p>')
-    end = ('<section class="corr" id="corrections"><h2>Corrections</h2>'
-           f'<p>Every correction to this page, in full, newest first.</p>' + "".join(notices) + '</section>')
-    return line, end
+def foot(notices):
+    """Every notice in full, newest first, for the foot of the page (before </main>), as it was written: nothing folded, nothing shortened.
+    The one line near the top that points here is written by quiet.py."""
+    _when(notices)      # stops if they are not newest first
+    return ('<section class="corr" id="corrections"><h2>Corrections</h2>'
+            f'<p>Every correction to this page, in full, newest first.</p>' + "".join(notices) + '</section>')

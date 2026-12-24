@@ -71,6 +71,5 @@ details.ledger td{font-size:13px}
 function show(e){var el=e.target.closest&&e.target.closest('[data-tip]');if(!el){t.style.display='none';return}
 t.textContent=el.getAttribute('data-tip');t.style.display='block';var x=(e.clientX||0)+12,y=(e.clientY||0)+12;
 if(x+270>innerWidth)x=innerWidth-275;t.style.left=x+'px';t.style.top=y+'px'}
-document.addEventListener('pointermove',show);document.addEventListener('click',show);})();</script><footer>Every figure on this site comes from a public record, named where it is used. Every correction is dated and kept in full on the page it corrects, with a dated line near the top.
-Nothing here is opinion. Where a number is a model rather than a record, it is labeled <span class="tag model">MODEL</span>.</footer></div>
+document.addEventListener('pointermove',show);document.addEventListener('click',show);})();</script><footer>Built from public records and other sources named on the pages. <span class="tag model">MODEL</span> marks a number from a model. Corrections are dated and kept on the page they correct; <a href="../../../corrections/">read them all</a>.</footer></div>
 <script>function sw(){for(const t of document.querySelectorAll(".tablewrap"))t.classList.toggle("scrolls",t.scrollWidth>t.clientWidth+1)}sw();addEventListener("resize",sw)</script></body></html>

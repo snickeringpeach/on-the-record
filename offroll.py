@@ -42,14 +42,6 @@ def correction_sort(s, g):
             f'For the same reason the model&#8217;s row for churches, charities and private schools was −${was["homestead_saves"]:,} for the homeowner and −${was["rental2_5_saves"]:,} for the rental; it is −${now["homestead_saves"]:,} and −${now["rental2_5_saves"]:,}.</p>')
 
 
-def latest(s, g):
-    """The corrections of Dec 23 2026 in two sentences, above the fold that holds them whole (corrections_fold.py)."""
-    d = s["fully_exempt"]["sides"]
-    if round(s["agreements"]["2025"]["difference"], -5) != 17_800_000: stop("the 2025 roll's agreements no longer add to $17.8 million abated")
-    return (f'On the 2025 roll, private owners hold ${d["private"]["exempt_2025"]/1e9:.2f} billion of fully exempt property, not ${g["private"]/1e9:.2f} billion as this page said, and tax agreements took $17.8 million off bills, not $19.0 million. '
-            'It was also wrong about 34 parcels under agreements, CharterCARE&#8217;s back taxes, homeowners&#8217; exemptions, and payments by Brown University, Brown University Health and the mall.')
-
-
 def noted(s, g, inc):
     """The two 2025 files that still hold figures corrected on Dec 23 2026: every figure as first published, under a note with the corrected ones."""
     d, now = s["fully_exempt"]["sides"], s["model"]["2025"]["regimes"][3]
