@@ -386,7 +386,7 @@ import rent
 RZ = rent.render(page, e, SITE, DATELINE)
 import buses
 buses.render(page, SITE)      # RIPTA's Sept 2025 cuts (Dec 23 2026)
-import shutoffs   # branch shutoffs-page, HELD for Liam's yes
+import shutoffs   # branch shutoffs-page-2, HELD for Liam's yes
 shutoffs.render(page, SITE)
 import sewer
 SZ = sewer.render(page, e, SITE, DATELINE)

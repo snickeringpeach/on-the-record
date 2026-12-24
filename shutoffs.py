@@ -1,10 +1,10 @@
-"""Shutoffs in Rhode Island, from Rhode Island Energy's monthly reports. HELD on branch shutoffs-page (x-shutoffs-page, Dec 24 2026). Not published.
+"""Shutoffs in Rhode Island, from Rhode Island Energy's monthly reports. HELD on branch shutoffs-page-2 (x-shutoffs-page, then x-shutoffs-fix, Dec 24 2026).
 The numbers were read on the page images in ../plan/cold65/shutoffs-cold/READ.md; the order, the winter rule, the phone numbers and the news story
-were read directly, listed in ../plan/cold65/shutoffs-page/NEXT.md. Counts are shutoffs on residential accounts, never households. Electric and gas
+were read directly, listed in ../plan/cold65/shutoffs-fix/NEXT.md. Counts are shutoffs on residential accounts, never households. Electric and gas
 are never added. No cause is given in the site's own voice. Called from build.py: shutoffs.render(page, SITE)."""
 
 TITLE = "Electric shutoffs in Rhode Island nearly doubled — Providence, on the record"
-DESC = "Rhode Island Energy reported 21,448 residential electric shutoffs for nonpayment from May through October 2026, up from 11,011 in the same months of 2025."
+DESC = "Rhode Island Energy reported 21,448 residential electric shutoffs for nonpayment from May through October 2026, up from 11,011 in the same months of 2025, which followed nine months with none."
 DATE = "DEC. 24, 2026"      # publish.sh changes this to the day it runs
 
 # monthly cells, May to October (docket 4770, row 24)
@@ -17,11 +17,14 @@ BACK = {"e25": 8407, "e26": 14687, "g25": 2798, "g26": 1859}      # row 26, rest
 # the sentences below rest on these; the build stops if a new figure breaks one
 assert (sum(E25), sum(E26), sum(G25), sum(G26)) == (11011, 21448, 5650, 6885)
 assert [round(100 * a / b) for a, b in ((BACK["e26"], sum(E26)), (BACK["g26"], sum(G26)), (BACK["e25"], sum(E25)), (BACK["g25"], sum(G25)))] == [68, 27, 76, 50]
+# August to October alone, months with shutoffs in both years and none of the restart's first three
+LATE = [sum(m[3:]) for m in (E25, E26, G25, G26)]
+assert LATE == [7248, 12497, 3764, 3288] and round(100 * (LATE[1] / LATE[0] - 1)) == 72
 assert 1.9 < sum(E26) / sum(E25) < 2, "no longer nearly doubled"
 
 # ---- FRONT CARD, DRAFTED, NOT PLACED. To place it, add this to items in build.py.
 CARD = ("shutoffs/", "ENERGY · NEW", "Electric shutoffs in Rhode Island nearly doubled",
-        "Rhode Island Energy reported 21,448 from May through October 2026, up from 11,011 a year earlier. What the filings leave out, and whom to call.")
+        "Rhode Island Energy reported 21,448 from May through October 2026, up from 11,011 a year earlier, right after nine months with none. What the filings leave out, and whom to call.")
 
 DOCS = "https://ripuc.ri.gov/sites/g/files/xkgbur841/files/"
 NOV26 = DOCS + "2026-12/4770-Low-Income%20Monthly%20Report%20-%20November%202026%20-%20PUC%2012-17-2026.pdf"
@@ -54,18 +57,20 @@ def main():
          '<h1>Electric Shutoffs in Rhode Island Nearly Doubled</h1>',
          '<p class="byline">By Liam Freaney · from Rhode Island Energy&#8217;s monthly reports to the state</p>',
          '<p>Rhode Island Energy shut off residential electric service for nonpayment 21,448 times from May through October 2026, up from 11,011 in the same months of 2025. Gas shutoffs rose from 5,650 to 6,885.</p>',
+         f'<p>2025 is an unusual year to compare with. The company&#8217;s reports show no shutoffs from August 2024 through April 2025, so May 2025 was a restart. From August through October alone, electric shutoffs rose 72 percent, from {LATE[0]:,} to {LATE[1]:,}. Gas shutoffs fell in those three months, from {LATE[2]:,} to {LATE[3]:,}.</p>',
          '<p>These are shutoffs, not households, and one account can be counted more than once. On accounts listed as low-income, electric shutoffs went from 554 to 2,645.</p>',
          chart(),
-         '<p>2025 is an unusual year to compare with. The reports show no shutoffs from August 2024 through April 2025. But 2026 is also far above 2023, the last full season before that gap, when there were 9,018 electric shutoffs.</p>',
+         '<p>2026 is also far above 2023, the last full season before that gap, when there were 9,018 electric shutoffs.</p>',
          '<h2>How many came back on</h2>',
          '<p>About 68 percent of the 2026 electric shutoffs were restored within seven days, and 27 percent of the gas shutoffs. In 2025 it was 76 and 50 percent. The reports don&#8217;t count service restored later.</p>',
          '<h2>What the filings don&#8217;t say</h2>',
-         '<p>The reports don&#8217;t say why shutoffs rose, or why there were none for those nine months. They also don&#8217;t say why unpaid bills fell. Electric accounts at least 30 days behind owed $114.9 million at the end of October, down from $142.7 million a year earlier.</p>',
-         f'<p><a href="{OSM}">Ocean State Media</a> reported the rise in July. A company official gave it two reasons: the winter ban had ended, and so had pandemic-era protections. Under those, a customer could keep service by paying 10 percent of the balance and the rest over time. State regulators <a href="{ORDER}">ended that requirement</a> on Dec. 31, 2025.</p>',
+         f'<p>The monthly reports don&#8217;t say why shutoffs rose, or why there were none for those nine months. In a <a href="{ORDER}">September 2025 order</a>, state regulators listed reasons the company gave for customers&#8217; growing unpaid bills. One was a &#8220;suspension of collections&#8221; during the changeover from National Grid&#8217;s systems to its own. The order gives no dates for it.</p>',
+         '<p>The reports also don&#8217;t say why unpaid bills have fallen since. Electric accounts at least 30 days behind owed $114.9 million at the end of October, down from $142.7 million a year earlier.</p>',
+         f'<p><a href="{OSM}">Ocean State Media</a> reported the rise in July. A company official gave it two reasons: the winter ban had ended, and so had pandemic-era protections. Under those, a customer could keep service by paying 10 percent of the balance and the rest over time. The September 2025 order ended that requirement on Dec. 31, 2025.</p>',
          '<h2>What you can do now</h2>',
-         f'<p>From Nov. 1 through May 1, <a href="{RULE}">state rules</a> bar gas and electric shutoffs for nonpayment if you get unemployment benefits or federal heating aid (LIHEAP), if you are disabled or seriously ill, if every adult at home is 62 or older, or if you have a child under 2 and a financial hardship. The company needs proof.</p>',
+         f'<p>From Nov. 1 through May 1, <a href="{RULE}">state rules</a> bar gas and electric shutoffs for nonpayment if you get unemployment benefits or federal heating aid (LIHEAP), if anyone at home is disabled or seriously ill, if every adult at home is 62 or older, or if you have a child under 2 and a financial hardship. The company needs proof.</p>',
          '<p>Anyone else can still be shut off in winter if more than $500 is overdue and that service is the main heat, or more than $200 if it isn&#8217;t.</p>',
-         '<p>Call Rhode Island Energy at <a href="tel:+18557431101">855-743-1101</a>. Ask for a payment plan, and say if any of those protections fits you. If you&#8217;re protected and were shut off by mistake, the company has to restore service immediately.</p>',
+         '<p>Call Rhode Island Energy at <a href="tel:+18557431101">855-743-1101</a>, weekdays 8 to 7 or Saturdays 9 to 5. Ask for a payment plan, and say if any of those protections fits you. If you&#8217;re protected and were shut off by mistake, the company has to restore service immediately.</p>',
          '<p>If you can&#8217;t reach an agreement, call the state Division of Public Utilities and Carriers at <a href="tel:+14017809700">401-780-9700</a> and ask for a review, before the date on your shutoff notice if you have one. Your service can&#8217;t be shut off while the review is pending.</p>',
          f'<p class="cite">Sources: Rhode Island Energy, Low-Income Monthly Reports, Public Utilities Commission docket 4770: <a href="{NOV26}">Nov. 2026</a>, {", ".join(f'<a href="{u}">{t}</a>' for t, u in REPORTS)}. Each covers 13 months. I haven&#8217;t read the reports for 2017 to 2019. '
          f'Commission <a href="{ORDER}">Order 25525</a>. Termination rules, <a href="{RULE}">810-RICR-10-00-1</a>, which also give the Division&#8217;s number. Company number: its <a href="https://rienergy.com/site/contact-us">contact page</a>.</p></main>']
