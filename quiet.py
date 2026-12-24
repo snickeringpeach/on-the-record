@@ -25,7 +25,7 @@ SHORT = {
     "rent-stabilization/": (D24, "This page said 46 to 65 percent. The figure is 44 to 59 percent.", BYLINE),
     "rent-stabilization/lookup/": (D24, "This page now answers for apartments in commercial buildings and for condominiums.", r'<div id="out".*?</div>'),
     "rent-stabilization/rings/": (D24, "This page said the vetoed text would cover 17,659 to 26,030 homes. The figure is 20,860 to 30,796.", r"<p class=standing>.*?</p>"),
-    "wards/": (D24, "This page said the vetoed rent ordinance would cover 46 to 65 percent of the city’s rental homes. The figure is 44 to 59 percent. The rent figures for the wards were counted again too.", BYLINE),
+    "wards/": (D24, "This page said the vetoed rent ordinance would cover 46 to 65 percent of the city’s rental homes. The figure is 44 to 59 percent. The rent figures for the wards were counted again too. It also gave too few parcels on the 2026 tax-sale list: the wards add to 668, not 655.", BYLINE),
     # housing's newest notice is Dec. 24; the line states the larger error, corrected on Dec. 23
     "housing/": (D23, "This page said Providence had permitted 69 percent of its housing goal to date. By the City’s own list it is ahead: 653 homes from January through September 2026, where the goal’s share is about 452.", BYLINE),
     # off-the-roll's newest notice is Dec. 24 (one $0 parcel); the line states the larger error, corrected on Dec. 23
