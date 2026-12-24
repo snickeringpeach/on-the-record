@@ -35,6 +35,10 @@ Wildfire, Dec 23 2026, second time (branch wf-doubles, on wf-audit): fires count
 map page from ../wildfire-atlas branch wf-doubles; the counts from ../plan/cold65/doubles-page/COUNT.json. The frozen test files are as they were.
 Dec 24 2026 (branch phone-fix): polar-bear and right-whale have one phone line at the end of their <style> (12px text, 40px buttons), here and not in the
 atlas repos: put it back after re-copying one. Share tags are written on the copies in site/ by share(), below.
+Wildfire, Dec 24 2026 (branch wf-map-scars): the map rebuilt from ../wildfire-atlas branch wf-map-scars with the California wildfires its burned-land files
+lacked, from MTBS; new data.json, ca_data.png and ca_scars.png, one dated correction. index.html: a mark at the end of the opening sheet, where quiet.py
+puts the corrections, and the script lists them under "latest" only if they are not there. The count of past burns (x-spread-count) on this index, the forecast
+page and the map: run again with the fires of 2020-2024 its western file lacked; replays_pages/build_frags.py reads ../wildfire-atlas data/count/ (WFA=<folder> for another checkout).
 This module writes the index at /replays/."""
 PAGES = [
     ("right-whale", "Right whale replay, 2010\u20132026",
