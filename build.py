@@ -119,13 +119,20 @@ HEAD = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <nav class="sections"><a href="{root}off-the-roll/">Off the Roll</a><a href="{root}housing/">Housing</a><a href="{root}311/">311</a><a href="{root}downtown-ledger/">Downtown Ledger</a>
 <a href="{root}inside-the-line/">Inside the Line</a><a href="{root}replays/">Replays</a><a href="{root}coming-up/">Coming up</a><a href="https://providenceontherecord.substack.com">Reporting</a><a href="{root}about/">About</a></nav></header>
 """
-FOOT = """<footer>Every figure on this site comes from a public record, named where it is used. Every correction is dated and kept in full on the page it corrects, with a dated line near the top.
-Nothing here is opinion. Where a number is a model rather than a record, it is labeled <span class="tag model">MODEL</span>.</footer></div>
+# branch corrections-page (Dec 24 2026). The footer used to say "Every figure on this site comes from a public record" and "Nothing here is opinion".
+# Neither holds: some sources are OpenStreetMap, Wikipedia or a newspaper, some pages propose or argue, and Home and About link to commentary.
+# FOOT_WORDS is Claude's wording. FOOT_APPROVED stays False until Liam has read it (change the words freely); the build stops without it,
+# so ./deploy cannot publish it unread. SITE_FIVE_PREVIEW=1 for a look (FOOT_LOOK=1: publish.sh's dry run, no marks). The same switch covers the opening of /corrections/ (corrections_page.py).
+FOOT_APPROVED = False
+FOOT_WORDS = ('Built from public records and other sources named on the pages. <span class="tag model">MODEL</span> marks a number from a model. '
+              'Every correction is dated and kept on the page it corrects; <a href="{root}corrections/">read them all</a>.')
+_CF = (lambda s: f'<span class="cmark" title="Claude&#8217;s wording, not yet Liam&#8217;s">{s}</span>') if PREVIEW5 else (lambda s: s)
+FOOT = "<footer>" + _CF(FOOT_WORDS) + """</footer></div>
 <script>function sw(){for(const t of document.querySelectorAll(".tablewrap"))t.classList.toggle("scrolls",t.scrollWidth>t.clientWidth+1)}sw();addEventListener("resize",sw)</script></body></html>"""
 
 assert CSS.count("--paper:#f7f5f0") == 1; CSS = CSS.replace("--paper:#f7f5f0", "--paper:" + PAPER)
 def page(title, desc, root, body, path=""):
-    return HEAD.format(title=e(title), desc=e(desc), root=root, path=path) + body + FOOT
+    return HEAD.format(title=e(title), desc=e(desc), root=root, path=path) + body + FOOT.replace("{root}", root)
 
 # ---------------------------------------------------------------- data
 roll = json.load(open(U / "roll-summary.json"))
@@ -362,7 +369,7 @@ import terms
 terms.render(page, e, SITE, offroll.DATELINE)
 import front_door
 FZ = front_door.render(page, e, SITE, DATELINE)
-import hold_live; assert hold_live.NEW in FOOT
+import hold_live; hold_live.FOOT = '<footer>' + _CF(FOOT_WORDS).replace('{root}', '../') + '</footer>'
 FZ = hold_live.front311(SITE, FZ)      # does nothing without HOLD_LIVE=1
 # The 311 vote, counted (Dec 7 2026): /311/vote/, from data/311-vote.json. python3 vote311.py count refreshes it.
 import vote311
@@ -583,7 +590,7 @@ HOW = ('<h2 id="how">How this is made</h2>'
        '<li>' + _C('Checks in the programs stop a page from being built when a figure disagrees with its source file, and stop it from going up if it would lose a correction.') + '</li>'
        '<li>' + _C('On <a href="../replays/">Replays</a>, Claude sessions registered and ran the tests. On the <a href="../replays/right-whale/">right whale page</a>, Claude wrote most of the code, and Claude and I split the mathematics.') + '</li>'
        '<li>' + _C('A number that comes from a model, not from a record, is labeled <span class="tag model">MODEL</span>.') + '</li></ul>'
-       '<p>' + _C('Nothing goes up until I say yes to it. Programs check the figures, and separate Claude sessions work them out again from the records. Mistakes still get through, and each correction says what was wrong.') + '</p>'
+       '<p>' + _C('Nothing goes up until I say yes to it. Programs check the figures, and separate Claude sessions work them out again from the records. Mistakes still get through, and each <a href="../corrections/">correction</a> says what was wrong.') + '</p>'
        '<p>' + _C('The calls and the meetings are mine, and so is the decision to publish.') + '</p>'
        '<p>' + _C('No one outside has checked the whole site. City Council staff were sent earlier versions of the rent count.') + '</p>'
        '<p>' + _C('If something here is wrong, write to') + ' <a href="mailto:lfreaney@gmail.com">lfreaney@gmail.com</a>.</p>') if HOW_MADE else ''
@@ -623,6 +630,9 @@ _home = home.render(items, SITE, {"HZ": HZ, "RZ": RZ, "FZ": FZ, "VZ": VZ}, previ
 if not HOW_MADE: _home = re.sub(r' Built with Claude, an AI system made by Anthropic\. <a href="about/#how">How this is made</a>\.', '', _home)
 (SITE / "index.html").write_text(page("Providence, on the record — Liam Freaney",
     "Reporting and public records on the City of Providence, by Liam Freaney.", "", _home))
+# ---------------------------------------------------------------- /corrections/ (corrections_page.py; after every page it reads)
+import corrections_page      # gathered from the notices on the built pages; nothing on the list is typed here
+corrections_page.render(page, e, SITE, _CF)
 today = datetime.date.today().isoformat()
 urls = sorted("https://providenceontherecord.org/" + str(f.parent.relative_to(SITE)).replace(".", "").strip("/") + ("/" if f.parent != SITE else "")
               for f in SITE.rglob("index.html"))
@@ -698,6 +708,10 @@ photo_gps.strip(SITE)      # Dec 22 2026: no GPS position in any published photo
 hold_live.front311(SITE, FZ); hold_live.flood(SITE)      # again, after the steps that touch every page
 fold_guard.warn_changed(HERE.resolve(), _watched)
 print(f"dataset markup on {_n} pages")
+corrections_page.guard(SITE)      # stops the build if a page carries a dated correction /corrections/ does not have
+if not FOOT_APPROVED:
+    print("the footer and the opening of /corrections/ are Claude's wording and wait for Liam (FOOT_WORDS in build.py; render() in corrections_page.py)")
+    if not PREVIEW5 and not os.environ.get("FOOT_LOOK"): raise SystemExit("build stopped: read the new footer (FOOT_WORDS in build.py) and the opening of /corrections/, change or keep them, then set FOOT_APPROVED = True. SITE_FIVE_PREVIEW=1 for a look.")
 # branch site-five: a blank left for Liam must not go out. ./deploy builds without SITE_FIVE_PREVIEW, so it stops here while one is open.
 _blank = sorted(str(f.relative_to(SITE)) for f in SITE.rglob("*.html") if "[LIAM" in f.read_text(errors="replace"))
 if _blank:

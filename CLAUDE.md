@@ -14,5 +14,6 @@ Read first: `SLATE.md` (what runs, what's coming, what each project is missing).
 - Every number on the site traces to a public record named where it's used. Models are labeled MODEL.
 - Off the Roll reads products from ../records; the build stops if ../untaxed disagrees.
 - Corrections are dated and kept in full on the page they correct, with a dated line near the top. Housing, Off the Roll and the Replays index carry the full list at the foot.
+- `/corrections/` lists every correction and update notice on the site. The build gathers it from the notices on the built pages (`corrections_page.py`; nothing is typed there) and stops if a page or data file carries a dated correction the list lacks. A notice with no year stops the build until its year is entered in `YEARS` there. `FOOT_APPROVED` in build.py is False until Liam has read the new footer.
 - `data/coming-up.json` is refreshed every Monday (dates: C = a source states it, L = likely).
 - Pieces for the Substack live in ../civic-writing, not here.
