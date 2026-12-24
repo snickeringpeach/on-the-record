@@ -104,7 +104,7 @@ def _build():
         if not named: hidden.add(tuple(sorted(on.norm(" ".join(spellings(r)[:1]) or N[p]["owner"]).split())))
         x["of"].add(o); x[f"{k}_parcels"] += 1; x[f"{k}_value"] += v
         if p in late: x["named_from_2026_roll_parcels"] += 1; x["named_from_2026_roll_value"] += v
-        if named and k == "exempt": cls[x["owner_uid"]][r["SHORT_DESC"]] += v
+        if named and k == "exempt": cls[x["owner_uid"]][r["SHORT_DESC"]] += 1 + v / 1e13      # the class of most parcels; on a tie, of most value
     pay = json.load(open(UNT / "data/pilots.json")); by_page = {n: u for u, n, _ in PAGE.values()}
     for n, a in pay.items():
         x = rows[by_page[n]]; x["agreement_fiscal_year"], x["agreement_cash"] = a["year"], f'{a["amount"]:.0f}'

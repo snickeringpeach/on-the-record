@@ -228,7 +228,7 @@ def write_inst(out):
         w = csv.DictWriter(f, rows[0].keys()); w.writeheader(); w.writerows(rows)
 
 
-# x-owner-table-fix, Dec 24 2026. One lot of Providence College's is written last name first on the 2025 roll, and ../untaxed's two institution files miss it.
+# x-owner-table-fix, Dec 24 2026. The 2025 roll splits Providence College's name between the first- and last-name columns on one lot, 135 Sandringham Ave.; ../untaxed reads it last name first, and its two institution files miss it.
 PC_WAS, PC_NOW = (62, 575_472_600), (63, 575_863_000)
 
 
@@ -259,8 +259,8 @@ CORRECTION_OWNERS = (OPEN.replace("Dec. 23", "Dec. 24") + 'The table of owners o
     'worth $510.7 million, were on no row. It gave Moses Brown School $1.4 million of exempt property; the roll holds $94.7 million, most of it under a misspelled name. It gave the State $1.85 billion and the City $954.0 million by counting '
     'separate agencies as theirs, the City&#8217;s own Public Buildings Authority among the State&#8217;s; in their own names the State holds $808.9 million and the City $651.6 million. It showed no agreement for the companies that hold CharterCARE&#8217;s, '
     '126 Adelaide Ave.&#8217;s and 18 Eighth St.&#8217;s, though the auditor&#8217;s report lists one for each, and it put the agreement at 100-500 Exchange St. on the row of an owner of other units there. In the corrected table every exempt and agreement parcel is on one row; '
-    'owners who may be private people are counted, not named. On this page, Providence College&#8217;s exempt property on the 2025 roll was given as $575.5 million; with one lot listed under its name in reverse order, it is $575.9 million. No total on this page changes.</p>')
-CORRECTION_COLLEGE = (OPEN.replace("Dec. 23", "Dec. 24") + 'This page gave Providence College&#8217;s exempt property on the 2025 roll as $575.5 million. It is $575.9 million: one lot, listed under its name in reverse order, had been left out. No total on this page changes.</p>')
+    'owners who may be private people are counted, not named. On this page, Providence College&#8217;s exempt property on the 2025 roll was given as $575.5 million. It is $575.9 million: one lot, on which the roll splits the college&#8217;s name between its first-name and last-name columns, had been left out. No total on this page changes.</p>')
+CORRECTION_COLLEGE = (OPEN.replace("Dec. 23", "Dec. 24") + 'This page gave Providence College&#8217;s exempt property on the 2025 roll as $575.5 million. It is $575.9 million: one lot, on which the roll splits the college&#8217;s name between its first-name and last-name columns, had been left out. No total on this page changes.</p>')
 
 
 def check(roll, tsa, inst, inc):
