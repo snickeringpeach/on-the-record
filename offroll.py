@@ -104,7 +104,7 @@ MOU = "https://www.brown.edu/sites/default/files/2023_MOU_proposed.pdf"
 IQM = "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID="
 YEAR = ('<p class="cite">The years: the <b>2026 roll</b> holds property values as of Dec. 31, 2025, and bills fiscal 2027. The <b>2025 roll</b> holds values as of Dec. 31, 2024, and bills '
         f'fiscal 2026. The City Council&#8217;s tax ordinances say so (<a href="{IQM}15693">June 18, 2026</a>, and <a href="{IQM}15507">July 14, 2025</a>). Providence&#8217;s fiscal year starts July 1. '
-        'Billed is what the roll charges, not what was paid.</p>')
+        'Billed is what the roll charges, not what was paid. The roll is real estate only. The Council&#8217;s order for the same year, for real estate and businesses&#8217; equipment together, is $419.0 million to $435.7 million.</p>')
 U26 = U / "offroll-2026"
 FILES26 = ["roll-2026.json", "institutions-2026.csv", "agreements-2026.csv", "no-agreement-2026.json", "owners-2026.csv"]
 
