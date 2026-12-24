@@ -1,0 +1,19 @@
+{"note": "Ward totals only: no names, no addresses. Counted Dec. 24, 2026 from the Tax Collector's notices for the 2024, 2025 and 2026 sales, each listed property once a year. They replace the tax-sale counts build_wards.py makes, which left out 13, 11 and 17 listings for 2026, 2025 and 2024. tax_sale_2026_owner_occ: an owner-occupied levy code on the 2025 roll. One property on the 2026 list has no ward.",
+ "properties_listed": {"2024": 548, "2025": 515, "2026": 669},
+ "wards": [
+  {"ward": 1, "tax_sale_2026": 41, "tax_sale_2026_owner_occ": 3, "tax_sale_all_three": 1},
+  {"ward": 2, "tax_sale_2026": 15, "tax_sale_2026_owner_occ": 4, "tax_sale_all_three": 1},
+  {"ward": 3, "tax_sale_2026": 24, "tax_sale_2026_owner_occ": 5, "tax_sale_all_three": 1},
+  {"ward": 4, "tax_sale_2026": 68, "tax_sale_2026_owner_occ": 5, "tax_sale_all_three": 9},
+  {"ward": 5, "tax_sale_2026": 48, "tax_sale_2026_owner_occ": 7, "tax_sale_all_three": 5},
+  {"ward": 6, "tax_sale_2026": 54, "tax_sale_2026_owner_occ": 3, "tax_sale_all_three": 4},
+  {"ward": 7, "tax_sale_2026": 33, "tax_sale_2026_owner_occ": 3, "tax_sale_all_three": 8},
+  {"ward": 8, "tax_sale_2026": 67, "tax_sale_2026_owner_occ": 7, "tax_sale_all_three": 8},
+  {"ward": 9, "tax_sale_2026": 30, "tax_sale_2026_owner_occ": 3, "tax_sale_all_three": 7},
+  {"ward": 10, "tax_sale_2026": 49, "tax_sale_2026_owner_occ": 7, "tax_sale_all_three": 13},
+  {"ward": 11, "tax_sale_2026": 52, "tax_sale_2026_owner_occ": 4, "tax_sale_all_three": 10},
+  {"ward": 12, "tax_sale_2026": 52, "tax_sale_2026_owner_occ": 1, "tax_sale_all_three": 7},
+  {"ward": 13, "tax_sale_2026": 51, "tax_sale_2026_owner_occ": 4, "tax_sale_all_three": 15},
+  {"ward": 14, "tax_sale_2026": 47, "tax_sale_2026_owner_occ": 2, "tax_sale_all_three": 2},
+  {"ward": 15, "tax_sale_2026": 37, "tax_sale_2026_owner_occ": 2, "tax_sale_all_three": 6}
+ ]}
