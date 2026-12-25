@@ -257,7 +257,7 @@ def write_college(name, out):
 
 CORRECTION_OWNERS = (OPEN.replace("Dec. 23", "Dec. 24") + 'The table of owners on the 2025 roll, offered under Data, was wrong in places. It left out 72 exempt or agreement parcels, worth $510.7 million. '
     'It gave Moses Brown School $1.4 million of exempt property; the roll holds $94.7 million. It gave the State $1.85 billion and the City $954.0 million. The figures are $808.9 million and $808.2 million, mostly because separate agencies now stand in their own names. '
-    'The City&#8217;s includes 12 public school lots that the roll lists as &#8220;City of Providence/Children&#8217;s Friend.&#8221; Eight of the 66 tax agreements in the auditor&#8217;s report were on no row, and one was on the wrong row. '
+    'The City&#8217;s includes 12 lots, nearly all of them public schools, that the roll lists as &#8220;City of Providence/Children&#8217;s Friend.&#8221; Eight of the 66 tax agreements in the auditor&#8217;s report were on no row, and one was on the wrong row. '
     'This page also gave Providence College&#8217;s exempt property on the 2025 roll as $575.5 million. It is $575.9 million: one lot had been left out. No total on this page changes.</p>')
 CORRECTION_COLLEGE = (OPEN.replace("Dec. 23", "Dec. 24") + 'This page gave Providence College&#8217;s exempt property on the 2025 roll as $575.5 million. It is $575.9 million: one lot, on which the roll splits the college&#8217;s name between its first-name and last-name columns, had been left out. No total on this page changes.</p>')
 
