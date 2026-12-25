@@ -186,7 +186,7 @@ SCRIPT = r"""<script>
   u.style.display="";u.className="dk-urgent"+(hot?" hot":"");
   var only988=hot&&EM.categories.join()==="distress";   // someone in crisis, and no other danger found: 988 first, 911 right under it
   if(only988)u.appendChild(two(el("p","dk-now"),"Call or text 988 now, any hour","Llame o escriba al 988 ahora, a toda hora"));
-  else if(hot)u.appendChild(has("gas")||has("co")?two(el("p","dk-now"),"Get everyone out. Then call 911 from outside","Salgan todos. Luego llame al 911 desde afuera"):two(el("p","dk-now"),"Call 911 now","Llame al 911 ahora"));
+  else if(hot)u.appendChild(has("gas")||has("co")?two(el("p","dk-now"),"Get everyone out. Then call 911 from outside","Salgan todos. Luego llame al 911 desde afuera"):has("distress")?two(el("p","dk-now"),"Call 911 or 988 now","Llame al 911 o al 988 ahora"):two(el("p","dk-now"),"Call 911 now","Llame al 911 ahora"));
   if(only988){u.appendChild(dial("dk-btn dk-911","tel:988","Call 988","Llamar al 988: oprima el 2"));u.appendChild(dial("dk-btn dk-911","sms:988","Text 988","Texto al 988: AYUDA"))}
   u.appendChild(dial("dk-btn dk-911","tel:911",only988?"In danger now? Call 911":"Call 911",only988?"\u00bfEn peligro ahora? Llame al 911":"Llamar al 911"));
   var more=el("div","dk-btns");
