@@ -30,7 +30,7 @@ MULTI = re.compile(r"Corrected " + MON + r" ((?:\d{1,2}, )*\d{1,2} and \d{1,2}),
 READALL = re.compile(r"Read (?:all )?(\w+) corrections? in full, ")
 INFULL = re.compile(r"\bAll (\w+) corrections?, .{0,60}in full\.?$")
 # quiet.py's one line near the top of a corrected page: a pointer to the foot, never a row; guard() checks its count, its day and its link
-POINTER = re.compile(r"\bRead (?:the update and )?(?:all (\w+) corrections|(both) corrections|(the) correction) in full\.$")
+POINTER = re.compile(r"\bRead (?:the updates? and )?(?:all (\w+) corrections|(both) corrections|(the) correction) in full\.$")
 POINTS = re.compile(r"(?:See )?[Ww]hat changed\.?$")
 HEADS = {"What this page said, and what it says now"}
 INLINE = re.compile(r"\b(Corrected|Correction|Updated?),? " + DATE + TIME + r": ")

@@ -70,7 +70,7 @@ def _date(n):
 def read_line(cor, upd):
     """the link's words, in the form corrections_page.POINTER reads"""
     c = "the correction" if cor == 1 else "both corrections" if cor == 2 else f"all {corrections_fold.WORDS[cor] if cor < 11 else cor} corrections"
-    return f"Read {'the update and ' if upd else ''}{c} in full."
+    return f"Read {'the update and ' if upd == 1 else 'the updates and ' if upd else ''}{c} in full."
 
 
 def quiet(page, t):

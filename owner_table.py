@@ -38,7 +38,7 @@ NOBODY = {"32 Custom House Street": "eleven condominium units under different ow
 # The City's school lots under two names. The 2025 roll lists 12 lots as "City of Providence/Children's Friend", and ../untaxed's list keeps that name apart. Liam's decision,
 # Dec 24 2026: they are public schools and count as the City's. The assessor's file (../untaxed/data/roll/cama-2026-09-10.csv) gives "Providence Schools" as second owner of
 # all 12; the roll classes 11 as School and 110 Sackett St. (060-0184), open land, as Municipal. If the roll ever has other lots under the name, the build stops.
-# The 2026 table (owners-2026.csv) is ../untaxed's and still has them on a row of their own.
+# The 2026 table (owners-2026.csv) has them there too: roll_changes.owners26(), Dec 25 2026.
 CITY_SCHOOLS = "City of Providence / Children's Friend"
 CITY_SCHOOL_LOTS = {"028-0827-0000", "035-0543-0000", "036-0181-0000", "042-0079-0000", "058-0458-0000", "060-0184-0000", "063-0354-0000", "071-0296-0000",
                     "082-0092-0000", "097-0344-0000", "107-0501-0000", "129-0001-0000"}

@@ -152,6 +152,8 @@ T26, R26, R25 = S["totals"]["2026"], S["regimes"]["2026"], S["regimes"]["2025"]
 REC = HERE.parent / "records" / "products" / "off-the-roll"
 PV = sorted((REC / "pvd").glob("v*"), key=lambda p: [int(x) for x in p.name[1:].split(".")])[-1]
 offroll.check(roll, tsa, inst, inc); offroll.check26(S, roll)
+import roll_changes      # the two rolls set against each other (Dec 25 2026)
+OWN26, _own26 = roll_changes.owners26(offroll.U26 / "owners-2026.csv"); roll_changes.check(_own26, S)
 prod = {r["owner_uid"]: r for r in offroll.inst_rows()}
 UID = {"Brown University": "pvd:brown", "RISD": "pvd:risd", "Providence College": "pvd:pc", "Johnson & Wales": "pvd:jwu",
        "Brown University Health": "pvd:buh", "Care New England": "pvd:cne", "Providence Place": "pvd:providence-place"}
@@ -164,7 +166,7 @@ for r in inst:
 
 # ---------------------------------------------------------------- untaxed page
 b = []
-b.append(f'<main><div class="dateline">{offroll.DATELINE}</div>')
+b.append(f'<main><div class="dateline">{roll_changes.UPDATED}</div>')
 OCT1 = ('<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Oct. 1, 2026: An earlier version of this page got six institutions&#8217; payments wrong. It gave Brown&#8217;s fiscal 2025 payment as $7 million, the first-year figure reported in 2023; Brown reports paying $11.1 million. It listed RISD and Johnson &amp; Wales at $625,000 and Providence College at $725,000; the 2023 agreement&#8217;s schedule for fiscal 2025 sets them at $612,000, $612,000 and $739,500. It said no payment from Care New England had been found; Care New England paid $350,000 in 2024. And it gave Providence Place&#8217;s payment as about $500,000 a year; it is about $1 million. (The mall&#8217;s figure is replaced by the note of Dec. 23, 2026.)</p>')
 import corrections_fold
 # branch site-five (Dec 24 2026): the headline first; the update and one dated correction line under the byline; every notice open at the foot
@@ -176,6 +178,7 @@ b.append(f'<h1>${T26["exempt"]/1e9:.1f} Billion of Providence&#8217;s ${T26["ass
 b.append(f'<p class="deck">Colleges, hospitals, government, churches, a shopping mall and {TS["owners"]} owners under tax agreements pay the City less than the full rate. The City billed {money(T26["taxes"],1)} in all on the 2026 roll, against {money(T["taxes"],1)} on the 2025 roll.</p>')
 b.append(offroll.YEAR)
 b.append('<p class="byline">By <a href="https://liamfreaney.com/" rel="author">Liam Freaney</a> · Off the Roll · from the City&#8217;s 2026 and 2025 tax rolls</p>')
+b.append(roll_changes.NOTICE)
 b.append(offroll.update())
 b.append('<div class="big">'
          f'<div><b>{T26["exempt"]/T26["assessed"]:.0%}</b><span>of assessed value exempt, the same as on the 2025 roll</span></div>'
@@ -202,7 +205,7 @@ b.append(f'<p class="cite">City of Providence 2026 and 2025 Property Tax Rolls (
 CC, EL, MV = S["chartercare"], S["eight_law"], {m["what"]: m for m in S["agreements"]["moved_by"]}
 ENDED, REV, NEWAG = MV["eleven other agreements came off the roll"], MV["one agreement revoked by the Council"], MV["four new agreements"]
 D0 = lambda v: f"${v:,.0f}"
-b.append('<h2>What changed from the 2025 roll</h2>')
+b.append(roll_changes.render(money, e, S))
 b.append(f'<p><b>Roger Williams Medical Center is now fully exempt.</b> It is the largest change in any one bill on the roll. Its {CC["parcels"]} parcels, assessed at {money(CC["exempt_2026"])}, were under a tax agreement whose last tax year was 2025. '
          f'The 2025 roll billed them {money(CC["billed_2025"], 2)}. The 2026 roll lists them as fully exempt and bills nothing. The hospital was sold to the nonprofit Centurion Foundation on March 6, 2026. The roll&#8217;s values are as of Dec. 31, 2025, before the sale; the file, last updated by the City on Dec. 16, 2026, carries a new owner name, CharterCARE Roger Williams Medical Center. No City record found gives the reason for the exemption or the date it began. '
          f'The value was already counted as exempt under the agreement, so the city&#8217;s exempt total did not rise because of it. Another part of the agreement, 50 Convent St., unit B, under another owner, is now taxed in full: {D0(S["agreements"]["billed_2026_after_leaving"]["chartercare"])}.</p>')
@@ -228,7 +231,7 @@ for k, g in TY.items():
     b.append(f'<tr><td>{e(LABEL.get(k, k[0].upper()+k[1:]))}</td><td class="n">{arrow(g["parcels_2025"], g["parcels_2026"])}</td><td class="n">{money(g["exempt_2025"])}</td><td class="n">{money(g["exempt_2026"])}</td><td class="n">{money(g["exempt_2026"] * COMR)}</td></tr>')
 b.append('</table></div>')
 b.append(f'<p class="cite">Owners are sorted by one hand-checked list on both rolls, and a parcel exempt on both keeps its 2026 type in both years. This page used to sort the 2025 roll by words in the owner&#8217;s name, and gave {money(groups["government"])} to government, the port operator and railroads and {money(groups["private"])} to private owners; sorted as here, the 2025 roll has {money(SD["public"]["exempt_2025"])} public, {money(SD["private"]["exempt_2025"])} private and {money(SD["neither"]["exempt_2025"])} neither. '
-         'Hospitals rose because of Roger Williams, and &#8220;Other&#8221; because of a new value on Meeting Street&#8217;s school at 1000 Eddy St. Twelve lots in the names of the City and Children&#8217;s Friend together, $164.4 million, are counted as public. Neither side: Amtrak, Penn Central, ProvPort Inc, the Rhode Island Health and Educational Building Corporation and the Rhode Island Housing Development Corp.</p>')
+         'Hospitals rose because of Roger Williams, and &#8220;Other&#8221; because of a new value on Meeting Street&#8217;s school at 1000 Eddy St. Twelve lots in the names of the City and Children&#8217;s Friend together, $164.4 million, nearly all of them public schools, are counted as the City&#8217;s. Neither side: Amtrak, Penn Central, ProvPort Inc, the Rhode Island Health and Educational Building Corporation and the Rhode Island Housing Development Corp.</p>')
 
 b.append('<h2>The institutions: full rate against what they pay</h2>')
 b.append('<p>The largest private holders make voluntary payments to the City under negotiated agreements, called payments in lieu of taxes. Here is each one&#8217;s exempt property at the full rate, set against its payment for the same fiscal year. Fiscal 2026 payments go with the 2025 roll, which bills fiscal 2026. The 2026 roll bills fiscal 2027, which is not over, so beside it is what the agreements schedule for that year.</p>')
@@ -310,7 +313,7 @@ b.append('<h2>Not yet on the record</h2><ul class="open">'
          + offroll.OPEN_CHARTERCARE + '</ul>')
 b.append('<h2>Data</h2><p>The 2026 roll, with 2025 beside it: '
          '<a href="data/roll-2026.json">roll-2026.json</a> · <a href="data/institutions-2026.csv">institutions-2026.csv</a> · <a href="data/agreements-2026.csv">agreements-2026.csv</a> · '
-         '<a href="data/owners-2026.csv">owners-2026.csv</a> · <a href="data/no-agreement-2026.json">no-agreement-2026.json</a>. The owner file names organizations only; owners who may be private people are counted on its last line. '
+         '<a href="data/owners-2026.csv">owners-2026.csv</a> · <a href="data/no-agreement-2026.json">no-agreement-2026.json</a> · <a href="data/largest-owners-2025-2026.csv">largest-owners-2025-2026.csv</a>. The owner file names organizations only; owners who may be private people are counted on its last line. '
          'The 2025 roll, as first published: '
          '<a href="data/roll-summary.json">roll-summary.json</a> · <a href="data/exempt-groups.json">exempt-groups.json</a> · '
          '<a href="data/institutions.csv">institutions.csv</a> · <a href="data/tsa-ledger.json">tsa-ledger.json</a> · '
@@ -355,6 +358,7 @@ for f, d in offroll.noted(S, groups, inc).items(): (SITE / "off-the-roll/data" /
 offroll.write_inst(SITE / "off-the-roll/data/institutions_pvd_2025.csv")
 offroll.owner_table.write_dictionary(SITE / "off-the-roll/data/dictionary.json")
 for f in offroll.FILES26: shutil.copy(offroll.U26 / f, SITE / "off-the-roll/data" / f)
+(SITE / "off-the-roll/data/owners-2026.csv").write_text(OWN26); (SITE / "off-the-roll/data/largest-owners-2025-2026.csv").write_text(roll_changes.table_csv())
 for f in ("institutions.csv", "institutions-2026.csv"): offroll.write_college(f, SITE / "off-the-roll/data" / f)
 for f, t in offroll.unit_b(tsa, S).items(): (SITE / "off-the-roll/data" / f).write_text(t)      # Dec 24 2026: the one $0 parcel whose amount is on no bill
 if NEWHOUSING_ON:
