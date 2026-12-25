@@ -2,8 +2,8 @@ owner,side,type,exempt_parcels,exempt_value,agreement_parcels,agreement_value,ag
 Brown University,private,higher education,175,1906105500,0,0,0.0,27,52113200,1398421.32,FY2026,11200000
 Brown University Health,private,hospital,150,1055394800,0,0,0.0,1,1292800,37749.76,FY2026,750000
 State of Rhode Island,public,government,174,891554900,0,0,0.0,0,0,0.0,,
+City of Providence,public,government,350,812708100,0,0,0.0,0,0,0.0,,
 Providence Place,private,exempt by Council vote,1,730796600,0,0,0.0,0,0,0.0,FY2026,1182562
-City of Providence,public,government,338,648352400,0,0,0.0,0,0,0.0,,
 Providence Public Buildings Authority,public,government,117,643436800,0,0,0.0,0,0,0.0,,
 Providence College,private,higher education,63,575237000,0,0,0.0,4,1547800,16912.72,FY2026,754290
 Johnson & Wales,private,higher education,50,419887500,0,0,0.0,0,0,0.0,FY2026,624240
@@ -13,7 +13,6 @@ Rhode Island Convention Center Authority,public,government,4,290336500,0,0,0.0,0
 Providence Housing Authority,public,government,141,282044000,0,0,0.0,0,0,0.0,,
 Proprietors of Swan Point Cemetery,private,cemetery,1,235599000,0,0,0.0,0,0,0.0,,
 United States of America,public,government,6,230010800,0,0,0.0,1,463400,6765.64,,
-City of Providence / Children's Friend,public,government,12,164355700,0,0,0.0,0,0,0.0,,
 CharterCARE Roger Williams Medical Center,private,hospital,30,95924600,0,0,0.0,0,0,0.0,,
 Moses Brown School,private,private school or other education,3,94718400,0,0,0.0,0,0,0.0,,
 Providence Redevelopment Agency,public,government,19,66267300,0,0,0.0,5,16331400,460143.84,,
