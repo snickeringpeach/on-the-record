@@ -184,12 +184,15 @@ SCRIPT = r"""<script>
   BOX=now;u.innerHTML="";
   if(EM.level==="none"){u.style.display="none";return}
   u.style.display="";u.className="dk-urgent"+(hot?" hot":"");
-  if(hot)u.appendChild(has("gas")||has("co")?two(el("p","dk-now"),"Get everyone out. Then call 911 from outside","Salgan todos. Luego llame al 911 desde afuera"):two(el("p","dk-now"),"Call 911 now","Llame al 911 ahora"));
-  u.appendChild(dial("dk-btn dk-911","tel:911","Call 911","Llamar al 911"));
+  var only988=hot&&EM.categories.join()==="distress";   // someone in crisis, and no other danger found: 988 first, 911 right under it
+  if(only988)u.appendChild(two(el("p","dk-now"),"Call or text 988 now, any hour","Llame o escriba al 988 ahora, a toda hora"));
+  else if(hot)u.appendChild(has("gas")||has("co")?two(el("p","dk-now"),"Get everyone out. Then call 911 from outside","Salgan todos. Luego llame al 911 desde afuera"):two(el("p","dk-now"),"Call 911 now","Llame al 911 ahora"));
+  if(only988){u.appendChild(dial("dk-btn dk-911","tel:988","Call 988","Llamar al 988: oprima el 2"));u.appendChild(dial("dk-btn dk-911","sms:988","Text 988","Texto al 988: AYUDA"))}
+  u.appendChild(dial("dk-btn dk-911","tel:911",only988?"In danger now? Call 911":"Call 911",only988?"\u00bfEn peligro ahora? Llame al 911":"Llamar al 911"));
   var more=el("div","dk-btns");
   if(has("gas"))more.appendChild(dial("dk-btn alt","tel:+18006401595","Rhode Island Energy\u2019s gas emergency line, 1-800-640-1595","L\u00ednea de emergencias de gas"));
   if(has("wire"))more.appendChild(dial("dk-btn alt","tel:+18557431101","After 911: Rhode Island Energy, wires down, 1-855-743-1101","Despu\u00e9s del 911: cables ca\u00eddos"));
-  if(has("distress")){more.appendChild(dial("dk-btn alt","tel:988","Call 988","Llamar al 988"));more.appendChild(dial("dk-btn alt","sms:988","Text 988","Texto al 988"))}
+  if(has("distress")&&!only988){more.appendChild(dial("dk-btn alt","tel:988","Call 988","Llamar al 988"));more.appendChild(dial("dk-btn alt","sms:988","Text 988","Texto al 988"))}
   if(more.firstChild)u.appendChild(more);
   L.forEach(function(s){u.appendChild(el("p",null,s))});
   if(hot&&hold){
