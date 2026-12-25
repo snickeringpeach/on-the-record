@@ -22,13 +22,15 @@ H1 = r"<h1[^>]*>.*?</h1>"
 D24, D23, D22 = "Dec. 24, 2026", "Dec. 23, 2026", "Dec. 22, 2026"
 WF_DAY = "Dec. 24, 2026"      # the wildfire map's: set by plan/cold65/wf-map-scars/publish.sh, with the notice itself
 RED_DAY = "Dec. 24, 2026"     # Coming up's: set by plan/cold65/coming-up-red/publish.sh, on the line and on the notice (offroll.CORRECTION_RED)
+HP_DAY = "Dec. 24, 2026"      # Housing's
 SHORT = {
     "rent-stabilization/": (D24, "This page said 46 to 65 percent. The figure is 44 to 59 percent.", BYLINE),
     "rent-stabilization/lookup/": (D24, "This page now answers for apartments in commercial buildings and for condominiums.", r'<div id="out".*?</div>'),
     "rent-stabilization/rings/": (D24, "This page said the vetoed text would cover 17,659 to 26,030 homes. The figure is 20,860 to 30,796.", r"<p class=standing>.*?</p>"),
     "wards/": (D24, "This page said the vetoed rent ordinance would cover 46 to 65 percent of the city’s rental homes. The figure is 44 to 59 percent. The rent figures for the wards were counted again too. It also gave too few parcels on the 2026 tax-sale list: the wards add to 668, not 655.", BYLINE),
-    # housing's newest notice is Dec. 24; the line states the larger error, corrected on Dec. 23
-    "housing/": (D23, "This page said Providence had permitted 69 percent of its housing goal to date. By the City’s own list it is ahead: 653 homes from January through September 2026, where the goal’s share is about 452.", BYLINE),
+    # housing: the line keeps the larger error, corrected on Dec. 23, and points to the later one. plan/cold65/housing-permits/publish.sh sets HP_DAY
+    "housing/": (D23, "This page said Providence had permitted 69 percent of its housing goal to date. By the City’s own list it is ahead: 653 homes from January through September 2026, where the goal’s share is about 452. "
+                 f"The table of City permits for 2010 through 2019 was corrected on {HP_DAY[:-6]}.", BYLINE),
     # off-the-roll's newest notices are Dec. 24 (the owner table; one $0 parcel), boston's and terms' too (one lot of Providence College's); the lines state the larger errors, corrected on Dec. 23
     "off-the-roll/": (D23, "This page said private owners hold $7.18 billion of fully exempt property on the 2025 roll. The figure is $7.08 billion.", BYLINE),
     "off-the-roll/boston/": (D23, "This page said the six colleges and hospitals “paid” their fiscal 2025 total. Part of it was scheduled, not paid.", BYLINE),
