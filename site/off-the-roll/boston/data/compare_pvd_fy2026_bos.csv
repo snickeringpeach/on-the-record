@@ -1,7 +1,7 @@
 city,name,owner_type,exempt_value,cash_paid,boston_credit,boston_value_basis,boston_requested,boston_pct_met,tax_billed_taxable_parcels,payment_year,cash_per_1000_exempt,cash_plus_credit_per_1000_exempt,roll_match_incomplete
 Providence,Brown University,university,1871494800.0,11200000.0,,,,,1525878.2,FY2026,5.9845,,False
 Providence,RISD,university,411035100.0,624240.0,,,,,102124.08,FY2026,1.5187,,False
-Providence,Providence College,university,575472600.0,754290.0,,,,,4778.6,FY2026,1.3107,,False
+Providence,Providence College,university,575863000.0,754290.0,,,,,4778.6,FY2026,1.3098,,False
 Providence,Johnson & Wales,university,421504400.0,624240.0,,,,,0,FY2026,1.481,,False
 Providence,Brown University Health,hospital,1055394800.0,750000.0,,,,,140703.12,FY2026,0.7106,,False
 Providence,Care New England,hospital,385579800.0,350000.0,,,,,0,2024,0.9077,,False
