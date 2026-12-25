@@ -208,29 +208,29 @@
       "id": "aloft-dorrance",
       "name": "Aloft, Dorrance and Clifford",
       "map_label": "Aloft",
-      "lat": 41.8206,
-      "lon": -71.4073,
+      "lat": 41.821,
+      "lon": -71.407,
       "coords_verified": true,
       "type": "street",
       "mode": "pedestrian",
       "membership": "inside",
       "membership_reason": "inside the Downtown BID boundary",
       "called_on": "2026-09-04",
-      "point_note": "GPS fix from the Sept 4 walk, south end of the Dorrance segment"
+      "point_note": "From the Sept 4 walk, south end of the Dorrance segment; rounded to about 100 m"
     },
     {
       "id": "city-hall-dorrance",
       "name": "City Hall, Dorrance and Washington",
       "map_label": "City Hall",
-      "lat": 41.8239,
-      "lon": -71.4118,
+      "lat": 41.824,
+      "lon": -71.412,
       "coords_verified": true,
       "type": "street",
       "mode": "pedestrian",
       "membership": "inside",
       "membership_reason": "inside the Downtown BID boundary",
       "called_on": "2026-09-04",
-      "point_note": "GPS fix from the Sept 4 walk at 12 Dorrance, north end of the segment"
+      "point_note": "From the Sept 4 walk at 12 Dorrance, north end of the segment; rounded to about 100 m"
     }
   ],
   "edges": [
