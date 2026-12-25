@@ -303,10 +303,10 @@
    "d": "2027-03-01",
    "when": "March 1",
    "desk": "pvd",
-   "title": "No right turns on red downtown",
-   "why": "A warning for the first violation, then $50 each. The ban goes citywide in January 2028.",
-   "conf": "C",
-   "src": "https://turnto10.com/news/local/providence-rhode-island-city-council-ordinance-ban-right-turns-on-red-lights-downtown-starting-march-1-2027"
+   "title": "Downtown ban on right turns on red starts only if the Council overrides a veto",
+   "why": "Mayor Smiley announced the veto Dec. 23. An override takes two-thirds of the new Council, sworn in Jan. 4: within 30 days by the City charter, 35 by the Council’s spokesperson. Going citywide, in 2028 at the earliest, would take another Council vote.",
+   "conf": "L",
+   "src": "https://www.yahoo.com/news/us/articles/smiley-vetoes-ordinance-banning-turns-215100204.html"
   },
   {
    "d": "2027-03-08",

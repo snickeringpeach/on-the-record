@@ -527,7 +527,7 @@ def cu_item(when, title, why, conf, src, desk=None):
             + (f'<p>{e(why)}</p>' if why else "")
             + f'<div class="cite">{dk}{tag} <a href="{e(src)}">{e(host(src))}</a></div></div></article>')
 c = ['<main><div class="dateline">PROVIDENCE · AS OF ' + datetime.date.fromisoformat(cu["as_of"]).strftime("%b. %-d, %Y").upper() + '</div>',
-     offroll.CORRECTION_COMING,
+     offroll.CORRECTION_RED, offroll.CORRECTION_COMING,
      '<h1>Coming up</h1><p class="deck">What is scheduled in Providence and at the State House through March, and further out, with the source for each date.</p>',
      '<p class="cite">Confirmed: a source states the date. Likely: a statute, a past pattern or an agency&#8217;s own expectation sets it. Estimate: this site&#8217;s own. Dates move; each links to where it comes from.</p>']
 cur = ""

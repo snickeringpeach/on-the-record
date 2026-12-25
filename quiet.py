@@ -21,6 +21,7 @@ DECK = r"<p class=\"deck\"[^>]*>.*?</p>"
 H1 = r"<h1[^>]*>.*?</h1>"
 D24, D23, D22 = "Dec. 24, 2026", "Dec. 23, 2026", "Dec. 22, 2026"
 WF_DAY = "Dec. 24, 2026"      # the wildfire map's: set by plan/cold65/wf-map-scars/publish.sh, with the notice itself
+RED_DAY = "Dec. 24, 2026"     # Coming up's: set by plan/cold65/coming-up-red/publish.sh, on the line and on the notice (offroll.CORRECTION_RED)
 SHORT = {
     "rent-stabilization/": (D24, "This page said 46 to 65 percent. The figure is 44 to 59 percent.", BYLINE),
     "rent-stabilization/lookup/": (D24, "This page now answers for apartments in commercial buildings and for condominiums.", r'<div id="out".*?</div>'),
@@ -36,7 +37,7 @@ SHORT = {
     "sewer/": (D23, "This page compared today’s $638 bill with a $626 target. The target is from 2014; in July 2026 dollars it is about $877.", BYLINE),
     "compared/": (D23, "This page gave the Bay Commission’s cost per household as $22,400. The figure is about $12,400 at most.", BYLINE),
     "el-nino/": (D23, "This page said there was no fish survey from 1967 to 1977. Winter flounder were counted every year.", DECK),
-    "coming-up/": (D23, "This page listed Board of Licenses meetings on Dec. 24 and Dec. 31. The City has cancelled both.", DECK),
+    "coming-up/": (RED_DAY, "This page listed the downtown ban on right turns on red as confirmed for March 1. The mayor has vetoed it.", DECK),
     "replays/wildfire/": (WF_DAY, "This page left out 28 California wildfires of 2020, about 1.39 million acres. With them in, the 2024 federal map rates burn scars about 2.0 times too high, taking California as a whole, not 1.7.", r"<p>What the wildfire work found, .*?</p>"),
     "downtown-ledger/": (D23, "This page gave the mall’s full tax bill as $26.8 million. The figure is $21.3 million.", LEDE),
     "downtown-ledger/ledger/mall-tax-cliff/": (D23, "This page gave the mall’s full tax bill as $26.8 million. The figure is $21.3 million.", H1),

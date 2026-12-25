@@ -166,6 +166,9 @@ CORRECTION_TERMS = (OPEN + 'This page gave Moses Brown School $45.7 million of e
     'spellings of its name; the total is $140.4 million. Three other owners were short for the same reason, by $2.8 million in all. The seven owners hold '
     '$329.1 million, not $231.6 million. The page also gave tax agreements $33.9 million at the full rate on the 2025 roll, which counted two buildings '
     'twice; it is $32.6 million. It gave Providence Place&#8217;s payment as about $1.0 million; City receipts show $1,163,325 for fiscal 2025.</p>')
+import quiet
+CORRECTION_RED = (OPEN.replace("Dec. 23, 2026", quiet.RED_DAY) + 'This page listed the downtown ban on right turns on red as confirmed for March 1 and said it goes citywide in January 2028. '
+    'Mayor Smiley announced a veto on Dec. 23, so it starts only if the Council overrides him. Going citywide would take another Council vote.</p>')
 CORRECTION_COMING = (OPEN + 'This page listed Board of Licenses meetings on Dec. 24 and Dec. 31; the City has cancelled both. It listed a second CharterCARE '
     'back-tax payment about Jan. 1; no source found gives that date. It said its dates for Providence Station and the bus hub came from the agencies&#8217; '
     'own schedules; they were this site&#8217;s estimates. It said Brown University Health had no payment scheduled for 2026; its second $750,000 is for '

@@ -66,6 +66,8 @@ rule("roll", B("10.58"), "$10.77 billion on the 2026 roll", year=True, unless=r"
 rule("roll", r"\$3\.00 (?:in cash|cash|per)|\$5\.93", "$3.03 and $5.98, fiscal 2026", year=True, unless="fiscal 2025")
 rule("roll", r"\$14\.2 ?(?:million|M)", "$14.3 million, fiscal 2026", year=True, on="off-the-roll/* index.html cv.html", unless="fiscal 2025")
 
+rule("coming up", r"No right turns on red downtown|ban goes citywide in January 2028", "vetoed Dec. 23; starts only on an override, and citywide takes another vote", on="coming-up/* index.html")
+
 # Downtown Ledger
 rule("downtown", r"Master Plan[^.]{0,20} in May 2026", "July 15, 2025")
 
