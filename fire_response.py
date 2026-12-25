@@ -12,8 +12,8 @@ import csv, datetime, json, os, pathlib, shutil, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 R, OWN = pathlib.Path("~/Projects/records-co/data").expanduser(), HERE / "data" / "fire-response"
-RELEASE = False
-READING = ""      # "with" or "without"; publish.sh sets it
+RELEASE = True
+READING = "without"      # "with" or "without"; publish.sh sets it
 FIRST = DATE = "2026-12-25"      # the day it first goes up, and the page's own date; publish.sh sets both
 FILES = ["fire_response_wards.csv", "pvd_response_tracts.csv", "pvd_response_income.csv", "pvd_response_detail.json", "pvd_closure.csv", "pvd_closure_detail.json"]
 CARD = ("fire-response/", "FIRE · NEW", "When a fire company is sent to a medical call, Ward 2 waits longest, and three institutions account for much of it",
