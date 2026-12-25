@@ -20,6 +20,9 @@ DATA = (HERE / "data" / "311-desk.json") if RELEASED else (HERE / "311-desk.json
 MATCHER = (HERE / "data" / "311-desk-matcher.js") if RELEASED else (HERE / "matcher.js")
 # the emergency check, generated in pvd311 (build311/emergency_js.py): copy desk-emergency-patch/patched/emergency.js here before a build
 EMERGENCY = (HERE / "data" / "311-desk-emergency.js") if RELEASED else (HERE / "emergency.js")
+# the second reading (x-desk-emerg-live, Dec 25 2026): written by hand, wrapped round the first, only adds. Scored in plan/cold65/desk-emerg
+SENSE = (HERE / "data" / "311-desk-sense.js") if RELEASED else (HERE / "sense.js")
+DESK_DAY = "Dec. 25, 2026"      # the day desk.json stops giving the outage number for gas (publish.sh sets it)
 RELEASE = True 
 TO = "pvd311@providenceri.gov"
 E2 = "https://ecori.org/most-people-think-a-311-is-a-number-where-you-complain/"
@@ -33,6 +36,9 @@ STYLE = """<style>
 .dk-urgent{border:2px solid var(--record);background:var(--raised);padding:12px 14px;margin:14px 0 4px}
 .dk-urgent p{font:600 16px/23px var(--sans);color:var(--ink);margin:0 0 8px}
 .dk-urgent.hot p:first-child{color:var(--record)}
+.dk-urgent .dk-now{font:700 21px/26px var(--sans);margin:0 0 10px}.dk-now span,.dk-911 span,.dk-urgent .alt span{display:block;font-weight:400;font-size:16px;line-height:21px}
+.dk-urgent .dk-911{display:block;width:100%;background:var(--record);border-color:var(--record);color:#fff;font:700 20px/25px var(--sans);padding:12px 14px;margin:0 0 10px;text-align:center;text-decoration:none}
+.dk-urgent.hot{margin:0 0 14px}.dk-top.hot{background:var(--record);color:#fff}.dk-top.hot a{color:#fff}
 .dk-urgent .hint{font:400 13px/19px var(--sans);color:var(--muted);margin:6px 0 8px}
 .dk-urgent .dk-btns{margin:8px 0}
 .dk-urgent .dk-btn{white-space:normal;max-width:100%;box-sizing:border-box}
@@ -121,7 +127,7 @@ SCRIPT = r"""<script>
 (function(){
  "use strict";
  var TO="__TO__", D=null, IDX=null, chosen=null, lastTop=["\u0000"], picked=false;
- var EM={level:"none",categories:[]}, EMKEY="none:", cleared="", LANG=null;
+ var EM={level:"none",categories:[],why:[]}, EMKEY="none:", cleared=null, LANG=null, BOX="", timer=null, since=0;
  var URGENT={"Report a Smell of Gas":1,"Downed Wire or Leaning Utility Pole":1};   // never chosen for the person; picking one is checked
  var $=function(id){return document.getElementById(id)};
  var txt=$("dk-what"), where=$("dk-where"), offer=$("dk-offer"), nm=$("dk-name"), ph=$("dk-phone");
@@ -144,8 +150,8 @@ SCRIPT = r"""<script>
    c.appendChild(el("div","what","Since March 2025: "+f(t.cases)+" reports. "+pc(t.resolved,t.cases)+" marked Resolved, "+pc(t.cm,t.cases)+" cancelled or merged, "+pc(t.open,t.cases)+" not closed."));
    c.appendChild(bar(t));
   } else c.appendChild(el("div","what","No reports of this type in the City's record since March 2025."));
-  if(t.name==="Report a Smell of Gas")c.appendChild(el("div","dk-note","Smell gas? Leave first. Then, from outside, call 911 or Rhode Island Energy’s gas emergency line, 1-800-640-1595. The City’s description of this type is left out here because the number it gives is the one for power outages."));
-  else if(t.description)c.appendChild(el("div","city","The City's description: “"+t.description+"”"));
+  if(t.name==="Report a Smell of Gas")c.appendChild(el("div","dk-note","Smell gas? Leave first. Then, from outside, call 911 or Rhode Island Energy’s gas emergency line, 1-800-640-1595."));
+  if(t.description)c.appendChild(el("div","city","The City's description: “"+t.description+"”"));
   return c;
  }
  // The emergency check (emergency.js). It runs first, on every change. If it is missing or throws, the page is unsure and says 911.
@@ -157,28 +163,46 @@ SCRIPT = r"""<script>
   try{return DeskEmergency.lines(held()?EM:Object.assign({},EM,{denied:null}),LANG)}   // "you wrote that there is no fire ... press" goes once it is pressed
   catch(e){return["If this is an emergency (fire, a gas smell, a downed wire, someone hurt or in danger), call 911 first."]}
  }
- function held(){return EM.level==="emergency"&&cleared!==EMKEY}
+ // Let go by the person: only for the dangers found then. A new one, or one said not to be so and then said to be so, is held afresh.
+ function held(){
+  if(EM.level!=="emergency")return false;
+  return!(cleared&&cleared.denied===!!EM.denied&&EM.categories.concat(EM.why).every(function(x){return cleared.all.indexOf(x)>=0}));
+ }
  function recheck(){
-  var k;EM=emcheck();k=EM.level+":"+EM.categories.join("+")+(EM.denied?":denied":"");   // said not to be so, then said to be so: held afresh
-  if(k!==EMKEY){EMKEY=k;cleared="";lastTop=["\u0000"]}   // a new finding is held afresh, and the match is drawn again
-  urgent();
+  var k,was=held();EM=emcheck();k=EM.level+":"+EM.categories.join("+")+(EM.denied?":denied":"");
+  if(EM.level==="none")cleared=null;
+  if(k!==EMKEY){EMKEY=k;lastTop=["\u0000"]}   // the match is drawn again
+  urgent(held()&&!was);
  }
- function urgent(){
-  var u=$("dk-urgent");u.innerHTML="";
+ function two(e,en,es){e.appendChild(document.createTextNode(en));var s=el("span",null,es);s.lang="es";e.appendChild(s);return e}
+ function dial(cls,href,en,es){var a=two(el("a",cls),en,es);a.setAttribute("href",href);return a}
+ // When it fires: 911 first, above the words, and the rest of the form put away. The box to type in stays, so what is being typed is never lost.
+ function urgent(fresh){
+  var u=$("dk-urgent"),hold=held(),has=function(k){return EM.categories.indexOf(k)>=0},hot=EM.level==="emergency",L=EM.level==="none"?[]:emlines(),now=JSON.stringify([EM.level,EM.categories,L,hold]);
+  $("dk-rest").style.display=hold?"none":"";$("dk-top911").classList.toggle("hot",hold);
+  if(now===BOX)return;   // nothing new: not drawn, or read out, again
+  BOX=now;u.innerHTML="";
   if(EM.level==="none"){u.style.display="none";return}
-  u.style.display="";u.className="dk-urgent"+(EM.level==="emergency"?" hot":"");
-  emlines().forEach(function(s){u.appendChild(el("p",null,s))});
-  var calls=el("div","dk-btns"),a=el("a","dk-btn","Call 911");a.setAttribute("href","tel:911");calls.appendChild(a);
-  if(EM.categories.indexOf("gas")>=0){var g=el("a","dk-btn alt","Call Rhode Island Energy\u2019s gas line, 1-800-640-1595");g.setAttribute("href","tel:+18006401595");calls.appendChild(g)}
-  if(EM.categories.indexOf("distress")>=0)[["Call 988","tel:988"],["Text 988","sms:988"]].forEach(function(x){var c=el("a","dk-btn alt",x[0]);c.setAttribute("href",x[1]);calls.appendChild(c)});
-  u.appendChild(calls);
-  if(EM.level!=="emergency")return;
-  if(held()){
-   u.appendChild(el("p","hint","Your email to 311 is held. If this is not an emergency, say so and it will be written."));
-   var b=el("button","dk-btn alt","This is not an emergency");b.type="button";b.id="dk-notem";
-   b.addEventListener("click",function(){cleared=EMKEY;draw();var h=$("dk-cleared");if(h)h.focus()});u.appendChild(b);
-  } else {var h=el("p","hint","You said this is not an emergency."+(chosen?"":" No case type is chosen for you; pick one below."));h.id="dk-cleared";h.tabIndex=-1;u.appendChild(h)}
+  u.style.display="";u.className="dk-urgent"+(hot?" hot":"");
+  if(hot)u.appendChild(has("gas")||has("co")?two(el("p","dk-now"),"Get everyone out. Then call 911 from outside","Salgan todos. Luego llame al 911 desde afuera"):two(el("p","dk-now"),"Call 911 now","Llame al 911 ahora"));
+  u.appendChild(dial("dk-btn dk-911","tel:911","Call 911","Llamar al 911"));
+  var more=el("div","dk-btns");
+  if(has("gas"))more.appendChild(dial("dk-btn alt","tel:+18006401595","Rhode Island Energy\u2019s gas emergency line, 1-800-640-1595","L\u00ednea de emergencias de gas"));
+  if(has("wire"))more.appendChild(dial("dk-btn alt","tel:+18557431101","After 911: Rhode Island Energy, wires down, 1-855-743-1101","Despu\u00e9s del 911: cables ca\u00eddos"));
+  if(has("distress")){more.appendChild(dial("dk-btn alt","tel:988","Call 988","Llamar al 988"));more.appendChild(dial("dk-btn alt","sms:988","Text 988","Texto al 988"))}
+  if(more.firstChild)u.appendChild(more);
+  L.forEach(function(s){u.appendChild(el("p",null,s))});
+  if(hot&&hold){
+   u.appendChild(el("p","hint","The form is put away until you say so. What you wrote is still here, below."));
+   var b=two(el("button","dk-btn alt"),"This is not an emergency","Esto no es una emergencia");b.type="button";b.id="dk-notem";
+   b.addEventListener("click",function(){cleared={all:EM.categories.concat(EM.why),denied:!!EM.denied};draw();var h=$("dk-cleared");if(h)h.focus()});u.appendChild(b);
+  } else if(hot){var h=el("p","hint","You said this is not an emergency."+(chosen?"":" No case type is chosen for you; pick one below."));h.id="dk-cleared";h.tabIndex=-1;u.appendChild(h)}
+  if(fresh)u.scrollIntoView({block:"start"});
  }
+ // Read a fifth of a second after the last key, and at least every 0.8 seconds of typing, so that typing never waits for it. Nothing is sent, copied or opened before the last words are read.
+ function soon(){var n=Date.now();if(timer===null)since=n;clearTimeout(timer);timer=setTimeout(look,Math.max(0,Math.min(200,since+800-n)))}
+ function look(){clearTimeout(timer);timer=null;draw()}
+ function guard(e){if(timer!==null)look();if(held()){e.preventDefault();e.stopImmediatePropagation()}}
  // A broken sidewalk or curb is not a broken water pipe: "broken" is the one word they share. Of 698 sidewalk panel cases in the City's record since March 2025, DPW Highway has 591 and Providence Water 3.
  // The two lists are pvd311's (build311/reader.py, paving). Any word for water leaves the match alone.
  var PAVED=/\b(?:sid(?:e ?)?walks?|curb(?:s|ing|stone\w*)?|kerb|concrete|cement|pavement|pavers?|bricks?|walkway)\b/i;
@@ -226,7 +250,7 @@ SCRIPT = r"""<script>
  function mark(){Array.prototype.forEach.call(cards.querySelectorAll(".dk-card"),function(c){var r=c.querySelector("input");r.checked=(r.value===chosen);c.classList.toggle("on",r.checked)})}
  function draw(){recheck();suggest();mark();mailbox()}
  function mailbox(){
-  var hold=held();$("dk-sendbox").style.display=hold?"none":"";$("dk-heldnote").style.display=hold?"":"none";
+  var hold=held();
   if(hold){mail.textContent="";$("dk-send").removeAttribute("href");$("dk-formalt").style.display="none";note.style.display=(txt.value.trim()&&!where.value.trim())?"":"none";return}
   mail.textContent="To: "+TO+"\nSubject: "+subject()+"\n\n"+body().replace(/\r\n/g,"\n");
   $("dk-send").setAttribute("href",href());
@@ -240,7 +264,8 @@ SCRIPT = r"""<script>
   D=data;IDX=DeskMatcher.build(D.types.map(function(t){return{name:t.name,description:t.description,cases:t.cases}}));
   D.types.slice().sort(function(a,b){return a.name<b.name?-1:1}).forEach(function(t){var o=el("option",null,t.name);o.value=t.name;all.appendChild(o)});
   all.addEventListener("change",function(){if(all.value){chosen=all.value;picked=true}else{picked=false}lastTop=["\u0000"];draw()});
-  var timer=null;txt.addEventListener("input",function(){recheck();mailbox();clearTimeout(timer);timer=setTimeout(draw,120)});
+  txt.addEventListener("input",function(){mailbox();soon()});txt.addEventListener("blur",function(){if(timer!==null)look()});
+  ["dk-send","dk-copy","dk-formlink"].forEach(function(i){["click","auxclick"].forEach(function(k){$(i).addEventListener(k,guard,true)})});
   [where,offer,nm,ph].forEach(function(x){x.addEventListener("input",mailbox)});
   $("dk-copy").addEventListener("click",function(){
    if(held())return;
@@ -285,18 +310,18 @@ def render(page, e, SITE, DATELINE, preview=False):
          # Dec 21 2026: the City's description of "Report a Smell of Gas" gives (855) 743-1102; Rhode Island Energy lists that for outages and
          # 1-800-640-1595 or 911 for gas (rienergy.com/Contact-Us, riema.ri.gov/resources/power-outage-maps, read Dec 21 2026)
          '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Dec. 21, 2026: For a smell of gas, this page repeated the phone number in the City&#8217;s description of that case type, '
-         '(855) 743-1102. Rhode Island Energy <a href="https://riema.ri.gov/resources/power-outage-maps">lists that number for power outages</a>. For gas, leave, then call 911 or 1-800-640-1595.</p>',
+         f'(855) 743-1102. Rhode Island Energy <a href="https://riema.ri.gov/resources/power-outage-maps">lists that number for power outages</a>. For gas, leave, then call 911 or 1-800-640-1595. The page&#8217;s data file, desk.json, still gave the old number until {DESK_DAY}.</p>',
          '<noscript><p>This page needs JavaScript. You can still write to PVD311 at '
          f'<a href="mailto:{TO}">{TO}</a> or call 3-1-1.</p></noscript>',
          '<div id="dk-gated">',
          TOP,
          f'<p id="dk-noform" tabindex="-1">The form is opening. If it doesn&#8217;t, write to PVD311 at <a href="mailto:{TO}">{TO}</a> or call 3-1-1.</p>',
          '<div id="dk-form" style="display:none"><h2 id="dk-top" tabindex="-1" style="outline:none">Write it here</h2>',
+         '<div class="dk-urgent" id="dk-urgent" role="alert" aria-live="assertive" style="display:none"></div>',
          '<label class="f" for="dk-what">What&#8217;s wrong?</label>',
          '<textarea id="dk-what" maxlength="2000" placeholder="Example: a pole broke off and a piece of metal is sticking out of the road."></textarea>',
          '<p class="hint">The match works in English.</p>',
-         '<div class="dk-urgent" id="dk-urgent" role="alert" aria-live="assertive" style="display:none"></div>',
-         '<label class="f" for="dk-where">Where?</label>',
+         '<div id="dk-rest"><label class="f" for="dk-where">Where?</label>',
          '<div class="row"><input type="text" id="dk-where" maxlength="300" placeholder="Street address or the nearest corner" autocomplete="street-address">'
          '<button type="button" class="dk-btn alt" id="dk-loc">Use where I am</button></div>',
          f'<p class="dk-note" id="dk-wherenote" style="display:none">Add a place. Of the {N(wp["no_point"]["cases"])} reports begun on the City&#8217;s website with no place on the map, '
@@ -317,7 +342,7 @@ def render(page, e, SITE, DATELINE, preview=False):
          '<label class="f" for="dk-name">Your name (optional)</label><input type="text" id="dk-name" maxlength="80" autocomplete="name">',
          '<label class="f" for="dk-phone">Phone (optional)</label><input type="tel" id="dk-phone" maxlength="30" autocomplete="tel">',
          '<p class="hint">PVD311 reaches out for missing details when it has a way to reach you.</p>',
-         '<p class="dk-note" id="dk-heldnote" style="display:none">Held. If someone is hurt or in danger, call 911. If this is not an emergency, press &#8220;This is not an emergency&#8221; above and the email is written here.</p><div id="dk-sendbox"><p class="dk-emerg" style="margin:14px 0 10px">Is anyone hurt or in danger? Don&#8217;t send this. Call <a href="tel:911">911</a>.</p>',
+         '<div id="dk-sendbox"><p class="dk-emerg" style="margin:14px 0 10px">Is anyone hurt or in danger? Don&#8217;t send this. Call <a href="tel:911">911</a>.</p>',
          '<div class="dk-btns"><a class="dk-btn" id="dk-send" href="mailto:' + TO + '" rel="nofollow" style="text-decoration:none">Write the email</a>'
          '<button type="button" class="dk-btn alt" id="dk-copy">Copy the text</button></div>',
          '<p class="hint">Add your photo to the email before you send it.</p>',
@@ -325,7 +350,7 @@ def render(page, e, SITE, DATELINE, preview=False):
          + C('No account needed. You give the place on its map or by address and type a code from an image. It takes no photo, and what you wrote here doesn&#8217;t carry over.') + '</p>',
          '<p class="dk-note" id="dk-long" style="display:none">This is long for an email opened from a page. If it comes out cut off, use Copy the text and paste it into an email.</p>',
          '<div class="dk-mail" id="dk-mail"></div></div>',
-         '</div></div>']
+         '</div></div></div>']
 
     b.append('<h2>Why email</h2>')
     b.append(f'<p>The City lists <a href="mailto:{TO}">{TO}</a> on its <a href="{HOME}">homepage</a> for anyone having trouble with the PVD311 site. '
@@ -343,7 +368,7 @@ def render(page, e, SITE, DATELINE, preview=False):
 
     b.append(f'<h2>{C("What this page does and doesn&#8217;t do")}</h2><ul class="open">'
              '<li>It asks everyone the same question first, before it reads anything: is anyone hurt or in danger. Your answer isn&#8217;t kept or sent.</li>'
-             '<li>Before the match, the page reads your words for signs of an emergency (fire, gas, a downed wire, someone hurt) and shows 911 first. It is a word list, with no AI model, and it misses things. If you think it is an emergency, call 911.</li>'
+             '<li>Before the match, the page reads your words, in English and Spanish, for signs of an emergency (fire, gas, carbon monoxide, a downed wire, water near electricity, someone hurt). If it finds one it shows 911 first and puts the form away. It is a list of words and rules, with no AI model, and it misses things. If you think it is an emergency, call 911.</li>'
              '<li>It doesn&#8217;t file anything. You send the email, from your own account, or file on the City&#8217;s form yourself, and the City decides what to do with it.</li>'
              '<li>Nothing you type leaves this page except in that email; the link to the City&#8217;s form carries only the case type. The site counts visits to its pages; it doesn&#8217;t read or keep what you type here.</li>'
              f'<li>The match is a comparison of your words with the names and descriptions the City gives its {len(d["types"])} case types. No AI model is involved. '
@@ -360,14 +385,15 @@ def render(page, e, SITE, DATELINE, preview=False):
              'The link to the City&#8217;s guest form uses each case type&#8217;s id from the City&#8217;s list of active case types and the link format in its PVD311 user guide, '
              'both released to me under APRA request 26-2497 on Nov. 13, 2026. '
              'Counts only: no addresses, case numbers or map points are published here.</p>')
-    b.append('<h2>Data</h2><p><a href="data/desk.json">desk.json</a>: every count on this page. <a href="matcher.js">matcher.js</a>: the match, in full. <a href="emergency.js">emergency.js</a>: the emergency check, in full.</p></main>')
+    b.append('<h2>Data</h2><p><a href="data/desk.json">desk.json</a>: every count on this page. <a href="matcher.js">matcher.js</a>: the match, in full. <a href="emergency.js">emergency.js</a> and <a href="sense.js">sense.js</a>: the emergency check, in full.</p></main>')
     b.append("<!--DESK_DATA-->" + SCRIPT.replace("__TO__", TO))
 
     out = SITE / "311" / "desk"; (out / "data").mkdir(parents=True, exist_ok=True)
     shutil.copy(DATA, out / "data" / "desk.json")
     shutil.copy(MATCHER, out / "matcher.js")
     shutil.copy(EMERGENCY, out / "emergency.js")
-    head_extra = '<script src="matcher.js"></script><script src="emergency.js"></script>'
+    shutil.copy(SENSE, out / "sense.js")
+    head_extra = '<script src="matcher.js"></script><script src="emergency.js"></script><script src="sense.js"></script>'
     html_ = page("Write to Providence’s 311 in a sentence — Providence, on the record",
                  "Say what's wrong in a sentence: see which City team handles it and what became of reports like it, offer to fix it, and send it to PVD311.",
                  "../../", "".join(b), "311/desk/")
@@ -390,11 +416,12 @@ def preview():
     z = render(ns["page"], ns["e"], out, ns["DATELINE"], preview=True)
     h = (out / "311/desk/index.html").read_text()
     link = '<link rel="stylesheet" href="../../style.css">'
-    tag = '<script src="matcher.js"></script>'; tag2 = '<script src="emergency.js"></script>'
+    tag = '<script src="matcher.js"></script>'; tag2 = '<script src="emergency.js"></script>'; tag3 = '<script src="sense.js"></script>'
     assert h.count(link) == 1 and h.count(tag) == 1 and h.count("<!--DESK_DATA-->") == 1 and h.count("<body>") == 1
     one = (h.replace(link, "<style>" + ns["CSS"] + "</style>")
             .replace(tag, "<script>" + MATCHER.read_text() + "</script>")
             .replace(tag2, "<script>" + EMERGENCY.read_text() + "</script>")
+            .replace(tag3, "<script>" + SENSE.read_text() + "</script>")
             .replace("<!--DESK_DATA-->", "<script>window.DESK_DATA=" + DATA.read_text() + ";</script>")
             .replace("<body>", '<body><div style="background:#b3261e;color:#fff;font:700 13px/18px system-ui,sans-serif;padding:8px 16px;text-align:center">'
                                'PREVIEW · not published · highlighted lines are Claude&#8217;s wording or framing</div>'))

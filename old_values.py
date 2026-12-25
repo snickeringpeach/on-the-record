@@ -145,7 +145,6 @@ rule("cv", r"datetime=\"2026-06-12\"|June 12, 2026", "June 15, 2026", on="index.
 
 # (page or file, words in the passage, why it may stay)
 KEEP = [
-    ("311/desk/data/desk.json", "Report a Smell of Gas", "the City's own description, as the City gives it; the page puts the gas emergency line in its place"),
     ("rent-stabilization/index.html", "26,030 (69.0%)", "the top of the range, in a table that gives both ends"),
     ("rent-stabilization/data/owner_range.json", "", "holds both ends of the range"),
     ("off-the-roll/data/exempt-groups.json", "", "as first published, with a note in the file that gives the corrected figures"),
