@@ -45,7 +45,7 @@ housing,030-0692-0000,030-0692,24 Bridgham St,2012,1,Single Family,,NO01,full ra
 housing,030-0693-0000,030-0693,22 Bridgham St,2012,1,Single Family,,OO01,owner-occupied,369300,0,3102.12,OO01,owner-occupied,19147,2013
 housing,030-0694-0000,030-0694,20 Bridgham St,2012,1,Single Family,,OO01,owner-occupied,369300,0,3102.12,OO01,owner-occupied,19146,2013
 housing,030-0695-0000,030-0695,18 Bridgham St,2012,1,Single Family,,NO01,full rate,362200,0,5288.12,NO01,full rate,19144,2013
-housing,030-0696-0000,030-0696,16 Bridgham St,2012,1,Single Family,,OO01,owner-occupied,369300,0,3102.12,OO01,owner-occupied,,
+housing,030-0696-0000,030-0696,16 Bridgham St,2012,1,Single Family,,OO01,owner-occupied,369300,0,3102.12,OO01,owner-occupied,19143,2013
 housing,030-0697-0000,030-0697,14 Bridgham St,2012,1,Single Family,,OO01,owner-occupied,369600,0,3104.64,OO01,owner-occupied,,
 housing,031-0356-8LAW,031-0356,114 Waverly St,2012,1,Other Improved Land,Phoenix Apartments LP,8LAW,8% affordable-housing law,571000,411898,4645.76,8LAW,8% affordable-housing law,16138,2011
 housing,031-0435-8LAW,031-0435,54 Althea St,2012,2,Other Improved Land,Phoenix Apartments LP,8LAW,8% affordable-housing law,623900,468009,4552.0,8LAW,8% affordable-housing law,16139,2011
@@ -63,7 +63,7 @@ housing,056-0366-0000,056-0366,20 Fields Point Dr,2012,1,Charitable,RHODE ISLAND
 housing,062-0017-8LAW,062-0017,41 Kossuth St,2012,2,Other Improved Land,Olney Village LP,8LAW,8% affordable-housing law,760500,695075,1910.4,8LAW,8% affordable-housing law,16030,2011
 housing,063-0260-0000,063-0260,71 Kossuth St,2012,1,Single Family,,OO01,owner-occupied,311600,0,2617.44,OO01,owner-occupied,,
 housing,063-0590-0000,063-0590,55 Hyat St,2012,1,Single Family,,OO01,owner-occupied,283500,0,2381.4,OO01,owner-occupied,12430;19241,2010
-housing,069-0669-8LAW,069-0669,65 Camden Ave,2012,3,Other Improved Land,Shv II Limited Partnership,8LAW,8% affordable-housing law,687400,588276,2894.4,8LAW,8% affordable-housing law,16813,2012
+housing,069-0669-8LAW,069-0669,65 Camden Ave,2012,3,Other Improved Land,Shv II Limited Partnership,8LAW,8% affordable-housing law,687400,588276,2894.4,8LAW,8% affordable-housing law,9763;16813,2009
 housing,071-0224-0000,071-0224,356 Hawkins St,2012,1,Single Family,,OO01,owner-occupied,376600,0,3163.44,OO01,owner-occupied,15844,2011
 housing,077-0897-0000,077-0897,54 Wilna St,2012,1,Single Family,,OO01,owner-occupied,367200,0,3084.48,OO01,owner-occupied,18096,2012
 housing,077-0898-0000,077-0898,64 Wilna St,2012,1,Single Family,,NO01,full rate,357000,0,5212.2,NO01,full rate,18097,2012
@@ -75,7 +75,7 @@ housing,111-0085-0000,111-0085,2 Sunset Ave,2012,1,Single Family,,OO01,owner-occ
 housing,113-0083-0000,113-0083,129 Ophelia St,2012,1,Single Family,,OO01,owner-occupied,427800,0,3593.52,OO01,owner-occupied,20212,2013
 housing,113-0096-0000,113-0096,167 Ophelia St,2012,1,Single Family,,OO01,owner-occupied,477400,0,4010.16,OO01,owner-occupied,20213,2013
 housing,118-0195-0000,118-0195,32 Joy St,2012,1,Single Family,,NO01,full rate,463200,0,6762.72,NO01,full rate,17332,2012
-housing,118-0196-0000,118-0196,28 Joy St,2012,1,Single Family,,OO01,owner-occupied,466100,0,3915.24,OO01,owner-occupied,,
+housing,118-0196-0000,118-0196,28 Joy St,2012,1,Single Family,,OO01,owner-occupied,466100,0,3915.24,OO01,owner-occupied,17122,2012
 housing,120-0339-0000,120-0339,128 Pinehurst Ave,2012,1,Single Family,,NO01,full rate,602900,0,8802.36,NO01,full rate,17248,2012
 housing,005-0476-0000,005-0476,124 Grand View St,2013,1,Single Family,,OO01,owner-occupied,571900,169048,3383.96,OO01,owner-occupied,19181,2013
 housing,006-0613-0001,006-0613,56 Locust St 1,2013,1,Residential Condo,,NO01,full rate,426000,0,6219.6,NO01,full rate,,
@@ -84,16 +84,16 @@ student housing,024-0537-0000,024-0537,35 Claverick St,2013,1,School,JOHNSON & W
 housing,030-0705-8LAW,030-0705,12 Bridgham St,2013,1,Other Improved Land,TP10 LLC,8LAW,8% affordable-housing law,2022600,1718161,8889.6,8LAW,8% affordable-housing law,,
 housing,031-0028-8LAW,031-0028,138 Hanover St,2013,3,Other Improved Land,Phoenix Apartments LP,8LAW,8% affordable-housing law,639400,480430,4641.92,8LAW,8% affordable-housing law,16140,2011
 housing,031-0394-8LAW,031-0394,105 Althea St,2013,2,Other Improved Land,Phoenix Apartments LP,8LAW,8% affordable-housing law,619700,461845,4609.36,8LAW,8% affordable-housing law,16136,2011
-housing,031-0494-8LAW,031-0494,149 Hanover St,2013,3,Other Improved Land,Phoenix Apartments LP,8LAW,8% affordable-housing law,1024400,785539,6974.72,8LAW,8% affordable-housing law,,
+housing,031-0494-8LAW,031-0494,149 Hanover St,2013,3,Other Improved Land,Phoenix Apartments LP,8LAW,8% affordable-housing law,1024400,785539,6974.72,8LAW,8% affordable-housing law,16116,2011
 housing,031-0620-8LAW,031-0620,93 Althea St,2013,1,Other Improved Land,Phoenix Apartments LP,8LAW,8% affordable-housing law,962200,727898,6841.6,8LAW,8% affordable-housing law,16154;16156,2011
 housing,039-0507-0000,039-0507,74 Irving Ave,2013,1,Single Family,,OO01,owner-occupied,1350500,0,11344.2,OO01,owner-occupied,18614,2012
 housing,048-1169-0000,048-1169,335R Prairie Ave,2013,1,TSA,"The Providence Comm Health Centers, Inc",TSA,tax stabilization agreement,10869100,5826213,150000.0,TSA,tax stabilization agreement,,
 housing,062-0610-0000,062-0610,25 Audrey St,2013,1,Single Family,,NO01,full rate,285500,0,4168.32,NO01,full rate,20471,2013
 housing,063-0592-8LAW,063-0592,261 Manton St,2013,4,Other Improved Land,Olney Village LP,8LAW,8% affordable-housing law,1658300,1528502,3790.08,8LAW,8% affordable-housing law,16025,2011
-housing,063-0593-8LAW,063-0593,19 Pope St,2013,1,Other Improved Land,Olney Village LP,8LAW,8% affordable-housing law,950900,670031,8201.36,8LAW,8% affordable-housing law,16026;16029,2011
-housing,063-0594-0000,063-0594,251-255 Amherst St,2013,2,2-5 Family,,OO2-5,owner-occupied,547000,0,4129.88,OO2-5,owner-occupied,17034,2012
-housing,077-0894-0000,077-0894,40 Wilna St,2013,1,Single Family,,OO01,owner-occupied,371000,0,3116.4,OO01,owner-occupied,21211,2013
-housing,077-0895-0000,077-0895,44 Wilna St,2013,1,Single Family,,OO01,owner-occupied,453700,0,3811.08,OO01,owner-occupied,21210,2013
+housing,063-0593-8LAW,063-0593,19 Pope St,2013,1,Other Improved Land,Olney Village LP,8LAW,8% affordable-housing law,950900,670031,8201.36,8LAW,8% affordable-housing law,16026;16028;16029,2011
+housing,063-0594-0000,063-0594,251-255 Amherst St,2013,2,2-5 Family,,OO2-5,owner-occupied,547000,0,4129.88,OO2-5,owner-occupied,17034;105929,2012
+housing,077-0894-0000,077-0894,40 Wilna St,2013,1,Single Family,,OO01,owner-occupied,371000,0,3116.4,OO01,owner-occupied,183;21211,2013
+housing,077-0895-0000,077-0895,44 Wilna St,2013,1,Single Family,,OO01,owner-occupied,453700,0,3811.08,OO01,owner-occupied,184,2013
 housing,089-0015-0000,089-0015,51 Bissell St,2013,1,Single Family,,OO01,owner-occupied,343300,0,2883.72,OO01,owner-occupied,18580,2012
 housing,092-0126-0001,092-0126,945 Hope St Unit 1,2013,1,Residential Condo,,OO01,owner-occupied,731800,0,6147.12,OO01,owner-occupied,,
 housing,092-0126-0002,092-0126,945 Hope St Unit 2,2013,1,Residential Condo,,OO01,owner-occupied,731800,0,6147.12,OO01,owner-occupied,,
@@ -104,14 +104,14 @@ housing,122-0148-0000,122-0148,47 Longwood Ave,2013,1,Single Family,,OO01,owner-
 housing,008-0479-0000,008-0479,151 Pleasant St,2014,1,Single Family,,OO01,owner-occupied,730600,0,6137.04,OO01,owner-occupied,403,2013
 housing,008-0480-0000,008-0480,155 Pleasant St,2014,1,Single Family,,OO01,owner-occupied,811500,0,6816.6,OO01,owner-occupied,404,2013
 housing,009-0603-0000,009-0603,201 Lippitt St,2014,1,Single Family,,NO01,full rate,618100,0,9024.28,NO01,full rate,16672;19733,2012
-housing,013-0302-0000,013-0302,257 Thayer St,2014,96,Commercial II,GD Thayer LLC,C01,full rate,31745800,0,910310.84,C01,full rate,19911;21006,2013
+housing,013-0302-0000,013-0302,257 Thayer St,2014,96,Commercial II,GD Thayer LLC,C01,full rate,31745800,0,910310.84,C01,full rate,21006,2013
 housing,042-0152-0000,042-0152,36 Linwood Ave,2014,1,Single Family,,OO01,owner-occupied,476500,0,4002.6,OO01,owner-occupied,1806,2014
 housing,046-0383-0000,046-0383,65 Potters Ave,2014,2,2-5 Family,,OO2-5,owner-occupied,534900,0,4038.52,OO2-5,owner-occupied,744,2014
 housing,047-0841-0000,047-0841,830 Eddy St,2014,1,Commercial II,HPM Capital Partners LLC,C01,full rate,1122800,0,32785.76,C01,full rate,,
 housing,054-0001-0000,054-0001,500 Prairie Ave,2014,1,Single Family,,OO01,owner-occupied,398900,0,3350.76,OO01,owner-occupied,743,2014
 housing,071-0269-0000,071-0269,33 McMillen St,2014,1,Single Family,,NO01,full rate,453500,0,6621.12,OO01,owner-occupied,1248,2014
 housing,080-0087-0000,080-0087,13 Case Ln,2014,1,Single Family,,OO01,owner-occupied,386000,0,3242.4,OO01,owner-occupied,3314,2014
-housing,085-0442-0000,085-0442,118 Enfield Ave,2014,1,Single Family,,OO01,owner-occupied,394300,0,3312.12,OO01,owner-occupied,,
+housing,085-0442-0000,085-0442,118 Enfield Ave,2014,1,Single Family,,OO01,owner-occupied,394300,0,3312.12,OO01,owner-occupied,979,2014
 housing,091-0648-0000,091-0648,1261 North Main,2014,3,Combination,JJM Investments LLC,C01,full rate,1127200,0,21434.84,C01,full rate,20765,2013
 housing,092-0278-0000,092-0278,52 Harwich Rd,2014,1,Single Family,,OO01,owner-occupied,1511700,0,12698.28,OO01,owner-occupied,1226,2014
 housing,095-0101-0000,095-0101,98 Unit St,2014,1,Single Family,,OO01,owner-occupied,491800,0,4131.12,OO01,owner-occupied,1808,2014
@@ -145,11 +145,11 @@ housing,030-0701-8LAW,030-0701,5 Arch St,2015,1,Other Improved Land,Revitalize S
 housing,031-0474-0000,031-0474,49 Waverly St,2015,1,Single Family,,OO01,owner-occupied,405000,0,3402.0,OO01,owner-occupied,6071,2015
 housing,047-0753-0000,047-0753,129 Oxford St,2015,1,Single Family,,OO01,owner-occupied,370300,0,3110.52,OO01,owner-occupied,3780,2015
 housing,059-0770-0000,059-0770,50 Spicer St,2015,1,Single Family,,NO01,full rate,443600,0,6476.56,NO01,full rate,2526,2014
-housing,062-0612-0000,062-0612,21 Audrey St,2015,1,Single Family,,OO01,owner-occupied,275400,0,2313.36,OO01,owner-occupied,5072,2015
+housing,062-0612-0000,062-0612,21 Audrey St,2015,1,Single Family,,OO01,owner-occupied,275400,0,2313.36,OO01,owner-occupied,,
 housing,062-0613-0000,062-0613,23 Audrey St,2015,1,Single Family,,OO01,owner-occupied,317300,0,2665.32,OO01,owner-occupied,20467,2013
 housing,068-0032-0000,068-0032,123 Bernon St,2015,2,2-5 Family,,OO2-5,owner-occupied,656500,0,4956.6,OO2-5,owner-occupied,3569,2015
 housing,071-0387-0000,071-0387,103 Commodore St,2015,1,Single Family,,OO01,owner-occupied,410600,0,3449.04,OO01,owner-occupied,2818,2014
-housing,072-0429-0000,072-0429,74 Ashton St,2015,1,Single Family,,OO01,owner-occupied,369400,0,3102.96,OO01,owner-occupied,3253,2014
+housing,072-0429-0000,072-0429,74 Ashton St,2015,1,Single Family,,OO01,owner-occupied,369400,0,3102.96,OO01,owner-occupied,13890;3253,2011
 housing,077-0902-0000,077-0902,116 Smart St,2015,1,Single Family,,OO01,owner-occupied,453400,0,3808.56,OO01,owner-occupied,5234,2015
 housing,087-0438-0000,087-0438,170 Washington Ave,2015,2,2-5 Family,,NOO2-5,full rate,637300,0,8922.2,NOO2-5,full rate,3737,2015
 housing,093-0244-0000,093-0244,346 Blackstone Blvd,2015,1,Single Family,,OO01,owner-occupied,2089800,0,17554.32,OO01,owner-occupied,5177,2015
@@ -165,7 +165,7 @@ housing,124-0531-0000,124-0531,15 Winona St,2015,1,Single Family,,OO01,owner-occ
 housing,004-0255-0000,004-0255,35 Holden St,2016,1,TSA,Sharpe Building Associates LLC,TSA,tax stabilization agreement,4111300,4111300,0.0,TSA,tax stabilization agreement,,
 housing,009-0614-0000,009-0614,400-410 Hope St,2016,3,Combination,,C01,full rate,2889100,0,63722.0,C01,full rate,,
 housing,010-0682-0000,010-0682,135 Pratt St,2016,1,Single Family,,OO01,owner-occupied,2602000,89286,21106.8,OO01,owner-occupied,,
-housing,017-0003-0000,017-0003,186 Ives St,2016,4,2-5 Family,184-186 Ives Street LLC,NOO2-5,full rate,2451900,0,34326.6,NOO2-5,full rate,,
+housing,017-0003-0000,017-0003,186 Ives St,2016,4,2-5 Family,184-186 Ives Street LLC,NOO2-5,full rate,2451900,0,34326.6,NOO2-5,full rate,8011,2016
 housing,021-0452-0000,021-0452,330 EDDY St,2016,1,TSA,BROWN UNIVERSITY; CV SSL Garage LLC,TSA,tax stabilization agreement,23635600,19640052,116670.0,TSA,tax stabilization agreement,,
 housing,030-0388-8LAW,030-0388,66 Westfield St,2016,1,Other Improved Land,WEH Sankofa LP,8LAW,8% affordable-housing law,5390400,4547046,24625.92,8LAW,8% affordable-housing law,,
 housing,030-0707-8LAW,030-0707,153 Lester St,2016,2,Other Improved Land,,8LAW,8% affordable-housing law,544300,480552,1861.44,8LAW,8% affordable-housing law,,
@@ -186,12 +186,12 @@ housing,043-1035-8LAW,043-1035,126-130 Linwood Ave,2016,6,Other Improved Land,Om
 housing,045-0916-8LAW,045-0916,391 Public St,2016,20,Other Improved Land,Revitalize Southside LP,8LAW,8% affordable-housing law,508500,462078,1355.52,8LAW,8% affordable-housing law,,
 housing,045-0917-8LAW,045-0917,399 Public St,2016,2,Other Improved Land,Revitalize Southside LP,8LAW,8% affordable-housing law,508500,460467,1402.56,8LAW,8% affordable-housing law,,
 housing,045-0918-8LAW,045-0918,320 Prairie Ave,2016,4,Other Improved Land,Revitalize Southside LP,8LAW,8% affordable-housing law,1035400,916550,3470.4,8LAW,8% affordable-housing law,,
-housing,047-0748-0000,047-0748,13 Searle St,2016,1,Single Family,,OO01,owner-occupied,377300,0,3169.32,OO01,owner-occupied,,
-housing,048-0795-0000,048-0795,48 Norwich Ave,2016,2,2-5 Family,,OO2-5,owner-occupied,513400,0,3876.2,OO2-5,owner-occupied,,
+housing,047-0748-0000,047-0748,13 Searle St,2016,1,Single Family,,OO01,owner-occupied,377300,0,3169.32,OO01,owner-occupied,7596,2016
+housing,048-0795-0000,048-0795,48 Norwich Ave,2016,2,2-5 Family,,OO2-5,owner-occupied,513400,0,3876.2,OO2-5,owner-occupied,7595,2016
 housing,048-0911-8LAW,048-0911,804 Broad St,2016,1,Other Improved Land,Revitalize Southside LP,8LAW,8% affordable-housing law,687900,595352,2702.4,8LAW,8% affordable-housing law,,
 housing,048-1175-8LAW,048-1175,814 Broad St,2016,6,Other Improved Land,Revitalize Southside LP,8LAW,8% affordable-housing law,1361900,747097,17952.24,8LAW,8% affordable-housing law,,
 housing,049-0039-8LAW,049-0039,84 Burnett St,2016,2,Other Improved Land,Omni Phoenix Renaissance,8LAW,8% affordable-housing law,544500,437979,3110.4,8LAW,8% affordable-housing law,,
-housing,053-0230-0000,053-0230,79 Detroit Ave,2016,2,2-5 Family,,NOO2-5,full rate,647400,0,9063.6,NOO2-5,full rate,,
+housing,053-0230-0000,053-0230,79 Detroit Ave,2016,2,2-5 Family,,NOO2-5,full rate,647400,0,9063.6,NOO2-5,full rate,6979,2016
 housing,057-0075-0000,057-0075,159 Rugby St,2016,2,2-5 Family,,OO2-5,owner-occupied,583200,0,4403.16,OO2-5,owner-occupied,8863,2016
 housing,062-0614-8LAW,062-0614,55 Julian St,2016,3,Other Improved Land,Amherst Gardens LP,8LAW,8% affordable-housing law,1124400,1002591,3556.8,8LAW,8% affordable-housing law,,
 housing,062-0616-8LAW,062-0616,42 Chaffee St,2016,3,Other Improved Land,Amherst Gardens LP,8LAW,8% affordable-housing law,780500,702182,2286.88,8LAW,8% affordable-housing law,,
@@ -222,7 +222,7 @@ housing,014-0223-0000,014-0223,178 Gano St,2017,3,2-5 Family,VVS Realty LLC,NOO2
 housing,017-0027-0000,017-0027,45 Fremont St,2017,2,2-5 Family,,NOO2-5,full rate,953200,0,13344.8,NOO2-5,full rate,78280,2017
 housing,017-0558-0000,017-0558,46 Wade St,2017,1,Single Family,,OO01,owner-occupied,566500,0,4758.6,OO01,owner-occupied,,
 housing,021-0426-0000,021-0426,44 Hospital St,2017,30,Commercial II,Option B LLC,C01,full rate,9467900,0,270961.84,C01,full rate,,
-housing,026-0381-0000,026-0381,40 Jones St,2017,12,Apartments,Fourzol LLC,C11,full rate,2073700,0,59100.48,C11,full rate,,
+housing,026-0381-0000,026-0381,40 Jones St,2017,12,Apartments,Fourzol LLC,C11,full rate,2073700,0,59100.48,C11,full rate,9364,2017
 housing,028-0531-0000,028-0531,25 Gesler St,2017,1,Single Family,,NO01,full rate,584300,0,8530.8,NO01,full rate,72870;72873,2017
 housing,028-0846-0000,028-0846,250 Federal St,2017,2,2-5 Family,LRV Properties LLC,NOO2-5,full rate,980000,0,13720.0,NOO2-5,full rate,78762,2017
 housing,036-0333-0000,036-0333,124 Sycamore St,2017,1,Single Family,,OO01,owner-occupied,532600,89286,3723.84,OO01,owner-occupied,,
@@ -252,7 +252,7 @@ housing,095-0593-0000,095-0593,60 Leah St,2017,1,Single Family,,OO01,owner-occup
 housing,096-0333-0000,096-0333,594 Manton Ave,2017,1,Single Family,,NO01,full rate,434400,0,6342.24,NO01,full rate,,
 housing,109-0004-0000,109-0004,96 Farmington Ave,2017,2,2-5 Family,,NOO2-5,full rate,883600,0,12370.4,NOO2-5,full rate,78760,2017
 housing,111-0099-0000,111-0099,98 Killingly St,2017,1,Single Family,,OO01,owner-occupied,433900,0,3644.76,OO01,owner-occupied,85920,2017
-housing,112-0363-0000,112-0363,48 Daniel Ave,2017,2,2-5 Family,,OO2-5,owner-occupied,645800,0,4875.8,OO2-5,owner-occupied,,
+housing,112-0363-0000,112-0363,48 Daniel Ave,2017,2,2-5 Family,,OO2-5,owner-occupied,645800,0,4875.8,OO2-5,owner-occupied,76382,2017
 housing,114-0092-0000,114-0092,72 Middleton St,2017,1,Single Family,,OO01,owner-occupied,494000,0,4149.6,OO01,owner-occupied,86616,2017
 housing,114-0093-0000,114-0093,76 Middleton St,2017,1,Single Family,,OO01,owner-occupied,433700,0,3643.08,OO01,owner-occupied,86617,2017
 housing,114-0477-0000,114-0477,64 Middleton St,2017,1,Single Family,,OO01,owner-occupied,487600,0,4095.84,OO01,owner-occupied,86618,2017
@@ -260,7 +260,7 @@ housing,114-0480-0000,114-0480,68 Middleton St,2017,1,Single Family,,OO01,owner-
 housing,115-0434-0000,115-0434,586 Hartford Ave,2017,1,Single Family,,OO01,owner-occupied,454600,0,3818.64,OO01,owner-occupied,81455,2017
 housing,121-0063-0000,121-0063,26 Basswood Ave,2017,1,Single Family,,OO01,owner-occupied,572700,0,4810.68,OO01,owner-occupied,9531,2016
 housing,129-0260-0000,129-0260,88 Samoset Ave,2017,1,Single Family,,OO01,owner-occupied,525800,0,4416.72,OO01,owner-occupied,,
-housing,004-0262-0000,004-0262,10 PARK ROW WEST,2018,1,TSA,"261, LLC",TSA,tax stabilization agreement,49608600,20657409,713139.64,TSA,tax stabilization agreement,,
+housing,004-0262-0000,004-0262,10 PARK ROW WEST,2018,1,TSA,"261, LLC",TSA,tax stabilization agreement,49608600,20657409,713139.64,TSA,tax stabilization agreement,8235,2016
 housing,005-0415-0003,005-0415,39 Duncan Ave Unit 3,2018,1,Residential Condo,,OO01,owner-occupied,462500,0,3885.0,OO01,owner-occupied,,
 housing,005-0415-0004,005-0415,41 Duncan Ave,2018,1,Residential Condo,,OO01,owner-occupied,462500,0,3885.0,OO01,owner-occupied,,
 housing,006-0615-0101,006-0615,7 Mount Hope Ave,2018,1,Residential Condo,,OO01,owner-occupied,507900,0,4266.36,OO01,owner-occupied,,
@@ -293,7 +293,7 @@ housing,013-0049-0000,013-0049,249 Thayer St,2018,1,Commercial II,RE Johnston Fa
 housing,013-0311-0000,013-0311,253 George St,2018,1,Single Family,,OO01,owner-occupied,2625200,0,22051.68,OO01,owner-occupied,,
 housing,014-0596-0000,014-0596,68 Pitman St,2018,2,2-5 Family,MCrans LLC,NOO2-5,full rate,1031100,0,14435.4,NOO2-5,full rate,105987,2018
 housing,014-0597-0000,014-0597,72 Pitman St,2018,2,2-5 Family,MCrans LLC,NOO2-5,full rate,1031100,0,14435.4,NOO2-5,full rate,105991,2018
-housing,016-0476-0000,016-0476,298 Wickenden St,2018,7,Apartments,298 Wickenden LLC,C610,full rate,2073000,0,53898.0,C610,full rate,79299,2017
+housing,016-0476-0000,016-0476,298 Wickenden St,2018,7,Apartments,298 Wickenden LLC,C610,full rate,2073000,0,53898.0,C610,full rate,79299;93096,2017
 lodging (permit text),019-0120-0000,019-0120,5 Exchange St,2018,1,TSA,Mayfair Park LLC,TSA,tax stabilization agreement,14301600,7061032,211424.6,TSA,tax stabilization agreement,,
 housing,020-0400-0000,020-0400,225 Dyer St,2018,1,TSA,"Providence Innovation District Phase I Owner, LLC",TSA,tax stabilization agreement,49915700,39313130,309595.04,TSA,tax stabilization agreement,,
 housing,020-0407-8LAW,020-0407,276-290 Westminster St,2018,1,Other Improved Land,Lapham 290 LLC,8LAW,8% affordable-housing law,13206300,9241667,115767.28,8LAW,8% affordable-housing law,,
@@ -313,7 +313,7 @@ housing,059-0081-0000,059-0081,29 Farragut Ave,2018,1,Single Family,,OO01,owner-
 housing,059-0749-0000,059-0749,81 Fisk St,2018,1,Single Family,,OO01,owner-occupied,468600,0,3936.24,OO01,owner-occupied,113967,2018
 housing,060-0205-0000,060-0205,214 Longfellow St,2018,2,2-5 Family,,OO2-5,owner-occupied,609300,0,4600.24,OO2-5,owner-occupied,98672,2018
 housing,062-0160-0000,062-0160,20 Bowdoin St,2018,1,Single Family,,NO01,full rate,395100,0,5768.48,NO01,full rate,88820,2018
-housing,064-0257-0000,064-0257,64 Pomona Ave,2018,2,2-5 Family,,OO2-5,owner-occupied,474700,0,3584.0,OO2-5,owner-occupied,6316;6462,2015
+housing,064-0257-0000,064-0257,64 Pomona Ave,2018,2,2-5 Family,,OO2-5,owner-occupied,474700,0,3584.0,OO2-5,owner-occupied,6316,2015
 housing,064-0968-0000,064-0968,89-91 Belmont Ave,2018,1,Single Family,,OO01,owner-occupied,493100,0,4142.04,OO01,owner-occupied,105314,2018
 housing,065-0178-0000,065-0178,88 Harold St,2018,2,2-5 Family,,NOO2-5,full rate,580600,0,8128.4,NOO2-5,full rate,114384,2018
 housing,065-0440-0000,065-0440,28 Linton St,2018,2,2-5 Family,,OO2-5,owner-occupied,640300,0,4834.28,OO2-5,owner-occupied,92817,2017
@@ -331,7 +331,7 @@ housing,079-0164-0000,079-0164,224 Sunbury St,2018,1,Single Family,,OO01,owner-o
 housing,079-0168-0000,079-0168,39 Hymer St,2018,1,Single Family,,OO01,owner-occupied,521400,0,4379.76,OO01,owner-occupied,91881,2018
 housing,079-0192-0000,079-0192,802 River Ave,2018,1,Single Family,"359 River, LLC",NO01,full rate,470500,0,6869.32,NO01,full rate,113213,2018
 housing,080-0894-8LAW,080-0894,66 Huber Ave,2018,1,Other Improved Land,Maplewood LP,8LAW,8% affordable-housing law,8877000,7535663,39167.04,8LAW,8% affordable-housing law,,
-housing,085-0548-0000,085-0548,28 Mink Rd,2018,1,Single Family,,OO01,owner-occupied,545700,0,4583.88,OO01,owner-occupied,112017,2018
+housing,085-0548-0000,085-0548,28 Mink Rd,2018,1,Single Family,,OO01,owner-occupied,545700,0,4583.88,OO01,owner-occupied,19068;112017,2012
 housing,093-0348-0000,093-0348,1 Balton Rd,2018,1,Single Family,,OO01,owner-occupied,2122100,0,17825.64,NO01,full rate,97421,2018
 housing,093-0349-0000,093-0349,15 Balton Rd,2018,1,Single Family,,OO01,owner-occupied,2435800,0,20460.72,OO01,owner-occupied,90834,2017
 housing,093-0350-0000,093-0350,430 Cole Ave,2018,1,Single Family,,OO01,owner-occupied,2297200,0,19296.48,NO01,full rate,104817,2018
@@ -396,7 +396,7 @@ housing,054-0648-0000,054-0648,144 Rugby St,2019,1,Single Family,,OO01,owner-occ
 housing,054-0650-0000,054-0650,136 Rugby St,2019,2,2-5 Family,,OO2-5,owner-occupied,322000,0,2431.12,OO2-5,owner-occupied,BLDG-19-393,2019
 housing,057-0354-0000,057-0354,181 Pavilion Ave,2019,1,Single Family,,OO01,owner-occupied,380300,0,3194.52,OO01,owner-occupied,,
 housing,063-0275-0000,063-0275,42 Hyat St,2019,2,2-5 Family,,NOO2-5,full rate,583600,0,8170.4,NOO2-5,full rate,88807;BLDG-19-1185,2018
-housing,064-0205-0000,064-0205,65-67 Pomona Ave,2019,2,2-5 Family,,OO2-5,owner-occupied,582000,0,4394.12,OO2-5,owner-occupied,,
+housing,064-0205-0000,064-0205,65-67 Pomona Ave,2019,2,2-5 Family,,OO2-5,owner-occupied,582000,0,4394.12,OO2-5,owner-occupied,BLDG-19-1271,2019
 housing,064-0255-0000,064-0255,76-78 Pomona Ave,2019,2,2-5 Family,,NOO2-5,full rate,586900,0,8216.6,NOO2-5,full rate,116116,2018
 housing,064-0960-0000,064-0960,86 Armington Ave,2019,1,Single Family,,OO01,owner-occupied,483200,0,4058.88,OO01,owner-occupied,115902,2019
 housing,064-0969-0000,064-0969,13 Carleton St,2019,1,Single Family,,OO01,owner-occupied,517500,0,4347.0,OO01,owner-occupied,105453,2018
@@ -518,14 +518,14 @@ housing,105-0250-0000,105-0250,83 Judith St,2020,2,2-5 Family,,OO2-5,owner-occup
 housing,105-0254-0000,105-0254,38 Whitehall St,2020,2,2-5 Family,,OO2-5,owner-occupied,663300,0,5007.92,OO2-5,owner-occupied,,
 housing,107-0070-0000,107-0070,28 Grover St,2020,1,Single Family,,OO01,owner-occupied,430000,0,3612.0,OO01,owner-occupied,,
 housing,108-0534-0000,108-0534,15 Lawrence St,2020,2,2-5 Family,,NOO2-5,full rate,632600,0,8856.4,NOO2-5,full rate,,
-housing,110-0201-0000,110-0201,75 Murray St,2020,2,2-5 Family,,OO2-5,owner-occupied,675300,0,5098.52,OO2-5,owner-occupied,,
+housing,110-0201-0000,110-0201,75 Murray St,2020,2,2-5 Family,,OO2-5,owner-occupied,675300,0,5098.52,OO2-5,owner-occupied,BLDG-19-1624,2019
 housing,110-0263-0000,110-0263,695 Union Ave,2020,2,2-5 Family,,OO2-5,owner-occupied,579100,0,4372.24,OO2-5,owner-occupied,,
 housing,113-0448-0000,113-0448,19 Barden St,2020,2,2-5 Family,,NOO2-5,full rate,617300,0,8642.2,NOO2-5,full rate,,
 housing,119-0020-0000,119-0020,20 Mowry St,2020,2,2-5 Family,,OO2-5,owner-occupied,671900,0,5072.88,OO2-5,owner-occupied,,
 housing,119-0158-0000,119-0158,48-50 Liege St,2020,2,2-5 Family,A1 Sub-A LLC,NOO2-5,full rate,713400,0,9987.6,NOO2-5,full rate,,
 housing,119-0178-0000,119-0178,38-40 Liege St,2020,2,2-5 Family,104 Sheldon LLC,NOO2-5,full rate,672700,0,9417.8,NOO2-5,full rate,,
 housing,120-0273-0000,120-0273,118 Radcliffe Ave,2020,2,2-5 Family,Federal Hill Capital LLC,NOO2-5,full rate,661200,0,9256.8,NOO2-5,full rate,BLDG-19-1784,2019
-housing,123-0054-0000,123-0054,489 Admiral St,2020,2,2-5 Family,Admiral Properties LLC,NOO2-5,full rate,668800,0,9363.2,NOO2-5,full rate,,
+housing,123-0054-0000,123-0054,489 Admiral St,2020,2,2-5 Family,Admiral Properties LLC,NOO2-5,full rate,668800,0,9363.2,NOO2-5,full rate,BLDG-19-585,2019
 housing,123-0122-0000,123-0122,167 Sunbury St,2020,1,Single Family,,OO01,owner-occupied,495500,0,4162.2,OO01,owner-occupied,112462,2019
 housing,123-0201-0000,123-0201,851 River Ave,2020,1,Single Family,,NO01,full rate,428600,0,6257.56,NO01,full rate,,
 housing,123-0544-0000,123-0544,89 Veazie St,2020,2,2-5 Family,,NOO2-5,full rate,646300,0,9048.2,NOO2-5,full rate,BLDG-19-1978,2019
