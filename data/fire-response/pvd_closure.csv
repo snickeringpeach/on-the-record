@@ -1,0 +1,13 @@
+cls,area,era,n,mean,median,p90,over8,exact_share
+ems,closed houses' area,after,6256,8.536,8.0,12.0,0.433,0.661
+ems,closed houses' area,before,767,7.784,7.0,11.0,0.313,0.649
+ems,rest of city,after,84558,6.395,6.0,10.0,0.158,0.576
+ems,rest of city,before,13339,6.953,6.0,10.0,0.19,0.568
+fire,closed houses' area,after,84,7.107,6.5,10.0,0.214,0.524
+fire,closed houses' area,before,23,5.739,5.0,6.8,0.087,0.609
+fire,rest of city,after,1963,5.373,5.0,8.0,0.085,0.563
+fire,rest of city,before,450,6.056,6.0,9.0,0.104,0.578
+all,closed houses' area,after,8893,8.19,8.0,12.0,0.384,0.66
+all,closed houses' area,before,1331,7.174,7.0,10.0,0.243,0.627
+all,rest of city,after,126646,6.272,6.0,9.0,0.151,0.561
+all,rest of city,before,21771,6.538,6.0,10.0,0.159,0.531

@@ -1,0 +1,55 @@
+{
+ "note": "Calls are those in the federal fire-incident file (NFIRS). Class ems is medical and rescue calls, 97 percent of them calls an engine or ladder truck was sent to, 2019-2025; calls an ambulance answered alone are mostly not in the file. Waits are minutes from the alarm to the first unit of any kind.",
+ "counts": {
+  "both_times": 151435,
+  "zero_min": 5350,
+  "over_60": 33,
+  "unplaced": 10513
+ },
+ "placed": 135539,
+ "rho_ward": 0.754,
+ "rho_ward_range": [
+  0.31,
+  0.96
+ ],
+ "rho_tract_km": 0.699,
+ "rho_tract_income": 0.186,
+ "rho_tract_income_range": [
+  -0.16,
+  0.49
+ ],
+ "all_seven_years": {
+  "city_over8": 0.1776,
+  "ward2_over8": 0.5535
+ },
+ "institutions": {
+  "n": 1941,
+  "n_ward2": 3696,
+  "median": 11.0,
+  "over8": 0.8336,
+  "medians_by_institution": [
+   10.0,
+   10.0,
+   11.0
+  ],
+  "property_use": {
+   "331": 807,
+   "311": 487,
+   "322": 202,
+   "429": 89,
+   "459": 74,
+   "300": 62,
+   "340": 38,
+   "323": 37
+  }
+ },
+ "ward2_without": {
+  "n": 1756,
+  "median": 7.0,
+  "over8": 0.2409
+ },
+ "ward5": {
+  "median": 7.0,
+  "over8": 0.2481
+ }
+}

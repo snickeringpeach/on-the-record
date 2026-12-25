@@ -409,10 +409,9 @@ RPZ = replays.render(page, e, SITE, DATELINE)
 import flood, os
 if flood.RELEASE or os.environ.get("FLOOD_PREVIEW"):
     FLZ = flood.render(page, e, SITE, DATELINE)
-# Fire response: HELD (B1411b), same rule as flood: FIRE_PREVIEW=1 python3 build.py for a local look.
+# Fire response: HELD (B1411b), same rule as flood: FIRE_PREVIEW=without python3 build.py for a local look. Its card is added to items below.
 import fire_response
-if fire_response.RELEASE or os.environ.get("FIRE_PREVIEW"):
-    FRZ = fire_response.render(page, e, SITE, DATELINE)
+if fire_response.on(): fire_response.render(page, e, SITE, DATELINE)
 # The sixth apartment: HELD (B1447f), same rule: APT_PREVIEW=1 python3 build.py for a local look.
 import apartments
 if apartments.RELEASE or os.environ.get("APT_PREVIEW"):
@@ -465,6 +464,8 @@ items = [("off-the-roll/", "OFF THE ROLL", f'${T26["exempt"]/1e9:.1f} billion of
          ("replays/", "REPLAYS", "Replays: wildfires and threatened animals, replayed from public records", ""),
          ("https://providenceontherecord.substack.com", "REPORTING", "Stories built on the documents, on Substack", "Reporting built on the documents, on Substack.")]
 import home
+if fire_response.on():
+    items.insert(3, fire_response.CARD); home.FIRST["fire-response/"] = fire_response.FIRST
 (SITE / "style.css").write_text(CSS + home.CSS + (".cmark{background:#fff1b8}" if PREVIEW5 and os.environ["SITE_FIVE_PREVIEW"] != "plain" else ""))
 _fc = (HERE / "fold.css").read_text(); assert _fc.count("--potr-paper:#f7f5f0") == 1
 (SITE / "fold.css").write_text(_fc.replace("--potr-paper:#f7f5f0", "--potr-paper:" + PAPER))
