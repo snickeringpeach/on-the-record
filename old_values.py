@@ -55,6 +55,7 @@ rule("roll", r"each with its bill on another lot|\"every_one_in_an_agreement_bil
 rule("roll", M("575.5") + "|" + N("575,472,600"), "$575.9 million, Providence College on the 2025 roll", on="off-the-roll/*")
 rule("roll", r"Every organization on the (?:2025 )?roll", "every owner of exempt or agreement property (Dec 24)", on="off-the-roll/*")
 rule("roll", M("648.4") + "|City of Providence,public,government,338,", "$812.7 million, the City on the 2026 roll with the 12 school lots (Dec 25)", on="off-the-roll/*", unless=r"812\.7")
+rule("roll", r"already exempt, under a tax agreement", "exempt on the roll, but billed $2.42 million under its agreement in 2025 (Dec 26)", on="off-the-roll/*")
 rule("roll", D("9,493,343"), "$10,493,343")
 rule("roll", r"\$45\.7 ?(?:million|M)", "$140.4 million, Moses Brown", on="off-the-roll/*")
 rule("roll", M("231.6"), "$329.1 million")

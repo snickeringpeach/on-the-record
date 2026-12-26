@@ -29,8 +29,13 @@ P, total = rc.parts(S); told = [float(v) for v in re.findall(r"\$([\d.]+) millio
 assert [round(abs(P[k]) / 1e6, 1) for k in ("agreements", "homes", "rest", "full")] + [round(total / 1e6)] == told and round(told[3] - told[0] + told[1] - told[2]) == told[4], told
 assert sec.count(rc.PLAN) == sec.count(rc.LABS) == 1 and [html.unescape(m) for m in re.findall(r"<tr><td>([^<]*)</td><td class=\"n\">\$", sec)] == [r["owner"] for r in rows[:rc.SHOWN]]
 for bad in ("unfortunately", "only paid", "wealthy", "elite", "lucrative", "windfall", "avoid", "dodge", "loophole", "tax-free", "sadly", "massive", "huge"): assert bad not in x.lower(), bad
-assert t.count("Update, " + rc.DAY) == 1 and rc.UPDATED in t and "Read the updates and all five corrections in full." in t and "from the 2025 roll</h2>" not in t
+assert t.count("Update, " + rc.DAY) == 1 and rc.UPDATED in t and "Read the updates and all six corrections in full." in t and "from the 2025 roll</h2>" not in t
 # what Dec 24 corrected still stands
 for s in ("68 of the 137 were billed $0", "It gave Moses Brown School $1.4 million of exempt property; the roll holds $94.7 million", "$575.9M"): assert s in html.unescape(t), s
 assert t.count("$898,482") == 3
+# Dec 26: the hospital was billed in 2025; one place each for 150 Richmond and the four schools' owners
+foot = t[t.index('id="corrections"'):]; assert "already exempt" not in t[:t.index('id="corrections"')] and foot.count("already exempt") == 1 and "Correction, " + rc.FIXED + ": " in foot
+assert "agreement that billed it $2.42 million. The 2026 roll bills it nothing. Most of the rest of the rise" in x and "At 150 Richmond" not in t and t.count("$27.2 million") == 1 and "two fewer lots" not in t
+f = lambda k: float(re.search(k + r" \$([\d.]+) million", x)[1]); a = next(r for r in rows if r["owner"] == rc.PBA)
+assert (f("Authority’s fell"), f("both years, and gained")) == (round(-int(a["change_from_new_assessments"]) / 1e6, 1), round(int(a["change_from_lots_in_or_out"]) / 1e6, 1)) == (42.8, 7.0)
 print("off the roll, 2025 to 2026: page and files agree")

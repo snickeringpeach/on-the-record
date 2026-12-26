@@ -32,7 +32,7 @@ SHORT = {
     # housing: the line keeps the larger error, corrected on Dec. 23, and points to the later one. plan/cold65/housing-permits/publish.sh sets HP_DAY
     "housing/": (D23, "This page said Providence had permitted 69 percent of its housing goal to date. By the City’s own list it is ahead: 653 homes from January through September 2026, where the goal’s share is about 452. "
                  f"The table of City permits for 2010 through 2019 was corrected on {HP_DAY[:-6]}.", BYLINE),
-    # off-the-roll's newest notices are Dec. 24 (the owner table; one $0 parcel), boston's and terms' too (one lot of Providence College's); the lines state the larger errors, corrected on Dec. 23
+    # off-the-roll's newest notices are Dec. 26 (one hospital called "already exempt"; no figure moved) and Dec. 24 (the owner table; one $0 parcel), boston's and terms' too (one lot of Providence College's); the lines state the larger errors, corrected on Dec. 23
     "off-the-roll/": (D23, "This page said private owners hold $7.18 billion of fully exempt property on the 2025 roll. The figure is $7.08 billion.", BYLINE),
     "off-the-roll/boston/": (D23, "This page said the six colleges and hospitals “paid” their fiscal 2025 total. Part of it was scheduled, not paid.", BYLINE),
     "off-the-roll/terms/": (D23, "This page gave Moses Brown School $45.7 million of exempt property. The figure is $140.4 million.", BYLINE),
