@@ -1,6 +1,7 @@
 """Off the Roll, "Who kept the terms": the Internal Auditor's answers on conditions, fiscal 2026 beside fiscal 2025.
 Every number is read from ../untaxed/terms-2026/tallies.json (built by build_compare.py there; how it was read: READ-LOG.md). (x-tsa-2026-terms; read cold by x-tsa-2026-terms-cold; published on Liam's yes, Dec 23 2026.)"""
 import json, shutil, pathlib
+import city_answers
 HERE = pathlib.Path(__file__).parent
 SRC = HERE.parent / "untaxed" / "terms-2026"
 ROWS = [("annual_report", "Annual report filed with the City Clerk"), ("parks_fee", "Parks fee paid"), ("monitoring_fee", "Monitoring fee paid"),
@@ -22,6 +23,7 @@ def render(src=SRC, saved="$89.3M", saved_n=55):
     o = ['<h3 style="font:600 20px/26px var(--serif);margin:28px 0 8px">Who kept the terms</h3>']
     o.append(f'<p>Each agreement comes with conditions: an annual report, fees, hiring rules. The Internal Auditor checks each agreement against them. For {b["annual_report"]["not_met"]} of the {n["fy2026"]} agreements in fiscal 2026, '
              f'the auditor reports that the owner did not file the required annual report. The same {len(both_no)} were marked not filed in fiscal 2025. One marked not filed then, 11 Point Street, is marked filed now. '
+             + city_answers.REPORTS +
              f'The auditor could not say whether {b["first_source"]["could_not_tell"]} agreements had met the First Source hiring rule, or whether {b["mbe_wbe"]["could_not_tell"]} had met the rule on minority- and women-owned businesses. '
              f'In fiscal 2025 the auditor could not say whether any agreement had met the apprenticeship rule. In fiscal 2026 the answer is yes for {b["apprenticeship"]["met"]}. Each yes says apprenticeship was or is being monitored. '
              f'None says how many hours apprentices worked; the rule is 10 percent. The agreement at 180 George M. Cohan Boulevard is the only one marked no on First Source and the only one marked no on apprenticeship. '

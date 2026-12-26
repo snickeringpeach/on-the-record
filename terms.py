@@ -20,6 +20,7 @@ Providence nonprofits over Boston's $15M line that have no agreement; (3) sortin
 agreements by tax at full rate. Everything else is the record as the two cities publish it.
 """
 import csv, json, pathlib, re, gzip, sys, html
+import city_answers
 import offroll
 
 HERE = pathlib.Path(__file__).parent
@@ -140,7 +141,7 @@ def body(D, DATELINE, D25):
     ask26, sch = sum(r26[x["name"]] for x in six), sum(SC.values())
     NONE27 = {"Brown University Health": "none", "Care New England": "none found", "Providence Place": "&#8212;"}
     b25 = six25["Brown University"]
-    b = [f'<main><div class="dateline">{DATELINE}</div>', offroll.update(sub=True), offroll.CORRECTION_COLLEGE, offroll.CORRECTION_PAID, offroll.CORRECTION_TERMS,
+    b = [f'<main><div class="dateline">PROVIDENCE · {city_answers.UPDATED}</div>', offroll.update(sub=True), city_answers.NO_PAYMENT, offroll.CORRECTION_COLLEGE, offroll.CORRECTION_PAID, offroll.CORRECTION_TERMS,
          '<h1>Asked and Paid: Providence&#8217;s Agreements on Boston&#8217;s Terms</h1>',
          f'<p class="deck">Boston asks its colleges and hospitals for a quarter of the tax their exempt property would owe. Asked that way, at Providence&#8217;s commercial rate on the 2025 roll, Providence&#8217;s six paying colleges and hospitals would be asked {M(p_ask)} for fiscal 2026. Under their agreements they paid or were scheduled to pay {M(p_paid)} that year, {pct(p_paid/p_ask)} of it. That counts $350,000 from Care New England, whose last known payment was in 2024. Boston asked its 38 institutions {M(b_asked)} in fiscal 2025 and was paid {M(b_cash)} in cash, {pct(b_cash/b_asked)}; the rest was met in credited community programs or not at all.</p>',
          '<p class="byline">From both cities&#8217; tax rolls, Providence&#8217;s payment agreements and the City Internal Auditor&#8217;s FY2025 report, and Boston&#8217;s FY25 PILOT recap</p>', offroll.YEAR,
@@ -162,7 +163,7 @@ def body(D, DATELINE, D25):
     b.append(f'<p class="cite">The years: set against the 2026 roll instead, fiscal 2026 payments are {pct(p_paid/ask26)} of the ask, and Brown&#8217;s {pct(brown["paid"]/r26["Brown University"])}. This page first printed {pct(share25)} and {pct(b25["paid"]/b25["ask"])}, from fiscal 2025 payments on the 2025 roll. '
              'Brown&#8217;s fiscal 2027 figure is before any credits it earns. Brown University Health&#8217;s agreement schedules nothing after fiscal 2026, and the mall&#8217;s payment turns on an inflation adjustment not worked out here.</p>')
     b.append('<p class="cite">Payments: Brown, $11.2 million in direct voluntary payments in fiscal 2026 (Brown, Dec. 1, 2026) and $11.1 million in fiscal 2025 (Brown&#8217;s Community Contributions report; Brown Daily Herald, Dec. 2025). RISD, Providence College and Johnson &amp; Wales, the payments scheduled in Exhibit A of the 2023 agreement. Brown University Health, $750,000 in each year under the agreement signed Nov. 15, 2024. Care New England, $350,000 in 2024, the latest on record (Boston Globe, Oct. 1, 2024). ' + offroll.MALL_CITE + '. The mall is shown because it has an agreement, not because Boston&#8217;s program would reach it. '
-             'Roger Williams Medical Center, $95.9 million, under a tax agreement on the 2025 roll and fully exempt on the 2026 roll, is not in the table: no payment from it has been found. A quarter of its tax at the full rate would be $700,000. The State separately paid Providence $37.3 million in fiscal 2025, and budgeted $39.8 million for fiscal 2026, for the tax its colleges and hospitals do not pay; that is not in this table, and Massachusetts makes no such payment to Boston.</p>')
+             'Roger Williams Medical Center, $95.9 million, under a tax agreement on the 2025 roll and fully exempt on the 2026 roll, is not in the table: no payment in lieu of taxes from it has been reported. A quarter of its tax at the full rate would be $700,000. The State separately paid Providence $37.3 million in fiscal 2025, and budgeted $39.8 million for fiscal 2026, for the tax its colleges and hospitals do not pay; that is not in this table, and Massachusetts makes no such payment to Boston.</p>')
 
     if others:
         b.append('<h2>Who else Boston&#8217;s line would reach</h2>'
@@ -211,7 +212,8 @@ def body(D, DATELINE, D25):
     b.append('<h2>Not yet on the record</h2><ul class="open">'
              '<li>The CC-15 &#8220;39 New York Avenue (Tangible)&#8221; agreement: confirmation from the Internal Auditor of its assessment, bill and full-rate tax.</li>'
              '<li>Which parcels make up each institution&#8217;s value basis. On Nov. 6, 2026 the City pointed to its online PILOT property list, filterable by institution; it is not yet matched to the roll here.</li>'
-             '<li>Brown University Health&#8217;s payments after fiscal 2026 (none is scheduled), Care New England&#8217;s renewal, and whether CharterCare&#8217;s hospitals, now nonprofit, have a payment agreement. The 2026 roll lists Roger Williams as fully exempt.</li></ul>')
+             '<li>Brown University Health&#8217;s payments after fiscal 2026 (none is scheduled), and Care New England&#8217;s renewal.</li>'
+             '<li>The terms of any payment agreement with the new nonprofit owner of CharterCARE&#8217;s hospitals. Carl Grondin, press secretary to Mayor Brett Smiley, said on Oct. 7, 2026, that the City intends to make one. None has been reported signed. The 2026 roll lists Roger Williams as fully exempt.</li></ul>')
     return b, dict(six=six, others=others, bos=bos, tsa=tsa, p_ask=p_ask, p_paid=p_paid, b_asked=b_asked, b_roll=b_roll, b_cash=b_cash, b_cr=b_cr)
 
 

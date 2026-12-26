@@ -166,11 +166,12 @@ for r in inst:
 
 # ---------------------------------------------------------------- untaxed page
 b = []
-b.append(f'<main><div class="dateline">{roll_changes.UPDATED}</div>')
+import city_answers      # the day and the notices of what the City had answered (Dec 26 2026)
+b.append(f'<main><div class="dateline">PROVIDENCE · {city_answers.UPDATED}</div>')
 OCT1 = ('<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Oct. 1, 2026: An earlier version of this page got six institutions&#8217; payments wrong. It gave Brown&#8217;s fiscal 2025 payment as $7 million, the first-year figure reported in 2023; Brown reports paying $11.1 million. It listed RISD and Johnson &amp; Wales at $625,000 and Providence College at $725,000; the 2023 agreement&#8217;s schedule for fiscal 2025 sets them at $612,000, $612,000 and $739,500. It said no payment from Care New England had been found; Care New England paid $350,000 in 2024. And it gave Providence Place&#8217;s payment as about $500,000 a year; it is about $1 million. (The mall&#8217;s figure is replaced by the note of Dec. 23, 2026.)</p>')
 import corrections_fold
 # branch site-five (Dec 24 2026): the headline first; the update and one dated correction line under the byline; every notice open at the foot
-CORR_FOOT = corrections_fold.foot([roll_changes.CORRECTION, offroll.CORRECTION_OWNERS, offroll.CORRECTION_ZERO, offroll.correction_sort(S, groups), offroll.CORRECTION, OCT1])
+CORR_FOOT = corrections_fold.foot([city_answers.ROLL, roll_changes.CORRECTION, offroll.CORRECTION_OWNERS, offroll.CORRECTION_ZERO, offroll.correction_sort(S, groups), offroll.CORRECTION, OCT1])
 TS, TS25 = S["agreements"]["2026"], S["agreements"]["2025"]
 bn = lambda x: f"${x/1e9:.2f}B"
 arrow = lambda a, c: f"{a:,} &#8594; {c:,}"
@@ -207,7 +208,7 @@ ENDED, REV, NEWAG = MV["eleven other agreements came off the roll"], MV["one agr
 D0 = lambda v: f"${v:,.0f}"
 b.append(roll_changes.render(money, e, S))
 b.append(f'<p><b>Roger Williams Medical Center is now fully exempt.</b> It is the largest change in any one bill on the roll. Its {CC["parcels"]} parcels, assessed at {money(CC["exempt_2026"])}, were under a tax agreement whose last tax year was 2025. '
-         f'The 2025 roll billed them {money(CC["billed_2025"], 2)}. The 2026 roll lists them as fully exempt and bills nothing. The hospital was sold to the nonprofit Centurion Foundation on March 6, 2026. The roll&#8217;s values are as of Dec. 31, 2025, before the sale; the file, last updated by the City on Dec. 16, 2026, carries a new owner name, CharterCARE Roger Williams Medical Center. No City record found gives the reason for the exemption or the date it began. '
+         f'The 2025 roll billed them {money(CC["billed_2025"], 2)}. The 2026 roll lists them as fully exempt and bills nothing. The hospital was sold to the nonprofit Centurion Foundation on March 6, 2026. The roll&#8217;s values are as of Dec. 31, 2025, before the sale; the file, last updated by the City on Dec. 16, 2026, carries a new owner name, CharterCARE Roger Williams Medical Center. ' + city_answers.EXEMPT +
          f'The value was already counted as exempt under the agreement, so the city&#8217;s exempt total did not rise because of it. Another part of the agreement, 50 Convent St., unit B, under another owner, is now taxed in full: {D0(S["agreements"]["billed_2026_after_leaving"]["chartercare"])}.</p>')
 b.append(f'<p><b>Agreements ended.</b> Eleven others came off the roll. By their ordinances eight had run out; the other three could not be dated. Those properties were billed {D0(ENDED["billed_2025"])} on the 2025 roll and {D0(S["agreements"]["billed_2026_after_leaving"]["ended"])} on the 2026 roll, now at full rates. Most of the rise is one hotel, 11 Dorrance St., from $124,506 to $819,384. '
          f'The Council revoked one agreement, on four Hartford Avenue lots; their bills went from {D0(REV["billed_2025"])} to {D0(S["agreements"]["billed_2026_after_leaving"]["revoked"])}. Four agreements are new and are billed {D0(NEWAG["billed_2026"])}, the full rate, in their first year.</p>')
@@ -217,7 +218,7 @@ b.append(f'<p><b>Affordable housing is billed more.</b> The {EL["on_both"]} parc
          f'<b>More homes have an exemption:</b> {R26[OOH]["with_exempt_value"] - R25[OOH]["with_exempt_value"]} more, which is nearly all of the {money(R26[OOH]["exempt"] - R25[OOH]["exempt"])} rise in that line. The roll does not say what kind.</p>')
 b.append('<p><b>Changes in the file, not in the city.</b> The 2025 roll counted $39.2 million at 350 Eddy St. twice; the 2026 roll does not. That building has no bill on the 2026 roll. The 2025 roll billed it $434,064, and the ordinance sets $434,064 for 2026. Brown University bought its part of the building, floors three to six, in December 2023 and said it would take over the agreement for that part. '
          f'The roll lists both lots under the seller&#8217;s name. It does not say why there is no bill. With that bill, the {money(TS["difference"])} above would be {money(TS["difference"] - S["eddy_350"]["ordinance_payment"])}.</p>')
-b.append('<p class="cite">Parcels matched between the rolls by the City&#8217;s property number. Agreement years: City Council ordinances and signed agreements. 350 Eddy St.: ordinance of June 19, 2014, Section 10 and Exhibit A; <a href="https://www.brown.edu/news/2023-12-13/ssl">Brown University, Dec. 13, 2023</a>. Hospital sale: Providence Business News and Ocean State Media, March 2026.</p>')
+b.append('<p class="cite">Parcels matched between the rolls by the City&#8217;s property number. Agreement years: City Council ordinances and signed agreements. 350 Eddy St.: ordinance of June 19, 2014, Section 10 and Exhibit A; <a href="https://www.brown.edu/news/2023-12-13/ssl">Brown University, Dec. 13, 2023</a>. Hospital sale: Providence Business News and Ocean State Media, March 2026. The City&#8217;s answers here and below: Carl Grondin, press secretary, Office of the Mayor, emails to the author, Oct. 7 and 30, 2026, on the record.</p>')
 
 SD, TY = S["fully_exempt"]["sides"], S["fully_exempt"]["types"]
 COMR = S["rate_per_1000"]["C01"] / 1000

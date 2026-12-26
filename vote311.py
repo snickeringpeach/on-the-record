@@ -13,7 +13,7 @@ Release, on Liam's yes only: drafts/311-vote/release.sh. Before that, NOTES.md l
 (class="cmark" on the preview) for him to take, rewrite or cut.
 """
 import csv, gzip, json, pathlib, sys, shutil, datetime
-import year_turn
+import city_answers, year_turn
 from collections import Counter, defaultdict
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -235,10 +235,11 @@ def render(page, e, SITE, DATELINE, preview=False):
         y, m = ym.split("-"); return f"{(AP if short else FULL)[int(m) - 1]} {y}"
 
     counted = day(c["counted_on"])
-    b = [STYLE, f'<main><div class="dateline">PROVIDENCE · {year_turn.UPDATED}</div>',
+    b = [STYLE, f'<main><div class="dateline">PROVIDENCE · {city_answers.UPDATED}</div>',
          f'<h1>{C("Providence&#8217;s 311 Vote, Counted")}</h1>',
          f'<p class="deck">Residents filed {N(n)} reports with the City&#8217;s 311 desk in twenty months. This is the tally: what was asked, where, what the City marked done, and what it cancelled.</p><p class="cite">The count includes 3,398 records cancelled or merged with no usable location. The City says these are unfinished submissions, not completed requests.</p>',
          '<p class="byline">By Liam Freaney · from the City of Providence&#8217;s PVD311 case export (APRA request 26-2498), 311.providenceri.gov and the Census Bureau</p>',
+         city_answers.VOTE +
          year_turn.NOTE % ('This page said the City had not answered why the records with no usable location begin in December 2025, or why they give no reason. It had, and the mistake was this site&#8217;s. '
              'Carl Grondin, press secretary to Mayor Brett Smiley, answered on Dec. 15 and Dec. 18. His answers are on the page now, under &#8220;Cancelled or merged.&#8221;') +
          '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">'
@@ -267,7 +268,7 @@ def render(page, e, SITE, DATELINE, preview=False):
             ("Count the reports that are started and never finished, and the calls that drop.",
              C('I asked for both on Oct. 1, 2026. For the web, the City released one file on Nov. 6 (APRA request 26-2576): page views and active users for each page of its 311 site, by month from April 2025. '
                'It has no count of reports started or sent. For the rest of the request, the City wrote that it') + ' &#8220;has no responsive records.&#8221; In December 2026 the City said the 3,398 records closed with no usable location are unfinished submissions. '
-             + C('The call-center counts (26-2577) are not released: the City estimated a $30 fee on Oct. 16, and I asked it to waive the fee on Nov. 20 and again on Dec. 8.')),
+             + C(city_answers.VOTE_ROW)),
             ("Record a reason whenever a request is cancelled.",
              f'{N(cmr["no_reason"])} of the {N(cmr["cases"])} cases closed as Cancelled or Merged carry no closure reason in the export. {N(npc["no_reason"])} of those are the records with no usable location, which the City calls unfinished submissions.'),
             ("Take a sentence and a photo in place of a category.",

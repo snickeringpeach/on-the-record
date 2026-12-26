@@ -73,6 +73,8 @@ rule("coming up", r"No right turns on red downtown|ban goes citywide in January 
 # crash counts by ward, and the 2028 headline (branch year-turn, Dec 26)
 rule("wards", N("1,150") + "|" + N("1,637") + "|" + N("2,064") + "|" + N("3,612"), "1,495, 1,411, 2,288 and 3,249 crashes in Wards 14, 5, 6 and 4", on="wards/*")
 rule("311", r"Not answered (?:yet|as of)|Some may be reports begun online", "the City answered on Dec. 15 and 18", on="311/*")
+rule("311", r"waive the fee on Nov\. 20 and again", "the City declined on Dec. 14 and Dec. 15", on="311/*")
+rule("roll", r"Whether any has been paid has not been reported|no payment from it has been found|no payment found\)", "the City received the first $218,937 of back taxes on Oct. 1; no payment in lieu of taxes is reported", on="off-the-roll/*")
 rule("cliffs", r"two institutional payments change", "one does: Brown's", on="cliffs/* index.html")
 
 # Downtown Ledger

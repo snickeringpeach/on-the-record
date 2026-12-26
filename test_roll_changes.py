@@ -29,7 +29,7 @@ P, total = rc.parts(S); told = [float(v) for v in re.findall(r"\$([\d.]+) millio
 assert [round(abs(P[k]) / 1e6, 1) for k in ("agreements", "homes", "rest", "full")] + [round(total / 1e6)] == told and round(told[3] - told[0] + told[1] - told[2]) == told[4], told
 assert sec.count(rc.PLAN) == sec.count(rc.LABS) == 1 and [html.unescape(m) for m in re.findall(r"<tr><td>([^<]*)</td><td class=\"n\">\$", sec)] == [r["owner"] for r in rows[:rc.SHOWN]]
 for bad in ("unfortunately", "only paid", "wealthy", "elite", "lucrative", "windfall", "avoid", "dodge", "loophole", "tax-free", "sadly", "massive", "huge"): assert bad not in x.lower(), bad
-assert t.count("Update, " + rc.DAY) == 1 and rc.UPDATED in t and "Read the updates and all six corrections in full." in t and "from the 2025 roll</h2>" not in t
+assert t.count("Update, " + rc.DAY) == 1 and "PROVIDENCE · " + __import__("city_answers").UPDATED in t and "Read the updates and all seven corrections in full." in t and "from the 2025 roll</h2>" not in t
 # what Dec 24 corrected still stands
 for s in ("68 of the 137 were billed $0", "It gave Moses Brown School $1.4 million of exempt property; the roll holds $94.7 million", "$575.9M"): assert s in html.unescape(t), s
 assert t.count("$898,482") == 3

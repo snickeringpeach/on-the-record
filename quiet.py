@@ -19,7 +19,7 @@ BYLINE = r"<p class=\"?byline\"?[^>]*>.*?</p>"
 LEDE = r"<p class=\"lede\"[^>]*>.*?</p>"
 DECK = r"<p class=\"deck\"[^>]*>.*?</p>"
 H1 = r"<h1[^>]*>.*?</h1>"
-import year_turn      # the day of the newest corrections of Dec 26
+import city_answers, year_turn      # the days of the corrections of Dec 26
 D24, D23, D22 = "Dec. 24, 2026", "Dec. 23, 2026", "Dec. 22, 2026"
 WF_DAY = "Dec. 24, 2026"      # the wildfire map's: set by plan/cold65/wf-map-scars/publish.sh, with the notice itself
 RED_DAY = "Dec. 24, 2026"     # Coming up's: set by plan/cold65/coming-up-red/publish.sh, on the line and on the notice (offroll.CORRECTION_RED)
@@ -33,7 +33,7 @@ SHORT = {
     # housing: the line keeps the larger error, corrected on Dec. 23, and points to the later one. plan/cold65/housing-permits/publish.sh sets HP_DAY
     "housing/": (D23, "This page said Providence had permitted 69 percent of its housing goal to date. By the City’s own list it is ahead: 653 homes from January through September 2026, where the goal’s share is about 452. "
                  f"The table of City permits for 2010 through 2019 was corrected on {HP_DAY[:-6]}.", BYLINE),
-    # off-the-roll's newest notices are Dec. 26 (one hospital called "already exempt"; no figure moved) and Dec. 24 (the owner table; one $0 parcel), boston's and terms' too (one lot of Providence College's); the lines state the larger errors, corrected on Dec. 23
+    # off-the-roll's newest notices are Dec. 26 (what the City had answered on CharterCARE; one hospital called "already exempt"; no figure moved) and Dec. 24 (the owner table; one $0 parcel), boston's and terms' too (one lot of Providence College's); the lines state the larger errors, corrected on Dec. 23
     "off-the-roll/": (D23, "This page said private owners hold $7.18 billion of fully exempt property on the 2025 roll. The figure is $7.08 billion.", BYLINE),
     "off-the-roll/boston/": (D23, "This page said the six colleges and hospitals “paid” their fiscal 2025 total. Part of it was scheduled, not paid.", BYLINE),
     "off-the-roll/terms/": (D23, "This page gave Moses Brown School $45.7 million of exempt property. The figure is $140.4 million.", BYLINE),
@@ -48,6 +48,7 @@ SHORT = {
     "downtown-ledger/ledger/mall-tax-cliff/": (D23, "This page gave the mall’s full tax bill as $26.8 million. The figure is $21.3 million.", H1),
     "downtown-ledger/ledger/hospital-lots/": (D23, "This page dated the hospital master plan’s approval to May 2026. It was July 15, 2025.", H1),
     "bike-crashes/": (D23, "This page’s data file gave the state’s report number for every crash, and the day and minute of crashes in which someone was killed or seriously hurt. The numbers are gone, and those crashes now show month and year only.", LEDE),
+    "311/": (city_answers.DAY, city_answers.FRONT_SHORT, BYLINE),
     "311/vote/": (year_turn.DAY, "This page said the City had not answered two questions about the records closed with no usable location. It had, on Dec. 15 and Dec. 18. Its answers are here now.", BYLINE),
     "replays/manatees/": (D23, "This page said 76 percent of boat strikes were found near a speed zone and gave nothing to compare it to. For carcasses dead of any other cause it is 74 percent.", LEDE),
     "replays/rices-whale/": (D22, "This page gave the year’s average in the core area as 1,518 lethal-weighted ship km a day. The figure is 1,565.", LEDE),
@@ -78,6 +79,7 @@ def read_line(cor, upd):
 
 def quiet(page, t):
     date, line, after = SHORT[page]
+    t = re.sub(r'<p class="pointer".*?</p>', "", t, flags=re.S)      # a page kept from the live site (/311/) has its line already: it is written again below
     body = t.index("<body"); foot = FOOT.search(t)
     end = foot.start() if foot else len(t)
     top = [m for m in NOTICE.finditer(t, body, end)]

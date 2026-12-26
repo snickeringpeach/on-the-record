@@ -3,6 +3,7 @@ Rendered from ../pvd311/data. Called from build.py: front_door.render(page, e, S
 Section name and slug: "311", /311/ (Liam, Oct 1). Aggregates only: no case-level
 addresses are republished, though the City shows them on its own site."""
 import json, pathlib, collections, re, statistics as st
+import city_answers
 
 # Works from the repo root and from drafts/311-front (the held copy): the repo root is the folder holding build.py.
 ROOT = next(q for q in pathlib.Path(__file__).resolve().parents if (q / "build.py").exists())
@@ -39,13 +40,20 @@ def counted(t):
 def dated(t):
     """No "this year" on the page: the City's count restarts each January, and the page can stand for weeks after. The year and its last day are the page's own."""
     d, y = counted(t); q = "&#8217;"
-    for old, new in ((f"cases this year in the City{q}s six largest channels", f"cases in {y}, through {d}, in the City{q}s six largest channels"), ("How cases came in, this year", f"How cases came in, {y} through {d}"),
+    for old, new in ((city_answers.OLD_2499, city_answers.REQ_2499), (city_answers.OLD_2577, city_answers.REQ_2577), (f"cases this year in the City{q}s six largest channels", f"cases in {y}, through {d}, in the City{q}s six largest channels"), ("How cases came in, this year", f"How cases came in, {y} through {d}"),
                      ("which covers this calendar year", f"which covers {y} through {d}"), (f"Through Nov. 12, 3,337 of this year{q}s Web cases", f"Through Nov. 12, 2026, 3,337 of that year{q}s Web cases"),
                      (f"against the year{q}s pace", f"against a {y} pace"), ("in ecoRI News on Dec. 7. ", "in ecoRI News on Dec. 7, 2026. "),
                      ("The City says its system creates a record when someone begins a report online, finished or not.", "The City says its system creates a record when someone begins a report online, finished or not, and that these are unfinished submissions.")):
         if t.count(old) + t.count(new) != 1: raise SystemExit(f"build stopped (front_door.py): /311/ has neither {old!r} nor {new!r} once")
         t = t.replace(old, new)
-    return t
+    return noticed(t)
+
+def noticed(t):
+    """The correction on this page, under the byline, once; quiet.py moves it to the foot. Left alone where the page kept from the live site has it."""
+    if "did not say that it had answered" in t: return t
+    out, n = re.subn(r'<p class="byline">.*?</p>', lambda m: m[0] + city_answers.FRONT, t, count=1)
+    if n != 1: raise SystemExit("build stopped (front_door.py): /311/ has no byline for its correction to follow")
+    return out
 
 def render(page, e, SITE, DATELINE, preview=False):
     C = (lambda s: f'<span class="cmark">{s}</span>') if preview else (lambda s: s)   # Claude's wording, marked on the preview
@@ -149,11 +157,11 @@ def render(page, e, SITE, DATELINE, preview=False):
              '<li>26-2498: PVD311 case data, including requests started and never submitted (filed Sept. 26, 2026). '
              + C('Released Nov. 14, and counted on <a href="vote/">the vote page</a>. The export doesn&#8217;t mark which were never submitted.') + '</li>'
              '<li><a href="https://providenceri.nextrequest.com/requests/26-2499">26-2499</a>: PVD311 procurement and contracts (filed Sept. 26, 2026). '
-             + C('Not released. The City estimated a $30 fee on Oct. 22; I asked it to waive the fee on Nov. 20 and again on Dec. 8.') + '</li>'
+             + C(city_answers.REQ_2499) + '</li>'
              '<li><a href="https://providenceri.nextrequest.com/requests/26-2576">26-2576</a>: the PVD311 site&#8217;s web analytics, including forms started and submitted (filed Oct. 1, 2026). '
              + C('Released Nov. 6: page views and active users for each page of the site, by month from April 2025, and no count of forms started or submitted. For the rest, the City wrote that it') + ' &#8220;has no responsive records.&#8221;</li>'
              '<li><a href="https://providenceri.nextrequest.com/requests/26-2577">26-2577</a>: 3-1-1 call-center counts, including calls abandoned (filed Oct. 1, 2026). '
-             + C('Not released. The City estimated a $30 fee on Oct. 16; I asked it to waive the fee on Nov. 20 and again on Dec. 8.') + '</li></ul>')
+             + C(city_answers.REQ_2577) + '</li></ul>')
     b.append('<h2>Data</h2><p><a href="data/case-types.json">case-types.json</a> · <a href="data/origins-ytd.json">origins-ytd.json</a> · '
              '<a href="data/boston-tracts.json">boston-tracts.json</a>. Method and code: published with the reporting.</p></main>')
 

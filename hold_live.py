@@ -48,6 +48,7 @@ def front311(site, fz):
     t, n = re.subn(r"(?s)<footer>.*?</footer>", lambda m: FOOT, t)
     if n != 1: raise SystemExit("build stopped (hold_live.py): the live 311 page's footer is not as expected")
     import front_door
-    t = front_door.tidy(t); f.write_text(t)
+    import quiet
+    t = quiet.quiet("311/", front_door.tidy(t)); f.write_text(t)      # its correction at the foot, as on every other page; the same twice as once
     c = {o["label"] or "(blank)": o["count"] for o in json.load(open(site / "311/data/origins-ytd.json"))["origins_ytd"]}
     return dict(total=sum(c.values()), web=c.get("Web", 0), guest=c.get("Guest Support", 0), types=len(json.load(open(site / "311/data/case-types.json"))), day=front_door.counted(t))

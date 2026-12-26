@@ -102,10 +102,16 @@ U26 = U / "offroll-2026"
 FILES26 = ["roll-2026.json", "institutions-2026.csv", "agreements-2026.csv", "no-agreement-2026.json", "owners-2026.csv"]
 
 
+def named(t):
+    """roll-2026.json's text with the one row name changed: the City has reported a payment of back taxes, none in lieu of taxes"""
+    if t.count(NO_PAYMENT_WAS) + t.count(NO_PAYMENT_NOW) != 1: stop("roll-2026.json does not name the Roger Williams row once as expected")
+    return t.replace(NO_PAYMENT_WAS, NO_PAYMENT_NOW)
+
+
 def load26():
     """The 2026 figures with 2025 beside them, and the institutions on each roll."""
     if not (U26 / "roll-2026.json").exists(): stop(f"{U26} is not there: ../untaxed needs its branch roll-2026, or run python3 offroll_2026.py there")
-    s = json.load(open(U26 / "roll-2026.json"))
+    s = json.loads(named((U26 / "roll-2026.json").read_text()))
     rows = college(list(csv.DictReader(open(U26 / "institutions-2026.csv"))))
     if "payments" not in rows[0]: stop("../untaxed's institutions-2026.csv is the one with a single pairing of years; it needs its branch roll-2026-final")
     # matched: fiscal 2026 payments on the roll that bills fiscal 2026, the pages' figure. 2026 and 2025: the two pairings kept for the notes
@@ -157,7 +163,7 @@ def unit_b(tsa, s):
     r26 = json.load(open(U26 / "roll-2026.json")); z = r26["agreements"]["2025"]["zero_billed"]
     if z["billed_on_another_lot"] != 68: stop("roll-2026.json's 2025 zero_billed moved; read offroll.unit_b()")
     z["billed_on_another_lot"] = 67; z["note"] = _B_NOTE
-    return {"tsa-ledger.json": json.dumps(led, indent=2), "roll-2026.json": json.dumps(r26, indent=1) + "\n"}
+    return {"tsa-ledger.json": json.dumps(led, indent=2), "roll-2026.json": named(json.dumps(r26, indent=1) + "\n")}
 
 
 CORRECTION_BOSTON = (OPEN + 'This page said RISD was billed no property tax. The roll bills it $102,124 on eight taxable parcels, '
@@ -185,9 +191,9 @@ ZERO = ('<p>On the 2026 roll, 36 of the 95 agreement parcels are billed $0. For 
         f'The 2022 amendment: City Council journal, Dec. 15, 2022, Exhibit B-1.</p>')
 ZERO_IS = {"225 Weybosset Street": 16, "33 Bassett Street": 6, "49 Westfield LLC": 5, "745 Branch Avenue": 3, "1-5 Avenue of the Arts": 2, "25 Holden Street": 1, "35 Parade Street": 1, "350 Eddy Street": 2}
 
-OPEN_CHARTERCARE = ('<li>Whether Roger Williams Medical Center&#8217;s new nonprofit owner, Centurion, has agreed to a payment in lieu of taxes, and why the City now lists the hospital as exempt. For back taxes, '
-        f'<a href="{GOLOCAL}">a published account</a> says CharterCARE will make 17 payments of $218,937 over four years beginning Oct. 1, 2026, about '
-        '$3.7 million of the $10.29 million owed for 2024 and 2025. Whether any has been paid has not been reported.</li>'
+import city_answers
+NO_PAYMENT_WAS, NO_PAYMENT_NOW = "(full rate; no payment found)", "(full rate; no payment in lieu of taxes reported)"      # the model's row name, from ../untaxed
+OPEN_CHARTERCARE = (city_answers.open_items(GOLOCAL) +
         '<li>How the $434,064 the ordinance sets for 350 Eddy St. for 2026 is being billed. The 2026 roll shows no bill for the building.</li>')
 
 # Coming up, further out: Downtown Ledger projects whose year is this site's estimate, not an agency's. id -> items (None: covered by another)
