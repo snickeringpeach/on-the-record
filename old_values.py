@@ -77,6 +77,7 @@ rule("cliffs", r"two institutional payments change", "one does: Brown's", on="cl
 
 # Downtown Ledger
 rule("downtown", r"Master Plan[^.]{0,20} in May 2026", "July 15, 2025")
+rule("downtown", r"listed closed|\bEvery block\b|downtown-ledger/streets/|\"place_checks\"", "the street pages and their listings were taken down (Dec 26)", on="downtown-ledger/* index.html about/* sitemap.xml")
 
 # the sewer page and Compared
 rule("sewer", r"\$626", "a 2014 figure, about $877 in July 2026 dollars", unless=r"2014|877")

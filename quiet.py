@@ -24,6 +24,7 @@ D24, D23, D22 = "Dec. 24, 2026", "Dec. 23, 2026", "Dec. 22, 2026"
 WF_DAY = "Dec. 24, 2026"      # the wildfire map's: set by plan/cold65/wf-map-scars/publish.sh, with the notice itself
 RED_DAY = "Dec. 24, 2026"     # Coming up's: set by plan/cold65/coming-up-red/publish.sh, on the line and on the notice (offroll.CORRECTION_RED)
 HP_DAY = "Dec. 24, 2026"      # Housing's
+LEDGER_DAY = "Dec. 26, 2026"      # the Downtown Ledger's: set by plan/cold65/ledger-streets-down/publish.sh, here and in the notice in ../downtown-ledger/data/downtown.json
 SHORT = {
     "rent-stabilization/": (D24, "This page said 46 to 65 percent. The figure is 44 to 59 percent.", BYLINE),
     "rent-stabilization/lookup/": (D24, "This page now answers for apartments in commercial buildings and for condominiums.", r'<div id="out".*?</div>'),
@@ -43,7 +44,7 @@ SHORT = {
     "el-nino/": (D23, "This page said there was no fish survey from 1967 to 1977. Winter flounder were counted every year.", DECK),
     "coming-up/": (RED_DAY, "This page listed the downtown ban on right turns on red as confirmed for March 1. Mayor Smiley vetoed it on Dec. 23.", DECK),
     "replays/wildfire/": (WF_DAY, "This page left out 28 California wildfires of 2020, about 1.39 million acres. With them in, the 2024 federal map rates burn scars about 2.0 times too high, taking California as a whole, not 1.7.", r"<p>What the wildfire work found, .*?</p>"),
-    "downtown-ledger/": (D23, "This page gave the mall’s full tax bill as $26.8 million. The figure is $21.3 million.", LEDE),
+    "downtown-ledger/": (LEDGER_DAY, "The ledger’s 100 street pages were taken down. They reprinted online business listings that nobody had checked, including businesses marked closed.", LEDE),
     "downtown-ledger/ledger/mall-tax-cliff/": (D23, "This page gave the mall’s full tax bill as $26.8 million. The figure is $21.3 million.", H1),
     "downtown-ledger/ledger/hospital-lots/": (D23, "This page dated the hospital master plan’s approval to May 2026. It was July 15, 2025.", H1),
     "bike-crashes/": (D23, "This page’s data file gave the state’s report number for every crash, and the day and minute of crashes in which someone was killed or seriously hurt. The numbers are gone, and those crashes now show month and year only.", LEDE),

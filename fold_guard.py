@@ -10,6 +10,8 @@ import hashlib, os, pathlib, subprocess, sys, unicodedata
 
 # Names that must not go out, wherever they turn up. Take one off only on Liam's yes to publish it.
 HELD = {"index-branch.html", "upper-bay-sensors"}
+# Taken down, and not to come back out of an old sibling folder: (section, folder in its site/), why. A build that finds one stops.
+DOWN = {("downtown-ledger", "streets"): "the street pages were taken down on Dec 26 2026, on Liam's word: they printed business listings nobody had checked"}
 ALLOW = "data/fold-allow.txt"      # exact paths, one a line, read from the last commit
 
 
@@ -52,6 +54,9 @@ def _live(here): return _tree(here, "origin/main", "site")
 def check(here, sources):
     """Stop, naming the files, if a copy would publish something unreleased. Returns the site/ paths to watch: already live
     or allowed, but not as their own project last committed them."""
+    for src, dst in sources:
+        for (slug, name), why in DOWN.items():
+            if dst == slug and (src / name).exists(): sys.exit(f"build stopped: {src / name} is there, and {why}. site/ was not touched. Build ../{slug} again from its newest commit.")
     if not (here / ".git").exists():
         print("fold guard: not a git checkout, so nothing can be pushed from here; not checked", file=sys.stderr); return set()
     live, loose = _live(here), {}

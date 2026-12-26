@@ -3,5 +3,17 @@
   "outputDirectory": "site",
   "framework": null,
   "cleanUrls": true,
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/downtown-ledger/streets",
+      "destination": "/downtown-ledger/",
+      "permanent": true
+    },
+    {
+      "source": "/downtown-ledger/streets/(.*)",
+      "destination": "/downtown-ledger/",
+      "permanent": true
+    }
+  ]
 }
