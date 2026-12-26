@@ -12,7 +12,7 @@ changed in the move, or if a notice is left above the foot. Not touched: Inside 
 The wildfire map keeps its notices in its data file. APP says where; lift() writes them at the foot of the page's opening sheet, and the page's
 own script then leaves them out of the list of latest findings (branch wf-map-scars, Dec 24 2026)."""
 import collections, html, json, re
-import corrections_fold, corrections_page as cp
+import corrections_fold, corrections_page as cp, fire_response
 
 # page: (date on the line, the line, the thing it goes after)
 BYLINE = r"<p class=\"?byline\"?[^>]*>.*?</p>"
@@ -39,6 +39,7 @@ SHORT = {
     "cliffs/": (D23, "This page said four tax-stabilization agreements end in 2028. None of those four does.", BYLINE),
     "sewer/": (D23, "This page compared today’s $638 bill with a $626 target. The target is from 2014; in July 2026 dollars it is about $877.", BYLINE),
     "compared/": (D23, "This page gave the Bay Commission’s cost per household as $22,400. The figure is about $12,400 at most.", BYLINE),
+    "fire-response/": (fire_response.say(fire_response.CORRECTED), fire_response.SHORT, BYLINE),      # written beside its notice, in fire_response.py
     "el-nino/": (D23, "This page said there was no fish survey from 1967 to 1977. Winter flounder were counted every year.", DECK),
     "coming-up/": (RED_DAY, "This page listed the downtown ban on right turns on red as confirmed for March 1. Mayor Smiley vetoed it on Dec. 23.", DECK),
     "replays/wildfire/": (WF_DAY, "This page left out 28 California wildfires of 2020, about 1.39 million acres. With them in, the 2024 federal map rates burn scars about 2.0 times too high, taking California as a whole, not 1.7.", r"<p>What the wildfire work found, .*?</p>"),

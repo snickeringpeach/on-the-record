@@ -145,6 +145,12 @@ rule("wildfire", r"\b0\.787\b|\b0\.716\b", "0.785 against 0.715, with the missin
 rule("wildfire", r"\b282 thousand\b", "464 thousand acres", on="replays/*")
 rule("wildfire", r"\bof the 62\b|\bWest's 62\b", "61", on="replays/*", unless=RUN)
 
+# fire response: calls placed again (Dec 26)
+rule("fire", N("5,231") + r"|\b25% *over|about the same as Ward 5", "3,457 calls and 21% in Ward 5, or 4,262 and 27% (Dec 26)", on="fire-response/*")
+rule("fire", N("90,814") + "|" + N("135,539") + "|" + N("10,513") + "|" + N("3,696"), "91,726 medical of 136,923 placed; 9,129 not; Ward 2 has 3,781", on="fire-response/* index.html")
+rule("fire", r"\b55 percent (?:in|of) Ward 2|Ward 2 was again slowest|Ward 10 is among the two fastest", "54 percent; 75 calls are too few to rank; only Ward 2's place is firm", on="fire-response/* index.html")
+rule("fire", r"widened by 1\.3 minutes|\"did_mean\": 1\.311", "1.2 minutes and 14 points", on="fire-response/*")
+
 # Liam's own pages (check with --site on that folder)
 rule("cv", r"Completed MS coursework", "M.S. program in Mathematics; 30 credits earned, no degree conferred")
 rule("cv", r"datetime=\"2026-06-12\"|June 12, 2026", "June 15, 2026", on="index.html writing.html cv.html")

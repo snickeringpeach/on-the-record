@@ -1,32 +1,50 @@
 {
  "note": "Calls are those in the federal fire-incident file (NFIRS). Class ems is medical and rescue calls, 97 percent of them calls an engine or ladder truck was sent to, 2019-2025; calls an ambulance answered alone are mostly not in the file. Waits are minutes from the alarm to the first unit of any kind.",
+ "ward_line": {
+  "metres": 5,
+  "near": 8692,
+  "care_home_n": 805,
+  "ward5_with": {
+   "n": 4262,
+   "median": 7.0,
+   "over8": 0.2691,
+   "km": 1.079
+  },
+  "ward12_without": {
+   "n": 5939,
+   "median": 6.0,
+   "over8": 0.1637,
+   "km": 0.961
+  }
+ },
  "counts": {
   "both_times": 151435,
   "zero_min": 5350,
   "over_60": 33,
-  "unplaced": 10513
+  "unplaced": 9129
  },
- "placed": 135539,
- "rho_ward": 0.754,
+ "placed": 136923,
+ "near": 0.2688,
+ "rho_ward": 0.771,
  "rho_ward_range": [
-  0.31,
+  0.3,
   0.96
  ],
- "rho_tract_km": 0.699,
- "rho_tract_income": 0.186,
+ "rho_tract_km": 0.693,
+ "rho_tract_income": 0.287,
  "rho_tract_income_range": [
-  -0.16,
-  0.49
+  -0.04,
+  0.56
  ],
  "all_seven_years": {
-  "city_over8": 0.1776,
-  "ward2_over8": 0.5535
+  "city_over8": 0.1777,
+  "ward2_over8": 0.5484
  },
  "institutions": {
-  "n": 1941,
-  "n_ward2": 3696,
+  "n": 1940,
+  "n_ward2": 3781,
   "median": 11.0,
-  "over8": 0.8336,
+  "over8": 0.834,
   "medians_by_institution": [
    10.0,
    10.0,
@@ -44,12 +62,93 @@
   }
  },
  "ward2_without": {
-  "n": 1756,
+  "n": 1841,
   "median": 7.0,
-  "over8": 0.2409
+  "over8": 0.2385
  },
  "ward5": {
   "median": 7.0,
-  "over8": 0.2481
+  "over8": 0.2149
+ },
+ "homes": {
+  "n_ward2": 879,
+  "ward2_over8": 0.2753,
+  "ward2_median": 7.0,
+  "n_city": 43584,
+  "city_over8": 0.1737,
+  "city_median": 6.0,
+  "by_ward": {
+   "1": {
+    "n": 2419,
+    "over8": 0.2208
+   },
+   "2": {
+    "n": 879,
+    "over8": 0.2753
+   },
+   "3": {
+    "n": 2175,
+    "over8": 0.1536
+   },
+   "4": {
+    "n": 4355,
+    "over8": 0.2234
+   },
+   "5": {
+    "n": 2408,
+    "over8": 0.2126
+   },
+   "6": {
+    "n": 3504,
+    "over8": 0.1393
+   },
+   "7": {
+    "n": 2560,
+    "over8": 0.1691
+   },
+   "8": {
+    "n": 3304,
+    "over8": 0.1955
+   },
+   "9": {
+    "n": 2737,
+    "over8": 0.1461
+   },
+   "10": {
+    "n": 3058,
+    "over8": 0.1422
+   },
+   "11": {
+    "n": 3768,
+    "over8": 0.1319
+   },
+   "12": {
+    "n": 2956,
+    "over8": 0.1712
+   },
+   "13": {
+    "n": 3405,
+    "over8": 0.1727
+   },
+   "14": {
+    "n": 2708,
+    "over8": 0.1651
+   },
+   "15": {
+    "n": 3282,
+    "over8": 0.1606
+   }
+  }
+ },
+ "rho_ward_medical": 0.793,
+ "medical": {
+  "exact": 58576,
+  "near": 25408,
+  "street": 7742,
+  "no_ward": 4084,
+  "no_ward_street": 4084,
+  "no_ward_over8": 0.0908,
+  "unplaced": 7121,
+  "unplaced_over8": 0.2248
  }
 }
