@@ -31,7 +31,7 @@ HOME = "https://www.providenceri.gov/"
 STYLE = """<style>
 .dk .dk-alt{font:400 15px/22px var(--sans);margin:12px 0 0}
 .dk-emerg{font:600 14px/20px var(--sans);color:var(--record);margin:0 0 20px}
-.dk-top{position:sticky;top:0;z-index:5;background:var(--raised);border:2px solid var(--record);padding:6px 10px;margin:0 0 10px;font:600 14px/18px var(--sans);color:var(--ink)}.dk-top p{margin:0}.dk-top a{color:var(--record);white-space:nowrap}.dk-top span{display:block;font-weight:400;margin-top:2px}
+.dk-top{position:sticky;top:0;z-index:5;background:var(--raised);border:2px solid var(--record);padding:6px 10px;margin:0 0 10px;font:600 14px/18px var(--sans);color:var(--ink)}.dk-top p{display:flex;align-items:center;gap:10px;margin:0}.dk-top p+p{margin-top:4px;font-weight:400}.dk-top a{flex:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;color:var(--record);font-weight:600;white-space:nowrap}
 .dk textarea,.dk input,.dk select,.dk button,.dk a,.dk label,.dk-urgent,.dk-card{scroll-margin-top:var(--dk-top,140px)}
 .dk-urgent{border:2px solid var(--record);background:var(--raised);padding:12px 14px;margin:14px 0 4px}
 .dk-urgent p{font:600 16px/23px var(--sans);color:var(--ink);margin:0 0 8px}
@@ -96,9 +96,10 @@ ASK = ('<section class="dq" id="dq" aria-labelledby="dq-q">'
     '<p>After 911, Rhode Island Energy <span lang="es">/ Después del 911</span>: gas, <a href="tel:+18006401595">1-800-640-1595</a>; a wire down <span lang="es">/ un cable caído</span>, <a href="tel:+18557431101">1-855-743-1101</a>.</p>'
     f'<button type="button" id="dq-safe" hidden>{E("Everyone is safe now", "Todos están a salvo")}</button><button type="button" id="dq-none" hidden>{E("No, nothing like these", "No, nada de eso")}</button></div>'
     '<p class="dk-emerg">For an emergency, call <a href="tel:911">911</a>. In crisis? <a href="tel:988">Call</a> or <a href="sms:988">text 988</a>.</p></section>')
+# Each "Call 911" in it is a link at least 44 by 44 px, one in each language (x-desk-emerg-words, Dec 26 2026).
 # After a No, or a Not sure, the word check is alone, and it misses things: so this stays on screen over the whole form, whatever is typed (x-pvd311-safety-join, Dec 23 2026). The 988 line stays right above the box.
-TOP = ('<div class="dk-top" id="dk-top911" role="note"><p>Call <a href="tel:911">911</a> if anyone is hurt or in danger, or if a wire is down or there is smoke or gas.</p>'
-       '<p><span lang="es">Llame al 911 si hay alguien herido o en peligro, un cable caído, humo u olor a gas.</span></p></div>'
+TOP = ('<div class="dk-top" id="dk-top911" role="note"><p><a href="tel:911">Call 911</a> <span>if anyone is hurt or in danger, or if a wire is down or there is smoke or gas.</span></p>'
+       '<p lang="es"><a href="tel:911">Llame al 911</a> <span>si hay alguien herido o en peligro, un cable caído, humo u olor a gas.</span></p></div>'
        '<p class="dk-emerg">In crisis? <a href="tel:988">Call</a> or <a href="sms:988">text 988</a>.</p>')
 ASK_SCRIPT = r"""<script>
 (function(){
@@ -129,6 +130,8 @@ SCRIPT = r"""<script>
  var TO="__TO__", D=null, IDX=null, chosen=null, lastTop=["\u0000"], picked=false;
  var EM={level:"none",categories:[],why:[]}, EMKEY="none:", cleared=null, LANG=null, BOX="", timer=null, since=0;
  var URGENT={"Report a Smell of Gas":1,"Downed Wire or Leaning Utility Pole":1};   // never chosen for the person; picking one is checked
+ // The City's descriptions of these two give (401) 919-0262, which this page could not confirm; the City's Highway and Sewer page gives the two below (providenceri.gov/public-works/highway-and-sewer, read Dec 26 2026).
+ var SEWER={"Report Sewage Backup":1,"Report Street Flooding":1};
  var $=function(id){return document.getElementById(id)};
  var txt=$("dk-what"), where=$("dk-where"), offer=$("dk-offer"), nm=$("dk-name"), ph=$("dk-phone");
  var cards=$("dk-cards"), all=$("dk-all"), mail=$("dk-mail"), note=$("dk-wherenote"), longnote=$("dk-long");
@@ -137,6 +140,11 @@ SCRIPT = r"""<script>
  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
  function byName(n){for(var i=0;i<D.types.length;i++)if(D.types[i].name===n)return D.types[i];return null}
  function bar(t){var b=el("span","dk-bar"),n=t.cases||1;[["r",t.resolved],["c",t.cm],["o",t.open]].forEach(function(p){var i=el("i",p[0]);i.style.width=(100*p[1]/n)+"%";b.appendChild(i)});return b}
+ function sewer(){
+  var n=el("div","dk-note"),tel=function(s){var a=el("a",null,s);a.href="tel:+1"+s.replace(/-/g,"");a.style.whiteSpace="nowrap";n.appendChild(a)},say=function(s){n.appendChild(document.createTextNode(s))};
+  say("The City\u2019s public works page gives other numbers for a sewer emergency: ");tel("401-680-7547");say(" weekdays, ");tel("401-272-3121");say(" nights and weekends. This page could not confirm 401-919-0262.");
+  return n;
+ }
  function card(t,label){
   var c=el("label","dk-card"+(chosen===t.name?" on":"")),r=el("input");r.type="radio";r.name="dk-type";r.value=t.name;r.checked=chosen===t.name;
   r.addEventListener("change",function(){chosen=t.name;picked=true;recheck();mark();mailbox()});
@@ -151,6 +159,7 @@ SCRIPT = r"""<script>
    c.appendChild(bar(t));
   } else c.appendChild(el("div","what","No reports of this type in the City's record since March 2025."));
   if(t.name==="Report a Smell of Gas")c.appendChild(el("div","dk-note","Smell gas? Leave first. Then, from outside, call 911 or Rhode Island Energy’s gas emergency line, 1-800-640-1595."));
+  if(SEWER[t.name])c.appendChild(sewer());
   if(t.description)c.appendChild(el("div","city","The City's description: “"+t.description+"”"));
   return c;
  }
@@ -323,7 +332,7 @@ def render(page, e, SITE, DATELINE, preview=False):
          '<div class="dk-urgent" id="dk-urgent" role="alert" aria-live="assertive" style="display:none"></div>',
          '<label class="f" for="dk-what">What&#8217;s wrong?</label>',
          '<textarea id="dk-what" maxlength="2000" placeholder="Example: a pole broke off and a piece of metal is sticking out of the road."></textarea>',
-         '<p class="hint">The match works in English.</p>',
+         '<p class="hint">The match to a City team works in English. The 911 check reads English and Spanish.</p>',
          '<div id="dk-rest"><label class="f" for="dk-where">Where?</label>',
          '<div class="row"><input type="text" id="dk-where" maxlength="300" placeholder="Street address or the nearest corner" autocomplete="street-address">'
          '<button type="button" class="dk-btn alt" id="dk-loc">Use where I am</button></div>',
@@ -345,7 +354,8 @@ def render(page, e, SITE, DATELINE, preview=False):
          '<label class="f" for="dk-name">Your name (optional)</label><input type="text" id="dk-name" maxlength="80" autocomplete="name">',
          '<label class="f" for="dk-phone">Phone (optional)</label><input type="tel" id="dk-phone" maxlength="30" autocomplete="tel">',
          '<p class="hint">PVD311 reaches out for missing details when it has a way to reach you.</p>',
-         '<div id="dk-sendbox"><p class="dk-emerg" style="margin:14px 0 10px">Is anyone hurt or in danger? Don&#8217;t send this. Call <a href="tel:911">911</a>.</p>',
+         '<div id="dk-sendbox"><p class="dk-emerg" style="margin:14px 0 10px">Is anyone hurt or in danger? Don&#8217;t send this. Call <a href="tel:911">911</a>.</p>'
+         '<p class="dk-emerg" lang="es" style="margin:-6px 0 10px">¿Hay alguien herido o en peligro? No envíe esto. Llame al <a href="tel:911">911</a>.</p>',
          '<div class="dk-btns"><a class="dk-btn" id="dk-send" href="mailto:' + TO + '" rel="nofollow" style="text-decoration:none">Write the email</a>'
          '<button type="button" class="dk-btn alt" id="dk-copy">Copy the text</button></div>',
          '<p class="hint">Add your photo to the email before you send it.</p>',
