@@ -33,7 +33,10 @@
       }
     },
     "method_settled": "2026-10-01",
-    "correction": "Correction, Dec. 23, 2026: The row on the Providence Place tax agreement gave the mall's full tax bill as $26.8 million. At the City's commercial rate, on its $730.8 million assessment, it is $21.3 million. It also gave the mall's yearly payments as about $500,000 in property tax and roughly $1 million in all; City receipts show about $1.2 million, paid in place of property tax. The row on hospital parking lots dated the hospital master plan's approval to May 2026; it was July 15, 2025. It also gave the hospital district's 41 acres of parking as Brown University Health's alone. The list of what's coming marked the 2028 end of the mall's agreement as an estimate; the agreement sets it. And every page said each walk marked no has a reason; two do not yet."
+    "correction": [
+      "Correction, Dec. 26, 2026: The ledger's 100 street pages were taken down on Dec. 26, 2026. They reprinted online business listings that nobody had checked, including businesses marked closed.",
+      "Correction, Dec. 23, 2026: The row on the Providence Place tax agreement gave the mall's full tax bill as $26.8 million. At the City's commercial rate, on its $730.8 million assessment, it is $21.3 million. It also gave the mall's yearly payments as about $500,000 in property tax and roughly $1 million in all; City receipts show about $1.2 million, paid in place of property tax. The row on hospital parking lots dated the hospital master plan's approval to May 2026; it was July 15, 2025. It also gave the hospital district's 41 acres of parking as Brown University Health's alone. The list of what's coming marked the 2028 end of the mall's agreement as an estimate; the agreement sets it. And every page said each walk marked no has a reason; two do not yet."
+    ]
   },
   "nodes": [
     {
@@ -2609,81 +2612,9 @@
       "_migrated": true
     }
   ],
-  "place_checks": [
-    {
-      "place": "d91186ef-24a4-426c-b974-5dc71b0a08c7",
-      "status": "seen",
-      "date": "2026-09-04",
-      "block": "ba07b669f2e",
-      "photo": "IMG_0361.jpg"
-    },
-    {
-      "place": "d41f6240-0bd6-4f85-81da-73db0a89a4be",
-      "status": "seen",
-      "date": "2026-09-04",
-      "block": "ba07b669f2e",
-      "photo": "IMG_0361.jpg"
-    },
-    {
-      "place": "93309485-3582-4981-a597-d5796889eeb8",
-      "status": "seen",
-      "date": "2026-09-04",
-      "block": "ba07b669f2e",
-      "photo": "IMG_0361.jpg"
-    },
-    {
-      "place": "24f16dde-beeb-4f00-b7c1-079bf43e3f68",
-      "status": "seen",
-      "date": "2026-09-04",
-      "block": "ba07b669f2e",
-      "photo": "IMG_0360.jpg"
-    },
-    {
-      "place": "c3b04da2-ba3a-4fce-b044-e45bce05909e",
-      "status": "seen",
-      "date": "2026-09-04",
-      "block": "ba07b669f2e",
-      "photo": "IMG_0362.jpg"
-    },
-    {
-      "place": "72d0a794-45f7-4a6f-bb71-f225c6023a06",
-      "status": "seen",
-      "date": "2026-09-04",
-      "block": "ba07b669f2e",
-      "photo": "IMG_0363.jpg"
-    },
-    {
-      "place": "611b5b21-5210-4ff7-b09c-39e85103aa13",
-      "status": "seen",
-      "date": "2026-09-04",
-      "block": "bb1afcacd6b",
-      "photo": "IMG_0353.jpg"
-    },
-    {
-      "place": "b5da0c92-b6ba-4b36-aee5-ffcc9907b0a5",
-      "status": "seen",
-      "date": "2026-09-04",
-      "block": "bb1afcacd6b",
-      "photo": "IMG_0356.jpg"
-    },
-    {
-      "place": "803518f7-7e3c-4abc-8bf5-0d256e0bb1eb",
-      "status": "seen",
-      "date": "2026-09-04",
-      "block": "bb1afcacd6b",
-      "photo": "IMG_0356.jpg"
-    },
-    {
-      "place": "d2df7a28-5d60-4206-bf48-4642342bbf24",
-      "status": "seen",
-      "date": "2026-09-04",
-      "block": "bb1afcacd6b",
-      "photo": "IMG_0371.jpg"
-    }
-  ],
   "block_walks": [
     {
-      "block": "ba07b669f2e",
+      "block": "Dorrance Street, Fulton Street to Middle Street",
       "date": "2026-09-04",
       "photos": [
         "IMG_0358.jpg",
@@ -2695,15 +2626,10 @@
         "IMG_0365.jpg"
       ],
       "open": 9,
-      "dark": 2,
-      "unlisted": [
-        "All You Can Eat Sushi",
-        "Yamato",
-        "TD Bank"
-      ]
+      "dark": 2
     },
     {
-      "block": "bb1afcacd6b",
+      "block": "Dorrance Street, Weybosset Street to Friendship Street",
       "date": "2026-09-04",
       "photos": [
         "IMG_0353.jpg",
@@ -2715,14 +2641,10 @@
         "IMG_0372.jpg"
       ],
       "open": 6,
-      "dark": 0,
-      "unlisted": [
-        "Olabona Law Offices",
-        "Veggie Fun"
-      ]
+      "dark": 0
     },
     {
-      "block": "b6a4838b557",
+      "block": "Middle Street, Dorrance Street to Orange Street",
       "date": "2026-09-04",
       "photos": [
         "IMG_0357.jpg",
@@ -2731,22 +2653,16 @@
         "IMG_0369.jpg"
       ],
       "open": 1,
-      "dark": 0,
-      "unlisted": [
-        "BayCoast Bank"
-      ]
+      "dark": 0
     },
     {
-      "block": "b3012f0e313",
+      "block": "Dorrance Street, Middle Street to Weybosset Street",
       "date": "2026-09-04",
       "photos": [
         "IMG_0366.jpg"
       ],
       "open": 1,
-      "dark": 0,
-      "unlisted": [
-        "The Color Company"
-      ]
+      "dark": 0
     }
   ],
   "walk_read": [
