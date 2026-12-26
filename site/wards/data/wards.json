@@ -21,11 +21,11 @@
   ],
   "rent_covered": 4012,
   "rent_exempt": 1517,
-  "crashes": 4879,
-  "injury": 821,
-  "ksi": 30,
-  "ped": 156,
-  "bike": 69,
+  "crashes": 4995,
+  "injury": 841,
+  "ksi": 31,
+  "ped": 165,
+  "bike": 70,
   "top_corners": [
    [
     113,
@@ -88,11 +88,11 @@
   ],
   "rent_covered": 2032,
   "rent_exempt": 336,
-  "crashes": 1440,
-  "injury": 227,
+  "crashes": 1411,
+  "injury": 220,
   "ksi": 5,
-  "ped": 66,
-  "bike": 31,
+  "ped": 63,
+  "bike": 30,
   "top_corners": [
    [
     67,
@@ -102,17 +102,17 @@
     0
    ],
    [
-    52,
-    "COLLEGE ST @ SOUTH MAIN ST",
-    0,
-    2,
-    1
-   ],
-   [
     51,
     "THAYER ST @ WATERMAN ST",
     1,
     1,
+    0
+   ],
+   [
+    51,
+    "ANGELL ST @ THAYER ST",
+    0,
+    2,
     0
    ]
   ],
@@ -120,7 +120,6 @@
   "tax_sale_2026_owner_occ": 4,
   "tax_sale_all_three": 1,
   "cameras": [
-   "Hope High School (Olney St)",
    "School One",
    "Hope High School (Hope St)"
   ],
@@ -159,10 +158,10 @@
   ],
   "rent_covered": 2083,
   "rent_exempt": 1590,
-  "crashes": 2969,
-  "injury": 624,
+  "crashes": 2911,
+  "injury": 616,
   "ksi": 25,
-  "ped": 83,
+  "ped": 79,
   "bike": 39,
   "top_corners": [
    [
@@ -191,6 +190,7 @@
   "tax_sale_2026_owner_occ": 5,
   "tax_sale_all_three": 1,
   "cameras": [
+   "Hope High School (Olney St)",
    "Providence Center School"
   ],
   "pop": 13357,
@@ -228,11 +228,11 @@
   ],
   "rent_covered": 2187,
   "rent_exempt": 1479,
-  "crashes": 3612,
-  "injury": 828,
+  "crashes": 3249,
+  "injury": 738,
   "ksi": 29,
-  "ped": 84,
-  "bike": 24,
+  "ped": 74,
+  "bike": 22,
   "top_corners": [
    [
     167,
@@ -249,9 +249,9 @@
     0
    ],
    [
-    144,
-    "ADMIRAL ST @ DOUGLAS AVE",
-    0,
+    122,
+    "BRANCH AVE @ WEST RIVER ST",
+    1,
     2,
     0
    ]
@@ -298,32 +298,32 @@
   ],
   "rent_covered": 1565,
   "rent_exempt": 821,
-  "crashes": 1637,
-  "injury": 340,
-  "ksi": 10,
-  "ped": 29,
-  "bike": 8,
+  "crashes": 1411,
+  "injury": 277,
+  "ksi": 8,
+  "ped": 21,
+  "bike": 6,
   "top_corners": [
-   [
-    133,
-    "ACADEMY AVE @ CHALKSTONE AVE",
-    0,
-    7,
-    0
-   ],
-   [
-    93,
-    "FRUIT HILL AVE @ MANTON AVE",
-    0,
-    1,
-    1
-   ],
    [
     59,
     "ACADEMY AVE @ SMITH ST",
     0,
     4,
     3
+   ],
+   [
+    42,
+    "RIVER AVE @ SMITH ST",
+    0,
+    1,
+    0
+   ],
+   [
+    36,
+    "SMITH ST @ WYNDHAM AVE",
+    0,
+    0,
+    0
    ]
   ],
   "tax_sale_2026": 48,
@@ -368,11 +368,11 @@
   ],
   "rent_covered": 1720,
   "rent_exempt": 1127,
-  "crashes": 2064,
-  "injury": 430,
-  "ksi": 10,
-  "ped": 48,
-  "bike": 6,
+  "crashes": 2288,
+  "injury": 499,
+  "ksi": 13,
+  "ped": 55,
+  "bike": 8,
   "top_corners": [
    [
     141,
@@ -382,18 +382,18 @@
     0
    ],
    [
-    80,
-    "CHALKSTONE AVE @ FALLON AVE",
+    133,
+    "ACADEMY AVE @ CHALKSTONE AVE",
     0,
-    1,
+    7,
     0
    ],
    [
-    55,
-    "ATWELLS AVE @ MANTON AVE",
+    93,
+    "FRUIT HILL AVE @ MANTON AVE",
     0,
-    5,
-    0
+    1,
+    1
    ]
   ],
   "tax_sale_2026": 54,
@@ -437,10 +437,10 @@
   ],
   "rent_covered": 1404,
   "rent_exempt": 1757,
-  "crashes": 2698,
-  "injury": 550,
-  "ksi": 21,
-  "ped": 49,
+  "crashes": 2658,
+  "injury": 547,
+  "ksi": 20,
+  "ped": 47,
   "bike": 15,
   "top_corners": [
    [
@@ -506,10 +506,10 @@
   ],
   "rent_covered": 1524,
   "rent_exempt": 1512,
-  "crashes": 3272,
-  "injury": 737,
+  "crashes": 3293,
+  "injury": 730,
   "ksi": 29,
-  "ped": 72,
+  "ped": 71,
   "bike": 44,
   "top_corners": [
    [
@@ -577,11 +577,11 @@
   ],
   "rent_covered": 1461,
   "rent_exempt": 1523,
-  "crashes": 3223,
-  "injury": 826,
-  "ksi": 29,
-  "ped": 101,
-  "bike": 37,
+  "crashes": 3319,
+  "injury": 870,
+  "ksi": 31,
+  "ped": 107,
+  "bike": 44,
   "top_corners": [
    [
     123,
@@ -644,10 +644,10 @@
   ],
   "rent_covered": 1372,
   "rent_exempt": 1391,
-  "crashes": 2832,
-  "injury": 672,
+  "crashes": 2899,
+  "injury": 688,
   "ksi": 24,
-  "ped": 51,
+  "ped": 55,
   "bike": 25,
   "top_corners": [
    [
@@ -713,11 +713,11 @@
   ],
   "rent_covered": 1323,
   "rent_exempt": 2592,
-  "crashes": 4122,
-  "injury": 1110,
-  "ksi": 54,
-  "ped": 182,
-  "bike": 58,
+  "crashes": 4021,
+  "injury": 1078,
+  "ksi": 53,
+  "ped": 176,
+  "bike": 52,
   "top_corners": [
    [
     117,
@@ -783,10 +783,10 @@
   ],
   "rent_covered": 2867,
   "rent_exempt": 1528,
-  "crashes": 4145,
-  "injury": 972,
+  "crashes": 4201,
+  "injury": 981,
   "ksi": 26,
-  "ped": 105,
+  "ped": 106,
   "bike": 42,
   "top_corners": [
    [
@@ -853,10 +853,10 @@
   ],
   "rent_covered": 3568,
   "rent_exempt": 1822,
-  "crashes": 3675,
-  "injury": 749,
+  "crashes": 3639,
+  "injury": 739,
   "ksi": 18,
-  "ped": 79,
+  "ped": 78,
   "bike": 34,
   "top_corners": [
    [
@@ -920,31 +920,31 @@
   ],
   "rent_covered": 1748,
   "rent_exempt": 917,
-  "crashes": 1150,
-  "injury": 240,
+  "crashes": 1495,
+  "injury": 328,
   "ksi": 8,
-  "ped": 25,
-  "bike": 9,
+  "ped": 36,
+  "bike": 11,
   "top_corners": [
+   [
+    144,
+    "ADMIRAL ST @ DOUGLAS AVE",
+    0,
+    2,
+    0
+   ],
+   [
+    84,
+    "BRANCH AVE @ VANDEWATER ST",
+    1,
+    2,
+    1
+   ],
    [
     49,
     "BRANCH AVE @ VEAZIE ST",
     0,
     1,
-    0
-   ],
-   [
-    38,
-    "DOUGLAS AVE @ RIVER AVE",
-    1,
-    4,
-    0
-   ],
-   [
-    34,
-    "ADMIRAL ST @ RIVER AVE",
-    0,
-    3,
     0
    ]
   ],
@@ -990,10 +990,10 @@
   ],
   "rent_covered": 1930,
   "rent_exempt": 1645,
-  "crashes": 4034,
-  "injury": 873,
+  "crashes": 4080,
+  "injury": 875,
   "ksi": 31,
-  "ped": 95,
+  "ped": 99,
   "bike": 45,
   "top_corners": [
    [

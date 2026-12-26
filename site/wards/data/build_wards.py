@@ -1,7 +1,9 @@
 """build_wards.py: per-ward figures for Providence's 15 City Council wards (2022 lines).
 Draft by Claude, Oct 6 2026. Writes wards.json. Nothing published until Liam says deploy.
 
-Ward lines: City GIS Hosted/2022_PVD_Wards (ward_polys.txt, simplified ~8 m, lon=-71.xxxxx lat=41.xxxxx).
+Ward lines: City GIS Hosted/2022_PVD_Wards, in full (ward_lines_2022.geojson, a copy of ../rent-coverage/rings/data/geo/wards2022.geojson).
+Dec 26 2026: crashes and cameras were placed on ward_polys.txt, the same lines simplified to about 8 m. Ward lines run down streets and crash points
+sit on streets, so about 1,600 crashes were in the wrong ward (../plan/cold65/ward-placement). Do not place anything on a street with ward_polys.txt.
 Parcel -> ward: ../rent-coverage/wards.py (City GIS Parcels_with_Ward_and_Zoning).
 Inputs: 2025 tax roll (../untaxed/data/roll), rent coverage (../rent-coverage/merged_v2.csv),
 RIDOT crash extract 26-373 via ../bulletin/scripts/crash_hotspots_373.py, hotspot corners (intersections.csv),
@@ -12,10 +14,12 @@ P = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(P / "rent-coverage")); import wards as W
 sys.path.insert(0, str(P / "bulletin" / "scripts")); import crash_hotspots_373 as CH
 
-POLY = {}
-for line in (P / "wards" / "ward_polys.txt").read_text().strip().splitlines():
-    k, rings = line.split(":", 1)
-    POLY[int(k)] = [[(-71 - int(a) / 1e5, 41 + int(b) / 1e5) for a, b in (pt.split(",") for pt in r.split())] for r in rings.split("|")]
+POLY = {}; BOX = {}
+for f in json.load(open(P / "wards" / "ward_lines_2022.geojson"))["features"]:
+    k = int(f["properties"]["districtn"]); g = f["geometry"]
+    POLY[k] = [[tuple(pt[:2]) for pt in r] for p in ([g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]) for r in p]
+    xs, ys = zip(*(pt for r in POLY[k] for pt in r)); BOX[k] = (min(xs), min(ys), max(xs), max(ys))
+assert sorted(POLY) == list(range(1, 16))
 
 def inside(x, y, ring):
     c = False
@@ -25,7 +29,8 @@ def inside(x, y, ring):
 
 def ward_at(lon, lat):
     for w, rings in POLY.items():
-        if sum(inside(lon, lat, r) for r in rings) % 2: return w
+        x0, y0, x1, y1 = BOX[w]
+        if x0 <= lon <= x1 and y0 <= lat <= y1 and sum(inside(lon, lat, r) for r in rings) % 2: return w
     return None
 
 M = lambda s: float(str(s).replace("$", "").replace(",", "") or 0)
