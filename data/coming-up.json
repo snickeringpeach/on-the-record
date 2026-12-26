@@ -48,6 +48,15 @@
    "src": "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-07/2026_summary_of_legislative_changes.pdf"
   },
   {
+   "d": "2027-01-01",
+   "when": "Jan 1",
+   "desk": "pvd",
+   "title": "No trash pickup on New Year's Day",
+   "why": "Friday's pickup moves to Saturday, Jan. 2, by the City's holiday rule.",
+   "conf": "L",
+   "src": "https://www.providenceri.gov/public-works/holiday-trash-schedule/"
+  },
+  {
    "d": "2027-01-04",
    "when": "Jan 4",
    "desk": "pvd",
@@ -111,6 +120,15 @@
    "src": "https://council.providenceri.gov/2026/12/17/automated-license-plate-reader-ban-to-become-law-as-city-council-overrides-mayors-veto/"
   },
   {
+   "d": "2027-01-07",
+   "when": "Jan 7, 4:30 PM",
+   "desk": "state",
+   "title": "General officers' inaugural procession",
+   "why": "From the State House to the Waterplace Park basin, then a reception at Track 15.",
+   "conf": "C",
+   "src": "https://steveahlquist.substack.com/p/rhode-island-inaugural-events-for"
+  },
+  {
    "d": "2027-01-11",
    "when": "Jan 11, 2 PM",
    "desk": "pvd",
@@ -154,6 +172,15 @@
    "why": "Listed on IQM2; agenda not posted as of Dec 24.",
    "conf": "C",
    "src": "https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=16075"
+  },
+  {
+   "d": "2027-01-18",
+   "when": "Jan 18",
+   "desk": "pvd",
+   "title": "Martin Luther King Jr. Day: trash pickup runs a day late all week",
+   "why": "Monday's pickup moves to Tuesday, Jan. 19, and each later day that week moves one day, by the City's holiday rule.",
+   "conf": "L",
+   "src": "https://www.providenceri.gov/public-works/holiday-trash-schedule/"
   },
   {
    "d": "2027-01-19",
@@ -231,8 +258,8 @@
    "d": "2027-01-31",
    "when": "Jan 31",
    "desk": "pvd",
-   "title": "Businesses' annual property returns due",
-   "why": "For equipment and other business property held on Dec. 31. Extension requests are due the same day.",
+   "title": "Businesses' property return extension requests due",
+   "why": "For equipment and other business property held on Dec. 31.",
    "conf": "C",
    "src": "https://www.providenceri.gov/tax-assessor/tangible-annual-return/"
   },
@@ -300,15 +327,6 @@
    "src": "https://www.bostonglobe.com/2026/02/26/metro/providence-pension-recovery-milestone-ri"
   },
   {
-   "d": "2027-03-01",
-   "when": "March 1",
-   "desk": "pvd",
-   "title": "Downtown ban on right turns on red starts only if the Council overrides a veto",
-   "why": "Mayor Smiley announced the veto Dec. 23. An override takes two-thirds of the new Council, sworn in Jan. 4: within 30 days by the City charter, 35 by the Council’s spokesperson. Going citywide, in 2028 at the earliest, would take another Council vote.",
-   "conf": "L",
-   "src": "https://www.yahoo.com/news/us/articles/smiley-vetoes-ordinance-banning-turns-215100204.html"
-  },
-  {
    "d": "2027-03-08",
    "when": "March 8 and 22, 2 PM",
    "desk": "pvd",
@@ -343,6 +361,15 @@
    "why": "The Census Bureau gives the month, not the day. City and housing-unit counts follow in May.",
    "conf": "C",
    "src": "https://www.census.gov/programs-surveys/popest/about/schedule.html"
+  }
+ ],
+ "undated": [
+  {
+   "when": "No date set",
+   "desk": "pvd",
+   "title": "Downtown ban on right turns on red: vetoed",
+   "why": "Mayor Smiley vetoed it Dec. 23. It would have started March 1. No override vote is scheduled in anything found as of Dec 24; the new Council, sworn in Jan. 4, could take one up. Going citywide would take another Council vote.",
+   "src": "https://www.bostonglobe.com/2026/12/23/metro/ri-providence-mayor-vetoes-right-turns-on-red/"
   }
  ]
 }

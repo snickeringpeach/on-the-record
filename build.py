@@ -526,7 +526,7 @@ def host(u):
     from urllib.parse import urlparse
     return urlparse(u).netloc.replace("www.", "")
 def cu_item(when, title, why, conf, src, desk=None):
-    tag = f'<span class="tag {"conf" if conf == "C" else "likely"}">{CONF[conf].upper()}</span>'
+    tag = f'<span class="tag {"conf" if conf == "C" else "likely"}">{CONF[conf].upper()}</span>' if conf else ""      # no status word: nothing is dated
     dk = f'<span class="kick">{DESKW[desk].upper()}</span> ' if desk else ""
     return (f'<article class="cu"><div class="when">{e(when)}</div><div><h3>{e(title)}</h3>'
             + (f'<p>{e(why)}</p>' if why else "")
@@ -577,6 +577,8 @@ try:
 except FileNotFoundError:
     pass
 c.append('<h2>Further out</h2>')
+for it in cu.get("undated", []):      # nothing scheduled: no date and no status word
+    c.append(cu_item(it["when"], it["title"], it["why"], it.get("conf"), it["src"], it["desk"]))
 for d0, when, title, why, conf, src in sorted(far):
     c.append(cu_item(when, title, why, conf, src))
 c.append('</main>')
