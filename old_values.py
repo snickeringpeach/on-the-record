@@ -69,6 +69,11 @@ rule("roll", r"\$14\.2 ?(?:million|M)", "$14.3 million, fiscal 2026", year=True,
 
 rule("coming up", r"No right turns on red downtown|ban goes citywide in January 2028", "vetoed Dec. 23; starts only on an override, and citywide takes another vote", on="coming-up/* index.html")
 
+# crash counts by ward, and the 2028 headline (branch year-turn, Dec 26)
+rule("wards", N("1,150") + "|" + N("1,637") + "|" + N("2,064") + "|" + N("3,612"), "1,495, 1,411, 2,288 and 3,249 crashes in Wards 14, 5, 6 and 4", on="wards/*")
+rule("311", r"Not answered (?:yet|as of)|Some may be reports begun online", "the City answered on Dec. 15 and 18", on="311/*")
+rule("cliffs", r"two institutional payments change", "one does: Brown's", on="cliffs/* index.html")
+
 # Downtown Ledger
 rule("downtown", r"Master Plan[^.]{0,20} in May 2026", "July 15, 2025")
 

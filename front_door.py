@@ -25,9 +25,27 @@ def tidy(t):
     old = "by type, ward and month, and what became of each.</p>"
     new = ("by type, ward and month, and what became of each. The title treats each report as a vote, an argument I made in ecoRI News on Dec. 7. The export runs from March 10, 2025, to Nov. 12, 2026, "
            "so its total is larger than the one above, which covers this calendar year.</p>")
-    if t.count(old) + t.count(new) != 1: raise SystemExit("build stopped (front_door.py): the vote link on /311/ is not as expected")
+    if t.count(old) + t.count(new[:120]) != 1: raise SystemExit("build stopped (front_door.py): the vote link on /311/ is not as expected")
     t = t.replace(old, new)
-    return re.sub(r"(>[^<]*)", lambda m: re.sub(r"\b20\d\d-\d\d-\d\d\b", lambda d: apday(d[0]), m[1]), t) if "<script" not in t[t.index("<main>"):t.index("</main>")] else t
+    t = re.sub(r"(>[^<]*)", lambda m: re.sub(r"\b20\d\d-\d\d-\d\d\b", lambda d: apday(d[0]), m[1]), t) if "<script" not in t[t.index("<main>"):t.index("</main>")] else t
+    return dated(t)
+
+def counted(t):
+    """the day the page's counts were read, off the page: ("Dec. 22", "2026")"""
+    m = re.findall(r"the six largest channels, read ([A-Z][a-z]+\.? \d{1,2}), (20\d\d)", t)
+    if len(m) != 1: raise SystemExit("build stopped (front_door.py): /311/ does not give the one day its counts were read")
+    return m[0]
+
+def dated(t):
+    """No "this year" on the page: the City's count restarts each January, and the page can stand for weeks after. The year and its last day are the page's own."""
+    d, y = counted(t); q = "&#8217;"
+    for old, new in ((f"cases this year in the City{q}s six largest channels", f"cases in {y}, through {d}, in the City{q}s six largest channels"), ("How cases came in, this year", f"How cases came in, {y} through {d}"),
+                     ("which covers this calendar year", f"which covers {y} through {d}"), (f"Through Nov. 12, 3,337 of this year{q}s Web cases", f"Through Nov. 12, 2026, 3,337 of that year{q}s Web cases"),
+                     (f"against the year{q}s pace", f"against a {y} pace"), ("in ecoRI News on Dec. 7. ", "in ecoRI News on Dec. 7, 2026. "),
+                     ("The City says its system creates a record when someone begins a report online, finished or not.", "The City says its system creates a record when someone begins a report online, finished or not, and that these are unfinished submissions.")):
+        if t.count(old) + t.count(new) != 1: raise SystemExit(f"build stopped (front_door.py): /311/ has neither {old!r} nor {new!r} once")
+        t = t.replace(old, new)
+    return t
 
 def render(page, e, SITE, DATELINE, preview=False):
     C = (lambda s: f'<span class="cmark">{s}</span>') if preview else (lambda s: s)   # Claude's wording, marked on the preview
@@ -143,6 +161,7 @@ def render(page, e, SITE, DATELINE, preview=False):
     json.dump(types, open(out / "data/case-types.json", "w"), indent=1)
     json.dump(an, open(out / "data/origins-ytd.json", "w"), indent=1)
     json.dump(bos, open(out / "data/boston-tracts.json", "w"))
+    body = tidy("".join(b))
     (out / "index.html").write_text(page("Providence’s 311, on the record — Providence, on the record",
-        "What PVD311 publishes, what its form asks, and who files.", "../", tidy("".join(b)), "311/"))
-    return dict(total=otot, web=od.get("Web", 0), guest=od.get("Guest Support", 0), types=len(types))
+        "What PVD311 publishes, what its form asks, and who files.", "../", body, "311/"))
+    return dict(total=otot, web=od.get("Web", 0), guest=od.get("Guest Support", 0), types=len(types), day=counted(body))

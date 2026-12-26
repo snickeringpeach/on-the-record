@@ -140,7 +140,7 @@ def fig_rent(site, z):
             f'<div class="track" aria-hidden="true"><i class="h" style="left:{lo}%;width:{hi - lo}%"></i><i class="tick" style="left:44%"></i></div>'
             '<div class="axis" aria-hidden="true"><span>0</span><span>100 percent of rental homes</span></div>'
             + key("h", f"{lo} to {hi} percent: this count.")
-            + '<div class="k"><i style="border:0;border-left:2px dashed var(--ink);width:0;margin:0 5px"></i><span>Fewer than 44 percent: what the City&#8217;s finance chief told the Council. That figure counts buildings.</span></div></div>')
+            + '<div class="k"><i style="border:0;border-left:2px dashed var(--ink);width:0;margin:0 5px"></i><span>Fewer than 44 percent: what the City&#8217;s finance chief told the Council, reported Feb. 20, 2026. That figure counts buildings.</span></div></div>')
 
 
 def fig_line(site, z):
@@ -171,7 +171,7 @@ def fig_311(site, z):
     f = z["FZ"]; other = f["total"] - f["web"] - f["guest"]
     on_page(site, "311/", N(f["total"]), N(f["web"]), N(f["guest"]))
     return stack([(f["web"], "h", f'{N(f["web"])} logged as &#8220;Web&#8221;'), (f["guest"], "l", f'{N(f["guest"])} as &#8220;Guest Support,&#8221; the form without an account'),
-                  (other, "w", f"{N(other)} through the other four channels")], f["total"], f'The {N(f["total"])} cases in the City&#8217;s six largest channels this year')
+                  (other, "w", f"{N(other)} through the other four channels")], f["total"], f'The {N(f["total"])} cases in the City&#8217;s six largest channels in {f["day"][1]}, through {f["day"][0]}')
 
 
 # what stands under each lead: the drawing, and where the record came from. A request number is given only where the page itself gives it.

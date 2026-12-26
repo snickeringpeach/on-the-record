@@ -446,7 +446,7 @@ items = [("off-the-roll/", "OFF THE ROLL", f'${T26["exempt"]/1e9:.1f} billion of
           "A full rent registry, a list of units, or the vetoed ordinance as written: who would be covered, what each would cost to run, who would pay, and a backtest of the flat 4 percent since 2015."),
          ("rent-stabilization/", "RENT STABILIZATION", "The vetoed rent ordinance would cover about half of Providence&#8217;s rental homes",
           "Between 44 and 59 percent, depending on how many small landlords live in their own buildings. Counted parcel by parcel from the City&#8217;s tax records, with the State&#8217;s count of subsidized homes. The ordinance is not in force."),
-         ("cliffs/", "2028 · NEW", "In 2028 the mall&#8217;s tax agreement ends, every assessment resets, and two institutional payments change",
+         ("cliffs/", "2028 · NEW", "In 2028 the mall&#8217;s tax agreement ends, every assessment resets, and Brown&#8217;s payment steps down",
           "The events that change who pays for Providence, by stage and date, each with its record."),
          ("el-nino/", "EL NIÑO · NEW", "El Niño 2026–27 and Rhode Island",
           "Providence winters, river peaks, winter flounder in the bay and heating oil, from the public record. A series to come."),
@@ -554,7 +554,7 @@ far = [
      "Its agreement pays $750,000 in fiscal 2025 and in fiscal 2026 and schedules nothing after that. The hospital group agreed to negotiate a new one to start by 2028.", "C",
      "https://www.bostonglobe.com/2024/10/01/metro/providence-lifespan-pilot-voluntary-tax-payments/"),
     ("2028-06-30", "2028", "Providence Place's tax agreement expires",
-     f"The mall pays the City {offroll.MALL_TEXT} under it. It sold in August for $133 million against a $730.8 million assessment.", "C",
+     f"The mall pays the City {offroll.MALL_TEXT} under it. It sold in August 2026 for $133 million against a $730.8 million assessment.", "C",
      "https://www.bostonglobe.com/2026/08/20/metro/providence-place-mall-paolino-properties-pyramid-owners/"),
 ]
 try:
@@ -598,7 +598,7 @@ HOW = ('<h2 id="how">How this is made</h2>'
        '<p>' + _C('I build this site with Claude, an AI system made by Anthropic. Some of the topics are ones I brought, and some are ones Claude suggested and I chose. I make the phone calls, go to the meetings and decide what is published.') + '</p>'
        '<p>' + _C('Programs build the pages from the records, and checks in the programs stop a page from being built when a figure disagrees with its source file. A records request is named by its number on the page that uses it.') + '</p>'
        '<p>' + _C('Nothing goes up until I say yes to it. Programs check the figures, and separate Claude sessions work them out again from the records. Mistakes still get through, and each <a href="../corrections/">correction</a> says what was wrong.') + '</p>'
-       '<p>' + _C('No one outside has checked the whole site. City Council staff were sent earlier versions of the rent count.') + '</p>'
+       '<p>' + _C('No one outside has checked the whole site. City Council staff were sent earlier versions of the rent count in 2026.') + '</p>'
        '<p>' + _C('On <a href="../replays/">Replays</a>, Claude wrote the tests down in advance and ran them. On the <a href="../replays/right-whale/">right whale page</a>, Claude wrote most of the code, and Claude and I split the mathematics.') + '</p>') if HOW_MADE else ''
 # Who he is: every fact is from the home page of liamfreaney.com, read Dec. 24, 2026. The published list: the same links as before, together.
 _G = "https://www.bostonglobe.com/2026/"

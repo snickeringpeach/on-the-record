@@ -4,7 +4,7 @@ Corrected Dec 23 2026 (x-bike-wards-fix; plan/cold65/audit-bike-wards/AUDIT.md).
 Tax-sale figures are counts only; owner names never appear. Nothing from council staff or the Sept 17 call.
 """
 import csv, json, pathlib, shutil, sys
-import rent
+import rent, year_turn
 WD = pathlib.Path(__file__).parent.parent / "wards"
 TAX = pathlib.Path(__file__).parent / "data/tax-sale-wards.json"
 N = lambda x: f"{x:,}"
@@ -30,6 +30,12 @@ CORRECTION = ('<p class="cite" style="border-left:3px solid var(--record);paddin
     'In wards 3, 6, 8, 11 and 15 it listed one corner twice, under two names; the corners are now folded together. '
     'It gave no owner for $730 million in exempt property. The owners are named now: RISD, which was missing, is among the three largest in Ward 2. Owners the roll spells more than one way are added together. That puts the Narragansett Bay Commission, on the roll under two names, third in Ward 10, where this page had the City. It also said 311 reports could not yet be placed; this site has counted them by ward since Dec. 7.</p>')
 
+CRASHES = year_turn.NOTE % ('This page gave wrong crash counts for every ward, and the mistake was this site&#8217;s. It placed each crash on ward lines simplified to about 8 meters. '
+    'Ward lines mostly run down streets, where the crashes are, so about 1,600 of 45,954 crashes were counted in the wrong ward. They are now placed on the City&#8217;s full lines. '
+    'Ward 14 was given 1,150 crashes and has 1,495. Ward 5 was given 1,637 and has 1,411, Ward 6 was given 2,064 and has 2,288, and Ward 4 was given 3,612 and has 3,249. No other ward&#8217;s count moves more than 3 percent. '
+    'Most of the counts of deaths and serious injuries, pedestrians and bicycles changed too; in Ward 14, crashes involving a pedestrian go from 25 to 36. '
+    'Four of the busiest corners were listed under the wrong ward. So was one school-zone camera, at Hope High School on Olney Street: it is in Ward 3, not Ward 2.')
+
 def new_homes():
     """HELD, Dec 24 2026 (x-housing-wards). New homes by ward, from ../housing/wards-nov9/by-ward.csv; every figure read from the table, the totals held to the housing page's."""
     R = list(csv.DictReader(open(WD.parent / "housing/wards-nov9/by-ward.csv"))); w = {r["ward"]: r for r in R}; T = lambda k: sum(int(r[k]) for r in R)
@@ -38,7 +44,7 @@ def new_homes():
     two = n("1") + n("11"); low = [n(k) for k in ("3", "5", "7", "9")]
     assert max(low) < min(n(k) for k in w if k not in ("3", "5", "7", "9", "Can't tell")) and n("1") + CLIFFORD > n("11") and n("Can't tell") == 0 and n("Can't tell", "permitted") == 2
     b = ['<h2 id="new-homes">New homes, 2023 to Oct. 1, 2026</h2>']
-    b.append(f'<p>Two wards, 1 and 11, have {N(two)} of the {N(T("finished"))} homes finished in Providence since 2023. In Ward 11, two buildings, 99 Stewart St. and 220 Blackstone St., account for {n("11", "finished_two_largest")} of {n("11")}. '
+    b.append(f'<p>Two wards, 1 and 11, have {N(two)} of the {N(T("finished"))} homes finished in Providence from 2023 to Oct. 1, 2026. In Ward 11, two buildings, 99 Stewart St. and 220 Blackstone St., account for {n("11", "finished_two_largest")} of {n("11")}. '
              f'Wards 3, 5, 7 and 9 finished {min(low)} to {max(low)} each.</p>')
     b.append('<div class="tablewrap"><table><tr><th>Ward</th><th class="n">Homes permitted</th><th class="n">Homes finished</th><th class="n">Finished per 1,000 homes in 2020</th><th class="n">In the largest building</th><th class="n">Made in existing buildings</th></tr>')
     for k in map(str, range(1, 16)):
@@ -53,6 +59,8 @@ def render(page, e, SITE, DATELINE):
     if any(n.startswith("(no owner") for o in D for n, _ in o["top_exempt_owners"]):
         raise SystemExit("../wards/wards.json is from before Dec 23 2026 (unnamed owners, corners listed twice): merge its branch bike-wards into local master")
     # the rent count, both ends: ../rent-coverage/whole_count.py (Dec 24 2026), with the State's subsidized homes by ward (subsidized_wards.py)
+    if [o["crashes"] for o in D] != [4995, 1411, 2911, 3249, 1411, 2288, 2658, 3293, 3319, 2899, 4021, 4201, 3639, 1495, 4080]:      # the correction names four of these
+        raise SystemExit("../wards/wards.json has other crash counts than the ones corrected in Dec 2026: bring its branch year-turn into local master, or read CRASHES again")
     W = rent.ward_shares()
     TS = {o["ward"]: o for o in json.load(open(TAX))["wards"]}          # Dec 24 2026: these replace the tax-sale counts in ../wards/wards.json, which are short
     if sorted(TS) != list(range(1, 16)): raise SystemExit("data/tax-sale-wards.json does not have the 15 wards")
@@ -69,7 +77,7 @@ def render(page, e, SITE, DATELINE):
         o.update(subsidized_homes=x["subsidized"], subsidized_special_needs=x["special"], rent_exempt=x["homes_high"] - x["covered_high"], rent_exempt_high=x["homes_low"] - x["covered_low"],
                  rent_share_low=round(x["share_low"], 1), rent_share_high=round(x["share_high"], 1), rent_share_low_without_subsidized=round(x["without_low"], 1), rent_share_high_without_subsidized=round(x["without_high"], 1))
     SH = lambda o: (W[o["ward"]]["share_low"], W[o["ward"]]["share_high"]); NS = lambda o: (W[o["ward"]]["without_low"], W[o["ward"]]["without_high"])
-    b = ['<main><div class="dateline">PROVIDENCE · UPDATED DEC. 24, 2026</div>', TAXSALE, UPDATE, NEWEST, CORRECTION]
+    b = ['<main><div class="dateline">PROVIDENCE · ' + year_turn.UPDATED + '</div>', CRASHES, TAXSALE, UPDATE, NEWEST, CORRECTION]
     b.append('<h1>Providence, Ward by Ward</h1>')
     b.append('<p class="deck">The records on this site, cut along the 15 City Council wards: who the vetoed rent stabilization ordinance would reach, where the crashes are, how much property is exempt from the property tax, and how many parcels are on the tax-sale list.</p>')
     b.append('<p class="byline">From the City&#8217;s 2025 property tax roll and GIS ward lines, RIDOT crash records (request 26-373), the Tax Collector&#8217;s tax-sale lists and the City&#8217;s school-zone camera list</p>')
@@ -87,7 +95,7 @@ def render(page, e, SITE, DATELINE):
     # ppd_by_year: every report the Providence police filed in RIDOT's extract, whatever the road or place
     pp = json.load(open(WD.parent / "bulletin/data/crash-hotspots-373/top.json"))["ppd_by_year"]
     b.append(f'<p class="cite">Read the crash columns with care. Providence police filed {N(pp["2025"])} crash reports in the State&#8217;s file for 2025, against {N(pp["2023"])} for 2023. '
-             'The drop may be missing reports rather than fewer crashes. And these are counts, not risk: they do not say how many people walk, ride or drive in a ward.</p>')
+             'The drop may be missing reports rather than fewer crashes. And these are counts, not risk: they do not say how many people walk, ride or drive in a ward. A crash on a street between two wards is counted in one of them.</p>')
     b += new_homes()
     for o in D:
         w = o["ward"]; rc, rx = o["rent_covered"], o["rent_exempt"]
@@ -102,15 +110,15 @@ def render(page, e, SITE, DATELINE):
         cams = ", ".join(o["cameras"]) if o["cameras"] else "None on the 2022 list"
         b.append(f'<li><b>School-zone speed cameras.</b> {cams}.</li></ul>')
     b.append('<h2>How it was counted</h2><ul>'
-             '<li>Wards are the City Council wards drawn in 2022. Parcels take the ward the City&#8217;s GIS server assigns them (layer Parcels_with_Ward_and_Zoning); crash points and cameras take the ward whose line, from the City&#8217;s 2022 ward layer simplified to about 8 meters, they fall inside. Both read Oct. 6, 2026.</li>'
+             '<li>Wards are the City Council wards drawn in 2022. Parcels take the ward the City&#8217;s GIS server assigns them (layer Parcels_with_Ward_and_Zoning, read Oct. 6, 2026). Crash points and cameras take the ward they fall inside, on the lines of the City&#8217;s 2022 ward layer (read Nov. 4, 2026).</li>'
              '<li>Property: the 2025 tax roll, one record per property ID; 48 of 44,062 have no ward. Fully exempt means the roll&#8217;s E01 levy code. It counts property whose owners make payments to the City instead of taxes, Providence Place among them. Owner names as the roll prints them, with different spellings of one public body or institution added together. 132 fully exempt records, $730 million in all, carry no owner on the 2025 roll; they are named here from the 2026 roll. That newer roll moves the exempt share most in Ward 5, from 16 percent to 23, and by about 2 points or less in any other ward.</li>'
              '<li>Rent: the high end takes the City&#8217;s owner-occupied tax rate as the test of where an owner lives. The low end leaves out homes the records do not settle and counts as exempt every building of one to four homes whose owner, a person, has the tax bill mailed there. The covered shares count public and deed-restricted housing, which the text would exempt: the 10,165 rental homes on the State&#8217;s list, matched to parcels by address or by the organization that owns them. The high end leaves out 702 of them, homes for people with special needs. Citywide the share is 44 to 59 percent; with subsidized homes left out, 55 to 71. <a href="../rent-stabilization/#by-ward">More on the count</a>.</li>'
-             '<li>Crashes: every crash in RIDOT&#8217;s extract for request 26-373 with a point inside Providence, 2019 through 2025, leaving out interstates, expressways and their ramps. 942 crashes without a point and 202 just outside the simplified lines are not placed. Corners come from the 300 street pairs police named most, each counted by the crashes within 40 meters whatever name the report gave; a corner within 80 meters of a higher one is folded into it. In Ward 14 only five corners are in that pool, so a busier one may be missing.</li>'
+             '<li>Crashes: every crash in RIDOT&#8217;s extract for request 26-373 with a point inside Providence, 2019 through 2025, leaving out interstates, expressways and their ramps. 942 crashes without a point and 84 just outside the ward lines are not placed. Ward lines mostly run down the middle of streets, and about 18 in 100 of these crashes are within 15 meters of a line between two wards; in Ward 9 it is about half. A crash on a boundary street is counted in one ward here, though it belongs to both. Corners come from the 300 street pairs police named most, each counted by the crashes within 40 meters whatever name the report gave; a corner within 80 meters of a higher one is folded into it. Only four corners in that pool are in Ward 5, so a busier one there may be missing.</li>'
              '<li>Tax sale: the Tax Collector&#8217;s published lists for the 2024, 2025 and 2026 sales, joined to the 2025 roll by plat and lot. Each listed parcel is counted once a year; one on the 2026 list has no ward. Owner-occupied means an owner-occupied levy code on that roll. No names are published here.</li>'
-             '<li>Cameras: the City&#8217;s 2022 list of 20 school-zone camera sites, 12 placed by address and 8 by the crashes recorded at the listed streets. 311 reports are not on this page. They are counted by ward, from the case export the City released, on <a href="../311/vote/">Providence&#8217;s 311 vote, counted</a>.</li></ul>')
-    b.append('<p class="cite">Code and data: <a href="data/wards.json">wards.json</a>, <a href="data/build_wards.py">build_wards.py</a>, <a href="data/tax-sale-wards.json">tax-sale counts</a>, <a href="data/ward_polys.txt">ward lines</a>.</p></main>')
+             '<li>Cameras: the City&#8217;s 2022 list of 20 school-zone camera sites, 12 placed by address and 8 by the crashes recorded at the listed streets. 8 of the 20 are within 15 meters of a line between two wards. 311 reports are not on this page. They are counted by ward, from the case export the City released, on <a href="../311/vote/">Providence&#8217;s 311 vote, counted</a>.</li></ul>')
+    b.append('<p class="cite">Code and data: <a href="data/wards.json">wards.json</a>, <a href="data/build_wards.py">build_wards.py</a>, <a href="data/tax-sale-wards.json">tax-sale counts</a>, <a href="data/ward_lines_2022.geojson">ward lines</a>.</p></main>')
     out = SITE / "wards"; (out / "data").mkdir(parents=True, exist_ok=True)
-    for f in ("wards.json", "build_wards.py", "ward_polys.txt"): shutil.copy(WD / f, out / "data" / f)
+    for f in ("wards.json", "build_wards.py", "ward_lines_2022.geojson", "ward_polys.txt"): shutil.copy(WD / f, out / "data" / f)
     shutil.copy(WD.parent / "housing/wards-nov9/by-ward.csv", out / "data" / "new-homes-by-ward.csv")
     shutil.copy(TAX, out / "data" / TAX.name)
     # the downloaded rent counts say it too

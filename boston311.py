@@ -5,6 +5,7 @@
 Called from build.py: boston311.render(page, e, SITE, DATELINE). Counts by tract only; no addresses.
 Draft: Claude (claude-opus-5-6), Dec 23 2026, for Liam's review."""
 import collections, csv, gzip, html, json, math, pathlib, sys
+import year_turn
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = next(q for q in HERE.joinpath("x").parents if (q / "build.py").exists())
@@ -133,7 +134,7 @@ def body(e):
                      f'{1000 * r["cases"] / r["residents"]:.0f} cases per 1,000 residents; median income {"$250,000 or more" if r["median_income"] >= 250000 else "$" + N(r["median_income"])}</title></path>' for r in R)
         return (f'<figure><figcaption>{title}</figcaption><svg viewBox="0 0 {P["w"]} {P["h"]}" role="img" aria-label="{alt}">{ps}</svg>'
                 '<div class="bkey">' + "".join(f'<span><i style="background:{RAMP[i]}"></i>{k}</span>' for i, k in enumerate(keys)) + "</div></figure>")
-    b = [CSS, '<main><div class="dateline">BOSTON &#183; DEC. 23, 2026</div>', "<h1>Where Boston Files 311</h1>",
+    b = [CSS, '<main><div class="dateline">BOSTON &#183; ' + year_turn.UPDATED + "</div>", "<h1>Where Boston Files 311</h1>",
          f'<p class="deck">Boston&#8217;s richest census tracts had about twice as many resident-filed 311 cases per person in 2025 as its poorest. Complaints about conditions inside a home ran the other way.</p>',
          '<p class="byline">By Liam Freaney &#183; from Analyze Boston&#8217;s 311 Service Requests and the Census Bureau</p>',
          '<div class="big">'
@@ -159,8 +160,9 @@ def body(e):
     b.append(f'<p>Complaints about conditions inside a home cover heat, pests, mold, utilities and maintenance. Renters are more common in poorer tracts, but that doesn&#8217;t account for all of the difference: per 1,000 renter households, the poorest fifth had {A["home_renter"]:.0f} and the richest {Z["home_renter"]:.0f}.</p>')
     b.append("<h2>What this doesn&#8217;t show</h2><ul>"
              "<li><b>Need.</b> A case is a report. These counts can&#8217;t say whether a tract with few reports has few problems or residents who don&#8217;t report them.</li>"
-             f'<li><b>Who the filer was.</b> Cases are placed where the problem was, not where the filer lives. Visitors and commuters file too, which raises the rate downtown and in the Back Bay. Without the ten highest-rate tracts, the gap narrows to {trim[0]:.0f} against {trim[1]:.0f}.</li>'
-             f'<li><b>Every 2025 case.</b> Boston began moving 311 to a new system in August 2025. The new system&#8217;s file has {N(M["new"])} cases from that year, not counted above. Adding them gives {A["both"]:.0f} and {Z["both"]:.0f}.</li></ul>')
+             f'<li><b>Who the filer was.</b> Cases are placed where the problem was, not where the filer lives. Visitors and commuters file too, which raises the rate downtown and in the Back Bay. Without the ten highest-rate tracts, and with the fifths cut again, the gap narrows to {trim[0]:.0f} against {trim[1]:.0f}.</li>'
+             f'<li><b>Every 2025 case.</b> Boston began moving 311 to a new system in August 2025. The new system&#8217;s file has {N(M["new"])} cases from that year, not counted above. Adding them gives {A["both"]:.0f} and {Z["both"]:.0f}.</li>'
+             '<li><b>Bulk-item and mattress pickups.</b> Boston&#8217;s 2024 file has about 24,200 requests for them from residents. Its 2025 file has none.</li></ul>')
     b.append("<h2>Method and data</h2>"
              f'<p>Cases were matched to 2020 census tracts by their published coordinates; {N(M["placed"])} of {N(M["resident"])} fell in a Suffolk County tract, and {N(sum(r["cases"] for r in R))} in the {len(R)} tracts used. &#8220;Resident-filed&#8221; means the source is Citizens Connect App, Constituent Call or Self Service. '
              "Tracts are ranked by median household income and cut into fifths by number of tracts. Each rate is a fifth&#8217;s cases divided by its residents.</p>"

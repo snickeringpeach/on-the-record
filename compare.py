@@ -2,7 +2,7 @@
 Rendered from ../records/products/off-the-roll (pvd and bos, latest version of each).
 Called from build.py: compare.render(page, e, SITE, DATELINE)."""
 import csv, json, shutil, pathlib, re
-import offroll
+import offroll, year_turn
 
 REC = pathlib.Path(__file__).parent.parent / "records" / "products" / "off-the-roll"
 
@@ -85,9 +85,13 @@ def render(page, e, SITE, DATELINE):
     skipped = [x for x in X if x["per"] is None]
     big4 = [x for x in ranked if x["name"] in ("Boston University", "Harvard University", "Massachusetts General Hospital", "Northeastern University")]
 
-    b = [f'<main><div class="dateline">{DATELINE}</div>', offroll.update(sub=True), offroll.CORRECTION_COLLEGE, offroll.CORRECTION_PAID, offroll.CORRECTION_BOSTON,
+    five = dict(exempt=P["exempt"] - brown["exempt"], cash=P["cash"] - brown["cash"]); zero = sum(x["cash"] == 0 for x in ranked if x["city"] == "Boston"); RWMC = 95.9e6
+    assert D(1000 * five["cash"] / five["exempt"]) == "$1.09" and D(B["per"]) == "$1.26" and zero == 10 and all(x["cash"] > 0 for x in ranked if x["city"] == "Providence")
+    b = [f'<main><div class="dateline">PROVIDENCE · {year_turn.UPDATED}</div>', offroll.update(sub=True), offroll.CORRECTION_COLLEGE, offroll.CORRECTION_PAID, offroll.CORRECTION_BOSTON,
          '<h1>What Colleges and Hospitals Pay on Their Exempt Property, in Providence and in Boston</h1>',
          f'<p class="deck">For every $1,000 of exempt property on the tax roll that bills fiscal 2026, the {W(P["n"])} Providence colleges and hospitals paid or were scheduled to pay the City {D(P["per"])} in cash for that year. That counts Care New England&#8217;s last known payment, $350,000 in 2024; without it the figure is {D(no_cne)}. Boston&#8217;s {B["n"]} PILOT institutions paid Boston {D(B["per"])} in fiscal 2025. Boston also credits community programs against what it asks; counted that way, its figure is {D(B["per_cr"])}.</p>',
+         f'<p><b>Most of Providence&#8217;s figure is Brown.</b> Brown accounts for {M(brown["cash"])} of the {M(P["cash"])}. The other five together come to {D(1000 * five["cash"] / five["exempt"])} per $1,000, below Boston&#8217;s {D(B["per"])}. '
+         f'The two lists are not alike. Boston&#8217;s {B["n"]} are every institution in its program, and {W(zero) if zero < 10 else "ten"} of them paid no cash. Providence&#8217;s six are the ones with a payment on record.</p>',
          '<p class="byline">From both cities&#8217; tax rolls, Providence&#8217;s payment agreements and Boston&#8217;s PILOT recap</p>', offroll.YEAR,
          '<div class="big">'
          f'<div><b>{D(P["per"])}</b><span>cash per $1,000 of exempt property, Providence, {P["n"]} institutions, fiscal 2026, on the 2025 roll; {D(per26)} on the 2026 roll</span></div>'
@@ -96,7 +100,7 @@ def render(page, e, SITE, DATELINE):
          + ("the highest" if rank == 1 else f"number {rank}") + f' of the {len(ranked)} in either city, fiscal 2026, on the 2025 roll; {D(brown26["per"])} on the 2026 roll</span></div>'
          f'<div><b>{D(B["per_cr"])}</b><span>Boston, counting the community-benefit credits it allows, fiscal 2025</span></div></div>']
     b.append(f'<p>These institutions hold {M(P["exempt"])} of exempt property in Providence and {M(B["exempt"])} in Boston. In cash, the Providence institutions paid or were scheduled to pay {M(P["cash"])} in fiscal 2026 and the Boston institutions {M(B["cash"])} in fiscal 2025. '
-             f'Brown paid {M(brown["cash"])} on {M(brown["exempt"])}, or {D(brown["per"])} per $1,000. Its payment rose by $100,000 from fiscal 2025. On the 2026 roll its exempt property is $34.6 million higher, most of it a new value on 235 Hope St. '
+             f'Brown paid {M(brown["cash"])} on {M(brown["exempt"])}, or {D(brown["per"])} per $1,000. Its payment rose by about $100,000 from fiscal 2025, by Brown&#8217;s rounded figures. On the 2026 roll its exempt property is $34.6 million higher, most of it a new value on 235 Hope St. '
              f'The 2026 roll bills fiscal 2027. For that year {M(sum(SC.values()))} is scheduled from the four colleges, before any credits Brown earns; no scheduled payment was found from either hospital group. '
              + "Of Boston&#8217;s four largest holders, " + ", ".join(f'{e(x["name"])} paid {D(x["per"])}' for x in big4) + '. '
              f'Counting Boston&#8217;s credits, {W(len(above_cr))} Boston institution{"s" if len(above_cr) != 1 else ""} come out above Brown&#8217;s cash figure'
@@ -115,7 +119,7 @@ def render(page, e, SITE, DATELINE):
     b.append('<p class="cite">Providence rows are shaded. Exempt property is the assessed value of fully exempt parcels the roll lists under the institution&#8217;s name. '
              'Cash is what the institution paid the City under its agreement or, in Boston, the PILOT program: fiscal 2026 (July 2025 through June 2026) in Providence, set against the 2025 roll, which bills that year; fiscal 2025 in Boston, set against its fiscal 2026 roll. For RISD, Providence College and Johnson &amp; Wales it is the scheduled payment. '
              f'Set against the 2026 roll instead, the Providence figure is {D(per26)} and Brown&#8217;s {D(brown26["per"])}. This page first printed {D(per25)} and {D(brown25["per"])}, from fiscal 2025 payments on the 2025 roll. '
-             'Boston&#8217;s &#8220;% met&#8221; is the City&#8217;s own measure, cash plus credit against what it asked. '
+             'Boston&#8217;s &#8220;% met&#8221; is the City&#8217;s own measure: cash plus credits, against what it asked. The credits are for community programs and, for some institutions, for property tax they pay; the column before it counts only the first. '
              'The last column is ordinary property tax on parcels the institution owns that are not exempt; it is not part of the payment. RISD&#8217;s figure leaves out three taxed parcels in the name of RISD Holdings Inc, billed $252,574. Brown reports $11.2 million for fiscal 2026 (Brown University, Dec. 1, 2026). Roger Williams Medical Center, $95.9 million, under a tax agreement on the 2025 roll and fully exempt on the 2026 roll, is not listed: no payment from it has been found. '
              + "".join(f'{e(x["name"])}&#8217;s payment is the latest on record, for fiscal {x["year"]}. ' for x in ranked if x["city"] == "Providence" and x["year"] != "FY2026")
              + (f'Not ranked, because the roll under their names holds less than half the property Boston&#8217;s recap counts for them: {", ".join(e(x["name"]) for x in skipped)}. ' if skipped else "")
@@ -153,7 +157,7 @@ def render(page, e, SITE, DATELINE):
         for r in csv.DictReader(open(sf)):
             S.setdefault(r["institution"], []).append(r)
         cur = {x["name"]: x for x in X if x["city"] == "Boston"}
-        b.append('<h2>Since fiscal 2025: two new agreements</h2>')
+        b.append('<h2>Since fiscal 2025: three new agreements</h2>')
         items = []
         for inst, rs in S.items():
             rs.sort(key=lambda r: int(r["fiscal_year"]))
@@ -166,10 +170,13 @@ def render(page, e, SITE, DATELINE):
             items.append(f'<li><b>{e(inst)}</b>, signed {signed}: cash of {M(c[0])} in FY{y0} rising to {M(c[-1])} in FY{y1}, '
                          f'{M(sum(c))} over the term, plus community benefits valued at {M(g[0])} to {M(g[-1])} a year, '
                          f'{M(sum(g))} in all.{was}</li>')
+        assert len(items) == 2
+        items.append('<li><b>Northeastern University</b>: the agreement is on <a href="https://www.boston.gov/departments/assessing/payment-lieu-tax-pilot-program">Boston&#8217;s PILOT page</a> and has not been read here. '
+                     '<a href="https://www.boston.gov/news/city-boston-and-northeastern-university-announce-new-five-year-pilot-agreement-and-new-ten">The City&#8217;s announcement</a>, last updated Nov. 13, 2025, says its yearly cash goes from $1.9 million in fiscal 2025 to $2.6 million in fiscal 2030.</li>')
         b.append('<ul class="open">' + "".join(items) + '</ul>')
-        b.append('<p>Neither agreement mentions a value basis or the quarter-of-the-tax ask. Each sets a fixed schedule of cash, as Providence&#8217;s agreements with its colleges do. '
+        b.append('<p>Neither of the first two mentions a value basis or the quarter-of-the-tax ask. Each sets a fixed schedule of cash, as Providence&#8217;s agreements with its colleges do. '
                  'Boston University&#8217;s agreement &#8220;shall supersede and replace any and all previous agreements&#8221; on payments in lieu of taxes; Wentworth&#8217;s replaces its arrangements under the 2010 Task Force report. '
-                 'The table above still shows fiscal 2025, the last year both were under the old program.</p>')
+                 'The table above still shows fiscal 2025, the last year those two were under the old program.</p>')
 
     b.append('<h2>How Boston asks</h2>'
              '<p>Boston asks every nonprofit holding more than $15 million in property to pay a quarter of what it would owe if the property were taxed, the share of the City&#8217;s budget its 2010 PILOT Task Force tied to police, fire, snow removal and other basic services. '
@@ -178,7 +185,8 @@ def render(page, e, SITE, DATELINE):
              'Providence has no formula. Each institution&#8217;s payment is set by its own agreement with the City, and the State separately reimburses the City for part of the tax it does not collect from colleges and hospitals. Massachusetts has no such payment for private colleges and hospitals.</p>')
     b.append('<h2>What doesn&#8217;t line up</h2><ul class="open">'
              '<li>The two rolls value property as of nearly the same day, Dec. 31, 2024 in Providence and Jan. 1, 2025 in Boston. Providence&#8217;s 2026 roll, a year later, is used only where it is named. The values are set under two states&#8217; laws, by two assessors&#8217; offices, with two different practices for exempt property, which neither city taxes and so has less reason to value closely.</li>'
-             '<li>Boston&#8217;s value basis runs well below the exempt property on its own roll for most institutions: Boston University&#8217;s is $2.62 billion against $4.11 billion on the roll. For most institutions it has not changed in five years (above). Every per-$1,000 figure here uses the roll, in both cities, so the comparison measures the same thing on each side.</li>'
+             '<li>Boston&#8217;s value basis runs well below the exempt property on its own roll for most institutions: Boston University&#8217;s is $2.62 billion against $4.11 billion on the roll. For most institutions it has not changed in five years (above). Every per-$1,000 figure here uses the roll, in both cities, so property is measured the same way on each side.</li>'
+             f'<li>The lists are not chosen alike: Boston&#8217;s is its whole program, and Providence&#8217;s is only institutions with a payment on record. With Roger Williams Medical Center added at zero, Providence&#8217;s figure is {D(1000 * P["cash"] / (P["exempt"] + RWMC))}, not {D(P["per"])}.</li>'
              '<li>Payments are fiscal 2026&#8217;s in Providence and fiscal 2025&#8217;s in Boston. With fiscal 2025 payments on both sides, the Providence figure is ' + D(per25) + '. Boston&#8217;s roll is fiscal 2026&#8217;s, the first one that values property as of the start of 2025.</li>'
              '<li>Harvard&#8217;s figures are for its Boston property only, mostly in Allston. What it pays Cambridge is not here.</li>'
              '<li>Providence&#8217;s rows are the six colleges and hospitals that pay the City. Other exempt owners, and Providence Place, are on <a href="../">Off the Roll</a>.</li></ul>')

@@ -13,6 +13,7 @@ Release, on Liam's yes only: drafts/311-vote/release.sh. Before that, NOTES.md l
 (class="cmark" on the preview) for him to take, rewrite or cut.
 """
 import csv, gzip, json, pathlib, sys, shutil, datetime
+import year_turn
 from collections import Counter, defaultdict
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -234,10 +235,12 @@ def render(page, e, SITE, DATELINE, preview=False):
         y, m = ym.split("-"); return f"{(AP if short else FULL)[int(m) - 1]} {y}"
 
     counted = day(c["counted_on"])
-    b = [STYLE, f'<main><div class="dateline">PROVIDENCE · {counted.upper()}</div>',
+    b = [STYLE, f'<main><div class="dateline">PROVIDENCE · {year_turn.UPDATED}</div>',
          f'<h1>{C("Providence&#8217;s 311 Vote, Counted")}</h1>',
-         f'<p class="deck">Residents filed {N(n)} reports with the City&#8217;s 311 desk in twenty months. This is the tally: what was asked, where, what the City marked done, and what it cancelled.</p><p class="cite">The count includes 3,398 records cancelled or merged with no usable location. Some may be reports begun online and never finished.</p>',
+         f'<p class="deck">Residents filed {N(n)} reports with the City&#8217;s 311 desk in twenty months. This is the tally: what was asked, where, what the City marked done, and what it cancelled.</p><p class="cite">The count includes 3,398 records cancelled or merged with no usable location. The City says these are unfinished submissions, not completed requests.</p>',
          '<p class="byline">By Liam Freaney · from the City of Providence&#8217;s PVD311 case export (APRA request 26-2498), 311.providenceri.gov and the Census Bureau</p>',
+         year_turn.NOTE % ('This page said the City had not answered why the records with no usable location begin in December 2025, or why they give no reason. It had, and the mistake was this site&#8217;s. '
+             'Carl Grondin, press secretary to Mayor Brett Smiley, answered on Dec. 15 and Dec. 18. His answers are on the page now, under &#8220;Cancelled or merged.&#8221;') +
          '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">'
          + C('Correction, Dec. 23, 2026: This page said 833 of the records closed with no usable location were last changed on Feb. 25, 2026; the number is 1,013. '
              'The City&#8217;s file already gives that time in UTC, and I had converted it to UTC a second time, which pushed that afternoon&#8217;s changes into Feb. 26.') + '</p>'
@@ -250,7 +253,7 @@ def render(page, e, SITE, DATELINE, preview=False):
          f'<div><b>{N(cm)}</b><span>closed as Cancelled or Merged ({P(cm, n)})</span></div>'
          f'<div><b>{N(o["Open"])}</b><span>not closed as of Nov. 12 ({P(o["Open"], n)})</span></div></div>']
 
-    b.append(f'<p>A photo of a pothole is a vote. A noise complaint is a vote. I made that argument in ecoRI News on <a href="{E4}">Dec. 7</a>, '
+    b.append(f'<p>A photo of a pothole is a vote. A noise complaint is a vote. I made that argument in ecoRI News on <a href="{E4}">Dec. 7, 2026</a>, '
              f'following columns on <a href="{E2}">Oct. 12</a> and <a href="{E3}">Nov. 23</a>. Those columns are opinion, and are labeled that way where they ran. '
              + C('This page is the count.') + '</p>')
     b.append(f'<p>On its 311 site the City shows a rolling seven days of cases, and the year&#8217;s totals for its six most-requested case types and its six largest channels. '
@@ -263,10 +266,10 @@ def render(page, e, SITE, DATELINE, preview=False):
              f'The City&#8217;s site showed {N(pl["cases"])} cases on {day(pl["read"])}, opened in the seven days before. The export behind this page has {N(n)}, for twenty months.'),
             ("Count the reports that are started and never finished, and the calls that drop.",
              C('I asked for both on Oct. 1, 2026. For the web, the City released one file on Nov. 6 (APRA request 26-2576): page views and active users for each page of its 311 site, by month from April 2025. '
-               'It has no count of reports started or sent. For the rest of the request, the City wrote that it') + ' &#8220;has no responsive records.&#8221; '
+               'It has no count of reports started or sent. For the rest of the request, the City wrote that it') + ' &#8220;has no responsive records.&#8221; In December 2026 the City said the 3,398 records closed with no usable location are unfinished submissions. '
              + C('The call-center counts (26-2577) are not released: the City estimated a $30 fee on Oct. 16, and I asked it to waive the fee on Nov. 20 and again on Dec. 8.')),
             ("Record a reason whenever a request is cancelled.",
-             f'{N(cmr["no_reason"])} of the {N(cmr["cases"])} cases closed as Cancelled or Merged carry no closure reason in the export.'),
+             f'{N(cmr["no_reason"])} of the {N(cmr["cases"])} cases closed as Cancelled or Merged carry no closure reason in the export. {N(npc["no_reason"])} of those are the records with no usable location, which the City calls unfinished submissions.'),
             ("Take a sentence and a photo in place of a category.",
              f'The form begins with a list of {ct["n"]} case types. The export the City released has no column for what residents wrote.'),
             ("Open the desk to offers as well as complaints.",
@@ -363,13 +366,19 @@ def render(page, e, SITE, DATELINE, preview=False):
              f'From March through November 2025 there were never more than {before} such records in a month. There were {mm["2025-12"]} in December 2025, {N(mm["2026-01"])} in January 2026, '
              f'{N(mm["2026-02"])} in February, {N(mm["2026-03"])} in March and {N(mm["2026-04"])} in April. {N(npc["snow"])} of the {N(npc["cases"])} asked for snow plowing, salting or sanding. '
              f'{N(npc["last_modified_2026_02_25"])} were last changed on one day, Feb. 25, 2026.</p>')
-    b.append('<p>The City&#8217;s account: Carl Grondin, the mayor&#8217;s press secretary, said on Dec. 7 that the system creates a record as soon as someone begins a report online, '
+    b.append('<p>The City&#8217;s account: Carl Grondin, press secretary to Mayor Brett Smiley, said on Dec. 7, 2026, that the system creates a record as soon as someone begins a report online, '
              'whether or not the person finishes it, and that a request may be cancelled when there is not enough information to identify the location or the problem. Asked about Feb. 25, he said that '
              'given the volume of requests from the February blizzard, PVD311 used the system&#8217;s bulk function to close records, that requests for plowing were passed to the Department of Public Works, '
              'and that residents who had given an email address and opted in were notified by email. '
              'A cancelled or merged status, he said, &#8220;does not necessarily indicate that the underlying issue was not addressed.&#8221;</p>')
-    b.append('<p>' + C('Not answered yet: why these records begin in December 2025, nine months after the system started, and why no reason is recorded. I asked on Dec. 7.') + '</p>')
-    b.append('<p class="cite">Sources: PVD311 case export; Carl Grondin, press secretary, Office of the Mayor, email to the author, Dec. 7, 2026, on the record.</p>')
+    b.append('<p>I asked why these records begin in December 2025, nine months after the system started. Grondin said on Dec. 15, 2026, that drafts were locked when the system launched, so users could not go back to an unfinished report and edit it. '
+             'The City later corrected that, he said, and the change &#8220;accounts for the difference in how unfinished reports were captured and processed.&#8221; On Dec. 18 he said the correction went live on June 16, 2026.</p>')
+    b.append('<p>I also asked why nearly all of them have no closure reason. He said they are &#8220;unfinished submissions rather than completed service requests,&#8221; and that cancelling them clears incomplete records and is not a decision about the problem reported. '
+             'Of the 974 requests created on Feb. 25, he said, 354 were later cancelled because an address or other required information was missing. They are in the 974 because they were created in the system, and would not be in a report limited to active or resolved requests.</p>')
+    assert mm["2025-12"] > before and mm["2026-05"] > mm["2026-06"] > mm["2026-07"]          # the next paragraph says so
+    b.append(f'<p>June 16, 2026, is about six months after these records began to rise in the export, by the month each was opened: {mm["2025-12"]} in December 2025, then {N(mm["2026-01"])} in January 2026. '
+             f'The count does not jump in June: {mm["2026-05"]} in May, {mm["2026-06"]} in June and {mm["2026-07"]} in July.</p>')
+    b.append('<p class="cite">Sources: PVD311 case export; Carl Grondin, press secretary, Office of the Mayor, emails to the author, Dec. 7, 15 and 18, 2026, on the record.</p>')
 
     b.append('<h2 id="twice">Reported more than once</h2>')
     rr = rp["repeats"] + rp["same_day_duplicates"]

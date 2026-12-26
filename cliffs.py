@@ -8,7 +8,7 @@ Dec 23 2026 (x-otr-cliffs-final): the years agreements end are read at the ordin
 early or late. data/tsa-ordinance-terms.csv is a copy of ../untaxed/ordinance-years/ordinance-terms.csv without its notes; RULE.md there says
 how a term is read. data/cliffs-agreements.json is what the page names, with the Auditor's dollars. agreements() stops the build if any of them disagree."""
 import csv, json, pathlib
-import offroll   # the mall's payment, one figure for the whole site
+import offroll, year_turn   # the mall's payment, one figure for the whole site; the day of the newest correction
 HERE = pathlib.Path(__file__).parent
 U = HERE.parent / "untaxed" / "data"
 TERMS, SOURCE = HERE / "data" / "tsa-ordinance-terms.csv", HERE.parent / "untaxed" / "ordinance-years" / "ordinance-terms.csv"
@@ -64,22 +64,23 @@ def render(page, e, SITE, DATELINE):
         n = f'<a href="{e(a["url"])}">{e(a["name"])}</a>' if "url" in a else e(a["name"])
         return f'{n}, {a["where"]} ({d})'
     # The correction's figures are the ones it was published with, Dec 23 2026: typed, so a later change to the data cannot rewrite it.
-    b = ['<main><div class="dateline">PROVIDENCE · UPDATED DEC. 23, 2026</div>',
+    b = ['<main><div class="dateline">PROVIDENCE · ' + year_turn.UPDATED + '</div>',
+         year_turn.NOTE % 'This page&#8217;s headline, and its line on the home page, said two institutional payments change in 2028. One does: Brown University&#8217;s. Brown University Health&#8217;s last scheduled payment was for fiscal 2026, as the table here says.',
          '<p class="cite" style="border-left:3px solid var(--record);padding-left:10px">Correction, Dec. 23, 2026: This page said four tax-stabilization agreements end in 2028. None of those four does. 11 Point Street and 330 Eddy Street (listed here as 342) run through 2029 and 180 GMC Blvd through 2033, by their ordinances; 122 Fountain Street had its final year in 2025, by the City Internal Auditor&#8217;s newer report. The page also said twenty end in fiscal 2030; at least nine have 2030 as their last tax year. This site had copied the last years in the Auditor&#8217;s tables, which often are not the years the agreements end, and three versions posted early on Dec. 23 were also wrong or unconfirmed. Each year now comes from the ordinance or the signed agreement, and the page says where one is worked out or unclear. The drop in Brown&#8217;s own payment comes July 1, 2028, in fiscal 2029, not fiscal 2028. The mall pays about $1.2 million a year, not $500,000, and its full bill would be $21.3 million, not $24.9 million.</p>',
-         '<h1>2028: The Mall Agreement Ends, Every Assessment Resets, and Two Institutional Payments Change</h1>',
+         '<h1>2028: The Mall Agreement Ends, Every Assessment Resets, and Brown&#8217;s Payment Steps Down</h1>',
          '<p class="deck">The events that change who pays for Providence arrive on dates, not on a smooth curve. This page lists them by stage, starting with the nearest. Each line names its record.</p>',
          '<p class="byline">By Liam Freaney · from the City&#8217;s ordinances and agreements, the Internal Auditor&#8217;s tax-stabilization report, state law and published reporting</p>',
          '<h2>Stage 1: 2028</h2>',
          '<div class="tablewrap"><table><tr><th>What</th><th>When</th><th>What it moves</th><th>Record</th></tr>']
     rows = [
         ("Providence Place&#8217;s tax agreement ends", "2028",
-         f"The 30-year agreement expires. The mall pays the City {offroll.MALL_TEXT} under it: $500,000, and a second payment that was $682,562 in June 2026. At the 2025 roll&#8217;s commercial rate, $29.20 per $1,000, its $730.8 million assessment would be billed $21.3 million. It sold this year for $133 million; the buyer&#8217;s bid did not depend on a new tax deal. At the $133 million sale price, the same rate would bill about $3.9 million.",
+         f"The 30-year agreement expires. The mall pays the City {offroll.MALL_TEXT} under it: $500,000, and a second payment that was $682,562 in June 2026. At the 2025 roll&#8217;s commercial rate, $29.20 per $1,000, its $730.8 million assessment would be billed $21.3 million. It sold in August 2026 for $133 million; the buyer&#8217;s bid did not depend on a new tax deal. At the $133 million sale price, the same rate would bill about $3.9 million.",
          '<a href="https://rhodeislandcurrent.com/2026/04/30/providence-place-in-line-for-a-makeover-under-133m-sale-and-maybe-a-costco/">Rhode Island Current, Apr. 30, 2026</a>; City receipts, records request 26-2544; 2025 tax roll'),
         ("Citywide revaluation", "Values as of Dec. 31, 2027; likely first billed in fiscal 2029",
          "Every assessment resets, the mall&#8217;s included. The City&#8217;s contract board approved Vision Government Solutions for the full revaluation, at up to $2,044,000.",
          '<a href="https://ProvidenceRI.IQM2.com/Citizens/Detail_Meeting.aspx?ID=15735">Board of Contract and Supply, Oct. 5, 2026, item #53977</a>'),
         ("Brown University Health: the payment agreement runs out", "No payment scheduled after fiscal 2026",
-         "The 2024 agreement pays $1.5 million: $750,000 in fiscal 2025 and $750,000 in fiscal 2026. Brown Health agreed to negotiate a successor in the agreement&#8217;s third year. No payment is scheduled after that.",
+         "The 2024 agreement pays $1.5 million: $750,000 in fiscal 2025 and $750,000 in fiscal 2026. Brown Health agreed to negotiate a successor in the agreement&#8217;s third year, fiscal 2027, which ends June 30, 2027. No payment is scheduled after that.",
          '<a href="https://www.providenceri.gov/mayor-smiley-signs-pilot-agreement-with-brown-university-health/">City of Providence, 2024</a>; <a href="https://www.browndailyherald.com/article/2024/10/lifespan-soon-brown-university-health-agrees-to-pay-15-million-to-city-in-lieu-of-taxes">Brown Daily Herald, Oct. 2024</a>'),
         ("Brown&#8217;s separate agreement steps down", "July 1, 2028",
          f"Brown&#8217;s yearly payment under its own 10-year agreement falls from {M(MOA['2027-07-01'])}, due July 1, 2027, to {M(MOA['2028-07-01'])}, due July 1, 2028. The four colleges&#8217; scheduled payments under the 2023 memorandum rise to {M(col[2028]['total'])} in fiscal 2028.",
@@ -98,10 +99,10 @@ def render(page, e, SITE, DATELINE):
     b.append('<p class="cite">Abated is the Auditor&#8217;s figure for tax year 2024: the tax at that year&#8217;s full rate, less the tax billed. It is one year&#8217;s figure, not what the City would gain when an agreement ends. The last tax year is the last one an agreement covers; full tax starts the next year. The table names every agreement found to end in 2029 or 2030 that was abated more than $200,000 in tax year 2024. When an agreement ends, an owner may seek an extension; each end date is also a date for that request.</p>')
     b.append('<p class="cite">Where each term is printed, with the date of the City Council meeting that passed the ordinance or received the signed agreement: ' + "; ".join(text_of(a) for a in A.values()) + '. For 1836 Westminster Street the text is the City&#8217;s page for the item; for the other ordinances it is the Council&#8217;s minutes.</p>')
     b.append(f"<h2>Later stages</h2><p>Later stages will be added here as each is checked against its records: tax year 2030, fiscal 2034 (Brown&#8217;s separate agreement ends), the pension plan&#8217;s target year, and the end of the colleges&#8217; agreement after fiscal 2043. "
-             f"At least {word(len(T['2030']))} tax-stabilization agreements have 2030 as their last tax year: {names(printed30)} by their ordinances, {names(signed30)} by their signed agreements, and 55 Cromwell Street, worked out from a 15-year term and the City&#8217;s bills. At 80 Smith Street, 241 Pocasset Avenue and 381 Wickenden Street the tax is already in full in 2030, and at 25 Holden Street it is 99.9% of full in 2029, so the last real step at each comes in the agreement&#8217;s last year, not the year after. "
+             f"At least {word(len(T['2030']))} tax-stabilization agreements have 2030 as their last tax year: {names(printed30)} by their ordinances, {names(signed30)} by the terms printed in their signed agreements (their ordinance prints no years), and 55 Cromwell Street, worked out from a 15-year term and the City&#8217;s bills. At 80 Smith Street, 241 Pocasset Avenue and 381 Wickenden Street the tax is already in full in 2030, and at 25 Holden Street it is 99.9% of full in 2029, so the last real step at each comes in the agreement&#8217;s last year, not the year after. "
              "Events with no date, such as a storm, a FEMA remap or a change in the barrier&#8217;s certification, will be listed with what sets them off.</p>")
     b.append("</main>")
     out = SITE / "cliffs"; out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(page("2028 — Providence, on the record",
-        "What changes who pays for Providence in 2028: the mall agreement, the revaluation, Brown Health, Brown's agreement, and two tax-stabilization agreements, with larger ones to follow in 2029 and 2030.", "../", "".join(b), "cliffs/"))
+        "What changes who pays for Providence in 2028: the mall agreement, the revaluation, Brown's agreement, and two tax-stabilization agreements, with larger ones to follow in 2029 and 2030.", "../", "".join(b), "cliffs/"))
     return {"n_tsa": len(T["2028"])}

@@ -19,6 +19,7 @@ BYLINE = r"<p class=\"?byline\"?[^>]*>.*?</p>"
 LEDE = r"<p class=\"lede\"[^>]*>.*?</p>"
 DECK = r"<p class=\"deck\"[^>]*>.*?</p>"
 H1 = r"<h1[^>]*>.*?</h1>"
+import year_turn      # the day of the newest corrections of Dec 26
 D24, D23, D22 = "Dec. 24, 2026", "Dec. 23, 2026", "Dec. 22, 2026"
 WF_DAY = "Dec. 24, 2026"      # the wildfire map's: set by plan/cold65/wf-map-scars/publish.sh, with the notice itself
 RED_DAY = "Dec. 24, 2026"     # Coming up's: set by plan/cold65/coming-up-red/publish.sh, on the line and on the notice (offroll.CORRECTION_RED)
@@ -27,7 +28,7 @@ SHORT = {
     "rent-stabilization/": (D24, "This page said 46 to 65 percent. The figure is 44 to 59 percent.", BYLINE),
     "rent-stabilization/lookup/": (D24, "This page now answers for apartments in commercial buildings and for condominiums.", r'<div id="out".*?</div>'),
     "rent-stabilization/rings/": (D24, "This page said the vetoed text would cover 17,659 to 26,030 homes. The figure is 20,860 to 30,796.", r"<p class=standing>.*?</p>"),
-    "wards/": (D24, "This page said the vetoed rent ordinance would cover 46 to 65 percent of the city’s rental homes. The figure is 44 to 59 percent. The rent figures for the wards were counted again too. It also gave too few parcels on the 2026 tax-sale list: the wards add to 668, not 655.", BYLINE),
+    "wards/": (year_turn.DAY, "This page gave wrong crash counts for every ward. Ward 14 was given 1,150 crashes and has 1,495. Before Dec. 24 it also said the vetoed rent ordinance would cover 46 to 65 percent of the city’s rental homes; the figure is 44 to 59 percent.", BYLINE),
     # housing: the line keeps the larger error, corrected on Dec. 23, and points to the later one. plan/cold65/housing-permits/publish.sh sets HP_DAY
     "housing/": (D23, "This page said Providence had permitted 69 percent of its housing goal to date. By the City’s own list it is ahead: 653 homes from January through September 2026, where the goal’s share is about 452. "
                  f"The table of City permits for 2010 through 2019 was corrected on {HP_DAY[:-6]}.", BYLINE),
@@ -39,13 +40,13 @@ SHORT = {
     "sewer/": (D23, "This page compared today’s $638 bill with a $626 target. The target is from 2014; in July 2026 dollars it is about $877.", BYLINE),
     "compared/": (D23, "This page gave the Bay Commission’s cost per household as $22,400. The figure is about $12,400 at most.", BYLINE),
     "el-nino/": (D23, "This page said there was no fish survey from 1967 to 1977. Winter flounder were counted every year.", DECK),
-    "coming-up/": (RED_DAY, "This page listed the downtown ban on right turns on red as confirmed for March 1. The mayor has vetoed it.", DECK),
+    "coming-up/": (RED_DAY, "This page listed the downtown ban on right turns on red as confirmed for March 1. Mayor Smiley vetoed it on Dec. 23.", DECK),
     "replays/wildfire/": (WF_DAY, "This page left out 28 California wildfires of 2020, about 1.39 million acres. With them in, the 2024 federal map rates burn scars about 2.0 times too high, taking California as a whole, not 1.7.", r"<p>What the wildfire work found, .*?</p>"),
     "downtown-ledger/": (D23, "This page gave the mall’s full tax bill as $26.8 million. The figure is $21.3 million.", LEDE),
     "downtown-ledger/ledger/mall-tax-cliff/": (D23, "This page gave the mall’s full tax bill as $26.8 million. The figure is $21.3 million.", H1),
     "downtown-ledger/ledger/hospital-lots/": (D23, "This page dated the hospital master plan’s approval to May 2026. It was July 15, 2025.", H1),
     "bike-crashes/": (D23, "This page’s data file gave the state’s report number for every crash, and the day and minute of crashes in which someone was killed or seriously hurt. The numbers are gone, and those crashes now show month and year only.", LEDE),
-    "311/vote/": (D23, "This page said 833 of the records closed with no usable location were last changed on Feb. 25, 2026. The number is 1,013.", BYLINE),
+    "311/vote/": (year_turn.DAY, "This page said the City had not answered two questions about the records closed with no usable location. It had, on Dec. 15 and Dec. 18. Its answers are here now.", BYLINE),
     "replays/manatees/": (D23, "This page said 76 percent of boat strikes were found near a speed zone and gave nothing to compare it to. For carcasses dead of any other cause it is 74 percent.", LEDE),
     "replays/rices-whale/": (D22, "This page gave the year’s average in the core area as 1,518 lethal-weighted ship km a day. The figure is 1,565.", LEDE),
     "replays/right-whale/": (D22, "This page said 4 of 5 right whale strikes fell in the lethal field’s top 5 percent of cells. It is 3 of 5, which is not a clear difference from chance.", H1),

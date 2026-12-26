@@ -85,10 +85,10 @@ CORRECTION = ('<div class=correction><p><b>Correction, Dec. 24, 2026.</b> The co
 BYLINE = ('<p class=byline>By Liam Freaney · from the 2025 property tax roll, the Assessor&#8217;s parcel database, the Census Bureau, '
           'the Bureau of Labor Statistics, Zillow and the ordinance&#8217;s text · a companion to <a href="../">the coverage count</a></p>')
 STANDING = ('<p class=standing><b>None of the three is in force.</b> The City Council passed the ordinance on April 16, 2026. Mayor Brett Smiley vetoed it '
-            'the next day, and on May 15 the Council fell one vote short of overriding him. David Morales, elected mayor in November and '
-            'taking office in January, has said he will sign rent stabilization within his first 100 days and have it in place by fall 2027 '
-            'or early 2028; council leaders are expected to bring it back in January. Ring 3 below is the vetoed text as written. The January '
-            f'text may differ. (<a href="{COUNCIL}">City Council</a>; <a href="{OSM}">Ocean State Media</a>; <a href="{GLOBE}">Boston Globe, Nov. 3</a>)</p>')
+            'the next day, and on May 15 the Council fell one vote short of overriding him. David Morales, elected mayor on Nov. 3, 2026, '
+            'for a term that begins Jan. 4, 2027, has said he will sign rent stabilization within his first 100 days and have it in place by fall 2027 '
+            'or early 2028; council leaders are expected to bring it back in January 2027. Ring 3 below is the vetoed text as written. A new '
+            f'text may differ. (<a href="{COUNCIL}">City Council</a>; <a href="{OSM}">Ocean State Media</a>; <a href="{GLOBE}">Boston Globe, Nov. 3, 2026</a>)</p>')
 METHOD = ('<p class=method>Built from public records and other sources named on the page. '
           f'{M} marks a number from a model. Corrections are dated and kept on the page they correct; <a href="/corrections/">read them all</a>. Code and data for this page: '
           + ", ".join(A(p.name) for p in CODE + DATA) + '.</p>')
@@ -128,7 +128,7 @@ EDITS = [
     ("into the existing fund (13-86)", "into the fund that text would create (13-86)"),
     ("The ordinance creates a fund (13-86) but writes no fee", "The vetoed ordinance would create a fund (13-86) but writes no fee"),
     ("the ordinance as written gives notice only", "the vetoed ordinance would give notice only"),
-    ("The council's text, which failed and returns in January.", "The council's text: passed in April, vetoed, and expected back in January."),
+    ("The council's text, which failed and returns in January.", "The council's text: passed in April 2026, vetoed, and expected back in January 2027."),
     ("Just cause for ending a tenancy, flagged for a legal read on state preemption.",
      "Just cause for ending a tenancy, subject to a legal read on whether state law allows it."),
     ('C("Flagged: landlord-tenant law is state law (34-18), whether Providence can add just cause under home rule is untested, '
@@ -138,8 +138,17 @@ EDITS = [
     ("Providence Rent Stabilization Ordinance, council text as written (Apr 2026); it failed.",
      "Providence Rent Stabilization Ordinance, Chapter 13, Article IV, the Council&#8217;s final text (April 2026), as written: "
      f'<a href="{COUNCIL}">passed April 16, vetoed April 17, override failed May 15</a>. '
-     f'The override vote: <a href="{OSM}">Ocean State Media</a>. The mayor-elect&#8217;s timeline: <a href="{GLOBE}">Boston Globe, Nov. 3, 2026</a>. '
+     f'The override vote: <a href="{OSM}">Ocean State Media</a>. David Morales&#8217;s timeline: <a href="{GLOBE}">Boston Globe, Nov. 3, 2026</a>. '
      'The coverage count: <a href="../">Rent stabilization</a>.'),
+    # Dec 26 2026 (branch year-turn): wording that stays true after Jan. 1 and Jan. 4, 2027; and the ward table on the main page
+    ("The text as written seats the board by Jan 1, 2027 (13-82); a January passage resets that.", "The text as written would have seated the board by Jan. 1, 2027 (13-82); a new passage resets that."),
+    ("Hangs on the January vote</span>The text as written seats the board by Jan 1, 2027 (13-82); a January passage would reset that date.", "Hangs on a new vote</span>The text as written would have seated the board by Jan. 1, 2027 (13-82); a new passage would reset that date."),
+    ("left to a board that doesn't have to exist until 2027.", "left to a board the text did not require before 2027."),
+    ("the CFO's estimate is under 44% covered;", "the City's estimate, reported Feb. 20, 2026, was under 44%;"),
+    ("rose <b>+38%</b> from 2015 to 2026 so far.", "rose <b>+38%</b> from 2015 to 2026, through November."),
+    ("CPI, 2015 to 2026 so far: +38%.", "CPI, 2015 to 2026, through November: +38%."),
+    ("for the first year under a January passage.", "for the first year if it passed in January 2027."),
+    ("The State's count of subsidized homes is not broken down by ward, so the bars leave out the homes known only from it:", "The bars leave out most of the State's subsidized homes; the <a href='../#by-ward'>ward table on the main page</a> counts them:"),
     ("</p>\n</footer>", f"</p>\n{METHOD}\n</footer>"),
 ]
 

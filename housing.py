@@ -88,12 +88,12 @@ def render(page, e, SITE, DATELINE):
     list_n = C9["permits_jan_sep_2026"]; list_share = list_n / (pv["goal_2026_2030"] / 5 * .75); cen_n = int(pp["ytd_2026"]); cen_share = float(pp["pace"])
     assert list_share > 1 > cen_share, "housing.py: the headline says ahead by the City's list and behind by the federal count; one of them has moved"
     b.append('<h1>Providence Is Ahead of the State&#8217;s Housing Goal by the City&#8217;s Own List, and Behind by the Federal Count</h1>')
-    b.append(f'<p class="deck">By the City&#8217;s list, permits from January through September 2026 add {N(list_n)} homes, {list_share:.0%} of the goal&#8217;s share for those months; by the City&#8217;s reports to the Census Bureau, permits through {MON} reach {cen_share:.0%}. A permit is not a finished home.</p>')
+    b.append(f'<p class="deck">By the City&#8217;s list, permits from January through September 2026 add {N(list_n)} homes, {list_share:.0%} of the goal&#8217;s share for those months; by the City&#8217;s reports to the Census Bureau, permits through {MON} 2026 reach {cen_share:.0%}. A permit is not a finished home.</p>')
     b.append('<p class="byline">By Liam Freaney · from the Census Bureau, the RI Executive Office of Housing and the City&#8217;s own records</p>')
 
     b = part("counts")
     b.append('<h2>The same city, two counts</h2>')
-    b.append(f'<p>Providence permitted {N(p25["total"])} new homes in 2025, or {N(c25["total"])}, depending on which government count you read. The State has set Providence a goal of {N(pv["goal_2026_2030"])} new homes over the next five years. The State&#8217;s housing report and the Census Bureau disagree on how many the City permits now, by more than two to one.</p>')
+    b.append(f'<p>Providence permitted {N(p25["total"])} new homes in 2025, or {N(c25["total"])}, depending on which government count you read. The State has set Providence a goal of {N(pv["goal_2026_2030"])} new homes for 2026 through 2030. The State&#8217;s housing report and the Census Bureau disagree on how many the City permits now, by more than two to one.</p>')
     TW = [(y, pv["census"][str(y)]["total"], p25["total"] if y == 2025 else pd["permitted_total"] if y == 2024 else pv["state_survey"][str(y)]["net_of_adu"], Y9[str(y)]["permits"] if 2023 <= y <= 2025 else None) for y in range(2018, 2026)]
     TOP = 1200; at = lambda v: f"left:{v / TOP:.2%}"
     assert max(max(c, s_, l or 0) for _, c, s_, l in TW) <= TOP and [y for y, c, s_, _ in TW if c == s_] == [2022] and all(s_ >= c for _, c, s_, _ in TW)
@@ -141,7 +141,7 @@ def render(page, e, SITE, DATELINE):
     b.append('<h2>Why the counts differ</h2>')
     b.append(f'<p>The Census count is low, and it covers less: it leaves out homes made inside existing buildings. By the City&#8217;s permit file, those are about {K9["other"]} of the {N(C9["permits_jan_sep_2026"])}. New buildings alone add about {K9["new"]} homes on the City&#8217;s list, against {K9["census"]} in the Census for the same nine months. In that time the Census shows two new buildings of five or more homes in Providence; the City&#8217;s permit file shows 13. I asked the City about its Census reports on Dec. 23, 2026, and will add the answer here.</p>')
     b = part("census")
-    b.append(f'<p>The Census Bureau has posted building permits through {MON}. Providence reported {N(int(pp["ytd_2026"]))} new homes in that time, {float(pp["pace"]):.0%} of its goal to date by that count: the five-year goal&#8217;s share for {mm} months, about {N(round(float(pp["goal_ytd"])))} homes. '
+    b.append(f'<p>These are the Census Bureau&#8217;s building permits through {MON} 2026. Providence reported {N(int(pp["ytd_2026"]))} new homes in that time, {float(pp["pace"]):.0%} of its goal to date by that count: the five-year goal&#8217;s share for {mm} months, about {N(round(float(pp["goal_ytd"])))} homes. '
              f'Statewide, the 39 cities and towns reported {N(s_ytd)}, {s_ytd / s_goal:.0%} of their combined goal to date and about {s_ytd / s_base:.1f} times their usual year, by the same Census count, which leaves out conversions everywhere and may be low elsewhere too. '
              f'Scaling a year&#8217;s total to {mm} months assumes permits arrive evenly through the year, so read the multiple as rough.</p>')
     b.append(f'<p class="cite">Census Bureau Building Permits Survey, year-to-date place files through {MON} 2026 (Northeast region); Housing 2030 goals as above. '
@@ -204,7 +204,7 @@ def render(page, e, SITE, DATELINE):
     assert (LC["one"], LC["two"], LC["three_four"], LC["five_plus"]) and sum(LC.values()) == a25["certificates"] and sum(SC.values()) == co25["total"]
     b = part("finished")
     b.append('<h2 id="finished">Homes finished, year by year</h2>')
-    b.append(f'<p>More homes in Providence got certificates of occupancy from January through Oct. 1, 2026, than in all of 2025. The City&#8217;s list has {N(a26["certificates"])}, against {N(a25["certificates"])} for 2025; the State&#8217;s count for 2025 is {N(co25["total"])}. The list begins in July 2022, so 2023, 2024 and 2025 are the only full years to compare, and 2026 is ahead of each. The City reported a similar rise in August by fiscal year: {C9["fy"]["2026"][1]} homes in the year that ended June 30, 2026, after {C9["fy"]["2025"][1]} the year before.</p>')
+    b.append(f'<p>More homes in Providence got certificates of occupancy from January through Oct. 1, 2026, than in all of 2025. The City&#8217;s list has {N(a26["certificates"])}, against {N(a25["certificates"])} for 2025; the State&#8217;s count for 2025 is {N(co25["total"])}. The list begins in July 2022, so 2023, 2024 and 2025 are the only full years to compare, and 2026 is ahead of each. The City reported a similar rise in August 2026, by fiscal year: {C9["fy"]["2026"][1]} homes in the year that ended June 30, 2026, after {C9["fy"]["2025"][1]} the year before.</p>')
     b.append('<div class="tablewrap"><table><tr><th>Year</th><th class="n">Homes added by permits</th><th class="n">Homes with certificates</th><th class="n">In new buildings</th><th class="n">In existing buildings</th></tr>')
     for y, lab in (("2023", "2023"), ("2024", "2024"), ("2025", "2025"), ("2026", "2026, to Oct. 1")):
         v = Y9[y]; assert v["new"] + v["converted"] == v["certificates"]
@@ -290,7 +290,7 @@ def render(page, e, SITE, DATELINE):
              f'<li>Certificates of occupancy for 2020 and 2021. The same release lists 983 the City issued from 2021 to October 2026, by address and date, but only three before 2022, against 200 or more a year since 2023. No yearly count of finished homes was found for the years before 2023.</li>'
              f'<li>Which buildings make up the {N(co25["total"])} homes with certificates that the City reported to the State for 2025. The City&#8217;s Nov. 9 list has {N(a25["certificates"])}.</li>'
              f'<li>How the State&#8217;s count for 2023 reached {N(stv(2023))}. The City&#8217;s list has permits for {N(Y9["2023"]["permits"])} homes that year, not counting the I-195 District.</li>'
-             f'<li>Why the City&#8217;s Census reports for 2025 add to {N(c25["total"])}. The City&#8217;s Oct. 8 answer is above; I asked again on Dec. 23, 2026.</li></ul>')
+             f'<li>Why the City&#8217;s Census reports for 2025 add to {N(c25["total"])}. The City&#8217;s Oct. 8, 2026, answer is above; I asked the City again on Dec. 23, 2026.</li></ul>')
     b = part("data")
     b.append('<h2>Data</h2><p>' + " · ".join(f'<a href="data/{f}">{f}</a>' for f in FILES) + '</p><p>The pace files use the Census count, which is low for Providence.</p>')
     b.append(CORR_FOOT.replace('newest first.</p>', 'newest first. The notices of Dec. 23 and earlier are as they were written, when they stood at the top of the page; where one says &#8220;below,&#8221; the passage is now above.</p>') + '</main>')
